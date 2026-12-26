@@ -1,0 +1,217 @@
+name: KŠEFT výslovnost
+
+# A listening test: the same lines from several open voice models, committed as mp3 to zkouska/vyslovnost/.
+on:
+  push:
+    branches: [kseft-vyslovnost]
+    paths: ['zkouska/vyslovnost.py', '.github/workflows/kseft-vyslovnost.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kseft-vyslovnost
+  cancel-in-progress: true
+
+env:
+  PIPER_VOICE: https://huggingface.co/rhasspy/piper-voices/resolve/main/cs/cs_CZ/jirka/medium
+  NANO_CODE: dc75ef90620157bc73cd2950614c79b4eba3ee01
+  MOSS_CODE: bfb1f465e0a86fb5a52bbf93e67ceba4b7d0b4e1
+  ZONOS3_CODE: 9d9dfaae33f8b8303f22966e7b047fb976f261b2
+  ZONOS3_REV: 2921b8821772b0bd10a04456863d21abf9d2f283
+  CPU_TORCH: https://download.pytorch.org/whl/cpu
+
+jobs:
+  piper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install -q piper-tts faster-whisper==1.2.1 numpy
+      - run: |
+          mkdir -p "$RUNNER_TEMP/piper" && cd "$RUNNER_TEMP/piper"
+          curl -fsSL --retry 3 -O "$PIPER_VOICE/cs_CZ-jirka-medium.onnx" -O "$PIPER_VOICE/cs_CZ-jirka-medium.onnx.json"
+          curl -fsSL --retry 3 -O "$PIPER_VOICE/MODEL_CARD" && cat MODEL_CARD
+      - run: PIPER_MODEL="$RUNNER_TEMP/piper/cs_CZ-jirka-medium.onnx" python zkouska/vyslovnost.py say piper out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ref
+          path: out/ref.wav
+      - run: ENGINE=piper python zkouska/vyslovnost.py pack out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-piper
+          path: out/pack
+
+  xtts:
+    needs: piper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url "$CPU_TORCH"
+          pip install -q coqui-tts "transformers>=4.57,<5" faster-whisper==1.2.1 numpy
+      - uses: actions/download-artifact@v7
+        with:
+          name: ref
+          path: ref
+      # XTTS-v2 weights are under the Coqui Public Model License (non-commercial use only)
+      - run: COQUI_TOS_AGREED=1 python zkouska/vyslovnost.py say xtts out ref/ref.wav
+      - run: ENGINE=xtts python zkouska/vyslovnost.py pack out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-xtts
+          path: out/pack
+
+  nano:
+    needs: piper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: |
+          git init -q "$RUNNER_TEMP/nano" && cd "$RUNNER_TEMP/nano"
+          git fetch -q --depth 1 https://github.com/OpenMOSS/MOSS-TTS-Nano "$NANO_CODE" && git checkout -q FETCH_HEAD
+          pip install -q torch==2.7.0 torchaudio==2.7.0 --index-url "$CPU_TORCH"
+          grep -vE '^(torch|torchaudio|WeTextProcessing)' requirements.txt > req.txt
+          pip install -q -r req.txt faster-whisper==1.2.1
+      - uses: actions/download-artifact@v7
+        with:
+          name: ref
+          path: ref
+      - run: NANO_REPO="$RUNNER_TEMP/nano" python zkouska/vyslovnost.py say nano out ref/ref.wav
+      - run: ENGINE=nano python zkouska/vyslovnost.py pack out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-nano
+          path: out/pack
+
+  zonos:
+    needs: piper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/zonos-models
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: kseft-zonos3-2921b882-2
+      - name: build the voice server for any x86 runner
+        run: |
+          git init -q ~/zonos && cd ~/zonos
+          git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini "$ZONOS3_CODE" && git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+          cmake -S servers/ggml -B servers/ggml/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
+          cmake --build servers/ggml/build -j"$(nproc)" --target zonos3-server
+      - run: |
+          mkdir -p ~/zonos-models && cd ~/zonos-models
+          for f in backbone-ptq.gguf zac-keep2.gguf spk-encoder.gguf steer.gguf; do
+            [ -s "$f" ] || curl -fSL --retry 3 -o "$f" "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/$ZONOS3_REV/gguf/$f"
+          done
+          pip install -q faster-whisper==1.2.1 numpy
+      - uses: actions/download-artifact@v7
+        with:
+          name: ref
+          path: ref
+      - run: |
+          ZONOS3_MODELS=~/zonos-models ZONOS3_SERVER=~/zonos/servers/ggml/build/zonos3-server \
+          ZONOS3_HEADS=~/zonos/assets/laci_heads/zonos3_mini_heads_cs.json \
+          python zkouska/vyslovnost.py say zonos out ref/ref.wav
+      - run: ENGINE=zonos python zkouska/vyslovnost.py pack out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-zonos
+          path: out/pack
+
+  moss:
+    needs: piper
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: make room for 9 GB of weights
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          df -h . | tail -1; nproc; free -g | head -2
+      - run: |
+          git clone -q https://github.com/pwilkin/openmoss "$RUNNER_TEMP/om" && cd "$RUNNER_TEMP/om"
+          git checkout -q "$MOSS_CODE" && git submodule update -q --init --recursive --depth 1
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)" --target moss-tts-cli
+      - run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w"
+          for f in moss-tts-local-1.5-q8_0.gguf moss-tts-local-1.5-q8_0.extras.gguf; do
+            curl -fSL --retry 5 -o "$f" "https://huggingface.co/ilintar/moss-tts-local-gguf/resolve/main/$f"
+          done
+          ls -l
+          pip install -q faster-whisper==1.2.1 numpy
+      - uses: actions/download-artifact@v7
+        with:
+          name: ref
+          path: ref
+      - run: |
+          MOSS_CLI="$(find "$RUNNER_TEMP/om/build" -name moss-tts-cli -type f | head -1)" \
+          MOSS_MODEL="$RUNNER_TEMP/w/moss-tts-local-1.5-q8_0.gguf" \
+          python zkouska/vyslovnost.py say moss out ref/ref.wav
+      - run: ENGINE=moss python zkouska/vyslovnost.py pack out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pack-moss
+          path: out/pack
+
+  # the only job that may write to the repository
+  keep:
+    needs: [piper, xtts, nano, zonos, moss]
+    if: ${{ !cancelled() && needs.piper.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pack-*
+          path: zkouska/vyslovnost
+          merge-multiple: true
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A zkouska/vyslovnost
+          git diff --cached --quiet && exit 0
+          git commit -m 'KŠEFT výslovnost: ukázky'
+          git pull --rebase origin "refs/heads/$GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
