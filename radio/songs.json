@@ -1,0 +1,263 @@
+{
+  "engine": {
+    "lm": "acestep-5Hz-lm-4B-Q8_0.gguf",
+    "dit": "acestep-v15-xl-turbo-Q8_0.gguf",
+    "text": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+    "vae": "vae-BF16.gguf",
+    "takes": 2
+  },
+  "songs": [
+    {
+      "id": "louka",
+      "station": 0,
+      "title": "Na louce za Brodem",
+      "bpm": 118,
+      "keyscale": "F major",
+      "timesignature": "2",
+      "duration": 100,
+      "caption": "Traditional Czech dechovka polka played by a village brass band: oom-pah tuba, accordion, clarinets, trumpets and snare drum. Cheerful male lead singer with clear Czech diction, vocals up front, a men's choir shouting along in the chorus. Opens with a sweet, gentle accordion and soft innocent singing, then bursts into a rowdy beer-tent polka.",
+      "sections": [
+        ["Intro - sweet gentle accordion", []],
+        ["Verse 1 - soft, sweet, innocent", [
+          "Na louce za Brodem voní heřmánek,",
+          "nad loukou si zpívá malý skřivánek,",
+          "šel jsem natrhat ti kytku, Mařenko má milá,",
+          "a šlápnul jsem do hovna, co tam kráva vyklopila!"
+        ]],
+        ["Chorus - loud rowdy polka, choir shouting", [
+          "Hovno na botě, hovno na botě,",
+          "smrdím jako tchoř po sobotní robotě!",
+          "Mařka zavřela okno a řve na celej Brod:",
+          "Táhni do prdele, ty posranej idiot!"
+        ]],
+        ["Verse 2 - polka", [
+          "Tak jsem skočil do rybníčka, ať jsem čistej zas,",
+          "slunko hřálo, žáby kvákaly, byl to krásnej čas,",
+          "plavu si tam jako kapr, volám: Mařko, koukej sem!",
+          "A ona: To je žumpa, vole, od Franty za domem!"
+        ]],
+        ["Chorus - loud rowdy polka, choir shouting", [
+          "Hovno na botě, hovno na botě,",
+          "smrdím jako tchoř po sobotní robotě!",
+          "Mařka zavřela okno a řve na celej Brod:",
+          "Táhni do prdele, ty posranej idiot!"
+        ]],
+        ["Outro - slow, sweet again", [
+          "Na louce za Brodem zas voní heřmánek,",
+          "jenom já furt smrdím jak Frantův záchodek."
+        ]]
+      ]
+    },
+    {
+      "id": "babicka",
+      "station": 0,
+      "title": "Babička Libuše",
+      "bpm": 168,
+      "keyscale": "G major",
+      "timesignature": "3",
+      "duration": 100,
+      "caption": "Czech folk waltz with a village brass band: tuba oom-pah-pah, accordion, clarinet and trumpet. Sweet-voiced female lead singer with clear Czech diction, vocals up front, a rowdy pub choir joins the chorus. Opens like a gentle lullaby with music box and strings, then swings into a loud cheeky beer-hall waltz.",
+      "sections": [
+        ["Intro - gentle music box", []],
+        ["Verse 1 - soft, sweet, like a lullaby", [
+          "Babička Libuše peče buchtičky,",
+          "v troubě to voní a svítí svíčičky,",
+          "zástěru má s kytičkou a šátek na skráni",
+          "a pošťákovi povídá: Ty prase posraný!"
+        ]],
+        ["Chorus - loud waltz, pub choir", [
+          "Babička, babička, nadává jak dlaždič,",
+          "upeče ti koláč a pak tě pošle do piči!",
+          "Když řekneš, že už nemůžeš, vytáhne hůl:",
+          "Ještě dvacet buchet sežereš, ty vychrtlej vůl!"
+        ]],
+        ["Verse 2 - waltz", [
+          "V neděli šla do kostela v šátku nedělním,",
+          "tiše se tam modlila za všechny, co jsou s ní,",
+          "farář kázal hodinu, babička vstala z lavice:",
+          "Zkraťte to už, kurva, faráři, mám v troubě slepice!"
+        ]],
+        ["Chorus - loud waltz, pub choir", [
+          "Babička, babička, nadává jak dlaždič,",
+          "upeče ti koláč a pak tě pošle do piči!",
+          "Když řekneš, že už nemůžeš, vytáhne hůl:",
+          "Ještě dvacet buchet sežereš, ty vychrtlej vůl!"
+        ]],
+        ["Outro - soft music box again", [
+          "Babička Libuše spí v křesle u kamen,",
+          "prdne si, až spadne ze zdi obraz. Amen."
+        ]]
+      ]
+    },
+    {
+      "id": "panelak",
+      "station": 1,
+      "title": "Sluníčko nad panelákem",
+      "bpm": 94,
+      "keyscale": "A minor",
+      "timesignature": "4",
+      "duration": 95,
+      "caption": "Czech comedy hip hop. Starts as a sweet acoustic pop song with soft innocent female singing and birdsong, then a sudden beat drop into punchy old-school boom bap with fat bass. Loud male rapper with very clear Czech diction, vocals up front, shouted gang vocals on the chorus, ends with the sweet female voice again.",
+      "sections": [
+        ["Intro - sweet acoustic guitar, soft female voice", [
+          "Sluníčko vychází, svítí na panelák,",
+          "ptáček mi zpívá a na balkóně voní mák,",
+          "dobré ráno, světe, dobré ráno, lidi,"
+        ]],
+        ["Beat drop - male rap", [
+          "soused sere ve výtahu a dělá, že nás nevidí!"
+        ]],
+        ["Verse 1 - male rap", [
+          "Dole pan Kropáček věší trenky přes balkón,",
+          "hnědý pruhy jako zebra, cítí je celej rajón,",
+          "paní Vlasta z pátýho hlídá u kukátka,",
+          "ví, kdo si v noci prdnul a kdo komu leze do zadka."
+        ]],
+        ["Chorus - shouted gang vocals", [
+          "Panelák, panelák, domove můj,",
+          "ve výtahu nachcáno a ve sklepě hnůj!",
+          "Topí se v červenci a v lednu mrznem tam,",
+          "předseda je čurák a ví to o sobě sám!"
+        ]],
+        ["Verse 2 - male rap", [
+          "Ve čtrnáctce pračka skáče, až mi padá lustr,",
+          "v trojce vařej zelí, smrdí to jak starej kufr,",
+          "nahoře si koupili postel a ta vrže celou noc",
+          "a dole důchodce buší koštětem a řve o pomoc!"
+        ]],
+        ["Chorus - shouted gang vocals", [
+          "Panelák, panelák, domove můj,",
+          "ve výtahu nachcáno a ve sklepě hnůj!",
+          "Topí se v červenci a v lednu mrznem tam,",
+          "předseda je čurák a ví to o sobě sám!"
+        ]],
+        ["Outro - sweet female voice", [
+          "Dobrou noc, sousedi, spěte sladce jako med,",
+          "a kdo sral ve výtahu, ať se vrátí a utře to hned!"
+        ]]
+      ]
+    },
+    {
+      "id": "fabie",
+      "station": 1,
+      "title": "Dědovo autíčko",
+      "bpm": 160,
+      "keyscale": "E major",
+      "timesignature": "4",
+      "duration": 95,
+      "caption": "Czech pop punk. Opens as a tender nostalgic acoustic ballad with a soft male voice, then explodes into fast energetic punk rock with crunchy distorted guitars, pounding drums and shouted male vocals with clear Czech diction, vocals up front, catchy singalong chorus.",
+      "sections": [
+        ["Verse 1 - tender acoustic, soft voice", [
+          "Děda mi odkázal auto, co měl rád,",
+          "s plyšovým pejskem, co kýval dozadu,",
+          "šeptal mi: Chlapče, bude ti sloužit napořád,",
+          "a ta svině chcípla hned za vraty a prdí zezadu!"
+        ]],
+        ["Chorus - fast punk, shouted", [
+          "Fábie, fábie, ty stará svině,",
+          "smrdíš po dědovi a po zvětralým víně,",
+          "spojku máš v prdeli, výfuk na drátě,",
+          "a když sešlápnu brzdu, tak mi prdneš do gatě!"
+        ]],
+        ["Verse 2 - punk", [
+          "Vzal jsem v ní holku na výlet k přehradě,",
+          "seděla vedle mě, byla v dobrý náladě,",
+          "v zatáčce propadla dírou v podlaze na zem",
+          "a teď běží pod autem a řve: Ty jsi fakt kretén!"
+        ]],
+        ["Chorus - fast punk, shouted", [
+          "Fábie, fábie, ty stará svině,",
+          "smrdíš po dědovi a po zvětralým víně,",
+          "spojku máš v prdeli, výfuk na drátě,",
+          "a když sešlápnu brzdu, tak mi prdneš do gatě!"
+        ]],
+        ["Outro - tender acoustic again", [
+          "Dědo, koukej z nebíčka, tvá fábie je v řece,",
+          "plave si tam s kaprama, já se na ni vysral přece."
+        ]]
+      ]
+    },
+    {
+      "id": "romance",
+      "station": 2,
+      "title": "Jen ty a já",
+      "bpm": 82,
+      "keyscale": "C major",
+      "timesignature": "4",
+      "duration": 105,
+      "caption": "1980s power ballad: dreamy synth pads, soft electric piano, huge gated drums, emotional electric guitar. Romantic male singer with clear Czech diction, vocals up front, starts breathy and tender and grows into a desperate soaring epic chorus.",
+      "sections": [
+        ["Intro - dreamy romantic synth", []],
+        ["Verse 1 - breathy, tender, romantic", [
+          "Měsíc svítí na přehradu, tiše šumí les,",
+          "držím tě za ruku, lásko, jsi tak krásná dnes,",
+          "chci ti říct, že tě miluju, už to déle neskryju,",
+          "a ten kebab od nádraží teče ven, já to nepřežiju!"
+        ]],
+        ["Chorus - epic power ballad", [
+          "Seru, lásko, seru, seru do křoví,",
+          "svítí na mě měsíc, ať se to nikdo nedoví,",
+          "podej mi ubrousek, nebo aspoň lopuch,",
+          "ten kebab se mi mstí, ach, to je teda puch!"
+        ]],
+        ["Verse 2 - emotional", [
+          "Poslepu jsem natrhal pár lístků u stromu,",
+          "byla to kopřiva, teď nedojdu domů,",
+          "vracím se k tobě, lásko, prdel pálí jak čert,",
+          "a ty sedíš ve fábii u Franty, to je teda žert!"
+        ]],
+        ["Chorus - epic power ballad", [
+          "Seru, lásko, seru, seru do křoví,",
+          "svítí na mě měsíc, ať se to nikdo nedoví,",
+          "podej mi ubrousek, nebo aspoň lopuch,",
+          "ten kebab se mi mstí, ach, to je teda puch!"
+        ]],
+        ["Outro - quiet, heartbroken", [
+          "Odjela jsi s Frantou, měsíc svítí na vodu,",
+          "a já tu dřepím v křoví a nemám kudy k odchodu."
+        ]]
+      ]
+    },
+    {
+      "id": "vanoce",
+      "station": 2,
+      "title": "Padá sníh na Vraní Brod",
+      "bpm": 120,
+      "keyscale": "D major",
+      "timesignature": "4",
+      "duration": 95,
+      "caption": "Czech Christmas song. Opens with sleigh bells, celesta and a warm gentle female voice like a traditional carol, then crashes into loud festive rock with distorted guitars, brass and a shouting group chorus. Clear Czech diction, vocals up front.",
+      "sections": [
+        ["Intro - sleigh bells and celesta", []],
+        ["Verse 1 - warm gentle female voice", [
+          "Padá sníh na Vraní Brod a zvoní zvoneček,",
+          "voní purpura a svítí stromeček,",
+          "cukroví je na stole, koledy hrají libě,",
+          "a ve vaně sedí strejda s kaprem a nemá nic na sobě!"
+        ]],
+        ["Chorus - loud festive rock, group shouting", [
+          "Vánoce v hajzlu, Vánoce v piči,",
+          "stromeček hoří a babička křičí,",
+          "kapr utek z vany a skáče po bytě,",
+          "táta ho honí s lopatou a řve: Já zabiju tě!"
+        ]],
+        ["Verse 2 - rock", [
+          "Pes sežral řízky a teď blije pod stromkem,",
+          "máma lije slivovici rovnou z flašky pod oknem,",
+          "táta spadl ze štaflí a zlámal si prdel,",
+          "a strejda v jeho trenkách tancuje koledu jak debil!"
+        ]],
+        ["Chorus - loud festive rock, group shouting", [
+          "Vánoce v hajzlu, Vánoce v piči,",
+          "stromeček hoří a babička křičí,",
+          "kapr utek z vany a skáče po bytě,",
+          "táta ho honí s lopatou a řve: Já zabiju tě!"
+        ]],
+        ["Outro - soft carol again", [
+          "Padá sníh na Vraní Brod, konečně je klid a mír,",
+          "kapr bydlí v záchodě, tak chodíme srát na talíř."
+        ]]
+      ]
+    }
+  ]
+}

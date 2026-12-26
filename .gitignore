@@ -2,3 +2,5 @@ node_modules/
 dist/
 __pycache__/
 voice/out/
+radio/out/
+radio/work/
