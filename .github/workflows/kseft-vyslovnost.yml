@@ -1,10 +1,10 @@
 name: KŠEFT výslovnost
 
-# Listening test, round two: ZONOS3 copying lively Czech synthetic voices. Results land in zkouska/vyslovnost2/.
+# Listening test, round three: emotion. Results land in zkouska/emoce/.
 on:
   push:
     branches: [kseft-vyslovnost]
-    paths: ['zkouska/vyslovnost2.py', '.github/workflows/kseft-vyslovnost.yml']
+    paths: ['zkouska/emoce.py', '.github/workflows/kseft-vyslovnost.yml']
 
 permissions:
   contents: read
@@ -14,73 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PIPER_VOICE: https://huggingface.co/rhasspy/piper-voices/resolve/main/cs/cs_CZ/jirka/medium
-  MOSS_CODE: bfb1f465e0a86fb5a52bbf93e67ceba4b7d0b4e1
   ZONOS3_CODE: 9d9dfaae33f8b8303f22966e7b047fb976f261b2
   ZONOS3_REV: 2921b8821772b0bd10a04456863d21abf9d2f283
-  CPU_TORCH: https://download.pytorch.org/whl/cpu
 
 jobs:
-  vzory-moss:
+  emoce:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: make room for 9 GB of weights
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: |
-          git clone -q https://github.com/pwilkin/openmoss "$RUNNER_TEMP/om" && cd "$RUNNER_TEMP/om"
-          git checkout -q "$MOSS_CODE" && git submodule update -q --init --recursive --depth 1
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build -j"$(nproc)" --target moss-tts-cli
-      - run: |
-          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w"
-          for f in moss-tts-local-1.5-q8_0.gguf moss-tts-local-1.5-q8_0.extras.gguf; do
-            curl -fSL --retry 5 -o "$f" "https://huggingface.co/ilintar/moss-tts-local-gguf/resolve/main/$f"
-          done
-          pip install -q numpy
-      - run: |
-          MOSS_CLI="$(find "$RUNNER_TEMP/om/build" -name moss-tts-cli -type f | head -1)" \
-          MOSS_MODEL="$RUNNER_TEMP/w/moss-tts-local-1.5-q8_0.gguf" \
-          python zkouska/vyslovnost2.py refs moss refs
-      - uses: actions/upload-artifact@v6
-        with:
-          name: refs-moss
-          path: refs
-
-  vzory-xtts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: |
-          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url "$CPU_TORCH"
-          pip install -q coqui-tts "transformers>=4.57,<5" numpy
-      # XTTS-v2 weights are under the Coqui Public Model License (non-commercial use only)
-      - run: COQUI_TOS_AGREED=1 python zkouska/vyslovnost2.py refs xtts refs
-      - uses: actions/upload-artifact@v6
-        with:
-          name: refs-xtts
-          path: refs
-
-  zonos:
-    needs: [vzory-moss, vzory-xtts]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -92,49 +32,37 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: ~/zonos
-          key: kseft-zonos3-server-portable-9d9dfaae-1
-      - name: build the voice server for any x86 runner
+          key: kseft-zonos3-server-portable-9d9dfaae-2
+          restore-keys: kseft-zonos3-server-portable-9d9dfaae-
+      - name: build the voice server and the reference encoder
         run: |
-          [ -x ~/zonos/servers/ggml/build/zonos3-server ] && exit 0
-          rm -rf ~/zonos && git init -q ~/zonos && cd ~/zonos
-          git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini "$ZONOS3_CODE" && git checkout -q FETCH_HEAD
-          git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
-          cmake -S servers/ggml -B servers/ggml/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
-          cmake --build servers/ggml/build -j"$(nproc)" --target zonos3-server
+          [ -x ~/zonos/servers/ggml/build/zonos3-server ] || {
+            rm -rf ~/zonos && git init -q ~/zonos && cd ~/zonos
+            git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini "$ZONOS3_CODE" && git checkout -q FETCH_HEAD
+            git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+            cmake -S servers/ggml -B servers/ggml/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
+          }
+          cd ~/zonos && cmake --build servers/ggml/build -j"$(nproc)" --target zonos3-server zac-encoder-cli
       - run: |
           mkdir -p ~/zonos-models && cd ~/zonos-models
-          for f in backbone-ptq.gguf zac-keep2.gguf spk-encoder.gguf steer.gguf zac-encoder.gguf ssl-teacher.gguf; do
+          for f in backbone-ptq.gguf zac-keep2.gguf steer.gguf zac-encoder.gguf ssl-teacher.gguf; do
             curl -fSL --retry 3 -o "$f" "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/$ZONOS3_REV/gguf/$f"
           done
-          ls -l
-          pip install -q faster-whisper==1.2.1 numpy piper-tts
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: refs-*
-          path: refs
-          merge-multiple: true
-      - run: |
-          mkdir -p "$RUNNER_TEMP/piper" && cd "$RUNNER_TEMP/piper"
-          curl -fsSL --retry 3 -O "$PIPER_VOICE/cs_CZ-jirka-medium.onnx" -O "$PIPER_VOICE/cs_CZ-jirka-medium.onnx.json"
-      - run: PIPER_MODEL="$RUNNER_TEMP/piper/cs_CZ-jirka-medium.onnx" python zkouska/vyslovnost.py say piper jirka
+          pip install -q faster-whisper==1.2.1 numpy
       - run: |
           ZONOS3_MODELS=~/zonos-models ZONOS3_SERVER=~/zonos/servers/ggml/build/zonos3-server \
           ZONOS3_HEADS=~/zonos/assets/laci_heads/zonos3_mini_heads_cs.json \
-          python zkouska/vyslovnost2.py say out jirka/ref.wav refs
-      - run: ENGINE=zonos python zkouska/vyslovnost.py pack out
+          PYTHONPATH=zkouska python zkouska/emoce.py out zkouska/vyslovnost2/vzory/xtts-damien.wav
       - uses: actions/upload-artifact@v6
         with:
-          name: pack-zonos
-          path: out/pack
-      - uses: actions/upload-artifact@v6
-        with:
-          name: refs-all
-          path: refs
+          name: emoce
+          path: |
+            out/*.mp3
+            out/emoce.json
 
   # the only job that may write to the repository
   keep:
-    needs: zonos
-    if: ${{ !cancelled() && needs.zonos.result == 'success' }}
+    needs: emoce
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -142,17 +70,13 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: pack-zonos
-          path: zkouska/vyslovnost2
-      - uses: actions/download-artifact@v7
-        with:
-          name: refs-all
-          path: zkouska/vyslovnost2/vzory
+          name: emoce
+          path: zkouska/emoce
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A zkouska/vyslovnost2
+          git add -A zkouska/emoce
           git diff --cached --quiet && exit 0
-          git commit -m 'KŠEFT výslovnost: ukázky, druhé kolo'
+          git commit -m 'KŠEFT výslovnost: zkouška emocí'
           git pull --rebase origin "refs/heads/$GITHUB_REF_NAME"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
