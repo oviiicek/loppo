@@ -159,7 +159,7 @@ def pack(out: Path):
         rows = []
         for path in files:
             i = int(path.stem.rsplit('-', 1)[1])
-            segs, _ = ear.transcribe(str(path), language='cs', beam_size=3, condition_on_previous_text=False)
+            segs, _ = ear.transcribe(decode(path), language='cs', beam_size=3, condition_on_previous_text=False)
             heard = ' '.join(s.text for s in segs).strip()
             _, _, every = ear.detect_language(audio=decode(path))
             rows.append({'line': i, 'score': round(difflib.SequenceMatcher(None, plain(LINES[i]), plain(heard),
