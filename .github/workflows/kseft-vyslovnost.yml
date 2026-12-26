@@ -1,10 +1,10 @@
 name: KŠEFT výslovnost
 
-# Listening test, round three: emotion. Results land in zkouska/emoce/.
+# Checks that no words were cut off the finished dubbing. Results land in zkouska/overeni/.
 on:
   push:
     branches: [kseft-vyslovnost]
-    paths: ['zkouska/emoce.py', '.github/workflows/kseft-vyslovnost.yml']
+    paths: ['zkouska/overeni.py', '.github/workflows/kseft-vyslovnost.yml']
 
 permissions:
   contents: read
@@ -13,56 +13,36 @@ concurrency:
   group: kseft-vyslovnost
   cancel-in-progress: true
 
-env:
-  ZONOS3_CODE: 9d9dfaae33f8b8303f22966e7b047fb976f261b2
-  ZONOS3_REV: 2921b8821772b0bd10a04456863d21abf9d2f283
-
 jobs:
-  emoce:
+  listen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v6
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: kseft-hlasy
+          path: hra
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - uses: actions/cache@v5
-        with:
-          path: ~/zonos
-          key: kseft-zonos3-server-portable-9d9dfaae-2
-          restore-keys: kseft-zonos3-server-portable-9d9dfaae-
-      - name: build the voice server and the reference encoder
-        run: |
-          [ -x ~/zonos/servers/ggml/build/zonos3-server ] || {
-            rm -rf ~/zonos && git init -q ~/zonos && cd ~/zonos
-            git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini "$ZONOS3_CODE" && git checkout -q FETCH_HEAD
-            git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
-            cmake -S servers/ggml -B servers/ggml/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
-          }
-          cd ~/zonos && cmake --build servers/ggml/build -j"$(nproc)" --target zonos3-server zac-encoder-cli
-      - run: |
-          mkdir -p ~/zonos-models && cd ~/zonos-models
-          for f in backbone-ptq.gguf zac-keep2.gguf steer.gguf zac-encoder.gguf ssl-teacher.gguf; do
-            curl -fSL --retry 3 -o "$f" "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/$ZONOS3_REV/gguf/$f"
-          done
-          pip install -q faster-whisper==1.2.1 numpy
-      - run: |
-          ZONOS3_MODELS=~/zonos-models ZONOS3_SERVER=~/zonos/servers/ggml/build/zonos3-server \
-          ZONOS3_HEADS=~/zonos/assets/laci_heads/zonos3_mini_heads_cs.json \
-          PYTHONPATH=zkouska python zkouska/emoce.py out zkouska/vyslovnost2/vzory/xtts-damien.wav
+      - run: pip install -q faster-whisper==1.2.1 numpy
+      - run: python zkouska/overeni.py hra ${{ matrix.shard }} 6 out
       - uses: actions/upload-artifact@v6
         with:
-          name: emoce
-          path: |
-            out/*.mp3
-            out/emoce.json
+          name: overeni-${{ matrix.shard }}
+          path: out/*.json
 
   # the only job that may write to the repository
   keep:
-    needs: emoce
+    needs: listen
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -70,13 +50,14 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: emoce
-          path: zkouska/emoce
+          pattern: overeni-*
+          path: zkouska/overeni
+          merge-multiple: true
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A zkouska/emoce
+          git add -A zkouska/overeni
           git diff --cached --quiet && exit 0
-          git commit -m 'KŠEFT výslovnost: zkouška emocí'
+          git commit -m 'KŠEFT výslovnost: ověření nastříhaného dabingu'
           git pull --rebase origin "refs/heads/$GITHUB_REF_NAME"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
