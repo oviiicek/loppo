@@ -16,15 +16,21 @@ import numpy as np
 
 from vyslovnost import decode, log
 
-PAIN = {'emotions.pained': 4, 'delivery.loud': 3, 'mood.arousal': 4, 'expressive.expressive': 6}
+OUCH = 'Au, ty vole! To bolelo jak sviňa!'
+YELL = 'Áu! Ty vole!! To bolelo jak sviňa!'
 TAKES = [
-    ('1-bez-emoce', 'Au, ty vole! To bolelo jak sviňa!', {}),
-    ('2-bolest', 'Au, ty vole! To bolelo jak sviňa!', PAIN),
-    ('3-bolest-silna', 'Au, ty vole! To bolelo jak sviňa!',
-     {'emotions.pained': 6, 'emotions.scared': 8, 'delivery.loud': 4, 'mood.arousal': 5}),
-    ('4-bolest-protazene', 'Áááu!! Ty vóle!! To bolelo jak svíííně!!', PAIN),
-    ('5-nastvani', 'Kam čumíš, vole?!', {'emotions.angry': 4, 'delivery.loud': 3, 'mood.arousal': 3}),
-    ('6-strach', 'Nestřílejte, su enom komparz!', {'emotions.scared': 10, 'mood.arousal': 3}),
+    ('a-pained2', OUCH, {'emotions.pained': 2}),
+    ('b-pained4', OUCH, {'emotions.pained': 4}),
+    ('c-arousal2', OUCH, {'mood.arousal': 2}),
+    ('d-loud1', OUCH, {'delivery.loud': 1}),
+    ('e-mix-light', OUCH, {'emotions.pained': 1.5, 'mood.arousal': 1.5, 'delivery.loud': 0.7}),
+    ('f-mix-mid', OUCH, {'emotions.pained': 2.5, 'mood.arousal': 2, 'delivery.loud': 1}),
+    ('g-yell-light', YELL, {'emotions.pained': 1.5, 'mood.arousal': 1.5, 'delivery.loud': 0.7}),
+    ('h-angry-light', 'Kam čumíš, vole?! Seš normální?!', {'emotions.angry': 2, 'mood.arousal': 1, 'delivery.loud': 0.7}),
+    ('i-angry-mid', 'Kam čumíš, vole?! Seš normální?!', {'emotions.angry': 3, 'mood.arousal': 2, 'delivery.loud': 1}),
+    ('j-scared-light', 'Nestřílejte, su enom komparz!', {'emotions.scared': 4, 'mood.arousal': 1}),
+    ('k-scared-mid', 'Nestřílejte, su enom komparz!', {'emotions.scared': 7, 'mood.arousal': 1.5}),
+    ('l-happy', 'No konečně! Ty seš zlatej ogar!', {'emotions.happy': 2.5, 'expressive.expressive': 3}),
 ]
 
 
@@ -81,7 +87,7 @@ def main(out: Path, ref: Path):
     log('controls:', json.dumps(listing)[:3000])
     report = {}
     for name, text, controls in TAKES:
-        for seed in (7, 8):
+        for seed in (7, 8, 9):
             body = {'text': text, 'language': 'cs', 'stream': False, 'format': 'wav', 'seed': seed,
                     'speaker_mode': 'reference', 'speaker_reference_codes': rows.tolist()}
             if controls:
