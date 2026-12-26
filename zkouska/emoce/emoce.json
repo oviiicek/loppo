@@ -1,0 +1,326 @@
+{
+ "a-pained2-7": {
+  "secs": 4.1,
+  "level": -11.8,
+  "f0": 126,
+  "f0_hi": 457,
+  "bright": 0.131,
+  "took": 7,
+  "heard": "Au, ty vole. To bolelo jak svět."
+ },
+ "a-pained2-8": {
+  "secs": 2.1,
+  "level": -12.4,
+  "f0": 121,
+  "f0_hi": 193,
+  "bright": 0.056,
+  "took": 2,
+  "heard": "Au. Tee. Vo."
+ },
+ "a-pained2-9": {
+  "secs": 6.1,
+  "level": -11.3,
+  "f0": 125,
+  "f0_hi": 276,
+  "bright": 0.09,
+  "took": 4,
+  "heard": "O, ty vole, to bolel jak svíňa."
+ },
+ "b-pained4-7": {
+  "secs": 6.1,
+  "level": -11.1,
+  "f0": 140,
+  "f0_hi": 500,
+  "bright": 0.287,
+  "took": 4,
+  "heard": "Au. Té. Vo. Bo. Bovalo. Já."
+ },
+ "b-pained4-8": {
+  "secs": 5.3,
+  "level": -11.8,
+  "f0": 126,
+  "f0_hi": 257,
+  "bright": 0.234,
+  "took": 3,
+  "heard": "Au, ty vole, to vole lo jak svěňa!"
+ },
+ "b-pained4-9": {
+  "secs": 5.6,
+  "level": -10.7,
+  "f0": 132,
+  "f0_hi": 364,
+  "bright": 0.059,
+  "took": 3,
+  "heard": "O...ti...vo...et...to...bo...la...ou..."
+ },
+ "c-arousal2-7": {
+  "secs": 3.4,
+  "level": -9.6,
+  "f0": 143,
+  "f0_hi": 308,
+  "bright": 0.069,
+  "took": 2,
+  "heard": "Au, ty vole, to vole oji jak sviněa."
+ },
+ "c-arousal2-8": {
+  "secs": 3.9,
+  "level": -9.7,
+  "f0": 160,
+  "f0_hi": 258,
+  "bright": 0.106,
+  "took": 3,
+  "heard": "Au. Ty, vole. To bolelo, jak svěňa."
+ },
+ "c-arousal2-9": {
+  "secs": 3.2,
+  "level": -11.1,
+  "f0": 198,
+  "f0_hi": 229,
+  "bright": 0.135,
+  "took": 2,
+  "heard": "Au, ty vole, to vole do jak svinia!"
+ },
+ "d-loud1-7": {
+  "secs": 4.2,
+  "level": -10.7,
+  "f0": 126,
+  "f0_hi": 184,
+  "bright": 0.072,
+  "took": 3,
+  "heard": "Au, ty vole, to bolelo jak svinia."
+ },
+ "d-loud1-8": {
+  "secs": 3.9,
+  "level": -12.8,
+  "f0": 102,
+  "f0_hi": 133,
+  "bright": 0.121,
+  "took": 3,
+  "heard": "Au, ty vole, to vole lo jak svýňa."
+ },
+ "d-loud1-9": {
+  "secs": 3.8,
+  "level": -14.0,
+  "f0": 107,
+  "f0_hi": 186,
+  "bright": 0.101,
+  "took": 3,
+  "heard": "a ty vole. To bolelo jak svinia."
+ },
+ "e-mix-light-7": {
+  "secs": 3.7,
+  "level": -9.6,
+  "f0": 286,
+  "f0_hi": 421,
+  "bright": 0.111,
+  "took": 3,
+  "heard": "Au, ty vole, to bolelo jak směňa!"
+ },
+ "e-mix-light-8": {
+  "secs": 6.1,
+  "level": -10.0,
+  "f0": 168,
+  "f0_hi": 229,
+  "bright": 0.049,
+  "took": 4,
+  "heard": "Aň  Ty  VOLLOLLLLLLLLLLLLLLLLLLLLLLLLA"
+ },
+ "e-mix-light-9": {
+  "secs": 4.7,
+  "level": -8.3,
+  "f0": 209,
+  "f0_hi": 327,
+  "bright": 0.151,
+  "took": 3,
+  "heard": "Máu ty voououieéé..."
+ },
+ "f-mix-mid-7": {
+  "secs": 5.4,
+  "level": -9.2,
+  "f0": 264,
+  "f0_hi": 348,
+  "bright": 0.32,
+  "took": 3,
+  "heard": "Oh! Ty vole!  Tobu le loo!  Jaaaaaaaaaaaaaaaaaaaaa!"
+ },
+ "f-mix-mid-8": {
+  "secs": 7.5,
+  "level": -10.0,
+  "f0": 333,
+  "f0_hi": 400,
+  "bright": 0.776,
+  "took": 5,
+  "heard": "O."
+ },
+ "f-mix-mid-9": {
+  "secs": 4.7,
+  "level": -10.2,
+  "f0": 320,
+  "f0_hi": 457,
+  "bright": 0.181,
+  "took": 3,
+  "heard": "Au, ty volo, to volo, jak svýňa!"
+ },
+ "g-yell-light-7": {
+  "secs": 2.7,
+  "level": -10.8,
+  "f0": 168,
+  "f0_hi": 432,
+  "bright": 0.157,
+  "took": 2,
+  "heard": "Au! Ti vole!"
+ },
+ "g-yell-light-8": {
+  "secs": 2.0,
+  "level": -10.8,
+  "f0": 250,
+  "f0_hi": 317,
+  "bright": 0.213,
+  "took": 2,
+  "heard": "Aň!  Či boli!"
+ },
+ "g-yell-light-9": {
+  "secs": 5.3,
+  "level": -12.0,
+  "f0": 271,
+  "f0_hi": 372,
+  "bright": 0.423,
+  "took": 3,
+  "heard": "Au, ty volej, tu borolou jak svěňa!"
+ },
+ "h-angry-light-7": {
+  "secs": 3.3,
+  "level": -10.0,
+  "f0": 400,
+  "f0_hi": 485,
+  "bright": 0.389,
+  "took": 2,
+  "heard": "Kam čumíš vole?  Seš normální!"
+ },
+ "h-angry-light-8": {
+  "secs": 4.0,
+  "level": -9.9,
+  "f0": 320,
+  "f0_hi": 410,
+  "bright": 0.269,
+  "took": 3,
+  "heard": "Kam čům jíš?  Vole?  Seš normální!"
+ },
+ "h-angry-light-9": {
+  "secs": 3.5,
+  "level": -11.1,
+  "f0": 327,
+  "f0_hi": 471,
+  "bright": 0.365,
+  "took": 2,
+  "heard": "Kam čumíš? Vole?  Jsiž normální!"
+ },
+ "i-angry-mid-7": {
+  "secs": 3.3,
+  "level": -10.3,
+  "f0": 390,
+  "f0_hi": 471,
+  "bright": 0.433,
+  "took": 2,
+  "heard": "Kam čubíš? Volek!  Slyš normální!"
+ },
+ "i-angry-mid-8": {
+  "secs": 3.6,
+  "level": -9.4,
+  "f0": 344,
+  "f0_hi": 483,
+  "bright": 0.446,
+  "took": 3,
+  "heard": "Kam čumiš vole, seš normálí!"
+ },
+ "i-angry-mid-9": {
+  "secs": 4.6,
+  "level": -10.1,
+  "f0": 302,
+  "f0_hi": 471,
+  "bright": 0.615,
+  "took": 3,
+  "heard": "Kam ču mýš?  Vova?  Seš normální!"
+ },
+ "j-scared-light-7": {
+  "secs": 2.7,
+  "level": -13.1,
+  "f0": 119,
+  "f0_hi": 176,
+  "bright": 0.113,
+  "took": 2,
+  "heard": "Nestřílejte. Su enom komparz."
+ },
+ "j-scared-light-8": {
+  "secs": 2.7,
+  "level": -11.9,
+  "f0": 140,
+  "f0_hi": 233,
+  "bright": 0.194,
+  "took": 2,
+  "heard": "Nestřílejte su enom komparz!"
+ },
+ "j-scared-light-9": {
+  "secs": 2.6,
+  "level": -13.2,
+  "f0": 176,
+  "f0_hi": 198,
+  "bright": 0.219,
+  "took": 2,
+  "heard": "Mestřílejte! Su enom komparz!"
+ },
+ "k-scared-mid-7": {
+  "secs": 2.4,
+  "level": -10.7,
+  "f0": 267,
+  "f0_hi": 333,
+  "bright": 0.229,
+  "took": 2,
+  "heard": "Nesčílejte! Suenom kompárs!"
+ },
+ "k-scared-mid-8": {
+  "secs": 2.6,
+  "level": -10.4,
+  "f0": 216,
+  "f0_hi": 258,
+  "bright": 0.114,
+  "took": 2,
+  "heard": "Nestřílejte! Sú enom komparz!"
+ },
+ "k-scared-mid-9": {
+  "secs": 2.6,
+  "level": -12.8,
+  "f0": 271,
+  "f0_hi": 356,
+  "bright": 0.173,
+  "took": 2,
+  "heard": "Ves cílejte su enom kumpars!"
+ },
+ "l-happy-7": {
+  "secs": 3.6,
+  "level": -10.2,
+  "f0": 276,
+  "f0_hi": 348,
+  "bright": 0.288,
+  "took": 2,
+  "heard": "No konečně! Ty sež zlatej ogár!"
+ },
+ "l-happy-8": {
+  "secs": 3.0,
+  "level": -12.3,
+  "f0": 160,
+  "f0_hi": 500,
+  "bright": 0.137,
+  "took": 2,
+  "heard": "No konečně, ty sež zlatej ogár."
+ },
+ "l-happy-9": {
+  "secs": 3.5,
+  "level": -9.9,
+  "f0": 291,
+  "f0_hi": 364,
+  "bright": 0.278,
+  "took": 2,
+  "heard": "No konečně!  Ty sež zlatej ogár!"
+ }
+}
