@@ -1,0 +1,126 @@
+{
+ "5a-jirka-s-melodii": {
+  "score": 0.994,
+  "cs": 0.501,
+  "lines": [
+   {
+    "line": 0,
+    "score": 1.0,
+    "cs": 0.62,
+    "heard": "No to sedlo jak prdel na hrnec."
+   },
+   {
+    "line": 1,
+    "score": 0.987,
+    "cs": 0.777,
+    "heard": "Šéfe, nemáš šchálku? Od rána jsem neměl nic, enom jednu slivovicu? A ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.989,
+    "cs": 0.115,
+    "heard": "Tondo, Ogare, tož už jsem myslela, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 1.0,
+    "cs": 0.492,
+    "heard": "Au, ty vole, to bolelo jak sviňa."
+   }
+  ],
+  "made": 4
+ },
+ "5b-zivy-muz": {
+  "score": 0.95,
+  "cs": 0.386,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.918,
+    "cs": 0.042,
+    "heard": "No to sedle jak prdele na hrnéc."
+   },
+   {
+    "line": 1,
+    "score": 0.994,
+    "cs": 0.875,
+    "heard": "Šéfe, nemáš chálku?  Od rána jsem neměl nic.  Enom jednu slivovicu a ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.956,
+    "cs": 0.618,
+    "heard": "Tomdo, Ougare, tož už jsem myslela, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 0.933,
+    "cs": 0.007,
+    "heard": "Au, ty vole, to bolelo jak svině."
+   }
+  ],
+  "made": 4
+ },
+ "5c-zivy-muz-2": {
+  "score": 0.975,
+  "cs": 0.739,
+  "lines": [
+   {
+    "line": 0,
+    "score": 1.0,
+    "cs": 0.99,
+    "heard": "No to sedlo jak prdel na hrnec."
+   },
+   {
+    "line": 1,
+    "score": 0.994,
+    "cs": 0.901,
+    "heard": "Šéfe, nemáš chálku. Od rána jsem neměl nic. Enom jednu slivovicu, a ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.989,
+    "cs": 0.541,
+    "heard": "Tondo, Ogare, tož už jsem myslela, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 0.918,
+    "cs": 0.524,
+    "heard": "Au, ty vole, to bolilo jak svinja."
+   }
+  ],
+  "made": 4
+ },
+ "5d-ziva-zena": {
+  "score": 0.962,
+  "cs": 0.375,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.951,
+    "cs": 0.603,
+    "heard": "No to sedlo, jak prdal na hernec."
+   },
+   {
+    "line": 1,
+    "score": 0.987,
+    "cs": 0.839,
+    "heard": "Šéfe, nemáš chálku? Od rána jsem neměl nic, jenom jednu slivovicu, a ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.957,
+    "cs": 0.015,
+    "heard": "Tondo, Ogare, tož už jsem myslela, že je tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 0.951,
+    "cs": 0.044,
+    "heard": "Au, ty vole, to bolelo, jak svinja!"
+   }
+  ],
+  "made": 4
+ }
+}
