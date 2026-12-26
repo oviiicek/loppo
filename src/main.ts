@@ -213,7 +213,7 @@ async function boot() {
   };
   input.onPause = () => (jukebox.shown ? jukebox.close() : state === 'pause' ? resume() : game.shop ? game.goods.close() : pause());
   input.onTap = (x, y) => {
-    if (state === 'play' && !panels.dismiss()) game.focus.tapAt(x, y);
+    if (state === 'play') game.focus.tapAt(x, y);
   };
   $('pause').addEventListener('click', pause);
   $('resume').addEventListener('click', resume);

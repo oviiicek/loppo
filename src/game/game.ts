@@ -7,10 +7,10 @@ import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer
 import { clamp, damp, dist, lerp, smoothstep, TAU } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { City } from '../world/city.ts';
-import { RAIL_Z, Surf } from '../world/layout.ts';
+import { inVillage, RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
 import { Fx } from './fx.ts';
-import { Arms, handAt } from './arms.ts';
+import { Arms, handAt, SLOTS } from './arms.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
 import { Goods } from './goods.ts';
@@ -23,6 +23,8 @@ import { ALARM, CHAT, REACT, sayTime, Street, YOU } from './street.ts';
 import { Traffic } from './traffic.ts';
 import { collideCars, Vehicle, type CarType } from './vehicle.ts';
 
+export type Press = 'enter' | 'horn' | 'radio' | 'weapon' | 'talk' | `slot${number}`;
+
 export interface Controls {
   steer: number;
   gas: number;
@@ -32,7 +34,7 @@ export interface Controls {
   moveZ: number;
   shoot: boolean;
   /** one-off presses, emptied every step */
-  pressed: Set<'enter' | 'horn' | 'radio' | 'weapon'>;
+  pressed: Set<Press>;
 }
 
 export interface Instances {
@@ -57,6 +59,8 @@ const PAINT: [number, number, number][] = [[1, 0.18, 0.55], [0.2, 0.95, 0.3], [0
 const SAVE_KEY = 'kseft.save';
 
 export class Game {
+  /** whether the hero is in the village, once known */
+  private village: boolean | null = null;
   readonly city: City;
   readonly renderer: Renderer;
   readonly audio: Audio;
@@ -173,7 +177,8 @@ export class Game {
     this.span = 30;
     this.stats = { knocked: 0, stolen: 0, wrecked: 0, painted: 0, km: 0, busted: 0, wasted: 0, fines: 0, killed: 0 };
     this.arms.reset();
-    this.focus.clear();
+    this.focus.reset();
+    this.village = null;
     this.goods.reset();
     this.voices.stop();
     this.shop = false;
@@ -328,7 +333,7 @@ export class Game {
   }
 
   talk(lines: Spoken[], done?: () => void) {
-    this.focus.asking = false;
+    this.focus.talker = null;
     this.dialog = lines.length ? { lines, i: 0, done } : null;
     if (!this.dialog) done?.();
   }
@@ -663,6 +668,17 @@ export class Game {
     this.save();
   }
 
+  /** like GTA: the name of the place as you come into it */
+  private areaName() {
+    const { x, z } = this.player;
+    if (this.village === null) this.village = inVillage(x, z);
+    // (a little further out before it counts as leaving, so the name does not flicker)
+    const now = this.village ? inVillage(x - 6, z - 6) || inVillage(x + 6, z - 6) : inVillage(x, z);
+    if (now === this.village || this.banner) return;
+    this.village = now;
+    this.showBanner(now ? 'Dolní Prdelice' : 'Vraní Brod', now ? 'Tady sa mluví po našem.' : 'Město, kde se krade slušně.', 'info');
+  }
+
   // ---------- one step ----------
   update(dt: number) {
     const input = this.input;
@@ -691,12 +707,15 @@ export class Game {
     if (input.pressed.has('enter')) p.toggleCar();
     if (input.pressed.has('horn') && p.vehicle) this.honk(p.vehicle);
     if (input.pressed.has('radio') && p.vehicle) this.tune();
+    if (input.pressed.has('talk') && !this.over) this.focus.openTalk();
     if (input.pressed.has('weapon') && !this.over) this.arms.cycle();
+    for (let i = 0; i < SLOTS.length; i++) if (input.pressed.has(`slot${i}`) && !this.over) this.arms.pickSlot(i);
     input.pressed.clear();
     if (input.shoot) this.arms.fire();
     this.focus.update();
 
     p.update(dt);
+    this.areaName();
     this.traffic.update(dt);
     this.wanted.update(dt);
     this.rail.update(dt);
@@ -1113,8 +1132,6 @@ export class Game {
       const shop = this.city.places.zbrane;
       if (near(shop.x, shop.z)) markers.push({ x: shop.x, z: shop.z, r: 1.5, h: 0.5, color: [1, 0.55, 0.12] });
       if (this.waypoint) markers.push({ x: this.waypoint.x, z: this.waypoint.z, r: 2.2, h: 1.6, color: [0.25, 0.7, 1] });
-      const aimed = this.focus.point();
-      if (aimed) markers.push({ x: aimed.x, z: aimed.z, r: this.focus.vehicle ? 2.6 : 0.95, h: this.focus.auto ? 0.9 : 0.35, color: [1, 0.12, 0.08] });
     }
     if (this.coffin && !this.coffin.loaded && this.coffin.loading > 0) markers.push({ x: this.coffin.box.x, z: this.coffin.box.z, r: 3 - this.coffin.loading * 1.4, h: 0.3, color: [1, 1, 1] });
 

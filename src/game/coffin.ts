@@ -1,5 +1,6 @@
 /** uncle Lojza, strapped to the roof of a small car */
 import { pick, rnd } from '../core/rng.ts';
+import { UNCLE } from './dialogue.ts';
 import type { Game } from './game.ts';
 import type { Vehicle } from './vehicle.ts';
 
@@ -146,7 +147,7 @@ export class Coffin {
     g.fx.shake = Math.min(1, g.fx.shake + 0.5);
     for (const p of g.peds.list) if (Math.hypot(p.x - b.x, p.z - b.z) < 18) {
       g.peds.scare(p, b.x, b.z, 3);
-      if (Math.random() < 0.3) g.peds.speak(p, ['Jé, to je Lojza!', 'Ten se má, pořád v pohybu.', 'To je ale nevychovanej nebožtík!', 'Ježíši, on vstal!']);
+      if (Math.random() < 0.3) g.peds.speak(p, UNCLE);
     }
   }
 }

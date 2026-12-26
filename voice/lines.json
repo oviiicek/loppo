@@ -1,14 +1,14 @@
 [
  {
-  "key": "babka-cae2a4eb",
+  "key": "babka-02c18d1c",
   "v": "babka",
-  "text": "<happy> Tondo! Ogare! Tož už sem myslela, že tě zavřeli. <sigh> Zase.",
+  "text": "<happy> Tondo! Ogare! Tož už sem myslela, že tě zavřeli, ty hajzlíku. <sigh> Zase.",
   "mood": "happy"
  },
  {
-  "key": "babka-f98c524e",
+  "key": "babka-d774f034",
   "v": "babka",
-  "text": "<sad> Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.",
+  "text": "<sad> Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal ani zaživa, kokot jeden.",
   "mood": "sad"
  },
  {
@@ -18,15 +18,15 @@
   "mood": "talk"
  },
  {
-  "key": "tonda-8e9296d5",
+  "key": "tonda-248c0105",
   "v": "tonda",
-  "text": "Rohlíky, mlíko, bylinná… a smuteční věnec?",
+  "text": "Rohlíky, mlíko, bylinná… a smuteční věnec? Babi, co to kurva je?",
   "mood": "talk"
  },
  {
-  "key": "babka-a745f3d2",
+  "key": "babka-4116b360",
   "v": "babka",
-  "text": "Ten je pro mě. Chci si ho vyzkoušet, dokud mě to baví.",
+  "text": "Ten věnec je pro mě. Chci si ho vyzkoušet, dokud mě to baví.",
   "mood": "talk"
  },
  {
@@ -36,9 +36,9 @@
   "mood": "talk"
  },
  {
-  "key": "shop-39f42f06",
+  "key": "shop-db94b296",
   "v": "shop",
-  "text": "Pro babičku Libuši? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhé ruky.",
+  "text": "Pro tu starou kozu Libušu? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhý ruky.",
   "mood": "talk"
  },
  {
@@ -54,9 +54,9 @@
   "mood": "happy"
  },
  {
-  "key": "babka-8ab30068",
+  "key": "babka-766ddae5",
   "v": "babka",
-  "text": "Hodnej kluk. Tady máš pětikilo. Koláč nedostaneš, ten je na pohřeb.",
+  "text": "Hodnej kluk. Tady máš pětikilo. Koláč nedostaneš, ten je na pohřeb. Tak nečum.",
   "mood": "talk"
  },
  {
@@ -72,39 +72,39 @@
   "mood": "talk"
  },
  {
-  "key": "franta-1140a143",
+  "key": "franta-bd7547d8",
   "v": "franta",
-  "text": "<fear> Tondo, katastrofa! Došlo pivo. Štamgasti začínajú mluvit o politice.",
+  "text": "<fear> Tondo, do prdele, katastrofa! Došlo pivo. Štamgasti začínaj mluvit o politice.",
   "mood": "fear"
  },
  {
-  "key": "franta-2ff33fbe",
+  "key": "franta-ec931433",
   "v": "franta",
-  "text": "Pepa už řekl slovo rozpočet. Nemáme moc času.",
+  "text": "Pepa už řek slovo rozpočet. Za chvíli si tu budou rozbíjet držky.",
   "mood": "talk"
  },
  {
-  "key": "tonda-308f8f49",
+  "key": "tonda-75f49ad9",
   "v": "tonda",
-  "text": "A kde to pivo je?",
+  "text": "A kde to zasraný pivo je?",
   "mood": "talk"
  },
  {
-  "key": "franta-03904dcd",
+  "key": "franta-bb9739a7",
   "v": "franta",
-  "text": "U pivovaru stojí zelená dodávka plná sudů. Šofér spí, klíčky v zapalování.",
+  "text": "U pivovaru stojí zelená dodávka plná sudů. Šofér chrápe jak prase, klíčky v zapalování.",
   "mood": "talk"
  },
  {
-  "key": "franta-b6cf403d",
+  "key": "franta-7bf5f173",
   "v": "franta",
-  "text": "Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý.",
+  "text": "Jeď s citem. Jestli ty sudy rozjebeš, budem spolu pít vodu až do smrti. Tvý.",
   "mood": "talk"
  },
  {
-  "key": "franta-c29d9ae6",
+  "key": "franta-1d531357",
   "v": "franta",
-  "text": "<laugh> Zlatej ogar! Šak sa zas nalejvá! Pepo, o rozpočtu už ani slovo.",
+  "text": "<laugh> Zlatej kluk! Zas se nalejvá! Pepo, o rozpočtu ani hovno!",
   "mood": "happy"
  },
  {
@@ -114,9 +114,9 @@
   "mood": "talk"
  },
  {
-  "key": "babka-4d48c589",
+  "key": "babka-632f6f9f",
   "v": "babka",
-  "text": "<sad> <sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.",
+  "text": "<sad> <sigh> Tondo, mám smutnou zprávu. Strejda Lojza chcípl.",
   "mood": "sad"
  },
  {
@@ -126,9 +126,9 @@
   "mood": "sad"
  },
  {
-  "key": "babka-4b7898f0",
+  "key": "babka-f886b031",
   "v": "babka",
-  "text": "Mně taky. Dlužil mi tři stovky.",
+  "text": "Mně taky. Dlužil mi tři stovky, hajzl jeden.",
   "mood": "talk"
  },
  {
@@ -156,15 +156,15 @@
   "mood": "talk"
  },
  {
-  "key": "priest-68af120d",
+  "key": "priest-4d0487a1",
   "v": "priest",
-  "text": "Drazí pozůstalí… a Tondo.",
+  "text": "Drazí pozůstalí… a Tondo, ty pako.",
   "mood": "talk"
  },
  {
-  "key": "priest-be27dadb",
+  "key": "priest-9c9c5dd8",
   "v": "priest",
-  "text": "Lojza byl člověk, který… který byl. Amen.",
+  "text": "Lojza byl člověk, který… který byl. A hodně pil. Amen.",
   "mood": "talk"
  },
  {
@@ -192,9 +192,9 @@
   "mood": "talk"
  },
  {
-  "key": "ruda-de1bc78e",
+  "key": "ruda-b548e22e",
   "v": "ruda",
-  "text": "Starosta si koupil žlutýho Rysa. Za obecní, samozřejmě.",
+  "text": "Starosta, ten vyžírka, si koupil žlutýho Rysa. Za obecní, samozřejmě.",
   "mood": "talk"
  },
  {
@@ -210,9 +210,9 @@
   "mood": "surprise"
  },
  {
-  "key": "ruda-e85895e1",
+  "key": "ruda-41f32dab",
   "v": "ruda",
-  "text": "To je přerozdělování. Starosta to dělá od rána do večera a ještě za to bere plat.",
+  "text": "Hovno krádež. To je přerozdělování. Starosta to dělá od rána do večera a ještě za to bere plat.",
   "mood": "talk"
  },
  {
@@ -222,9 +222,9 @@
   "mood": "talk"
  },
  {
-  "key": "ruda-627c0848",
+  "key": "ruda-50f66cb3",
   "v": "ruda",
-  "text": "Paráda. Přestříkám ho na mysliveckou zeleň a starosta ho nepozná ani v zrcátku.",
+  "text": "Paráda, vole! Přestříkám ho na mysliveckou zeleň a starosta ho nepozná ani v zrcátku.",
   "mood": "talk"
  },
  {
@@ -234,9 +234,9 @@
   "mood": "talk"
  },
  {
-  "key": "franta-683daa56",
+  "key": "franta-090eb6d7",
   "v": "franta",
-  "text": "<angry> Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem.",
+  "text": "<angry> Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem, kokoti.",
   "mood": "angry"
  },
  {
@@ -258,15 +258,15 @@
   "mood": "talk"
  },
  {
-  "key": "franta-9ebc9bfa",
+  "key": "franta-4deb5f35",
   "v": "franta",
-  "text": "Dohru má všechno. Tahle bude aspoň barevná. Každýho dvakrát. A ber barvičku, ne brokovnici.",
+  "text": "Dohru má všechno. Tahle bude aspoň barevná. Každýho dvakrát. A ber barvičku, ne brokovnici, magore.",
   "mood": "talk"
  },
  {
-  "key": "franta-9204d353",
+  "key": "franta-49768c61",
   "v": "franta",
-  "text": "<laugh> Teď svítěj i bez neonů! Tři tisíce a pivo na účet podniku.",
+  "text": "<laugh> Teď svítěj i bez neonů, debilové! Tři tisíce a pivo na účet podniku.",
   "mood": "happy"
  },
  {
@@ -342,15 +342,15 @@
   "mood": "talk"
  },
  {
-  "key": "ruda-5a175d12",
+  "key": "ruda-a1c216ca",
   "v": "ruda",
-  "text": "Brzdy jsou pro lidi, co si nevěřej.",
+  "text": "Brzdy jsou pro posrany, co si nevěřej.",
   "mood": "talk"
  },
  {
-  "key": "ruda-51a8c629",
+  "key": "ruda-00a7cbf7",
   "v": "ruda",
-  "text": "<happy> No vidíš! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje.",
+  "text": "<happy> No vidíš, ty hovado! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje.",
   "mood": "happy"
  },
  {
@@ -390,9 +390,9 @@
   "mood": "happy"
  },
  {
-  "key": "tonda-acd00f60",
+  "key": "tonda-10c8464d",
   "v": "tonda",
-  "text": "<surprise> Cože?!",
+  "text": "<surprise> Cože?! To si ze mě děláte prdel!",
   "mood": "surprise"
  },
  {
@@ -402,105 +402,51 @@
   "mood": "talk"
  },
  {
-  "key": "babka-fcabc297",
+  "key": "babka-1ea319b6",
   "v": "babka",
-  "text": "<happy> Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo.",
+  "text": "<happy> Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, ty hvězdo posraná.",
   "mood": "happy"
  },
  {
-  "key": "strejc-8a60b380",
-  "v": "strejc",
-  "text": "Tož vítám. Jak sa daří? Mě bolí všecko, ale jinak dobrý.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-daf34355",
-  "v": "strejc",
-  "text": "Za mojich časů stálo pivo dvě koruny. A chutnalo jak za tři.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-7b3cc552",
-  "v": "strejc",
-  "text": "Včera byla zabíjačka. Pašík to nesl statečně. Švagr ne.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-fe19b75a",
-  "v": "strejc2",
-  "text": "Slivovica je lék. Doktor ju zakázal, tak ju piju potajmu.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-433da1d7",
-  "v": "strejc2",
-  "text": "Stará sa furt ptá, kde su. Šak su tady! Bohužel.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-91d9b850",
-  "v": "strejc2",
-  "text": "Já už nepiju. Enom ochutnávám. Od rána do večera.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-c889073a",
-  "v": "strejc3",
-  "text": "Letos trnky neurodily. Budeme pálit z toho, co kdo vyhodí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-5a53fea3",
-  "v": "strejc3",
-  "text": "Soused si koupil traktor. Nemá pole. Má ale závist.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-128bb80a",
-  "v": "strejc3",
-  "text": "Šak počkaj, až ti bude sedumdesát. Budeš čůrat na etapy.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-05208d43",
+  "key": "brnak-0943b68c",
   "v": "brnak",
-  "text": "Šalina zase nejede. Tak du pěšky, jak nějakej chudák.",
+  "text": "Tramvaj zase nejede. Tak du pěšky jak nějakej chudák.",
   "mood": "chat"
  },
  {
-  "key": "brnak-e790b362",
+  "key": "brnak-c00d0427",
   "v": "brnak",
-  "text": "Na Prýglu sem viděl sumca většího jak moja bývalá.",
+  "text": "Můj šéf je takovej kokot, že mu solím kafe.",
   "mood": "chat"
  },
  {
-  "key": "brnak-d4260a98",
+  "key": "brnak-f00452a2",
   "v": "brnak",
-  "text": "Borec, ta čurina včera byla maso. Nepamatuju si nic.",
+  "text": "Ty vole, ta pálenka včera. Nenašel sem ani vlastní nohy.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-0694998f",
+  "key": "brnak2-216eedfb",
   "v": "brnak2",
-  "text": "Čórli mi šalinkartu. Teď jezdím načerno a s čistým svědomím.",
+  "text": "Někdo mi čórnul kolo. Teď chodím pěšky a nadávám nahlas.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-ddd8d79c",
+  "key": "brnak2-e7db4379",
   "v": "brnak2",
-  "text": "Love nemám, ale mám názor. A ten je zadara.",
+  "text": "Prachy nemám, ale mám názor. A ten je zadara, vole.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-39a7a1ea",
+  "key": "brnak2-ef405830",
   "v": "brnak2",
-  "text": "V hospodě mi řekli, ať už nechodím. Tak tam jezdím šalinou.",
+  "text": "Hospodskej mi řek, ať už k němu nechodím. Tak tam lezu oknem.",
   "mood": "chat"
  },
  {
-  "key": "brnak3-98053782",
+  "key": "brnak3-dac4087f",
   "v": "brnak3",
-  "text": "Hoknu hledám už třetí rok. Dobře se potvora schovává.",
+  "text": "Práci hledám už třetí rok. Dobře se svině schovává.",
   "mood": "chat"
  },
  {
@@ -510,15 +456,123 @@
   "mood": "chat"
  },
  {
-  "key": "brnak3-07319462",
+  "key": "brnak3-fccfe0b4",
   "v": "brnak3",
-  "text": "Augle mám červený jak králík. Z práce to není.",
+  "text": "Mám červený oči jak králík. Z práce to není.",
   "mood": "chat"
  },
  {
-  "key": "tetka-3b5ee946",
+  "key": "mlada-46360229",
+  "v": "mlada",
+  "text": "Po třech týdnech mi napsal čau. Co to jako kurva znamená?",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-821115ec",
+  "v": "mlada",
+  "text": "Zkoušku mám zejtra. Dneska sem otevřela skripta a hned zavřela.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-d101e242",
+  "v": "mlada",
+  "text": "Máma volala, jestli mám co žrát. Mám. Suchej chleba a sebevědomí.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-a105ab11",
+  "v": "mlada2",
+  "text": "Sem na dietě. Žeru jenom to, co vidím.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-ed934bd5",
+  "v": "mlada2",
+  "text": "Šéf mi řek, ať se víc usmívám. Tak sem se mu vysmála do ksichtu.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-353858d7",
+  "v": "mlada2",
+  "text": "Bydlím se šesti holkama a jedním hajzlem. Je to válka.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-c97e83d1",
+  "v": "mlada3",
+  "text": "Nájem stojí víc než moje ledvina. A tu sem už prodala.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-33967c69",
+  "v": "mlada3",
+  "text": "Na seznamce mi chlap napsal, že sem jak rohlík. Debil.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-74e13617",
+  "v": "mlada3",
+  "text": "Ten kebab byl tak čerstvej, že ráno ještě mečel.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-c85611d9",
+  "v": "strejc",
+  "text": "Tož vítám. Jak sa daří? Mě bolí všecko, ale jinak na hovno.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-64aa1a8d",
+  "v": "strejc",
+  "text": "Stará sa furt ptá, kde su. Šak su tady! Bohužel.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-f5773ed9",
+  "v": "strejc",
+  "text": "Já už nechlastám. Enom ochutnávám. Od rána do večera.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-76111269",
+  "v": "strejc2",
+  "text": "Slivovica je lék. Doktor ju zakázal, tak ju chlastám potajmu.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-55dc382d",
+  "v": "strejc2",
+  "text": "Soused si koupil traktor. Nemá pole, cyp jeden.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-7fbbbce3",
+  "v": "strejc2",
+  "text": "Šak počkaj, až ti bude sedumdesát. Budeš chcát na etapy.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-659a9549",
+  "v": "strejc3",
+  "text": "Letos trnky neurodily. Budem pálit aj ze starých bačkor.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-f7fab875",
+  "v": "strejc3",
+  "text": "Včera byla zabíjačka. Pašík to nesl statečně. Švagr né, ten blil.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-e9703819",
+  "v": "strejc3",
+  "text": "Ráno sem si tak prdnul, že stará myslela, že hřmí.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-8736e3b0",
   "v": "tetka",
-  "text": "Slyšeli ste? Jarčina cérka chodí s účetním. Chudinka.",
+  "text": "Slyšeli ste? Jarčina cérka chodí s účetním. Chudinka pitomá.",
   "mood": "chat"
  },
  {
@@ -528,225 +582,309 @@
   "mood": "chat"
  },
  {
-  "key": "tetka-0b569abb",
+  "key": "tetka-b44faba8",
   "v": "tetka",
-  "text": "Sousedka má novej kožich. Já mám novej důvod ju nenávidět.",
+  "text": "Sousedka má novej kožich. Ať jí ho moli sežerú, krávě jedné.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-59c2deb7",
+  "key": "tetka2-b4fc81fe",
   "v": "tetka2",
-  "text": "Já nejsu drbna, ale Pepa od Nováků nosí dva týdny jedny tepláky.",
+  "text": "Já nejsu drbna, ale Pepa od Nováků nosí dva týdny jedny trenky.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-54407a8c",
+  "key": "tetka2-f63e0b8d",
   "v": "tetka2",
-  "text": "Ty ceny! Vajíčko stojí jak malý auto a slepica dělá, že za to nemože.",
+  "text": "Ty ceny! Vajíčko stojí jak malý auto a ta slepica dělá, že za to nemože.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-80225518",
+  "key": "tetka2-c366bdf1",
   "v": "tetka2",
-  "text": "Chlap sa pozná podle toho, jak dlouho vydrží na záchodě. Můj je přeborník.",
+  "text": "Chlap sa pozná podle toho, jak dlouho sedí na hajzlu. Můj je přeborník.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-1a6ae284",
+  "key": "tetka3-6bc46b04",
   "v": "tetka3",
-  "text": "Frgálů sem napekla. Můj je sežral i s plechem.",
+  "text": "Frgálů sem napekla. Můj je sežral aj s plechem, to prase.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-23693a20",
+  "key": "tetka3-66df86ce",
   "v": "tetka3",
-  "text": "Kostel je plnej enom na Vánoce. Hospoda furt.",
+  "text": "Kostel je plnej enom na Vánoce. Hospoda furt, kurňa.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-bb5ddd07",
+  "key": "tetka3-9b15c39d",
   "v": "tetka3",
-  "text": "Stařenka suší nějaký bylinky. Jaký, to sa neví. Ale směje sa celej den.",
+  "text": "Stařenka suší nějaký bylinky. Směje sa celej den a žere jak pes.",
   "mood": "chat"
  },
  {
-  "key": "mlada-66d175dc",
-  "v": "mlada",
-  "text": "Kámo, po třech týdnech mi napsal čus. Co to jako znamená?",
-  "mood": "chat"
- },
- {
-  "key": "mlada-183261f2",
-  "v": "mlada",
-  "text": "Zkoušku mám zítra. Dneska sem otevřela skripta. A zase zavřela.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-8bbdb814",
-  "v": "mlada",
-  "text": "Máma volala, jestli mám co jíst. Mám. Suchej chleba a sebevědomí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-99534201",
-  "v": "mlada2",
-  "text": "Sem na dietě. Jím enom to, co vidím.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-1435a396",
-  "v": "mlada2",
-  "text": "Šalina mi ujela před nosem. Řidič se mi díval do očí a smál sa.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-a4e85886",
-  "v": "mlada2",
-  "text": "Bydlím se šesti holkama a jedním sporákem. Je to válka.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-877af221",
-  "v": "mlada3",
-  "text": "Nájem stojí víc než moje ledvina. A tu už sem prodala.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-9a37307e",
-  "v": "mlada3",
-  "text": "Na seznamce mi chlap napsal, že sem jak rohlík. Křupavá, nebo za tři koruny?",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-05fe10a9",
-  "v": "mlada3",
-  "text": "Ten kebab byl tak čerstvej, že ráno eště mečel.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-cb0bc30e",
+  "key": "strejc-24ba7f95",
   "v": "strejc",
-  "text": "Tož ogare, kam pádíš?",
-  "mood": "chat"
- },
- {
-  "key": "brnak-b55758c6",
-  "v": "brnak",
-  "text": "Do hokny, strejdo.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-86168305",
-  "v": "strejc",
-  "text": "V sobotu? Šak dneska je neděla.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-b2aa6cae",
-  "v": "brnak",
-  "text": "Tak to sem v prdeli už druhej den.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-62c533e7",
-  "v": "strejc2",
   "text": "Boženo, kde máš starýho?",
   "mood": "chat"
  },
  {
-  "key": "tetka2-c977d383",
-  "v": "tetka2",
-  "text": "Leží.",
+  "key": "tetka-1b147b93",
+  "v": "tetka",
+  "text": "Leží v chlívě.",
   "mood": "chat"
  },
  {
-  "key": "strejc2-a6181626",
-  "v": "strejc2",
+  "key": "strejc-e8677624",
+  "v": "strejc",
   "text": "Nemocnej?",
   "mood": "chat"
  },
  {
-  "key": "tetka2-ea55c460",
-  "v": "tetka2",
-  "text": "Ne. Vožralej, jak zákon káže.",
+  "key": "tetka-9ba543f5",
+  "v": "tetka",
+  "text": "Né. Ožralej, jak sa na správnýho chlapa patří.",
   "mood": "chat"
  },
  {
-  "key": "strejc2-af473dc2",
-  "v": "strejc2",
-  "text": "Tož to je zdravej.",
+  "key": "strejc-798f5792",
+  "v": "strejc",
+  "text": "Tož to je zdravej jak řípa.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-781dd9d1",
-  "v": "tetka3",
-  "text": "Cérko, a kdy už bude ta svatba?",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-775dfeee",
-  "v": "mlada3",
-  "text": "Až najdu chlapa.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-673054f3",
-  "v": "tetka3",
-  "text": "Šak jich je plná hospoda!",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-658db60b",
-  "v": "mlada3",
-  "text": "No právě, teto.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-87f1c3a8",
-  "v": "brnak",
-  "text": "Čus, nemáš love na šalinu?",
-  "mood": "chat"
- },
- {
-  "key": "mlada-4dfa15f6",
-  "v": "mlada",
-  "text": "Kámo, šalina nejede.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-1fde1f0e",
-  "v": "brnak",
-  "text": "Tak na pivo. To jede vždycky.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-4a524922",
-  "v": "strejc2",
-  "text": "Viděls to? Starosta si před radnicu postavil nový bourák.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-196f09a8",
+  "key": "brnak2-160d023e",
   "v": "brnak2",
-  "text": "Jo, a hnedka mu na něj nasral holub.",
+  "text": "Čus, nepůjčíš mi na pivo?",
   "mood": "chat"
  },
  {
-  "key": "strejc2-1ab9531a",
-  "v": "strejc2",
-  "text": "No to sedlo jak prdel na hrnec!",
+  "key": "mlada2-1eff92c1",
+  "v": "mlada2",
+  "text": "Naser si.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-ed81d154",
-  "v": "mlada3",
-  "text": "Teto, půjčíte mi na nájem?",
+  "key": "brnak2-14142772",
+  "v": "brnak2",
+  "text": "Tak aspoň na malý?",
   "mood": "chat"
  },
  {
-  "key": "tetka3-8e14fbd9",
+  "key": "mlada2-7ca326c3",
+  "v": "mlada2",
+  "text": "Naser si na malý.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-fb838684",
   "v": "tetka3",
-  "text": "A kolik?",
+  "text": "Pepo, tebe sem neviděla od pohřbu.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-c992bc99",
+  "v": "strejc3",
+  "text": "Čího?",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-d50473cd",
+  "v": "tetka3",
+  "text": "Tvýho. Prej si umřel.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-f629c9d4",
+  "v": "strejc3",
+  "text": "Tož to mi nikdo neřek. Ráno sem šel normálně chcát.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-724c3484",
+  "v": "mlada",
+  "text": "Proč smrdíš jak popelnice za kebabem?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-5401a13c",
+  "v": "brnak",
+  "text": "Protože sem tam spal.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-6624b34f",
+  "v": "mlada",
+  "text": "Fuj. A vyspal ses aspoň?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-c1922b88",
+  "v": "brnak",
+  "text": "Královsky. Dostal sem i snídani.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-de0da071",
+  "v": "strejc2",
+  "text": "Ta slivovica od Franty je taková, že po ní aj slepica kokrhá.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-a6428232",
+  "v": "tetka2",
+  "text": "To není slivovica, to je ředidlo, ty trubko.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-ee46d116",
+  "v": "strejc2",
+  "text": "Šak proto je tak laciná.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-54ba1224",
+  "v": "brnak3",
+  "text": "Hele, nezajdem na rande?",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-735de876",
+  "v": "mlada3",
+  "text": "A kam?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-332dedf1",
+  "v": "brnak3",
+  "text": "K nám do garáže. Mám tam i křeslo.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-081f4e67",
+  "v": "mlada3",
+  "text": "Ty vole. To si radši nechám vytrhnout zub.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-ad3db282",
+  "v": "tetka",
+  "text": "Jožine, tvůj kozel mi sežral podprsenku.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-d88969a1",
+  "v": "strejc",
+  "text": "Tož to je chudák, ten bude blít do Velikonoc.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-221cfa0a",
+  "v": "tetka",
+  "text": "<angry> Ty hovado jedno!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-4164d654",
+  "v": "mlada2",
+  "text": "Tvůj pes mi pochcal kabelku!",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-1524ae84",
+  "v": "brnak2",
+  "text": "To je pro štěstí.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-4e958bc5",
+  "v": "mlada2",
+  "text": "Pro čí štěstí, ty debile?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-5349f0f2",
+  "v": "brnak2",
+  "text": "Pro moje. Moh pochcat mě.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-38477444",
+  "v": "strejc3",
+  "text": "Maruško, prej máš novýho chlapa?",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-b697850e",
+  "v": "tetka3",
+  "text": "Pravda pravdoucí.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-c4b5b550",
+  "v": "strejc3",
+  "text": "A kolik mu je?",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-1304682c",
+  "v": "tetka3",
+  "text": "Devadesát dva. Má chalupu a hnusnej kašel.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-cd3822da",
+  "v": "strejc3",
+  "text": "<happy> Tož gratuluju, to je výhra.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak-66a68874",
+  "v": "brnak",
+  "text": "Viděla si, jak starosta otevřel novej chodník?",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-aeba9b5f",
+  "v": "mlada",
+  "text": "Jo. A hned do něj spadla babička.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-d9c1df60",
+  "v": "brnak",
+  "text": "<laugh> No to sedlo jak prdel na hrnec!",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka2-8ca3bd16",
+  "v": "tetka2",
+  "text": "Starej, zasej smrdíš hnojem.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-4a2b25e6",
+  "v": "strejc2",
+  "text": "To není hnůj, to je parfém z Prahy.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-ef103d18",
+  "v": "tetka2",
+  "text": "Tož to ta Praha pěkně smrdí.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-b36a37f9",
+  "v": "mlada3",
+  "text": "Půjčíš mi na nájem?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-1122d873",
+  "v": "brnak3",
+  "text": "Kolik?",
   "mood": "chat"
  },
  {
@@ -756,2817 +894,3105 @@
   "mood": "chat"
  },
  {
-  "key": "tetka3-b6a734bb",
-  "v": "tetka3",
-  "text": "Tož si běž sednout na chodník. Čepicu ti půjčím.",
+  "key": "brnak3-ab429150",
+  "v": "brnak3",
+  "text": "Tak si běž sednout před nádraží. Čepici ti půjčím.",
   "mood": "chat"
  },
  {
-  "key": "tetka-e6282a67",
-  "v": "tetka",
-  "text": "Pepo, tebe sem neviděla od pohřbu.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-b38b7e42",
+  "key": "strejc-2f71881a",
   "v": "strejc",
-  "text": "Čího?",
+  "text": "Slyšela si, že starosta koupil na radnicu nový židle?",
   "mood": "chat"
  },
  {
-  "key": "tetka-447ef3ae",
+  "key": "tetka-ec6ffa86",
   "v": "tetka",
-  "text": "Tvýho. Prej si umřel.",
+  "text": "A staré sú kde?",
   "mood": "chat"
  },
  {
-  "key": "strejc-dd785365",
+  "key": "strejc-e43a864e",
   "v": "strejc",
-  "text": "Tož to mi nikdo neřek. Ráno sem šel normálně na pivo.",
+  "text": "Šak u něho na zahradě. Aj se stolem, hajzl jeden.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-a88ee919",
+  "key": "brnak2-b07a655f",
   "v": "brnak2",
-  "text": "Paní, nevíte, kde je tu hospoda?",
+  "text": "Jak to jde v práci?",
   "mood": "chat"
  },
  {
-  "key": "tetka2-ab30279d",
-  "v": "tetka2",
-  "text": "Běž po čuchu, ogare.",
+  "key": "mlada2-8dd77c09",
+  "v": "mlada2",
+  "text": "Šéf je debil.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-9cc9afc0",
+  "key": "brnak2-340921a5",
   "v": "brnak2",
-  "text": "Po čuchu cítím enom vás.",
+  "text": "To je všude.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-339c5e84",
-  "v": "tetka2",
-  "text": "<angry> Ty drzoune! Šak sem se v neděli koupala!",
+  "key": "mlada2-7770233d",
+  "v": "mlada2",
+  "text": "Jo, ale ten náš je debil s titulem.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-d59f1099",
+  "v": "mlada3",
+  "text": "Prej ses oženil.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-c0a84d2c",
+  "v": "brnak3",
+  "text": "Jo. Z velký lásky.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-774e3320",
+  "v": "mlada3",
+  "text": "K ní?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-59d4d929",
+  "v": "brnak3",
+  "text": "K jejímu bytu.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-a87ebfa8",
+  "v": "brnak",
+  "text": "Včera sem byl u doktora.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-b041e9f3",
+  "v": "mlada",
+  "text": "A co ti řek?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-1b22266f",
+  "v": "brnak",
+  "text": "Že mám játra jak starou botu.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-441bff66",
+  "v": "mlada",
+  "text": "Tak ses šel napít, ne?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-a94748b7",
+  "v": "brnak",
+  "text": "Jasně. Na zdraví botě.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-50dc81a2",
+  "v": "brnak",
+  "text": "Nejsi ty ten, co mi dluží kilo, ty píčo?",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-10470e38",
+  "v": "brnak",
+  "text": "<angry> Co čumíš? Chceš autogram, nebo po držce?",
   "mood": "angry"
  },
  {
-  "key": "mlada3-a1f37edb",
-  "v": "mlada3",
-  "text": "Proč smrdíš jak popelnica za kebabem?",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-17e43a57",
-  "v": "brnak3",
-  "text": "Protože sem tam spal.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-e4d7dc7c",
-  "v": "mlada3",
-  "text": "Fuj. A vyspal ses aspoň?",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-666cf679",
-  "v": "brnak3",
-  "text": "Královsky. Dostal sem aj snídani.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-2dde67fb",
-  "v": "strejc",
-  "text": "Ta slivovica od Franty je taková, že po ní aj slepice kokrhá.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-743e7d00",
-  "v": "tetka",
-  "text": "To není slivovica, to je ředidlo.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-89013520",
-  "v": "strejc",
-  "text": "Šak proto je tak laciná.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-5c9a95f9",
-  "v": "brnak2",
-  "text": "Strejdo, váš pes mi pochcal bágl.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-35513ec5",
-  "v": "strejc2",
-  "text": "Tož to je na štěstí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-1726848c",
-  "v": "brnak2",
-  "text": "Na čí štěstí?",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-4ba3dae9",
-  "v": "strejc2",
-  "text": "Na moje. Mohl pochcat mě.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-637f3f82",
-  "v": "tetka3",
-  "text": "Slyšela si, že farář sází na fotbal?",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-fbe43e10",
-  "v": "mlada3",
-  "text": "Aspoň se za to může pomodlit.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-ec3942bf",
-  "v": "tetka3",
-  "text": "Modlil sa. Prohrál sbírku i zvony.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-a0d28682",
-  "v": "mlada",
-  "text": "Dědo, nevíte, kde je tu internet?",
-  "mood": "chat"
- },
- {
-  "key": "strejc-d10e5937",
-  "v": "strejc",
-  "text": "Kdo?",
-  "mood": "chat"
- },
- {
-  "key": "mlada-1ff0644e",
-  "v": "mlada",
-  "text": "Internet!",
-  "mood": "chat"
- },
- {
-  "key": "strejc-f21ece4f",
-  "v": "strejc",
-  "text": "Tož běž do hospody. Franta ví všecko.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-1885d428",
-  "v": "strejc",
-  "text": "<scream> Ježíšmarjá!",
-  "mood": "fear"
- },
- {
-  "key": "strejc-2f3c9d7a",
-  "v": "strejc",
-  "text": "Brzda je ta prostřední!",
-  "mood": "fear"
- },
- {
-  "key": "strejc2-37f1c14e",
-  "v": "strejc2",
-  "text": "Kam čumíš, vole?!",
-  "mood": "fear"
- },
- {
-  "key": "strejc3-26ee629b",
-  "v": "strejc3",
-  "text": "Ten řidičák si vyhrál v tombole?",
-  "mood": "fear"
- },
- {
-  "key": "brnak-53bdf651",
+  "key": "brnak-ee567431",
   "v": "brnak",
-  "text": "Bacha, mám novej kyčel!",
-  "mood": "fear"
+  "text": "<angry> Jestli něco prodáváš, tak si to strč do prdele.",
+  "mood": "angry"
  },
  {
-  "key": "brnak-862fce22",
+  "key": "brnak-07bc8d7c",
   "v": "brnak",
-  "text": "<scream> Nejsu kuželka!",
-  "mood": "fear"
+  "text": "<happy> Jé, člověk! Od rána sem mluvil jenom s holubem.",
+  "mood": "happy"
  },
  {
-  "key": "brnak2-e7073594",
+  "key": "brnak2-475fd41d",
   "v": "brnak2",
-  "text": "Koukej na cestu, formulo!",
-  "mood": "fear"
+  "text": "<happy> Nazdar kundo! Dlouho sem tě neviděl.",
+  "mood": "happy"
  },
  {
-  "key": "brnak3-a1fc331e",
+  "key": "brnak2-a3de888b",
+  "v": "brnak2",
+  "text": "Čau vole. Smrdíš jak kontejner v srpnu.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-093d12e1",
+  "v": "brnak2",
+  "text": "<surprise> Ty vole, ty seš ještě naživu? To mě podrž!",
+  "mood": "surprise"
+ },
+ {
+  "key": "brnak2-33b39734",
+  "v": "brnak2",
+  "text": "Co je? Zase chceš půjčit? Běž do hajzlu, ale s úsměvem.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-b24ad133",
   "v": "brnak3",
-  "text": "Já eště nechcu! Mám rozpečenej koláč!",
-  "mood": "fear"
+  "text": "No píčo, vypadáš, jak kdyby tě zrovna vysrali za rohem.",
+  "mood": "chat"
  },
  {
-  "key": "tetka-b636b636",
-  "v": "tetka",
-  "text": "<scream> Ježíšmarjá!",
-  "mood": "fear"
+  "key": "brnak3-c2da8fa0",
+  "v": "brnak3",
+  "text": "<sigh> Tonda. A já měl tak hezkej den.",
+  "mood": "chat"
  },
  {
-  "key": "tetka-6bbccc70",
-  "v": "tetka",
-  "text": "Brzda je ta prostřední!",
-  "mood": "fear"
+  "key": "brnak3-747e15fc",
+  "v": "brnak3",
+  "text": "Mluv rychle, za pět minut mi začíná kocovina.",
+  "mood": "chat"
  },
  {
-  "key": "tetka2-582d1940",
-  "v": "tetka2",
-  "text": "Kam čumíš, vole?!",
-  "mood": "fear"
+  "key": "brnak3-4186064a",
+  "v": "brnak3",
+  "text": "<happy> Nazdar lemple! Furt stejnej ksicht, furt stejná bída.",
+  "mood": "happy"
  },
  {
-  "key": "tetka3-e1549235",
-  "v": "tetka3",
-  "text": "Ten řidičák si vyhrál v tombole?",
-  "mood": "fear"
- },
- {
-  "key": "mlada-301a9a2c",
+  "key": "mlada-398748eb",
   "v": "mlada",
-  "text": "Bacha, mám novej kyčel!",
-  "mood": "fear"
+  "text": "Nejsi ty ten, co mi dluží kilo, ty píčo?",
+  "mood": "chat"
  },
  {
-  "key": "mlada-f0914237",
+  "key": "mlada-ecf25a91",
   "v": "mlada",
-  "text": "<scream> Nejsu kuželka!",
-  "mood": "fear"
+  "text": "<angry> Co čumíš? Chceš autogram, nebo po držce?",
+  "mood": "angry"
  },
  {
-  "key": "mlada2-54acca8d",
+  "key": "mlada-b5e4927c",
+  "v": "mlada",
+  "text": "<angry> Jestli něco prodáváš, tak si to strč do prdele.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-d565f01c",
+  "v": "mlada",
+  "text": "<happy> Jé, člověk! Od rána sem mluvila jenom s holubem.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada2-b1e3b355",
   "v": "mlada2",
-  "text": "Koukej na cestu, formulo!",
-  "mood": "fear"
+  "text": "<happy> Nazdar kundo! Dlouho sem tě neviděla.",
+  "mood": "happy"
  },
  {
-  "key": "mlada3-ce8dfed7",
+  "key": "mlada2-431bd39a",
+  "v": "mlada2",
+  "text": "Čau vole. Smrdíš jak kontejner v srpnu.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-9f8fa6f8",
+  "v": "mlada2",
+  "text": "<surprise> Ty vole, ty seš ještě naživu? To mě podrž!",
+  "mood": "surprise"
+ },
+ {
+  "key": "mlada2-6513bbdd",
+  "v": "mlada2",
+  "text": "Co je? Zase chceš půjčit? Běž do hajzlu, ale s úsměvem.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-055c0e96",
   "v": "mlada3",
-  "text": "Já eště nechcu! Mám rozpečenej koláč!",
-  "mood": "fear"
+  "text": "No píčo, vypadáš, jak kdyby tě zrovna vysrali za rohem.",
+  "mood": "chat"
  },
  {
-  "key": "strejc-f5bebf29",
+  "key": "mlada3-40a62dd4",
+  "v": "mlada3",
+  "text": "<sigh> Tonda. A já měla tak hezkej den.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-e8dd4815",
+  "v": "mlada3",
+  "text": "Mluv rychle, za pět minut mi začíná kocovina.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-deb094b3",
+  "v": "mlada3",
+  "text": "<happy> Nazdar lemple! Furt stejnej ksicht, furt stejná bída.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-e6bb621c",
   "v": "strejc",
-  "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!",
-  "mood": "fear"
+  "text": "<happy> Tož nazdar, kokote! Šak sem myslel, že už si po smrti.",
+  "mood": "happy"
  },
  {
-  "key": "strejc2-75d24749",
+  "key": "strejc-ca05855e",
+  "v": "strejc",
+  "text": "<happy> Tož vítaj, cype. Dáš si slivovicu, nebo rovnou po papuli?",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-a74588c1",
+  "v": "strejc",
+  "text": "Šak ty vypadáš, jak kdyby tě prase přežvýkalo a vyplivlo.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-f945aac1",
+  "v": "strejc",
+  "text": "Tož co je, ty trubko městská?",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-c2d9f576",
   "v": "strejc2",
-  "text": "Nestřílejte, su enom komparz!",
-  "mood": "fear"
+  "text": "Jé, ogar z města! Smrdíš benzínem a dluhama.",
+  "mood": "chat"
  },
  {
-  "key": "strejc3-d7c9f9d1",
+  "key": "strejc2-ba7e8272",
+  "v": "strejc2",
+  "text": "Ty si ten od Libušky! Celá babka, enom větší debil.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-d3587d3f",
+  "v": "strejc2",
+  "text": "Pomalu, ať mi neošlapeš hnůj. Sbíral sem ho celej rok.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-724f14ac",
+  "v": "strejc2",
+  "text": "<angry> Šak já tebe znám! Tys mi čórnul hrušky, ty hajzle.",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-e32eed28",
   "v": "strejc3",
-  "text": "Tohle mi v horoskopu nenapsali!",
+  "text": "<angry> Co tu čučíš jak čurák na nový vrata?",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-d91bdbe6",
+  "v": "strejc3",
+  "text": "Dobrý den. Teda né, s tebou dobrej nebude.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-d0be7922",
+  "v": "strejc3",
+  "text": "<fear> Ježiš, cizí! Schovaj slepice, ženský a slivovicu!",
   "mood": "fear"
  },
  {
-  "key": "brnak-e9c0eb3c",
+  "key": "strejc3-756d0b94",
+  "v": "strejc3",
+  "text": "<happy> Nazdar, ogare. Dlouho si tu nesmrděl.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-8b8c51fb",
+  "v": "tetka",
+  "text": "<happy> Tož nazdar, kokote! Šak sem myslela, že už si po smrti.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-365bc7c8",
+  "v": "tetka",
+  "text": "<happy> Tož vítaj, cype. Dáš si slivovicu, nebo rovnou po papuli?",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-0c5cb533",
+  "v": "tetka",
+  "text": "Šak ty vypadáš, jak kdyby tě prase přežvýkalo a vyplivlo.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-a2043a3f",
+  "v": "tetka",
+  "text": "Tož co je, ty trubko městská?",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-06820a38",
+  "v": "tetka2",
+  "text": "Jé, ogar z města! Smrdíš benzínem a dluhama.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-2c296938",
+  "v": "tetka2",
+  "text": "Ty si ten od Libušky! Celá babka, enom větší debil.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-a36e26e0",
+  "v": "tetka2",
+  "text": "Pomalu, ať mi neošlapeš hnůj. Sbírala sem ho celej rok.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-674d815e",
+  "v": "tetka2",
+  "text": "<angry> Šak já tebe znám! Tys mi čórnul hrušky, ty hajzle.",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-1bd2049e",
+  "v": "tetka3",
+  "text": "<angry> Co tu čučíš jak čurák na nový vrata?",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-d8a18060",
+  "v": "tetka3",
+  "text": "Dobrý den. Teda né, s tebou dobrej nebude.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-c4494b9c",
+  "v": "tetka3",
+  "text": "<fear> Ježiš, cizí! Schovaj slepice, chlapy a slivovicu!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-4f0019ae",
+  "v": "tetka3",
+  "text": "<happy> Nazdar, ogare. Dlouho si tu nesmrděl.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak-a8a9b26d",
   "v": "brnak",
-  "text": "Neblbněte! Mám doma rozpečenou bábovku!",
+  "text": "Kam čumíš, ty kokote?!",
   "mood": "fear"
  },
  {
-  "key": "brnak2-cce270df",
+  "key": "brnak-3814c27c",
+  "v": "brnak",
+  "text": "Řidičák si koupil na tržnici, debile?!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak2-45790863",
   "v": "brnak2",
+  "text": "Naser si, formulo!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak2-38fe601a",
+  "v": "brnak2",
+  "text": "<scream> Do prdele! Mám čerstvě vypraný trenky!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-3b547e96",
+  "v": "brnak3",
+  "text": "<scream> Ty píčo, málem sem chcípnul!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada-a7a9b29c",
+  "v": "mlada",
+  "text": "Kam čumíš, ty kokote?!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada-47165a19",
+  "v": "mlada",
+  "text": "Řidičák si koupil na tržnici, debile?!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada2-990b77f2",
+  "v": "mlada2",
+  "text": "Naser si, formulo!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada2-f5049c33",
+  "v": "mlada2",
+  "text": "<scream> Do prdele! Mám čerstvě vypraný kalhotky!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-e5dad9b1",
+  "v": "mlada3",
+  "text": "<scream> Ty píčo, málem sem chcípla!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc-5e5049ee",
+  "v": "strejc",
+  "text": "<scream> Ježíšmarjá, ty cype!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc-17f47b45",
+  "v": "strejc",
+  "text": "Tož toto sa nedělá ani praseti!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc2-9175688c",
+  "v": "strejc2",
+  "text": "Po dědině sa jezdí krokem, ty trubko!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc2-2d44ad1e",
+  "v": "strejc2",
+  "text": "<angry> Zastav, ať ti to urvu aj s volantem!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc3-1ff4e21a",
+  "v": "strejc3",
+  "text": "<scream> Nejsu kuželka, ty hovado!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka-d08cb1d0",
+  "v": "tetka",
+  "text": "<scream> Ježíšmarjá, ty cype!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka-110f354b",
+  "v": "tetka",
+  "text": "Tož toto sa nedělá ani praseti!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka2-b05a49ba",
+  "v": "tetka2",
+  "text": "Po dědině sa jezdí krokem, ty trubko!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka2-f740bd94",
+  "v": "tetka2",
+  "text": "<angry> Zastav, ať ti to urvu aj s volantem!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-b5603658",
+  "v": "tetka3",
+  "text": "<scream> Nejsu kuželka, ty hovado!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak-915f931d",
+  "v": "brnak",
+  "text": "Neblbni! Mám doma bábovku v troubě!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak-6bcd083b",
+  "v": "brnak",
+  "text": "Dobrý, dobrý! Vem si i moji starou!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak2-3767ad96",
+  "v": "brnak2",
+  "text": "Nestřílej, sem jenom komparz!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak2-6bf5557c",
+  "v": "brnak2",
+  "text": "Prosím ne! Posral sem se!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-6f31c314",
+  "v": "brnak3",
+  "text": "Proč na mě míříš?! V pátek mám kolonoskopii!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada-74cabc80",
+  "v": "mlada",
+  "text": "Neblbni! Mám doma bábovku v troubě!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada-ca51973c",
+  "v": "mlada",
+  "text": "Dobrý, dobrý! Vem si i mýho starýho!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada2-0d244c6b",
+  "v": "mlada2",
+  "text": "Nestřílej, sem jenom komparz!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada2-fbb3bb64",
+  "v": "mlada2",
+  "text": "Prosím ne! Posrala sem se!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-3881edd5",
+  "v": "mlada3",
+  "text": "Proč na mě míříš?! V pátek mám kolonoskopii!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc-853cf0d0",
+  "v": "strejc",
   "text": "Šak sem eště neochutnal letošní slivovicu!",
   "mood": "fear"
  },
  {
-  "key": "brnak3-425ffd11",
-  "v": "brnak3",
-  "text": "Dobrý, dobrý! Vemte si aj stařenku!",
+  "key": "strejc-7585d920",
+  "v": "strejc",
+  "text": "Ježiš, já mám doma hladový prasata!",
   "mood": "fear"
  },
  {
-  "key": "tetka-b47a92e3",
+  "key": "strejc2-ef6dd7e9",
+  "v": "strejc2",
+  "text": "Nestřílaj, ogare, dám ti klobásu!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc2-f08de8b4",
+  "v": "strejc2",
+  "text": "Vezmi si starou, kozu, všecko, enom mě né!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc3-c38f7736",
+  "v": "strejc3",
+  "text": "Tož toto mi v horoskopu nepsali!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka-1d2b5f3b",
   "v": "tetka",
-  "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!",
-  "mood": "fear"
- },
- {
-  "key": "tetka2-4a6f19a3",
-  "v": "tetka2",
-  "text": "Nestřílejte, su enom komparz!",
-  "mood": "fear"
- },
- {
-  "key": "tetka3-0a345aa7",
-  "v": "tetka3",
-  "text": "Tohle mi v horoskopu nenapsali!",
-  "mood": "fear"
- },
- {
-  "key": "mlada-5c4b5fb5",
-  "v": "mlada",
-  "text": "Neblbněte! Mám doma rozpečenou bábovku!",
-  "mood": "fear"
- },
- {
-  "key": "mlada2-ea75d4b3",
-  "v": "mlada2",
   "text": "Šak sem eště neochutnala letošní slivovicu!",
   "mood": "fear"
  },
  {
-  "key": "mlada3-69bb7780",
-  "v": "mlada3",
-  "text": "Dobrý, dobrý! Vemte si aj stařečka!",
-  "mood": "fear"
- },
- {
-  "key": "strejc-4576c375",
-  "v": "strejc",
-  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka tchyně!",
-  "mood": "fear"
- },
- {
-  "key": "strejc2-30b814ca",
-  "v": "strejc2",
-  "text": "Tady máte! A pozdravujte exekutora, byl tu dřív.",
-  "mood": "fear"
- },
- {
-  "key": "strejc3-2a12dfa6",
-  "v": "strejc3",
-  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka tchyně!",
-  "mood": "fear"
- },
- {
-  "key": "brnak-60df0a2e",
-  "v": "brnak",
-  "text": "Vemte si to, stejně je to prázdný!",
-  "mood": "fear"
- },
- {
-  "key": "brnak2-74c080d9",
-  "v": "brnak2",
-  "text": "Berte, borče, ale slevový kupony mi nechte!",
-  "mood": "fear"
- },
- {
-  "key": "brnak3-86e7de0d",
-  "v": "brnak3",
-  "text": "Vemte si to, stejně je to prázdný!",
-  "mood": "fear"
- },
- {
-  "key": "tetka-e38936fa",
+  "key": "tetka-26591736",
   "v": "tetka",
-  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka vnoučat!",
+  "text": "Ježiš, já mám doma hladový prasata!",
   "mood": "fear"
  },
  {
-  "key": "tetka2-55a1f2a8",
+  "key": "tetka2-a04db3e3",
   "v": "tetka2",
-  "text": "Tady máte! A pozdravujte exekutora, byl tu dřív.",
+  "text": "Nestřílaj, ogare, dám ti klobásu!",
   "mood": "fear"
  },
  {
-  "key": "tetka3-ec380081",
+  "key": "tetka2-ee6fadca",
+  "v": "tetka2",
+  "text": "Vezmi si starýho, kozu, všecko, enom mě né!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-843c4fec",
   "v": "tetka3",
-  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka vnoučat!",
+  "text": "Tož toto mi v horoskopu nepsali!",
   "mood": "fear"
  },
  {
-  "key": "mlada-96768f33",
-  "v": "mlada",
-  "text": "Vemte si to, stejně je to prázdný!",
-  "mood": "fear"
- },
- {
-  "key": "mlada2-88642424",
-  "v": "mlada2",
-  "text": "Berte, borče, ale slevový kupony mi nechte!",
-  "mood": "fear"
- },
- {
-  "key": "mlada3-3e154df0",
-  "v": "mlada3",
-  "text": "Vemte si to, stejně je to prázdný!",
-  "mood": "fear"
- },
- {
-  "key": "strejc-2d3821d8",
-  "v": "strejc",
-  "text": "Au! Můj oblíbenej kyčel!",
-  "mood": "pain"
- },
- {
-  "key": "strejc-8dea68b7",
-  "v": "strejc",
-  "text": "Ty kráso, letěl sem jak šalina z kopca!",
-  "mood": "pain"
- },
- {
-  "key": "strejc2-efeef467",
-  "v": "strejc2",
-  "text": "Viděl sem tunel. Na konci byla trafika.",
-  "mood": "pain"
- },
- {
-  "key": "strejc2-3e5be29f",
-  "v": "strejc2",
-  "text": "Nic mi není. Teda nic novýho.",
-  "mood": "pain"
- },
- {
-  "key": "strejc3-93315ae8",
-  "v": "strejc3",
-  "text": "Proběhl mi život před očima. Nuda.",
-  "mood": "pain"
- },
- {
-  "key": "brnak-b1a8b9f1",
+  "key": "brnak-d736f1a4",
   "v": "brnak",
-  "text": "Díky! Zítra nemusím do hokny.",
-  "mood": "pain"
+  "text": "Dobře, dobře! Tady máš, ty zmrde. Jsou tam účtenky a hovno.",
+  "mood": "fear"
  },
  {
-  "key": "brnak-881a7f37",
-  "v": "brnak",
-  "text": "Řekněte manželce, že to její kafe je hnusný.",
-  "mood": "pain"
- },
- {
-  "key": "brnak2-ef31043f",
+  "key": "brnak2-5da11045",
   "v": "brnak2",
-  "text": "Tohle bude na nemocenskou. Paráda!",
-  "mood": "pain"
+  "text": "Vem si to, stejně je to prázdný jak tvoje hlava!",
+  "mood": "fear"
  },
  {
-  "key": "brnak2-61630369",
-  "v": "brnak2",
-  "text": "Aspoň mám o čem kecat na Silvestra.",
-  "mood": "pain"
- },
- {
-  "key": "brnak3-935b2e83",
+  "key": "brnak3-1128799d",
   "v": "brnak3",
-  "text": "Pojišťovna z tebe bude mít radost.",
-  "mood": "pain"
+  "text": "Na! A pozdravuj exekutora, byl tu dřív.",
+  "mood": "fear"
  },
  {
-  "key": "tetka-56e3212e",
-  "v": "tetka",
-  "text": "Au! Můj oblíbenej kyčel!",
-  "mood": "pain"
- },
- {
-  "key": "tetka-4b9e0284",
-  "v": "tetka",
-  "text": "Ty kráso, letěla sem jak šalina z kopca!",
-  "mood": "pain"
- },
- {
-  "key": "tetka2-a9ea4a24",
-  "v": "tetka2",
-  "text": "Viděla sem tunel. Na konci byla trafika.",
-  "mood": "pain"
- },
- {
-  "key": "tetka2-b0577f09",
-  "v": "tetka2",
-  "text": "Nic mi není. Teda nic novýho.",
-  "mood": "pain"
- },
- {
-  "key": "tetka3-a79f750e",
-  "v": "tetka3",
-  "text": "Proběhl mi život před očima. Nuda.",
-  "mood": "pain"
- },
- {
-  "key": "mlada-4b9b28b0",
+  "key": "mlada-4b34617d",
   "v": "mlada",
-  "text": "Díky! Zítra nemusím do hokny.",
-  "mood": "pain"
+  "text": "Dobře, dobře! Tady máš, ty zmrde. Jsou tam účtenky a hovno.",
+  "mood": "fear"
  },
  {
-  "key": "mlada-7a71c4a2",
-  "v": "mlada",
-  "text": "Řekněte manželovi, že ten jeho guláš je hnusnej.",
-  "mood": "pain"
- },
- {
-  "key": "mlada2-2d2d285e",
+  "key": "mlada2-e2416308",
   "v": "mlada2",
-  "text": "Tohle bude na nemocenskou. Paráda!",
-  "mood": "pain"
+  "text": "Vem si to, stejně je to prázdný jak tvoje hlava!",
+  "mood": "fear"
  },
  {
-  "key": "mlada2-77229f48",
-  "v": "mlada2",
-  "text": "Aspoň mám o čem kecat na Silvestra.",
-  "mood": "pain"
- },
- {
-  "key": "mlada3-c95b0552",
+  "key": "mlada3-5cb08e40",
   "v": "mlada3",
-  "text": "Pojišťovna z tebe bude mít radost.",
-  "mood": "pain"
+  "text": "Na! A pozdravuj exekutora, byl tu dřív.",
+  "mood": "fear"
  },
  {
-  "key": "strejc-d2064842",
+  "key": "strejc-bf531c87",
   "v": "strejc",
-  "text": "<scream> Au, ty vole! To bolelo jak sviňa!",
-  "mood": "pain"
+  "text": "Berte, enom slevový kupóny mi nechaj, kurňa!",
+  "mood": "fear"
  },
  {
-  "key": "strejc-435e0108",
-  "v": "strejc",
-  "text": "<laugh> To je všecko? Babka od Nováků mlátí líp!",
-  "mood": "pain"
- },
- {
-  "key": "strejc2-c0d94c7d",
+  "key": "strejc2-734b6f56",
   "v": "strejc2",
-  "text": "Co blbneš, kámo?! Mám křehký kosti!",
-  "mood": "pain"
+  "text": "Tož na, hamoune. Ať ti to upadne aj s rukama!",
+  "mood": "fear"
  },
  {
-  "key": "strejc3-05d2a7d3",
+  "key": "strejc3-160a341c",
   "v": "strejc3",
-  "text": "Takovou facku sem nedostal od tchyně!",
-  "mood": "pain"
+  "text": "Dobře! Je tam enom fotka tchyně, tu si klidně nechaj!",
+  "mood": "fear"
  },
  {
-  "key": "brnak-f2194a43",
+  "key": "tetka-e2ffb8b5",
+  "v": "tetka",
+  "text": "Berte, enom slevový kupóny mi nechaj, kurňa!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka2-99668a48",
+  "v": "tetka2",
+  "text": "Tož na, hamoune. Ať ti to upadne aj s rukama!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-9450f8e1",
+  "v": "tetka3",
+  "text": "Dobře! Je tam enom recept na frgál, ten mi vrať!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak-23aab636",
   "v": "brnak",
-  "text": "Jau! To sedlo jak prdel na hrnec!",
+  "text": "<scream> Do prdele! Mám zadek na dvě půlky! Teda ještě víc!",
   "mood": "pain"
  },
  {
-  "key": "brnak-f34be023",
+  "key": "brnak-d2efbc95",
   "v": "brnak",
-  "text": "<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!",
+  "text": "<scream> Au! Moje koule!",
   "mood": "pain"
  },
  {
-  "key": "brnak2-1c8c0c0b",
+  "key": "brnak-d74d40ff",
+  "v": "brnak",
+  "text": "To bude na nemocenskou. Konečně, kurva!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-c2e042d6",
   "v": "brnak2",
-  "text": "Moje zuby! Teda ty falešný.",
+  "text": "Díky, čuráku. Zejtra nemusím do práce.",
   "mood": "pain"
  },
  {
-  "key": "brnak3-82d2007f",
+  "key": "brnak2-e0a24ed0",
+  "v": "brnak2",
+  "text": "Řekni mojí starý, že ta hypotéka je na ni.",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak3-5e859a20",
   "v": "brnak3",
-  "text": "Pozor na ledviny! Ty mám na splátky!",
+  "text": "Viděl sem tunel. Na konci byla večerka se slevou na rum.",
   "mood": "pain"
  },
  {
-  "key": "tetka-c202c7f0",
-  "v": "tetka",
-  "text": "<scream> Au, ty vole! To bolelo jak sviňa!",
-  "mood": "pain"
- },
- {
-  "key": "tetka-14a059de",
-  "v": "tetka",
-  "text": "<laugh> To je všecko? Babka od Nováků mlátí líp!",
-  "mood": "pain"
- },
- {
-  "key": "tetka2-4c62fba3",
-  "v": "tetka2",
-  "text": "Co blbneš, kámo?! Mám křehký kosti!",
-  "mood": "pain"
- },
- {
-  "key": "tetka3-c3d1d6ac",
-  "v": "tetka3",
-  "text": "Takovou facku sem nedostala od tchyně!",
-  "mood": "pain"
- },
- {
-  "key": "mlada-3369c872",
-  "v": "mlada",
-  "text": "Jau! To sedlo jak prdel na hrnec!",
-  "mood": "pain"
- },
- {
-  "key": "mlada-357afc86",
-  "v": "mlada",
-  "text": "<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!",
-  "mood": "pain"
- },
- {
-  "key": "mlada2-413119fe",
-  "v": "mlada2",
-  "text": "Moje zuby! Teda ty falešný.",
-  "mood": "pain"
- },
- {
-  "key": "mlada3-4c47c40e",
-  "v": "mlada3",
-  "text": "Pozor na ledviny! Ty mám na splátky!",
-  "mood": "pain"
- },
- {
-  "key": "strejc-d729350f",
-  "v": "strejc",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "mood": "pain"
- },
- {
-  "key": "strejc2-3947c444",
-  "v": "strejc2",
-  "text": "Mě nikdo nestřílel od vojny!",
-  "mood": "pain"
- },
- {
-  "key": "strejc3-46005e14",
-  "v": "strejc3",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "mood": "pain"
- },
- {
-  "key": "brnak-d3c16807",
-  "v": "brnak",
-  "text": "Vy mě střílíte? A bez formuláře?!",
-  "mood": "pain"
- },
- {
-  "key": "brnak2-e88560e5",
-  "v": "brnak2",
-  "text": "<scream> Kurňa, mám díru v bundě!",
-  "mood": "pain"
- },
- {
-  "key": "brnak3-a47dad0c",
+  "key": "brnak3-0420d37a",
   "v": "brnak3",
-  "text": "Vy mě střílíte? A bez formuláře?!",
+  "text": "Ty vole, letěl sem jak hovno z traktoru!",
   "mood": "pain"
  },
  {
-  "key": "tetka-b59fed25",
-  "v": "tetka",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "mood": "pain"
- },
- {
-  "key": "tetka2-abb8edbd",
-  "v": "tetka2",
-  "text": "Mě nikdo nestřílel od svatby!",
-  "mood": "pain"
- },
- {
-  "key": "tetka3-2de71856",
-  "v": "tetka3",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "mood": "pain"
- },
- {
-  "key": "mlada-14752ae2",
+  "key": "mlada-839b3447",
   "v": "mlada",
-  "text": "Vy mě střílíte? A bez formuláře?!",
+  "text": "<scream> Do prdele! Mám zadek na dvě půlky! Teda ještě víc!",
   "mood": "pain"
  },
  {
-  "key": "mlada2-6bc6ec2c",
+  "key": "mlada-5f02b19b",
+  "v": "mlada",
+  "text": "<scream> Au! Moje prdel!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada-ec571c4e",
+  "v": "mlada",
+  "text": "To bude na nemocenskou. Konečně, kurva!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada2-7f706dc3",
   "v": "mlada2",
-  "text": "<scream> Kurňa, mám díru v kabátě!",
+  "text": "Díky, čuráku. Zejtra nemusím do práce.",
   "mood": "pain"
  },
  {
-  "key": "mlada3-ad572ab9",
+  "key": "mlada2-501cd7e7",
+  "v": "mlada2",
+  "text": "Řekni mýmu starýmu, že je debil. Ať to ví.",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada3-c5883154",
   "v": "mlada3",
-  "text": "Vy mě střílíte? A bez formuláře?!",
+  "text": "Viděla sem tunel. Na konci byla večerka se slevou na rum.",
   "mood": "pain"
  },
  {
-  "key": "strejc-fbb9177c",
-  "v": "strejc",
-  "text": "Volám policajty! Až mi dobijou mobil.",
-  "mood": "angry"
+  "key": "mlada3-0d9cafc6",
+  "v": "mlada3",
+  "text": "Ty vole, letěla sem jak hovno z traktoru!",
+  "mood": "pain"
  },
  {
-  "key": "strejc-c2f48808",
+  "key": "strejc-f972729f",
   "v": "strejc",
-  "text": "<angry> Tož počkaj, ogare, já si tě najdu!",
-  "mood": "angry"
+  "text": "<scream> Jau, kurňa! To bylo jak kopanec od krávy!",
+  "mood": "pain"
  },
  {
-  "key": "strejc2-482e29a3",
+  "key": "strejc-44fc64f4",
+  "v": "strejc",
+  "text": "<scream> Do řiti! Zrovna dneska máme jitrnice!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc2-d825a286",
   "v": "strejc2",
-  "text": "Za tohle ti dám na internetu jednu hvězdičku!",
-  "mood": "angry"
+  "text": "Tož to bude bolet eště na Velikonoce.",
+  "mood": "pain"
  },
  {
-  "key": "strejc3-c1665bb5",
+  "key": "strejc2-74317636",
+  "v": "strejc2",
+  "text": "Aspoň nemusím na pole. Děkuju, ty cype.",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc3-db5652d6",
   "v": "strejc3",
-  "text": "Moje brejle! Teď nevidím, komu nadávám!",
-  "mood": "angry"
+  "text": "Moje kyčel! Právě sem ju dostal z Německa!",
+  "mood": "pain"
  },
  {
-  "key": "brnak-50af1a09",
+  "key": "strejc3-2e9156e2",
+  "v": "strejc3",
+  "text": "Jestli umřu, hnůj dostane soused. Ten hajzl.",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-7b27e9e5",
+  "v": "tetka",
+  "text": "<scream> Jau, kurňa! To bylo jak kopanec od krávy!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-a534f4e6",
+  "v": "tetka",
+  "text": "<scream> Do řiti! Zrovna dneska máme jitrnice!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka2-648187ac",
+  "v": "tetka2",
+  "text": "Tož to bude bolet eště na Velikonoce.",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka2-25024bb0",
+  "v": "tetka2",
+  "text": "Aspoň nemusím na pole. Děkuju, ty cype.",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka3-efbb9c39",
+  "v": "tetka3",
+  "text": "Moje kyčel! Právě sem ju dostala z Německa!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka3-927224a4",
+  "v": "tetka3",
+  "text": "Jestli umřu, hnůj dostane soused. Ten hajzl.",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak-08f48d69",
   "v": "brnak",
-  "text": "<angry> Já si tě pamatuju! Teda do večera.",
+  "text": "<scream> Au, ty kokote! To bolelo jako svině!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak-e22607ff",
+  "v": "brnak",
+  "text": "<angry> Počkej, ty hovado, já si tě najdu na fejsu!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-cff96829",
+  "v": "brnak2",
+  "text": "Seš normální?! Mám křehký kosti!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-d753db9d",
+  "v": "brnak2",
+  "text": "Takovou facku sem nedostal ani od tchyně!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak3-d6efd3cd",
+  "v": "brnak3",
+  "text": "<scream> Můj zub! Ten poslední, ty zmrde!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak3-7dc77143",
+  "v": "brnak3",
+  "text": "<laugh> To je všechno? Moje babička mlátí líp a je po smrti!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada-9ba7d1dc",
+  "v": "mlada",
+  "text": "<scream> Au, ty kokote! To bolelo jako svině!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada-5734b156",
+  "v": "mlada",
+  "text": "<angry> Počkej, ty hovado, já si tě najdu na fejsu!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada2-3ba9d938",
+  "v": "mlada2",
+  "text": "Seš normální?! Mám křehký kosti!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada2-edd82df5",
+  "v": "mlada2",
+  "text": "Takovou facku sem nedostala ani od tchyně!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada3-3ae54d20",
+  "v": "mlada3",
+  "text": "<scream> Můj zub! Ten poslední, ty zmrde!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada3-71ad62c2",
+  "v": "mlada3",
+  "text": "<laugh> To je všechno? Moje babička mlátí líp a je po smrti!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc-abb90fd3",
+  "v": "strejc",
+  "text": "<scream> Au, kurva! Šak to sedlo jak prdel na hrnec!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc-c3f72803",
+  "v": "strejc",
+  "text": "<angry> Já ti tu lopatu narvu tam, kam slunko nesvítí!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc2-92a209ff",
+  "v": "strejc2",
+  "text": "<angry> Ty chachare! Vrátím ti to aj s úrokama!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc2-18ffb65e",
+  "v": "strejc2",
+  "text": "Do hlavy né! Tam nic nemám a chcu to tak nechat!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc3-9ee3e835",
+  "v": "strejc3",
+  "text": "<scream> Jau! To byla šlupka jak od koňa!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc3-3b8a4141",
+  "v": "strejc3",
+  "text": "Šak počkaj, zavolám švagra. Ten už seděl.",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-47553b81",
+  "v": "tetka",
+  "text": "<scream> Au, kurva! Šak to sedlo jak prdel na hrnec!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-93f5b3f5",
+  "v": "tetka",
+  "text": "<angry> Já ti tu lopatu narvu tam, kam slunko nesvítí!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka2-a06feb49",
+  "v": "tetka2",
+  "text": "<angry> Ty chachare! Vrátím ti to aj s úrokama!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka2-1bdc6d58",
+  "v": "tetka2",
+  "text": "Do hlavy né! Tam nic nemám a chcu to tak nechat!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka3-7918f10b",
+  "v": "tetka3",
+  "text": "<scream> Jau! To byla šlupka jak od koňa!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka3-f7198dc3",
+  "v": "tetka3",
+  "text": "Šak počkaj, zavolám švagra. Ten už seděl.",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak-8ad2d004",
+  "v": "brnak",
+  "text": "<scream> Do prdele! On mě fakt střelil!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak-823b891c",
+  "v": "brnak",
+  "text": "Po mně nikdo nestřílel od vojny, ty sráči!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-ff648731",
+  "v": "brnak2",
+  "text": "Ty po mně střílíš?! Bez formuláře, ty prase?!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak3-a34f8ca2",
+  "v": "brnak3",
+  "text": "<scream> Kurva, moje jediná slušná bunda!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada-62c260ad",
+  "v": "mlada",
+  "text": "<scream> Do prdele! On mě fakt střelil!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada-bf88c2ce",
+  "v": "mlada",
+  "text": "Po mně nikdo nestřílel od svatby, ty sráči!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada2-3cfd23f8",
+  "v": "mlada2",
+  "text": "Ty po mně střílíš?! Bez formuláře, ty prase?!",
+  "mood": "pain"
+ },
+ {
+  "key": "mlada3-41f71f40",
+  "v": "mlada3",
+  "text": "<scream> Kurva, můj jedinej slušnej kabát!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc-09989dd7",
+  "v": "strejc",
+  "text": "<scream> Do řiti! Střílí po mně jak po bažantovi!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc-36a1c79d",
+  "v": "strejc",
+  "text": "<scream> Díru mám v gatích! A enom jednu né, kurňa!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc2-a22e06b2",
+  "v": "strejc2",
+  "text": "Tož to si přehnal, ogare! Moje játra!",
+  "mood": "pain"
+ },
+ {
+  "key": "strejc3-8c0aa6e5",
+  "v": "strejc3",
+  "text": "<scream> Au! To nebylo v ceně, ty hajzle!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-f8b587c9",
+  "v": "tetka",
+  "text": "<scream> Do řiti! Střílí po mně jak po bažantovi!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka-53fd2922",
+  "v": "tetka",
+  "text": "<scream> Díru mám v sukni! A to byla nedělní, kurňa!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka2-e5d1295d",
+  "v": "tetka2",
+  "text": "Tož to si přehnal, ogare! Moje ledviny!",
+  "mood": "pain"
+ },
+ {
+  "key": "tetka3-b7e00bb7",
+  "v": "tetka3",
+  "text": "<scream> Au! To nebylo v ceně, ty hajzle!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak-80fe470e",
+  "v": "brnak",
+  "text": "<angry> Ty zmrde jeden, volám policajty!",
   "mood": "angry"
  },
  {
-  "key": "brnak2-f01d2985",
+  "key": "brnak-788d7b55",
+  "v": "brnak",
+  "text": "<angry> Ještě sem neumřel, ty debile!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-f68d9481",
   "v": "brnak2",
+  "text": "<angry> Já si tě pamatuju, čuráku! Teda do večera.",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-c346c876",
+  "v": "brnak2",
+  "text": "Moje brejle! Teď nevidím, komu nadávám, kurva!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-4af818ea",
+  "v": "brnak3",
+  "text": "<angry> Dám ti na internetu jednu hvězdičku, ty píčo!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-4d9bfa37",
+  "v": "mlada",
+  "text": "<angry> Ty zmrde jeden, volám policajty!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-77833221",
+  "v": "mlada",
+  "text": "<angry> Ještě sem neumřela, ty debile!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-b8a4435c",
+  "v": "mlada2",
+  "text": "<angry> Já si tě pamatuju, čuráku! Teda do večera.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-2925e273",
+  "v": "mlada2",
+  "text": "Moje brejle! Teď nevidím, komu nadávám, kurva!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada3-d8feedbf",
+  "v": "mlada3",
+  "text": "<angry> Dám ti na internetu jednu hvězdičku, ty píčo!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-2bf0cfea",
+  "v": "strejc",
   "text": "<angry> Ty hovado jedno dřevěný!",
   "mood": "angry"
  },
  {
-  "key": "brnak3-e9924182",
-  "v": "brnak3",
+  "key": "strejc-9224cb78",
+  "v": "strejc",
   "text": "<angry> Eště sem neumřel, ty jelito!",
   "mood": "angry"
  },
  {
-  "key": "tetka-19589536",
+  "key": "strejc2-5c017d7b",
+  "v": "strejc2",
+  "text": "<angry> Tož počkaj, cype, já si tě najdu!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-74135e83",
+  "v": "strejc2",
+  "text": "<angry> Do nádrže ti nasypu cukr, ty hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-bdc576c7",
+  "v": "strejc3",
+  "text": "Tvojí babce to řeknu. Ta tě zabije líp než já!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-0ade68cc",
   "v": "tetka",
-  "text": "Volám policajty! Až mi dobijou mobil.",
-  "mood": "angry"
- },
- {
-  "key": "tetka-5b8fc87a",
-  "v": "tetka",
-  "text": "<angry> Tož počkaj, ogare, já si tě najdu!",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-19d3b2d5",
-  "v": "tetka2",
-  "text": "Za tohle ti dám na internetu jednu hvězdičku!",
-  "mood": "angry"
- },
- {
-  "key": "tetka3-11ead4ff",
-  "v": "tetka3",
-  "text": "Moje brejle! Teď nevidím, komu nadávám!",
-  "mood": "angry"
- },
- {
-  "key": "mlada-db001fa8",
-  "v": "mlada",
-  "text": "<angry> Já si tě pamatuju! Teda do večera.",
-  "mood": "angry"
- },
- {
-  "key": "mlada2-33005a94",
-  "v": "mlada2",
   "text": "<angry> Ty hovado jedno dřevěný!",
   "mood": "angry"
  },
  {
-  "key": "mlada3-2a14e1ee",
-  "v": "mlada3",
+  "key": "tetka-4a9a484b",
+  "v": "tetka",
   "text": "<angry> Eště sem neumřela, ty jelito!",
   "mood": "angry"
  },
  {
-  "key": "strejc-fb02bec1",
-  "v": "strejc",
-  "text": "Moje auto! Teda leasingovky…",
-  "mood": "angry"
- },
- {
-  "key": "strejc2-76d56498",
-  "v": "strejc2",
-  "text": "V kufru mám kapra! Živýho!",
-  "mood": "angry"
- },
- {
-  "key": "strejc3-c1e8f1ae",
-  "v": "strejc3",
-  "text": "Brzdy nefungujou! Enom abys věděl!",
-  "mood": "angry"
- },
- {
-  "key": "brnak-80d4a150",
-  "v": "brnak",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
-  "mood": "angry"
- },
- {
-  "key": "brnak2-77218a9b",
-  "v": "brnak2",
-  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!",
-  "mood": "angry"
- },
- {
-  "key": "brnak3-980a9049",
-  "v": "brnak3",
-  "text": "Eště sem za něj nezaplatil ani první splátku!",
-  "mood": "angry"
- },
- {
-  "key": "tetka-0523d597",
-  "v": "tetka",
-  "text": "Moje auto! Teda leasingovky…",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-8c379f92",
+  "key": "tetka2-029e48e1",
   "v": "tetka2",
-  "text": "V kufru mám kapra! Živýho!",
+  "text": "<angry> Tož počkaj, cype, já si tě najdu!",
   "mood": "angry"
  },
  {
-  "key": "tetka3-cb700a88",
-  "v": "tetka3",
-  "text": "Brzdy nefungujou! Enom abys věděl!",
-  "mood": "angry"
- },
- {
-  "key": "mlada-45259755",
-  "v": "mlada",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
-  "mood": "angry"
- },
- {
-  "key": "mlada2-36409642",
-  "v": "mlada2",
-  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!",
-  "mood": "angry"
- },
- {
-  "key": "mlada3-893f182d",
-  "v": "mlada3",
-  "text": "Eště sem za něj nezaplatila ani první splátku!",
-  "mood": "angry"
- },
- {
-  "key": "strejc-0bf4b34e",
-  "v": "strejc",
-  "text": "Jo, jo, vidím tě!",
-  "mood": "angry"
- },
- {
-  "key": "strejc-ebef4067",
-  "v": "strejc",
-  "text": "Co troubíš, si slon?!",
-  "mood": "angry"
- },
- {
-  "key": "strejc2-6c348d82",
-  "v": "strejc2",
-  "text": "Mám ucpaný uši, zatrub znova!",
-  "mood": "angry"
- },
- {
-  "key": "strejc3-adbfd3ae",
-  "v": "strejc3",
-  "text": "Netrub, spí mi noha!",
-  "mood": "angry"
- },
- {
-  "key": "brnak-f053f663",
-  "v": "brnak",
-  "text": "<angry> Zatrub si doma, frajere!",
-  "mood": "angry"
- },
- {
-  "key": "brnak2-63da946a",
-  "v": "brnak2",
-  "text": "To je pohřební pochod? Ne? Škoda.",
-  "mood": "angry"
- },
- {
-  "key": "brnak3-2ec36835",
-  "v": "brnak3",
-  "text": "Trub si, trub. Šak já sa neposunu.",
-  "mood": "angry"
- },
- {
-  "key": "tetka-8eabd9cc",
-  "v": "tetka",
-  "text": "Jo, jo, vidím tě!",
-  "mood": "angry"
- },
- {
-  "key": "tetka-65ab833d",
-  "v": "tetka",
-  "text": "Co troubíš, si slon?!",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-94103e50",
+  "key": "tetka2-3c069bb9",
   "v": "tetka2",
-  "text": "Mám ucpaný uši, zatrub znova!",
+  "text": "<angry> Do nádrže ti nasypu cukr, ty hajzle!",
   "mood": "angry"
  },
  {
-  "key": "tetka3-2fdb1788",
+  "key": "tetka3-2ee9a09d",
   "v": "tetka3",
-  "text": "Netrub, spí mi noha!",
+  "text": "Tvojí babce to řeknu. Ta tě zabije líp než já!",
   "mood": "angry"
  },
  {
-  "key": "mlada-1a15a26a",
-  "v": "mlada",
-  "text": "<angry> Zatrub si doma, frajere!",
-  "mood": "angry"
- },
- {
-  "key": "mlada2-158ccad3",
-  "v": "mlada2",
-  "text": "To je pohřební pochod? Ne? Škoda.",
-  "mood": "angry"
- },
- {
-  "key": "mlada3-50508318",
-  "v": "mlada3",
-  "text": "Trub si, trub. Šak já sa neposunu.",
-  "mood": "angry"
- },
- {
-  "key": "strejc-056c354f",
-  "v": "strejc",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "strejc2-b6bc44ad",
-  "v": "strejc2",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "strejc3-69a336c4",
-  "v": "strejc3",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "brnak-628e44b9",
+  "key": "brnak-ccc6bf91",
   "v": "brnak",
-  "text": "Já mám enom povinný ručení!",
+  "text": "<angry> Moje auto, ty zloději! Teda leasingovky!",
   "mood": "angry"
  },
  {
-  "key": "brnak2-9686511f",
-  "v": "brnak2",
-  "text": "Já mám enom povinný ručení!",
-  "mood": "angry"
- },
- {
-  "key": "brnak3-26d6fe22",
-  "v": "brnak3",
-  "text": "Já mám enom povinný ručení!",
-  "mood": "angry"
- },
- {
-  "key": "tetka-57344e09",
-  "v": "tetka",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-ce31e1bb",
-  "v": "tetka2",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "tetka3-f4808b52",
-  "v": "tetka3",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "mood": "angry"
- },
- {
-  "key": "mlada-49671c04",
-  "v": "mlada",
-  "text": "Já mám enom povinný ručení!",
-  "mood": "angry"
- },
- {
-  "key": "mlada2-2f8c6ce2",
-  "v": "mlada2",
-  "text": "Já mám enom povinný ručení!",
-  "mood": "angry"
- },
- {
-  "key": "mlada3-9d2c2fdf",
-  "v": "mlada3",
-  "text": "Já mám enom povinný ručení!",
-  "mood": "angry"
- },
- {
-  "key": "strejc-cd68d0e8",
-  "v": "strejc",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "strejc2-6780d51a",
-  "v": "strejc2",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "strejc3-97dcd06b",
-  "v": "strejc3",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "brnak-13922650",
+  "key": "brnak-4b1ade05",
   "v": "brnak",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "To auto je v prdeli od roku devět, hodně štěstí!",
   "mood": "angry"
  },
  {
-  "key": "brnak2-bcd18076",
+  "key": "brnak2-85a5916d",
   "v": "brnak2",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "<angry> Vrať mi aspoň flašku z kufru, ty hajzle!",
   "mood": "angry"
  },
  {
-  "key": "brnak3-7d207ce3",
+  "key": "brnak3-ff975188",
   "v": "brnak3",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "V kufru mám kapra a je pořádně nasranej!",
   "mood": "angry"
  },
  {
-  "key": "tetka-420a851e",
-  "v": "tetka",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-cc5a2ddc",
-  "v": "tetka2",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "tetka3-cfcae56d",
-  "v": "tetka3",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "mood": "angry"
- },
- {
-  "key": "mlada-038b01e5",
+  "key": "mlada-6b6545a4",
   "v": "mlada",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "<angry> Moje auto, ty zloději! Teda leasingovky!",
   "mood": "angry"
  },
  {
-  "key": "mlada2-305dd923",
+  "key": "mlada-62e217a4",
+  "v": "mlada",
+  "text": "To auto je v prdeli od roku devět, hodně štěstí!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-e2dd8538",
   "v": "mlada2",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "<angry> Vrať mi aspoň flašku z kufru, ty hajzle!",
   "mood": "angry"
  },
  {
-  "key": "mlada3-95d476b6",
+  "key": "mlada3-0c051f59",
   "v": "mlada3",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "text": "V kufru mám kapra a je pořádně nasranej!",
   "mood": "angry"
  },
  {
-  "key": "strejc-997aec58",
+  "key": "strejc-02bef1e6",
   "v": "strejc",
-  "text": "Moje jediná pohřební bunda!",
-  "mood": "upset"
+  "text": "Brzdy nefungujú! Enom abys věděl, cype!",
+  "mood": "angry"
  },
  {
-  "key": "strejc2-a4e9ca19",
+  "key": "strejc-ffdb816c",
+  "v": "strejc",
+  "text": "<angry> Moje káro! A v ní tlačenka, ty hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-556b93bd",
   "v": "strejc2",
-  "text": "To nepůjde vyprat! Ani vyžehlit!",
-  "mood": "upset"
+  "text": "<angry> Eště sem za něj nezaplatil, ty kokote!",
+  "mood": "angry"
  },
  {
-  "key": "strejc3-adac170c",
+  "key": "strejc3-492f67b8",
   "v": "strejc3",
-  "text": "Konečně trochu barvy v tomhle městě.",
-  "mood": "upset"
+  "text": "Šak tam smrdí po praseti! Protože sem ho vozil!",
+  "mood": "angry"
  },
  {
-  "key": "brnak-5635ee70",
-  "v": "brnak",
-  "text": "Teď vypadám jako kraslice!",
-  "mood": "upset"
- },
- {
-  "key": "brnak2-585715c9",
-  "v": "brnak2",
-  "text": "Paintball?! V mým věku?!",
-  "mood": "upset"
- },
- {
-  "key": "brnak3-c63a3fa7",
-  "v": "brnak3",
-  "text": "Zrovna sem šel z čistírny!",
-  "mood": "upset"
- },
- {
-  "key": "tetka-12c13590",
+  "key": "tetka-d3e51ba0",
   "v": "tetka",
-  "text": "Moje jediný pohřební šaty!",
-  "mood": "upset"
+  "text": "Brzdy nefungujú! Enom abys věděl, cype!",
+  "mood": "angry"
  },
  {
-  "key": "tetka2-eb3fc33f",
+  "key": "tetka-599c68be",
+  "v": "tetka",
+  "text": "<angry> Moje káro! A v ní tlačenka, ty hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-abd43e26",
   "v": "tetka2",
-  "text": "To nepůjde vyprat! Ani vyžehlit!",
-  "mood": "upset"
+  "text": "<angry> Eště sem za něj nezaplatila, ty kokote!",
+  "mood": "angry"
  },
  {
-  "key": "tetka3-ebe29a22",
+  "key": "tetka3-8d4aa6df",
   "v": "tetka3",
-  "text": "Konečně trochu barvy v tomhle městě.",
-  "mood": "upset"
+  "text": "Šak tam smrdí po praseti! Protože sem ho vozila!",
+  "mood": "angry"
  },
  {
-  "key": "mlada-e0b1021d",
+  "key": "brnak-9c874992",
+  "v": "brnak",
+  "text": "<angry> Zatrub si doma do prdele, frajere!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-18824e56",
+  "v": "brnak",
+  "text": "<angry> Zatrub ještě jednou a nacpu ti ten klakson do huby.",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-0132bdb3",
+  "v": "brnak2",
+  "text": "<angry> Co troubíš, seš slon?!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-e0e81a54",
+  "v": "brnak3",
+  "text": "Jo, vidím tě. Bohužel.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-b0a108eb",
   "v": "mlada",
-  "text": "Teď vypadám jako kraslice!",
-  "mood": "upset"
+  "text": "<angry> Zatrub si doma do prdele, frajere!",
+  "mood": "angry"
  },
  {
-  "key": "mlada2-aade8af4",
+  "key": "mlada-25618e07",
+  "v": "mlada",
+  "text": "<angry> Zatrub ještě jednou a nacpu ti ten klakson do huby.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-caf86daa",
   "v": "mlada2",
-  "text": "Paintball?! V mým věku?!",
-  "mood": "upset"
+  "text": "<angry> Co troubíš, seš slon?!",
+  "mood": "angry"
  },
  {
-  "key": "mlada3-ab1b9c47",
+  "key": "mlada3-cb34b3a5",
   "v": "mlada3",
-  "text": "Zrovna sem šla od kadeřnice!",
+  "text": "Jo, vidím tě. Bohužel.",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-1f19e61e",
+  "v": "strejc",
+  "text": "Netrub, cype, spí mi noha!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-c2c1b05a",
+  "v": "strejc",
+  "text": "<angry> Slepice mi přestanú nést, ty hovado!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-efc41cbb",
+  "v": "strejc2",
+  "text": "Trub si, trub. Šak sa neposunu, ani kdyby ses posral.",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-d9bc4262",
+  "v": "strejc3",
+  "text": "To je pohřební pochod? Né? Škoda.",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-b9a7c308",
+  "v": "tetka",
+  "text": "Netrub, cype, spí mi noha!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-2a3d3c00",
+  "v": "tetka",
+  "text": "<angry> Slepice mi přestanú nést, ty hovado!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-5877ce09",
+  "v": "tetka2",
+  "text": "Trub si, trub. Šak sa neposunu, ani kdyby ses posral.",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-d2c8ee5c",
+  "v": "tetka3",
+  "text": "To je pohřební pochod? Né? Škoda.",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-83256c60",
+  "v": "brnak",
+  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-2d113c84",
+  "v": "brnak2",
+  "text": "<angry> Já mám jen povinný ručení, čuráku!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-2fef42bb",
+  "v": "brnak3",
+  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-f7cd3ee9",
+  "v": "mlada",
+  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-ffdfa165",
+  "v": "mlada2",
+  "text": "<angry> Já mám jen povinný ručení, čuráku!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada3-e657899a",
+  "v": "mlada3",
+  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-3cafee09",
+  "v": "strejc",
+  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-98a9d003",
+  "v": "strejc2",
+  "text": "<angry> Do řiti s takovým řidičem!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-4b4bb0e2",
+  "v": "strejc3",
+  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-ef5f996f",
+  "v": "tetka",
+  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-6571dbd9",
+  "v": "tetka2",
+  "text": "<angry> Do řiti s takovým řidičem!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-51e8d0e4",
+  "v": "tetka3",
+  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-80df7730",
+  "v": "brnak",
+  "text": "<angry> Drobný?! Já ti dám drobný přes držku!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-92a12379",
+  "v": "brnak2",
+  "text": "<angry> Další somrák! Dneska někoho zabiju!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-a0027ecf",
+  "v": "brnak3",
+  "text": "<angry> Tak počkej, ty pijavice!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-bc422249",
+  "v": "mlada",
+  "text": "<angry> Drobný?! Já ti dám drobný přes držku!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-9c9f7da8",
+  "v": "mlada2",
+  "text": "<angry> Další somrák! Dneska někoho zabiju!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada3-313b09aa",
+  "v": "mlada3",
+  "text": "<angry> Tak počkej, ty pijavice!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-ebc6bb8c",
+  "v": "strejc",
+  "text": "<angry> Já tě naučím žebrat, lenochu!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-9120f5a6",
+  "v": "strejc2",
+  "text": "<angry> Drobný chceš? Na, tady máš botu do prdele!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-90d05164",
+  "v": "strejc3",
+  "text": "<angry> Šak já ti ukážu, cype jeden!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-5f9f230e",
+  "v": "tetka",
+  "text": "<angry> Já tě naučím žebrat, lenochu!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-d1250a38",
+  "v": "tetka2",
+  "text": "<angry> Drobný chceš? Na, tady máš botu do prdele!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-6568f822",
+  "v": "tetka3",
+  "text": "<angry> Šak já ti ukážu, cype jeden!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-f39987d7",
+  "v": "brnak",
+  "text": "<angry> Cože?! Zopakuj to a dostaneš po držce!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-9e190546",
+  "v": "brnak",
+  "text": "<angry> Naser si, ty vyžranej hajzle.",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-5bb03eaa",
+  "v": "brnak2",
+  "text": "<angry> Tvoje máma mi dluží kilo, tak drž hubu!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-ed0320d7",
+  "v": "brnak2",
+  "text": "<sad> To slýchám doma každej den. Dík.",
+  "mood": "sad"
+ },
+ {
+  "key": "brnak3-e6431d4d",
+  "v": "brnak3",
+  "text": "<laugh> Od tebe? To je jak kdyby mi nadával popelník.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak3-3649dfe2",
+  "v": "brnak3",
+  "text": "<angry> Seš kokot a tvůj účes to ví taky!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-a396f072",
+  "v": "mlada",
+  "text": "<angry> Cože?! Zopakuj to a dostaneš po držce!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada-50e88753",
+  "v": "mlada",
+  "text": "<angry> Naser si, ty vyžranej hajzle.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-2c9af91b",
+  "v": "mlada2",
+  "text": "<angry> Tvoje máma mi dluží kilo, tak drž hubu!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-535cf65a",
+  "v": "mlada2",
+  "text": "<sad> To slýchám doma každej den. Dík.",
+  "mood": "sad"
+ },
+ {
+  "key": "mlada3-fe68b564",
+  "v": "mlada3",
+  "text": "<laugh> Od tebe? To je jak kdyby mi nadával popelník.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada3-3db880bf",
+  "v": "mlada3",
+  "text": "<angry> Seš kokot a tvůj účes to ví taky!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-f545448e",
+  "v": "strejc",
+  "text": "<angry> Cože?! Já ti tu hubu umeju hnojem!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc-285a49f8",
+  "v": "strejc",
+  "text": "<angry> Běž do řiti, ty vyžebračenej cype!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-78c557a3",
+  "v": "strejc2",
+  "text": "<angry> Ty si kokot! A eště k tomu z města!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-a541da26",
+  "v": "strejc2",
+  "text": "<sad> Tohle mi řek aj farář. U zpovědi.",
+  "mood": "sad"
+ },
+ {
+  "key": "strejc3-f96833ac",
+  "v": "strejc3",
+  "text": "<laugh> Šak to říká aj moja stará, a líp.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-00628c18",
+  "v": "strejc3",
+  "text": "<angry> Počkaj, du pro vidle!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-09dc01bc",
+  "v": "tetka",
+  "text": "<angry> Cože?! Já ti tu hubu umeju hnojem!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka-431ecc2a",
+  "v": "tetka",
+  "text": "<angry> Běž do řiti, ty vyžebračenej cype!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-91e4ec09",
+  "v": "tetka2",
+  "text": "<angry> Ty si kokot! A eště k tomu z města!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka2-c842a6e4",
+  "v": "tetka2",
+  "text": "<sad> Tohle mi řek aj farář. U zpovědi.",
+  "mood": "sad"
+ },
+ {
+  "key": "tetka3-13f9f8ba",
+  "v": "tetka3",
+  "text": "<laugh> Šak to říká aj můj starej, a líp.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka3-ed918bb2",
+  "v": "tetka3",
+  "text": "<angry> Počkaj, du pro vidle!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak-4731abf0",
+  "v": "brnak",
+  "text": "Ty píčo, moje jediná pohřební bunda!",
   "mood": "upset"
  },
  {
-  "key": "strejc-d3686767",
+  "key": "brnak-bb1979f4",
+  "v": "brnak",
+  "text": "Konečně barva. Aspoň nevypadám jak mrtvola.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak2-202f2fab",
+  "v": "brnak2",
+  "text": "Teď vypadám jak kraslice, ty debile!",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak3-642e907d",
+  "v": "brnak3",
+  "text": "Tohle nevypere ani čistírna, vole!",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada-017fd0db",
+  "v": "mlada",
+  "text": "Ty píčo, moje jediný pohřební šaty!",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada-b2fd7961",
+  "v": "mlada",
+  "text": "Konečně barva. Aspoň nevypadám jak mrtvola.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada2-ccd095d6",
+  "v": "mlada2",
+  "text": "Teď vypadám jak kraslice, ty debile!",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada3-94750f50",
+  "v": "mlada3",
+  "text": "Tohle nevypere ani čistírna, vole!",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc-f18b3c49",
   "v": "strejc",
+  "text": "V mým věku paintball?! Ty pako!",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc-d74f6a51",
+  "v": "strejc",
+  "text": "Zrovna sem šel od holiča, ty trubko!",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc2-4f9cc425",
+  "v": "strejc2",
+  "text": "Šak sem čerstvě umytej! Od soboty!",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-8b997251",
+  "v": "strejc3",
+  "text": "To si děláš prdel? Teď vypadám jak velikonoční beránek!",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka-50082e73",
+  "v": "tetka",
+  "text": "V mým věku paintball?! Ty pako!",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka-b83940f2",
+  "v": "tetka",
+  "text": "Zrovna sem šla od kadeřnice, ty trubko!",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka2-e7988be1",
+  "v": "tetka2",
+  "text": "Šak sem čerstvě umytá! Od soboty!",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka3-5705a6af",
+  "v": "tetka3",
+  "text": "To si děláš prdel? Teď vypadám jak velikonoční beránek!",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak-820f0a46",
+  "v": "brnak",
   "text": "Drobný mám akorát na hajzl. A ten je zavřenej.",
   "mood": "upset"
  },
  {
-  "key": "strejc2-f1fb693c",
-  "v": "strejc2",
+  "key": "brnak2-a6b296bd",
+  "v": "brnak2",
+  "text": "Vypadáš jak poslanec. Takže ani korunu, čuráku.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak3-21ca50f3",
+  "v": "brnak3",
+  "text": "Běž makat, lenochu jeden.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada-38c0e0d3",
+  "v": "mlada",
+  "text": "Drobný mám akorát na hajzl. A ten je zavřenej.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada2-383faef8",
+  "v": "mlada2",
+  "text": "Vypadáš jak poslanec. Takže ani korunu, čuráku.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada3-ad6c44a2",
+  "v": "mlada3",
+  "text": "Běž makat, lenochu jeden.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc-8d0e5492",
+  "v": "strejc",
   "text": "Tož běž do hokny, ogare!",
   "mood": "upset"
  },
  {
-  "key": "strejc3-b44a383c",
+  "key": "strejc2-82e2c2d0",
+  "v": "strejc2",
+  "text": "Nemám. A aj kdyby, tak ti dám hovno.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-ad0567e1",
   "v": "strejc3",
-  "text": "Drobný mám akorát na hajzl. A ten je zavřenej.",
+  "text": "Peníze? Šak sem je zakopal. A nepovím kam, cype.",
   "mood": "upset"
  },
  {
-  "key": "brnak-1971045a",
-  "v": "brnak",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "brnak2-b52a0270",
-  "v": "brnak2",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "brnak3-07a824b1",
-  "v": "brnak3",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "tetka-5787b4f5",
+  "key": "tetka-264d38e0",
   "v": "tetka",
-  "text": "Drobný mám akorát na hajzl. A ten je zavřenej.",
-  "mood": "upset"
- },
- {
-  "key": "tetka2-f722f536",
-  "v": "tetka2",
   "text": "Tož běž do hokny, ogare!",
   "mood": "upset"
  },
  {
-  "key": "tetka3-1dba15d6",
-  "v": "tetka3",
-  "text": "Drobný mám akorát na hajzl. A ten je zavřenej.",
-  "mood": "upset"
- },
- {
-  "key": "mlada-e44e3083",
-  "v": "mlada",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "mlada2-68643171",
-  "v": "mlada2",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "mlada3-1492d630",
-  "v": "mlada3",
-  "text": "Mladej, vypadáte jako poslanec. Nic.",
-  "mood": "upset"
- },
- {
-  "key": "strejc-d2e04a09",
-  "v": "strejc",
-  "text": "<scream> Střílí sa! Silvestr je letos dřív!",
-  "mood": "panic"
- },
- {
-  "key": "strejc2-2b850c01",
-  "v": "strejc2",
-  "text": "Zavolejte policajty! Nebo radši rovnou pohřebáky!",
-  "mood": "panic"
- },
- {
-  "key": "strejc3-4397a362",
-  "v": "strejc3",
-  "text": "<scream> Do prdele, zrovna mám čistý gatě!",
-  "mood": "panic"
- },
- {
-  "key": "brnak-e9570f7a",
-  "v": "brnak",
-  "text": "<scream> Schovejte sa, šílenec!",
-  "mood": "panic"
- },
- {
-  "key": "brnak2-3cab93c8",
-  "v": "brnak2",
-  "text": "Já mám enom lístek do tomboly, neberte mi ho!",
-  "mood": "panic"
- },
- {
-  "key": "brnak3-b916a5c9",
-  "v": "brnak3",
-  "text": "Jé, ohňostroj! Teda ne!",
-  "mood": "panic"
- },
- {
-  "key": "tetka-2c656ae7",
-  "v": "tetka",
-  "text": "<scream> Střílí sa! Silvestr je letos dřív!",
-  "mood": "panic"
- },
- {
-  "key": "tetka2-cd95bed7",
+  "key": "tetka2-21f86dd6",
   "v": "tetka2",
-  "text": "Zavolejte policajty! Nebo radši rovnou pohřebáky!",
-  "mood": "panic"
+  "text": "Nemám. A aj kdyby, tak ti dám hovno.",
+  "mood": "upset"
  },
  {
-  "key": "tetka3-404b4745",
+  "key": "tetka3-f565b7e3",
   "v": "tetka3",
-  "text": "<scream> Do prdele, zrovna mám čistou halenku!",
+  "text": "Peníze? Šak sem je zakopal. A nepovím kam, cype.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak-8a0972cb",
+  "v": "brnak",
+  "text": "<scream> Střílí se! Zdrhej, kdo můžeš!",
   "mood": "panic"
  },
  {
-  "key": "mlada-6c807cdf",
+  "key": "brnak-fdd45894",
+  "v": "brnak",
+  "text": "<scream> Volejte policajty! Nebo rovnou pohřebáky!",
+  "mood": "panic"
+ },
+ {
+  "key": "brnak2-3b0f25ce",
+  "v": "brnak2",
+  "text": "<scream> Do prdele, do prdele, do prdele!",
+  "mood": "panic"
+ },
+ {
+  "key": "brnak3-774d2aed",
+  "v": "brnak3",
+  "text": "<scream> Nějakej magor tu střílí!",
+  "mood": "panic"
+ },
+ {
+  "key": "mlada-a99786a2",
   "v": "mlada",
-  "text": "<scream> Schovejte sa, šílenec!",
+  "text": "<scream> Střílí se! Zdrhej, kdo můžeš!",
   "mood": "panic"
  },
  {
-  "key": "mlada2-52dff091",
+  "key": "mlada-e1de03f1",
+  "v": "mlada",
+  "text": "<scream> Volejte policajty! Nebo rovnou pohřebáky!",
+  "mood": "panic"
+ },
+ {
+  "key": "mlada2-763bd907",
   "v": "mlada2",
-  "text": "Já mám enom lístek do tomboly, neberte mi ho!",
+  "text": "<scream> Do prdele, do prdele, do prdele!",
   "mood": "panic"
  },
  {
-  "key": "mlada3-4b94e9cc",
+  "key": "mlada3-f0e09a0c",
   "v": "mlada3",
-  "text": "Jé, ohňostroj! Teda ne!",
+  "text": "<scream> Nějakej magor tu střílí!",
   "mood": "panic"
  },
  {
-  "key": "strejc-51bffd51",
+  "key": "strejc-c01cdb51",
   "v": "strejc",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
+  "text": "<scream> Silvestr je letos dřív, kurňa!",
+  "mood": "panic"
+ },
+ {
+  "key": "strejc-a44cb68c",
+  "v": "strejc",
+  "text": "<scream> Prasata, do chlíva! Střílí sa!",
+  "mood": "panic"
+ },
+ {
+  "key": "strejc2-c2f1de83",
+  "v": "strejc2",
+  "text": "<scream> Schovajte sa! Strejc zas našel flintu!",
+  "mood": "panic"
+ },
+ {
+  "key": "strejc3-b87da8d3",
+  "v": "strejc3",
+  "text": "<scream> Ježíšku na křížku, šak já su bez gatí!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka-d3c4808f",
+  "v": "tetka",
+  "text": "<scream> Silvestr je letos dřív, kurňa!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka-65453386",
+  "v": "tetka",
+  "text": "<scream> Prasata, do chlíva! Střílí sa!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka2-b34f98d1",
+  "v": "tetka2",
+  "text": "<scream> Schovajte sa! Strejc zas našel flintu!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka3-a08bdbaf",
+  "v": "tetka3",
+  "text": "<scream> Ježíšku na křížku, šak já su v noční košili!",
+  "mood": "panic"
+ },
+ {
+  "key": "brnak-6367d912",
+  "v": "brnak",
+  "text": "<surprise> Kaprem?! Ty vole, to je snad poprvý!",
   "mood": "surprise"
  },
  {
-  "key": "strejc2-e881679e",
+  "key": "brnak2-2eb49a8e",
+  "v": "brnak2",
+  "text": "<surprise> Po hubě rybou! Vánoce jak řemen!",
+  "mood": "surprise"
+ },
+ {
+  "key": "brnak3-106933fb",
+  "v": "brnak3",
+  "text": "Fuj, šupiny v držce! Ty magore!",
+  "mood": "surprise"
+ },
+ {
+  "key": "mlada-aa713503",
+  "v": "mlada",
+  "text": "<surprise> Kaprem?! Ty vole, to je snad poprvý!",
+  "mood": "surprise"
+ },
+ {
+  "key": "mlada2-a9a0c92f",
+  "v": "mlada2",
+  "text": "<surprise> Po hubě rybou! Vánoce jak řemen!",
+  "mood": "surprise"
+ },
+ {
+  "key": "mlada3-c6cd3d92",
+  "v": "mlada3",
+  "text": "Fuj, šupiny v držce! Ty magore!",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc-026da4a6",
+  "v": "strejc",
+  "text": "<surprise> Kaprem? O Vánocích?! Šak to je hřích!",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc2-7d450231",
   "v": "strejc2",
+  "text": "Aspoň to nebyl sumec, ty cype!",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc3-f5e7ef13",
+  "v": "strejc3",
   "text": "Dostal sem kapra. Konečně nějakej dárek.",
   "mood": "surprise"
  },
  {
-  "key": "strejc3-08075c7a",
-  "v": "strejc3",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
-  "mood": "surprise"
- },
- {
-  "key": "brnak-2019208e",
-  "v": "brnak",
-  "text": "Aspoň to nebyla tlačenka!",
-  "mood": "surprise"
- },
- {
-  "key": "brnak2-7d6f0f2b",
-  "v": "brnak2",
-  "text": "Kaprem po hubě! To sem eště nezažil.",
-  "mood": "surprise"
- },
- {
-  "key": "brnak3-21853545",
-  "v": "brnak3",
-  "text": "Aspoň to nebyla tlačenka!",
-  "mood": "surprise"
- },
- {
-  "key": "tetka-fb1b36d7",
+  "key": "tetka-ddb49830",
   "v": "tetka",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
+  "text": "<surprise> Kaprem? O Vánocích?! Šak to je hřích!",
   "mood": "surprise"
  },
  {
-  "key": "tetka2-0aa4d4c9",
+  "key": "tetka2-3a2c5c0b",
   "v": "tetka2",
+  "text": "Aspoň to nebyl sumec, ty cype!",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka3-6930d83c",
+  "v": "tetka3",
   "text": "Dostala sem kapra. Konečně nějakej dárek.",
   "mood": "surprise"
  },
  {
-  "key": "tetka3-5f7da92c",
-  "v": "tetka3",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
+  "key": "brnak-325ae0ba",
+  "v": "brnak",
+  "text": "Ty vole, to je Lojza! Dluží mi kilo!",
   "mood": "surprise"
  },
  {
-  "key": "mlada-46f62abf",
+  "key": "brnak2-60a6161f",
+  "v": "brnak2",
+  "text": "<surprise> Ty píčo, mrtvola na silnici!",
+  "mood": "surprise"
+ },
+ {
+  "key": "brnak3-db9d47fa",
+  "v": "brnak3",
+  "text": "Ten se má, pořád v pohybu.",
+  "mood": "surprise"
+ },
+ {
+  "key": "mlada-4620edcf",
   "v": "mlada",
-  "text": "Aspoň to nebyla tlačenka!",
+  "text": "Ty vole, to je Lojza! Dluží mi kilo!",
   "mood": "surprise"
  },
  {
-  "key": "mlada2-35d4e663",
+  "key": "mlada2-5b6d647a",
   "v": "mlada2",
-  "text": "Kaprem po hubě! To sem eště nezažila.",
+  "text": "<surprise> Ty píčo, mrtvola na silnici!",
   "mood": "surprise"
  },
  {
-  "key": "mlada3-fe5c3ecc",
+  "key": "mlada3-6c6847e7",
   "v": "mlada3",
-  "text": "Aspoň to nebyla tlačenka!",
+  "text": "Ten se má, pořád v pohybu.",
   "mood": "surprise"
  },
  {
-  "key": "strejc-5d7d72e2",
+  "key": "strejc-caffe5e1",
   "v": "strejc",
-  "text": "Tchyně… dostane… všecko…",
+  "text": "<surprise> Ježíšu, Lojza vstal z mrtvých!",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc2-fc34e486",
+  "v": "strejc2",
+  "text": "<angry> Lojzo! A kde sú moje prachy?!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc3-296e4805",
+  "v": "strejc3",
+  "text": "To je ale nevychovanej nebožtík!",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka-6ef5c2ef",
+  "v": "tetka",
+  "text": "<surprise> Ježíšu, Lojza vstal z mrtvých!",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka2-868b5910",
+  "v": "tetka2",
+  "text": "<angry> Lojzo! A kde sú moje prachy?!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-097b4a8f",
+  "v": "tetka3",
+  "text": "To je ale nevychovanej nebožtík!",
+  "mood": "surprise"
+ },
+ {
+  "key": "brnak-bf15737f",
+  "v": "brnak",
+  "text": "Smažte mi… historii v mobilu…",
   "mood": "dying"
  },
  {
-  "key": "strejc2-96551835",
-  "v": "strejc2",
+  "key": "brnak-5eb203fa",
+  "v": "brnak",
   "text": "Aspoň… nemusím… na poštu…",
   "mood": "dying"
  },
  {
-  "key": "strejc3-dc95df44",
-  "v": "strejc3",
-  "text": "Kdo teď… nakrmí… mýho kapra…",
-  "mood": "dying"
- },
- {
-  "key": "brnak-a8ac21b0",
-  "v": "brnak",
-  "text": "Řekněte… že sem platil…",
-  "mood": "dying"
- },
- {
-  "key": "brnak2-1ad61b02",
+  "key": "brnak2-acc87d3f",
   "v": "brnak2",
-  "text": "Zhasněte… elektřina je drahá…",
+  "text": "Tchyně… dostane… hovno…",
   "mood": "dying"
  },
  {
-  "key": "brnak3-e1c02c93",
+  "key": "brnak3-96a66f36",
   "v": "brnak3",
-  "text": "Já sem… eště měl… slevovej kupon…",
+  "text": "Kurva… a zejtra sem měl… mít volno…",
   "mood": "dying"
  },
  {
-  "key": "tetka-6c84d4ba",
-  "v": "tetka",
-  "text": "Snacha… dostane… všecko…",
+  "key": "mlada-234149aa",
+  "v": "mlada",
+  "text": "Smažte mi… historii v mobilu…",
   "mood": "dying"
  },
  {
-  "key": "tetka2-54f94e1b",
-  "v": "tetka2",
+  "key": "mlada-c8ef3143",
+  "v": "mlada",
   "text": "Aspoň… nemusím… na poštu…",
   "mood": "dying"
  },
  {
-  "key": "tetka3-c715afe6",
-  "v": "tetka3",
-  "text": "Kdo teď… nakrmí… mýho kapra…",
-  "mood": "dying"
- },
- {
-  "key": "mlada-13cf391c",
-  "v": "mlada",
-  "text": "Řekněte… že sem platila…",
-  "mood": "dying"
- },
- {
-  "key": "mlada2-576abd6b",
+  "key": "mlada2-63d303c8",
   "v": "mlada2",
+  "text": "Snacha… dostane… hovno…",
+  "mood": "dying"
+ },
+ {
+  "key": "mlada3-a6dcfcea",
+  "v": "mlada3",
+  "text": "Kurva… a zejtra sem měla… mít volno…",
+  "mood": "dying"
+ },
+ {
+  "key": "strejc-00d43767",
+  "v": "strejc",
+  "text": "Slivovica… je ve sklepě… za uhlím…",
+  "mood": "dying"
+ },
+ {
+  "key": "strejc-0ab94c32",
+  "v": "strejc",
+  "text": "Já sem… eště chtěl… nasrat sousedovi…",
+  "mood": "dying"
+ },
+ {
+  "key": "strejc2-81999a7f",
+  "v": "strejc2",
   "text": "Zhasněte… elektřina je drahá…",
   "mood": "dying"
  },
  {
-  "key": "mlada3-d99a2577",
-  "v": "mlada3",
-  "text": "Já sem… eště měla… slevovej kupon…",
+  "key": "strejc3-f123e8a1",
+  "v": "strejc3",
+  "text": "Nakrmte… prasata… a moju starou…",
   "mood": "dying"
  },
  {
-  "key": "strejc-c7fffd49",
-  "v": "strejc",
-  "text": "Blbě. Díky za optání, na to sa ptajú enom exekutoři.",
-  "mood": "chat"
+  "key": "tetka-eb169f95",
+  "v": "tetka",
+  "text": "Slivovica… je ve sklepě… za uhlím…",
+  "mood": "dying"
  },
  {
-  "key": "strejc2-83afd399",
-  "v": "strejc2",
-  "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic.",
-  "mood": "chat"
+  "key": "tetka-40a5702f",
+  "v": "tetka",
+  "text": "Já sem… eště chtěla… nasrat sousedce…",
+  "mood": "dying"
  },
  {
-  "key": "strejc3-3138c4b9",
-  "v": "strejc3",
-  "text": "Stará odjela k matce. Takže krásně.",
-  "mood": "chat"
+  "key": "tetka2-867f70b9",
+  "v": "tetka2",
+  "text": "Zhasněte… elektřina je drahá…",
+  "mood": "dying"
  },
  {
-  "key": "brnak-52e6eab5",
+  "key": "tetka3-9f4b8d33",
+  "v": "tetka3",
+  "text": "Nakrmte… prasata… a toho mýho vola…",
+  "mood": "dying"
+ },
+ {
+  "key": "brnak-0ccde948",
   "v": "brnak",
-  "text": "Líp než minulej tejden. To sem byl na operaci.",
+  "text": "Na hovno, ale dík za optání.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-f0c5b935",
+  "key": "brnak-119c8df7",
+  "v": "brnak",
+  "text": "Stará odjela k mámě, takže paráda!",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-d2d2ad06",
   "v": "brnak2",
-  "text": "Skvěle! Zdražili úplně všecko.",
+  "text": "Blbě. A na to se ptaj jenom exekutoři.",
   "mood": "chat"
  },
  {
-  "key": "brnak3-b3ad1085",
-  "v": "brnak3",
+  "key": "brnak2-ef8931c4",
+  "v": "brnak2",
   "text": "Stojím, dýchám, neplatím. Ideál.",
   "mood": "chat"
  },
  {
-  "key": "tetka-5b94e17f",
-  "v": "tetka",
-  "text": "Blbě. Díky za optání, na to sa ptajú enom exekutoři.",
+  "key": "brnak3-8c5b71d4",
+  "v": "brnak3",
+  "text": "Skvěle! Všechno zdražilo a odešla mi pračka.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-7b94c7f3",
-  "v": "tetka2",
-  "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-438968d6",
-  "v": "tetka3",
-  "text": "Starej je na rybách. Takže krásně.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-2b5fab79",
+  "key": "mlada-a1fdd681",
   "v": "mlada",
-  "text": "Líp než minulej tejden. To sem byla na operaci.",
+  "text": "Na hovno, ale dík za optání.",
   "mood": "chat"
  },
  {
-  "key": "mlada2-b0bdeacc",
+  "key": "mlada-6c48a958",
+  "v": "mlada",
+  "text": "Starej je na rybách, takže paráda!",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-5f2b6fd7",
   "v": "mlada2",
-  "text": "Skvěle! Zdražili úplně všecko.",
+  "text": "Blbě. A na to se ptaj jenom exekutoři.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-5b875484",
-  "v": "mlada3",
+  "key": "mlada2-ad7a1f45",
+  "v": "mlada2",
   "text": "Stojím, dýchám, neplatím. Ideál.",
   "mood": "chat"
  },
  {
-  "key": "strejc-548a2ec4",
-  "v": "strejc",
-  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-ba0be2a7",
-  "v": "strejc2",
-  "text": "Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-30793ebf",
-  "v": "strejc3",
-  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-33880b4a",
-  "v": "brnak",
-  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-7cc3d3f7",
-  "v": "brnak2",
-  "text": "Hokna? Žlutej kroužek, borče. Ale já sem vás neviděl.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-314fc351",
-  "v": "brnak3",
-  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-4799be86",
-  "v": "tetka",
-  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-697b9b99",
-  "v": "tetka2",
-  "text": "Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-c9a7e8e5",
-  "v": "tetka3",
-  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-57df37af",
-  "v": "mlada",
-  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-93494867",
-  "v": "mlada2",
-  "text": "Hokna? Žlutej kroužek, borče. Ale já sem vás neviděla.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-70a08234",
+  "key": "mlada3-96d021d9",
   "v": "mlada3",
-  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.",
+  "text": "Skvěle! Všechno zdražilo a odešla mi pračka.",
   "mood": "chat"
  },
  {
-  "key": "strejc-4934a249",
+  "key": "strejc-eabd5fab",
   "v": "strejc",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Tož blbě, kurňa. Koleno bolí, bude pršat.",
   "mood": "chat"
  },
  {
-  "key": "strejc2-80d2a123",
+  "key": "strejc-10fc9adc",
+  "v": "strejc",
+  "text": "Slepice nenesú, prase nežere a stará prdí. Krása.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-80838f44",
   "v": "strejc2",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Líp než minulej tejden. To sem měl sračku.",
   "mood": "chat"
  },
  {
-  "key": "strejc3-d33fdc3a",
+  "key": "strejc3-8b3e39f7",
   "v": "strejc3",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Šak su rád, že sedím a nikdo po mně nic nechce. Až doteď.",
   "mood": "chat"
  },
  {
-  "key": "brnak-7713059f",
-  "v": "brnak",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-f2cebc05",
-  "v": "brnak2",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-3df39cbc",
-  "v": "brnak3",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-aac0d6e7",
+  "key": "tetka-4a73c6d5",
   "v": "tetka",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Tož blbě, kurňa. Koleno bolí, bude pršat.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-9471f7ed",
+  "key": "tetka-4bcde390",
+  "v": "tetka",
+  "text": "Slepice nenesú, prase nežere a starej prdí. Krása.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-1c466b5b",
   "v": "tetka2",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Líp než minulej tejden. To sem měla sračku.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-d149d7c4",
+  "key": "tetka3-30af703c",
   "v": "tetka3",
-  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.",
+  "text": "Šak su ráda, že sedím a nikdo po mně nic nechce. Až doteď.",
   "mood": "chat"
  },
  {
-  "key": "mlada-22c065ae",
+  "key": "brnak-737f8b9a",
+  "v": "brnak",
+  "text": "Běž, kde svítí žlutý kolečko. Tam furt někdo potřebuje blbce.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-3c4d267b",
+  "v": "brnak2",
+  "text": "Koukni na žlutou značku. Platí se tam v koláčích a nadávkách.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-ff8f5af0",
+  "v": "brnak3",
+  "text": "Práce? Žlutý kolečko, vole. Ale ode mě to nemáš.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-260f3ea3",
   "v": "mlada",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
+  "text": "Běž, kde svítí žlutý kolečko. Tam furt někdo potřebuje blbce.",
   "mood": "chat"
  },
  {
-  "key": "mlada2-b327f2fc",
+  "key": "mlada2-a185c3d6",
   "v": "mlada2",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
+  "text": "Koukni na žlutou značku. Platí se tam v koláčích a nadávkách.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-8e57b745",
+  "key": "mlada3-5b584781",
   "v": "mlada3",
-  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.",
+  "text": "Práce? Žlutý kolečko, vole. Ale ode mě to nemáš.",
   "mood": "chat"
  },
  {
-  "key": "strejc-76837968",
+  "key": "strejc-76a57a46",
   "v": "strejc",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
+  "text": "Na žlutej značce je hokna. Platijú v koláčích a facka navíc.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-452fc059",
+  "v": "strejc2",
+  "text": "Běž, kde to svítí žlutě. Tam berú aj takový trubky jak ty.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-7a10331c",
+  "v": "strejc3",
+  "text": "Žlutý kolečko, ogare. Akorát u soudu sa to pak blbě vysvětluje.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-58aedfdc",
+  "v": "tetka",
+  "text": "Na žlutej značce je hokna. Platijú v koláčích a facka navíc.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-1c9f9daf",
+  "v": "tetka2",
+  "text": "Běž, kde to svítí žlutě. Tam berú aj takový trubky jak ty.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-4f99ed12",
+  "v": "tetka3",
+  "text": "Žlutý kolečko, ogare. Akorát u soudu sa to pak blbě vysvětluje.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-120d5989",
+  "v": "brnak",
+  "text": "Vždyť už jednu práci máš, tak makej, debile.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-6672e02f",
+  "v": "brnak2",
+  "text": "Nejdřív dodělej, co máš, vole.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-96a2f533",
+  "v": "brnak3",
+  "text": "Další práci? Ty seš nenažranej jak poslanec.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-03fb4458",
+  "v": "mlada",
+  "text": "Vždyť už jednu práci máš, tak makej, debile.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-14ed2fda",
+  "v": "mlada2",
+  "text": "Nejdřív dodělej, co máš, vole.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-202a2916",
+  "v": "mlada3",
+  "text": "Další práci? Ty seš nenažranej jak poslanec.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-efc16524",
+  "v": "strejc",
+  "text": "Šak už jednu hoknu máš, trubko!",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-832a76a6",
+  "v": "strejc2",
+  "text": "Najprv dorob jednu, potom druhou, cype.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-c2455520",
+  "v": "strejc3",
+  "text": "Ty si hamižnej jak ten Kocourek! Dodělej si to svoje.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-43f50596",
+  "v": "tetka",
+  "text": "Šak už jednu hoknu máš, trubko!",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-f8357b50",
+  "v": "tetka2",
+  "text": "Najprv dorob jednu, potom druhou, cype.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-ded3ef96",
+  "v": "tetka3",
+  "text": "Ty si hamižnej jak ten Kocourek! Dodělej si to svoje.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-0ac0d9c7",
+  "v": "brnak",
+  "text": "Toho zlatýho zmrda? Šel tamtudy. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-bdc8c002",
+  "v": "brnak2",
+  "text": "Trpaslík? Pochcal mi kytky! Běž tam a dej mu po hubě.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-1682d05e",
+  "v": "brnak3",
+  "text": "Viděl sem ho, vole. Ukázal mi prdel. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-074fde1a",
+  "v": "mlada",
+  "text": "Toho zlatýho zmrda? Šel tamtudy. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-cf9dbd0f",
+  "v": "mlada2",
+  "text": "Trpaslík? Pochcal mi kytky! Běž tam a dej mu po hubě.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-6d7f1e82",
+  "v": "mlada3",
+  "text": "Viděla sem ho, vole. Ukázal mi prdel. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-be3584de",
+  "v": "strejc",
+  "text": "Toho zlatýho prcka? Ukradl mi slivovicu! Běž hentam!",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-4ee96c99",
+  "v": "strejc2",
+  "text": "Viděl sem ho za hnojem. Vypadal spokojeně, kurňa.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-49005c88",
+  "v": "strejc3",
+  "text": "Jo, ten sádrovej hajzlík běžel tam. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-c2803180",
+  "v": "tetka",
+  "text": "Toho zlatýho prcka? Ukradl mi slivovicu! Běž hentam!",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-bef1b5ca",
+  "v": "tetka2",
+  "text": "Viděla sem ho za hnojem. Vypadal spokojeně, kurňa.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-e583af0e",
+  "v": "tetka3",
+  "text": "Jo, ten sádrovej hajzlík běžel tam. Máš to na mapě.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-1ad34a99",
+  "v": "brnak",
+  "text": "Trpaslíky už máš všechny, ty magore.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-1e05cac6",
+  "v": "brnak2",
+  "text": "Žádnej trpaslík tu není, vole. Běž se vyspat.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-c4dd2156",
+  "v": "brnak3",
+  "text": "Už jich máš plnej kufr, nedělej ze mě blbce!",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-a2868e2c",
+  "v": "mlada",
+  "text": "Trpaslíky už máš všechny, ty magore.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-a56d116b",
+  "v": "mlada2",
+  "text": "Žádnej trpaslík tu není, vole. Běž se vyspat.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-3bea909f",
+  "v": "mlada3",
+  "text": "Už jich máš plnej kufr, nedělej ze mě blbku!",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-10c52800",
+  "v": "strejc",
+  "text": "Šak už si jich posbíral celou kopu, cype!",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-59800f0e",
+  "v": "strejc2",
+  "text": "Trpajzlíky? Tož ty máš všecky, ty hamoune.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-3fdcd38b",
+  "v": "strejc3",
+  "text": "Idi do řiti s trpaslíkama, už žádný nejsou.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-c5d3491e",
+  "v": "tetka",
+  "text": "Šak už si jich posbíral celou kopu, cype!",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-1238416c",
+  "v": "tetka2",
+  "text": "Trpajzlíky? Tož ty máš všecky, ty hamoune.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-de35b939",
+  "v": "tetka3",
+  "text": "Idi do řiti s trpaslíkama, už žádný nejsou.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-a8a1a395",
+  "v": "brnak",
+  "text": "U Reza v železářství. Prodá ti i raketomet, stačí mrknout.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-0291035f",
+  "v": "brnak2",
+  "text": "Běž za Rezou. Má všechno, i to, za co se sedí.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-e6080608",
+  "v": "brnak3",
+  "text": "Železářství, vole. Reza je nahluchlej, tak na něj řvi.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-4a743570",
+  "v": "mlada",
+  "text": "U Reza v železářství. Prodá ti i raketomet, stačí mrknout.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-878f2b62",
+  "v": "mlada2",
+  "text": "Běž za Rezou. Má všechno, i to, za co se sedí.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-e89a2129",
+  "v": "mlada3",
+  "text": "Železářství, vole. Reza je nahluchlej, tak na něj řvi.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc-2bfab40d",
+  "v": "strejc",
+  "text": "U Reza. Šak tam kupuju aj já, na sousedy.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc2-00cb071a",
+  "v": "strejc2",
+  "text": "U Reza. Pověz mu, že tě posílám, dá ti slevu na náboje.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-f9af9352",
+  "v": "strejc3",
+  "text": "Idi za Rezou, ten ti prodá všecko, aj tchyňu.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-c9ef3e37",
+  "v": "tetka",
+  "text": "U Reza. Šak tam kupuju aj já, na sousedy.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-5f17a9e8",
+  "v": "tetka2",
+  "text": "U Reza. Pověz mu, že tě posílám, dá ti slevu na náboje.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-b437898c",
+  "v": "tetka3",
+  "text": "Idi za Rezou, ten ti prodá všecko, aj tchyňu.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-064c01ea",
+  "v": "brnak",
+  "text": "Tady máš dvacku. <angry> A nekup si za to hovno.",
   "mood": "angry"
  },
  {
-  "key": "strejc2-64b03b9e",
-  "v": "strejc2",
-  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky.",
+  "key": "brnak2-5e5aaec4",
+  "v": "brnak2",
+  "text": "Na. Ale jestli to prochlastáš, tak mě pozvi.",
   "mood": "chat"
  },
  {
-  "key": "strejc3-1b12cd23",
-  "v": "strejc3",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
+  "key": "brnak3-91e2aafe",
+  "v": "brnak3",
+  "text": "Vem si to, stejně je to z kostelní sbírky.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-d48c238f",
+  "v": "mlada",
+  "text": "Tady máš dvacku. <angry> A nekup si za to hovno.",
   "mood": "angry"
  },
  {
-  "key": "brnak-a49d6f0e",
-  "v": "brnak",
-  "text": "Mám enom tohle. Šetřil sem si na pohřeb.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-1f3fbc28",
-  "v": "brnak2",
-  "text": "Mám enom tohle. Šetřil sem si na pohřeb.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-e8604d95",
-  "v": "brnak3",
-  "text": "Mám enom tohle. Šetřil sem si na pohřeb.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-dcc9a00e",
-  "v": "tetka",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
-  "mood": "angry"
- },
- {
-  "key": "tetka2-9a30889c",
-  "v": "tetka2",
-  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-8d8b6e95",
-  "v": "tetka3",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
-  "mood": "angry"
- },
- {
-  "key": "mlada-60cfc606",
-  "v": "mlada",
-  "text": "Mám enom tohle. Šetřila sem si na pohřeb.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-b4a37118",
+  "key": "mlada2-6286e5dd",
   "v": "mlada2",
-  "text": "Mám enom tohle. Šetřila sem si na pohřeb.",
+  "text": "Na. Ale jestli to prochlastáš, tak mě pozvi.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-ce917e5d",
+  "key": "mlada3-34ec4303",
   "v": "mlada3",
-  "text": "Mám enom tohle. Šetřila sem si na pohřeb.",
+  "text": "Vem si to, stejně je to z kostelní sbírky.",
   "mood": "chat"
  },
  {
-  "key": "strejc-64a18e4d",
+  "key": "strejc-91797c6b",
   "v": "strejc",
-  "text": "A nemluvte na mě.",
+  "text": "Na, chudáku. Šak vypadáš, jak kdybys žral z popelnice.",
   "mood": "chat"
  },
  {
-  "key": "strejc2-4fa57be2",
+  "key": "strejc2-cb144634",
   "v": "strejc2",
-  "text": "A jeďte, jako by vás honili. Mě honěj.",
+  "text": "Mám enom tohle, šetřil sem na pohřeb.",
   "mood": "chat"
  },
  {
-  "key": "strejc3-01ddb6e0",
+  "key": "strejc3-23657c82",
   "v": "strejc3",
-  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě.",
+  "text": "Tož na, ale na slivovicu!",
   "mood": "chat"
  },
  {
-  "key": "brnak-b59a4887",
-  "v": "brnak",
-  "text": "Jedeme za tchyní, takže pomalu.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-2cbe0a70",
-  "v": "brnak2",
-  "text": "Kufr mi neotvírejte.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-4ad4f237",
-  "v": "brnak3",
-  "text": "Spěchám. Mám za hodinu svatbu a ještě nevím s kým.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-f89e9487",
+  "key": "tetka-16e5daf9",
   "v": "tetka",
-  "text": "A nemluvte na mě.",
+  "text": "Na, chudáku. Šak vypadáš, jak kdybys žral z popelnice.",
   "mood": "chat"
  },
  {
-  "key": "tetka2-192c5d08",
+  "key": "tetka2-45d2f273",
   "v": "tetka2",
-  "text": "A jeďte, jako by vás honili. Mě honěj.",
+  "text": "Mám enom tohle, šetřila sem na pohřeb.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-d2ac2fbe",
+  "key": "tetka3-38877cc8",
   "v": "tetka3",
-  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě.",
+  "text": "Tož na, ale na slivovicu!",
   "mood": "chat"
  },
  {
-  "key": "mlada-c14c935a",
+  "key": "brnak-4c46958d",
+  "v": "brnak",
+  "text": "A nemluv na mě, vole.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-3c9ac02e",
+  "v": "brnak",
+  "text": "Kufr mi neotvírej. Vážně ne.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-ae2387c5",
+  "v": "brnak2",
+  "text": "Jedeme za tchyní, takže co nejpomalejc.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-c09fd353",
+  "v": "brnak2",
+  "text": "Platím hotově. A kdyby se někdo ptal, nikdy si mě neviděl.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-959ae7ca",
+  "v": "brnak3",
+  "text": "Šlápni na to, honí mě bývalá!",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-a3ff99d5",
+  "v": "brnak3",
+  "text": "Spěchám, za hodinu mám svatbu a ještě nevím s kým.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada-3954a718",
   "v": "mlada",
-  "text": "Jedeme za tchyní, takže pomalu.",
+  "text": "A nemluv na mě, vole.",
   "mood": "chat"
  },
  {
-  "key": "mlada2-62ad31b1",
+  "key": "mlada-b1c22f27",
+  "v": "mlada",
+  "text": "Kufr mi neotvírej. Vážně ne.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-fbff8148",
   "v": "mlada2",
-  "text": "Kufr mi neotvírejte.",
+  "text": "Jedeme za tchyní, takže co nejpomalejc.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-7b5585c0",
+  "key": "mlada2-51b93762",
+  "v": "mlada2",
+  "text": "Platím hotově. A kdyby se někdo ptal, nikdy si mě neviděl.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-f23abebd",
   "v": "mlada3",
-  "text": "Rodím! <laugh> Ne, dělám si srandu. Ale spěchám.",
+  "text": "Šlápni na to, honí mě bývalej!",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-7aabd7a0",
+  "v": "mlada3",
+  "text": "Rodím! <laugh> Ne, dělám si prdel. Ale spěchám.",
   "mood": "happy"
  },
  {
-  "key": "strejc-962e79f2",
-  "v": "strejc",
-  "text": "Díky! Byl to zážitek. Nevratný.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-df7ea224",
-  "v": "strejc2",
-  "text": "Jezdíte jako moje bývalá. Proto je bývalá.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-66d3f6ad",
-  "v": "strejc3",
-  "text": "Krása, hned bych jel znova. Jinam. S někým jiným.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-3c878dbf",
+  "key": "brnak-3e6dda70",
   "v": "brnak",
-  "text": "Tady máte. Drobný si nechte na psychologa.",
+  "text": "Dík. Bylo to jak na horský dráze bez brzd.",
   "mood": "chat"
  },
  {
-  "key": "brnak2-ac1ae38b",
+  "key": "brnak-ecfc0ae7",
+  "v": "brnak",
+  "text": "Dík. <sigh> Už nikdy, ty magore.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-b965fe63",
   "v": "brnak2",
-  "text": "Dík. <sigh> Už nikdy.",
+  "text": "Tady máš. Drobný si nech na psychologa.",
   "mood": "chat"
  },
  {
-  "key": "brnak3-ae6087d4",
+  "key": "brnak2-fb79bdd9",
+  "v": "brnak2",
+  "text": "Krása. Příště polezu radši po čtyřech.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-b8d1dd73",
   "v": "brnak3",
-  "text": "Tady máte. Drobný si nechte na psychologa.",
+  "text": "Řídíš jak moje bývalá. Proto je bývalá.",
   "mood": "chat"
  },
  {
-  "key": "tetka-8c775c50",
-  "v": "tetka",
-  "text": "Díky! Byl to zážitek. Nevratný.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-58bcef84",
-  "v": "tetka2",
-  "text": "Jezdíte jako můj bývalej. Proto je bývalej.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-a29e6d92",
-  "v": "tetka3",
-  "text": "Krása, hned bych jela znova. Jinam. S někým jiným.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-9a13e4c6",
+  "key": "mlada-ae24e179",
   "v": "mlada",
-  "text": "Tady máte. Drobný si nechte na psychologa.",
+  "text": "Dík. Bylo to jak na horský dráze bez brzd.",
   "mood": "chat"
  },
  {
-  "key": "mlada2-f270a3ee",
+  "key": "mlada-c99daf5a",
+  "v": "mlada",
+  "text": "Dík. <sigh> Už nikdy, ty magore.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-79ae739e",
   "v": "mlada2",
-  "text": "Dík. <sigh> Už nikdy.",
+  "text": "Tady máš. Drobný si nech na psychologa.",
   "mood": "chat"
  },
  {
-  "key": "mlada3-9d9d9765",
+  "key": "mlada2-08cfaa88",
+  "v": "mlada2",
+  "text": "Krása. Příště polezu radši po čtyřech.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-61e18c5c",
   "v": "mlada3",
-  "text": "Tady máte. Drobný si nechte na psychologa.",
+  "text": "Řídíš jak můj bývalej. Proto je bývalej.",
   "mood": "chat"
  },
  {
-  "key": "strejc-737a1e5e",
-  "v": "strejc",
-  "text": "To není vtip. To je můj život.",
+  "key": "brnak-6cd4de85",
+  "v": "brnak",
+  "text": "To není vtip, to je můj život, vole.",
   "mood": "happy"
  },
  {
-  "key": "strejc2-edbe647d",
-  "v": "strejc2",
-  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý.",
+  "key": "brnak2-8e8b244d",
+  "v": "brnak2",
+  "text": "<laugh> Ty vole, to je hnusný! Ještě jeden!",
   "mood": "happy"
  },
  {
-  "key": "strejc3-62eebb41",
-  "v": "strejc3",
-  "text": "Za takový vtipy by se měly dávat pokuty.",
+  "key": "brnak3-88f206f2",
+  "v": "brnak3",
+  "text": "Za takovej vtip by se mělo střílet.",
   "mood": "happy"
  },
  {
-  "key": "brnak-c20edd4c",
-  "v": "brnak",
-  "text": "Ten sem slyšel už v osmdesátým devátým.",
+  "key": "mlada-21c60a94",
+  "v": "mlada",
+  "text": "To není vtip, to je můj život, vole.",
   "mood": "happy"
  },
  {
-  "key": "brnak2-ace54f50",
-  "v": "brnak2",
-  "text": "<laugh> Tož to musím říct tchyni. Ta to nepřežije.",
+  "key": "mlada2-51f0a394",
+  "v": "mlada2",
+  "text": "<laugh> Ty vole, to je hnusný! Ještě jeden!",
   "mood": "happy"
  },
  {
-  "key": "brnak3-ea331c27",
-  "v": "brnak3",
-  "text": "Ten sem slyšel už v osmdesátým devátým.",
+  "key": "mlada3-1ff0bfdb",
+  "v": "mlada3",
+  "text": "Za takovej vtip by se mělo střílet.",
   "mood": "happy"
  },
  {
-  "key": "tetka-c33f08a0",
-  "v": "tetka",
-  "text": "To není vtip. To je můj život.",
+  "key": "strejc-7189cb64",
+  "v": "strejc",
+  "text": "<laugh> Tož to povím tchyni, ta to nepřežije!",
   "mood": "happy"
  },
  {
-  "key": "tetka2-5ee1d9bf",
-  "v": "tetka2",
-  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý.",
+  "key": "strejc2-3df2b110",
+  "v": "strejc2",
+  "text": "<laugh> Šak sem sa až pochcal!",
   "mood": "happy"
  },
  {
-  "key": "tetka3-6d74f6e3",
-  "v": "tetka3",
-  "text": "Za takový vtipy by se měly dávat pokuty.",
+  "key": "strejc3-69310c02",
+  "v": "strejc3",
+  "text": "To sem slyšel už za komunistů, trubko.",
   "mood": "happy"
  },
  {
-  "key": "mlada-0c555918",
-  "v": "mlada",
-  "text": "Ten sem slyšela už v osmdesátým devátým.",
+  "key": "tetka-fb3d2b18",
+  "v": "tetka",
+  "text": "<laugh> Tož to povím snaše, ta to nepřežije!",
   "mood": "happy"
  },
  {
-  "key": "mlada2-4d7eeb21",
-  "v": "mlada2",
-  "text": "<laugh> Tož to musím říct tchyni. Ta to nepřežije.",
+  "key": "tetka2-7964f56e",
+  "v": "tetka2",
+  "text": "<laugh> Šak sem sa až počurala!",
   "mood": "happy"
  },
  {
-  "key": "mlada3-64a15a3b",
-  "v": "mlada3",
-  "text": "Ten sem slyšela už v osmdesátým devátým.",
+  "key": "tetka3-b3f6c7d1",
+  "v": "tetka3",
+  "text": "To sem slyšela už za komunistů, trubko.",
   "mood": "happy"
  },
  {
-  "key": "strejc-5206ef94",
-  "v": "strejc",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-5d889d62",
-  "v": "strejc",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-cc59771e",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-11487192",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-a6e8ef8e",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-c0a86e83",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-750d23b7",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-26d62537",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-430d5202",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-e67e749e",
-  "v": "strejc",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-c315ef66",
-  "v": "strejc2",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-972bca60",
-  "v": "strejc2",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-4aa6f144",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-2b057830",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-a248b964",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-0cf00299",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-ad6ee7a5",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-aebcee35",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-f81d22e0",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-fc5e4fd4",
-  "v": "strejc2",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-6ea50a47",
-  "v": "strejc3",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-496a3cd1",
-  "v": "strejc3",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-71f11e7d",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-c5779d11",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-454706f5",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-a1e19d80",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-31a6b0b4",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-354497a4",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-d033c379",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-71d6ceed",
-  "v": "strejc3",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-36285709",
+  "key": "brnak-aaabcfa0",
   "v": "brnak",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
+  "text": "Na radnici. Jdu tam někomu vynadat.",
   "mood": "chat"
  },
  {
-  "key": "brnak-c75cf22f",
+  "key": "mlada-d74cbffd",
+  "v": "mlada",
+  "text": "Na radnici. Jdu tam někomu vynadat.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-2074483b",
   "v": "brnak",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
+  "text": "Do hospody U Kance, a šlápni na to, vole!",
   "mood": "chat"
  },
  {
-  "key": "brnak-dd7f1953",
+  "key": "mlada-519c75de",
+  "v": "mlada",
+  "text": "Do hospody U Kance, a šlápni na to, vole!",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-396c768c",
+  "v": "brnak2",
+  "text": "Ke svatýmu Havranovi. Mám co zpovídat.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-0416b4fd",
+  "v": "mlada2",
+  "text": "Ke svatýmu Havranovi. Mám co zpovídat.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-654a23ec",
+  "v": "brnak2",
+  "text": "Na hřbitov. Ne, ještě tam nezůstávám, chytráku.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-d729eef5",
+  "v": "mlada2",
+  "text": "Na hřbitov. Ne, ještě tam nezůstávám, chytráku.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-99443459",
+  "v": "brnak3",
+  "text": "Do parku. Chci si v klidu nadávat na holuby.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-bffc35c8",
+  "v": "mlada3",
+  "text": "Do parku. Chci si v klidu nadávat na holuby.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-d7da78cd",
+  "v": "brnak3",
+  "text": "Do nemocnice. Mám v prdeli vidličku. Neptej se.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-572a4fd0",
+  "v": "mlada3",
+  "text": "Do nemocnice. Mám v prdeli vidličku. Neptej se.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-2d42e286",
   "v": "brnak",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
+  "text": "Na policajty. Udat souseda, hajzla jednoho.",
   "mood": "chat"
  },
  {
-  "key": "brnak-419aa5a7",
+  "key": "mlada-95354e07",
+  "v": "mlada",
+  "text": "Na policajty. Udat souseda, hajzla jednoho.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-4957adb1",
   "v": "brnak",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
+  "text": "Do základky. Třídní schůzky. <sigh> Do prdele.",
   "mood": "chat"
  },
  {
-  "key": "brnak-44a65d1b",
+  "key": "mlada-fb5d38c8",
+  "v": "mlada",
+  "text": "Do základky. Třídní schůzky. <sigh> Do prdele.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-9623098c",
+  "v": "brnak2",
+  "text": "K Rudovi do servisu. Auto mi chcíplo.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-c3a5f5c5",
+  "v": "mlada2",
+  "text": "K Rudovi do servisu. Auto mi chcíplo.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak2-11b5ccf9",
+  "v": "brnak2",
+  "text": "Do lakovny. A nikomu to neříkej.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada2-e204d2c4",
+  "v": "mlada2",
+  "text": "Do lakovny. A nikomu to neříkej.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-131345b7",
+  "v": "brnak3",
+  "text": "Ke Kocourkovi. Nesu tlustou obálku.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-f80bbe5e",
+  "v": "mlada3",
+  "text": "Ke Kocourkovi. Nesu tlustou obálku.",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak3-9f6bff46",
+  "v": "brnak3",
+  "text": "Do pivovaru! Honem, kurva, honem!",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-0327b19f",
+  "v": "mlada3",
+  "text": "Do pivovaru! Honem, kurva, honem!",
+  "mood": "chat"
+ },
+ {
+  "key": "brnak-11c9182b",
   "v": "brnak",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
+  "text": "Na nádraží. A dělej, ujede mi vlak.",
   "mood": "chat"
  },
  {
-  "key": "brnak-48d0d7c6",
-  "v": "brnak",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-19cfd5da",
-  "v": "brnak",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-4b18fcca",
-  "v": "brnak",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-6578f0df",
-  "v": "brnak",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-df51e543",
-  "v": "brnak",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-825aaa83",
-  "v": "brnak2",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-e94f1195",
-  "v": "brnak2",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-e2a07451",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-edc413dd",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-45ef66e9",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-473663d4",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-f9609140",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-28ab0610",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-bf655f85",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-31cd1761",
-  "v": "brnak2",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-f356b422",
-  "v": "brnak3",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-5f311c64",
-  "v": "brnak3",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-1fc90d88",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-99bb1adc",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-eae849a8",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-16404efd",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-94e60131",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-1efe2fb1",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-54b3747c",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-4a4ed408",
-  "v": "brnak3",
-  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-2717c7fa",
-  "v": "tetka",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-215a0630",
-  "v": "tetka",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-3c53759d",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-38d56eb1",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-7ddb0d55",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-090eefe0",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-f7f9d314",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-958b0a04",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-d4a1bf59",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-783f858d",
-  "v": "tetka",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-53911098",
-  "v": "tetka2",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-9e960a82",
-  "v": "tetka2",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-afe36667",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-8ed32e73",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-0b12b6cf",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-e2ddde3a",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-bf989e06",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-8521d616",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-3f6b1eeb",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-16cd6877",
-  "v": "tetka2",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-905dad59",
-  "v": "tetka3",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-27cfc5a3",
-  "v": "tetka3",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-e899f4de",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-da7a9852",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-07f624ce",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-9fd790c3",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-0798e5f7",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-43ef0d77",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-20925b42",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-5dc6ca5e",
-  "v": "tetka3",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-5da4fbf0",
+  "key": "mlada-bd16633a",
   "v": "mlada",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-946fd58a",
-  "v": "mlada",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-34772b8f",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-b807277b",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-d0338f17",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-317888a2",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-0a20a50e",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-c3d2feae",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-3dc8d563",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-82e239ef",
-  "v": "mlada",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-9b95d362",
-  "v": "mlada2",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-548aecc8",
-  "v": "mlada2",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-186a5dd5",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-0c90dcc9",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-543c10ed",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-9eb11d98",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-e037fc6c",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-cd0f6f4c",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-b86db1c1",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-d5909775",
-  "v": "mlada2",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-95f778c3",
-  "v": "mlada3",
-  "text": "Práci? Vy? Šak ste už vyřídil celý město.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-568fc8c9",
-  "v": "mlada3",
-  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-6fb92e5c",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-b90ce0a8",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-b33b67dc",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-0e7f4a11",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-4206a87d",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-619fda1d",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-0d7a7dc8",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-dab095bc",
-  "v": "mlada3",
-  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-a99a76b9",
-  "v": "strejc",
-  "text": "Na radnici, prosím.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-56db4b7f",
-  "v": "tetka",
-  "text": "Na radnici, prosím.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-7a3a0266",
-  "v": "brnak",
-  "text": "Do hospody U Kance!",
-  "mood": "chat"
- },
- {
-  "key": "mlada-0b2bbb77",
-  "v": "mlada",
-  "text": "Do hospody U Kance!",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-d6ad379d",
-  "v": "strejc2",
-  "text": "Ke svatýmu Havranovi.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-ef64c52b",
-  "v": "tetka2",
-  "text": "Ke svatýmu Havranovi.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-d8dc9ec3",
-  "v": "brnak2",
-  "text": "Na hřbitov. Ne, ještě tam nezůstávám.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-6edb04ba",
-  "v": "mlada2",
-  "text": "Na hřbitov. Ne, ještě tam nezůstávám.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-7d8251b3",
-  "v": "strejc3",
-  "text": "Do parku.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-26220e25",
-  "v": "tetka3",
-  "text": "Do parku.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-72639588",
-  "v": "brnak3",
-  "text": "Do nemocnice.",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-51d0d001",
-  "v": "mlada3",
-  "text": "Do nemocnice.",
-  "mood": "chat"
- },
- {
-  "key": "strejc-9a673937",
-  "v": "strejc",
-  "text": "Na obvodní oddělení. Udat souseda.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-807161cd",
-  "v": "tetka",
-  "text": "Na obvodní oddělení. Udat souseda.",
-  "mood": "chat"
- },
- {
-  "key": "brnak-ddb354ac",
-  "v": "brnak",
-  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
-  "mood": "chat"
- },
- {
-  "key": "mlada-4fd87029",
-  "v": "mlada",
-  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
-  "mood": "chat"
- },
- {
-  "key": "strejc2-5d9e3e85",
-  "v": "strejc2",
-  "text": "K Rudovi do autoservisu.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-f0cdce23",
-  "v": "tetka2",
-  "text": "K Rudovi do autoservisu.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-9298d925",
-  "v": "brnak2",
-  "text": "Do lakovny. Nikomu to neříkejte.",
-  "mood": "chat"
- },
- {
-  "key": "mlada2-8c310f38",
-  "v": "mlada2",
-  "text": "Do lakovny. Nikomu to neříkejte.",
-  "mood": "chat"
- },
- {
-  "key": "strejc3-07b4fa82",
-  "v": "strejc3",
-  "text": "Ke Kocourkovi. Nesu obálku.",
-  "mood": "chat"
- },
- {
-  "key": "tetka3-2a653f34",
-  "v": "tetka3",
-  "text": "Ke Kocourkovi. Nesu obálku.",
-  "mood": "chat"
- },
- {
-  "key": "brnak3-cbfe1f8c",
-  "v": "brnak3",
-  "text": "Do pivovaru! Honem!",
-  "mood": "chat"
- },
- {
-  "key": "mlada3-bbed0155",
-  "v": "mlada3",
-  "text": "Do pivovaru! Honem!",
-  "mood": "chat"
- },
- {
-  "key": "strejc-3605b1ad",
-  "v": "strejc",
-  "text": "Na nádraží.",
-  "mood": "chat"
- },
- {
-  "key": "tetka-358ad797",
-  "v": "tetka",
-  "text": "Na nádraží.",
+  "text": "Na nádraží. A dělej, ujede mi vlak.",
   "mood": "chat"
  },
  {
@@ -3582,45 +4008,45 @@
   "mood": "chat"
  },
  {
-  "key": "strejc2-72b34e8f",
-  "v": "strejc2",
-  "text": "Do večerky.",
-  "mood": "chat"
- },
- {
-  "key": "tetka2-071cb8c5",
-  "v": "tetka2",
-  "text": "Do večerky.",
-  "mood": "chat"
- },
- {
-  "key": "brnak2-502428a4",
+  "key": "brnak2-67500856",
   "v": "brnak2",
-  "text": "K paneláku na sídlišti.",
+  "text": "Do večerky. Došel mi rum.",
   "mood": "chat"
  },
  {
-  "key": "mlada2-ba86da69",
+  "key": "mlada2-81fab0a7",
   "v": "mlada2",
-  "text": "K paneláku na sídlišti.",
+  "text": "Do večerky. Došel mi rum.",
   "mood": "chat"
  },
  {
-  "key": "strejc3-73b961df",
-  "v": "strejc3",
-  "text": "Do železářství U Reza.",
+  "key": "brnak2-76b8b85b",
+  "v": "brnak2",
+  "text": "K paneláku na sídlišti. Kde smrdí výtah.",
   "mood": "chat"
  },
  {
-  "key": "tetka3-75f5e811",
-  "v": "tetka3",
-  "text": "Do železářství U Reza.",
+  "key": "mlada2-5763daee",
+  "v": "mlada2",
+  "text": "K paneláku na sídlišti. Kde smrdí výtah.",
   "mood": "chat"
  },
  {
-  "key": "bezdak-2c17e15d",
+  "key": "brnak3-5b1a7529",
+  "v": "brnak3",
+  "text": "Do železářství U Reza. Pro hřebíky. <laugh> Jasně, pro hřebíky.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada3-096c22f4",
+  "v": "mlada3",
+  "text": "Do železářství U Reza. Pro hřebíky. <laugh> Jasně, pro hřebíky.",
+  "mood": "happy"
+ },
+ {
+  "key": "bezdak-f6828aac",
   "v": "bezdak",
-  "text": "Šéfe! Nemáš chálku? Od rána sem neměl nic. Enom jednu slivovicu, a ta sa nepočítá.",
+  "text": "Šéfe! Nemáš chálku? Od rána sem neměl nic, kurva. Jenom jednu slivovici, a ta se nepočítá.",
   "mood": "beg"
  },
  {
@@ -3630,39 +4056,39 @@
   "mood": "beg"
  },
  {
-  "key": "bezdak-796c6b15",
+  "key": "bezdak-ba4d642a",
   "v": "bezdak",
-  "text": "Nemáš cíígo? Aspoň vajgla, šéfíku!",
+  "text": "Nemáš cíígo? Aspoň vajgla, ty píčo!",
   "mood": "beg"
  },
  {
-  "key": "bezdak-8a79475a",
+  "key": "bezdak-f9bcb53d",
   "v": "bezdak",
-  "text": "Hoď love na chálku, kámo. Aspoň polovička nepude na chlast.",
+  "text": "Hoď love na chálku, kámo. Aspoň polovička nepůjde na chlast.",
   "mood": "beg"
  },
  {
-  "key": "bezdak-7271b8ee",
+  "key": "bezdak-9244bc6d",
   "v": "bezdak",
-  "text": "Psst! Nemáš rohlík? Beru aj z pondělka.",
+  "text": "Psst! Nemáš rohlík? Beru i plesnivej.",
   "mood": "beg"
  },
  {
-  "key": "bezdak-76f882e1",
+  "key": "bezdak-2ef4ca3d",
   "v": "bezdak",
-  "text": "Nemáš drobný? Šetřím na vilu v Chorvatsku.",
+  "text": "Nemáš drobný? Šetřím na vilu v Chorvatsku, vole.",
   "mood": "beg"
  },
  {
-  "key": "bezdak-4c5cb7d9",
+  "key": "bezdak-50da003e",
   "v": "bezdak",
-  "text": "Šéfíku, kup mi pivo. Budu ti za to držet palce.",
+  "text": "Šéfíku, kup mi pivo, nebo se ti tady poseru.",
   "mood": "beg"
  },
  {
-  "key": "bezdak-d1d2c0a4",
+  "key": "bezdak-5670cbc4",
   "v": "bezdak",
-  "text": "Ej, ty! Vypadáš bohatě. Teda bohatějc než já.",
+  "text": "Ej, ty! Vypadáš bohatě. Teda bohatějc než já, zmrde.",
   "mood": "beg"
  },
  {
@@ -3672,75 +4098,75 @@
   "mood": "beg"
  },
  {
-  "key": "bezdak-a0a74a33",
+  "key": "bezdak-873a9dad",
   "v": "bezdak",
-  "text": "Dej kilo, ať mám na Silvestra. Nebo aspoň na pondělí.",
-  "mood": "beg"
+  "text": "<happy> Nazdar kundo, dlouho sem po tobě neškemral!",
+  "mood": "happy"
  },
  {
-  "key": "bezdak-f40cc84e",
+  "key": "bezdak-b51aecff",
   "v": "bezdak",
-  "text": "No jasně, běž. Určitě máš schůzku s bohatším bezďákem.",
+  "text": "No jasně, běž. Máš schůzku s bohatším bezďákem, co?",
   "mood": "upset"
  },
  {
-  "key": "bezdak-6a64b131",
+  "key": "bezdak-875a8f1e",
   "v": "bezdak",
-  "text": "<angry> Šak já si tě zapamatuju, lakomče!",
+  "text": "<angry> Já si tě zapamatuju, lakomče posranej!",
   "mood": "angry"
  },
  {
-  "key": "bezdak-0c96d935",
+  "key": "bezdak-4759f6ac",
   "v": "bezdak",
-  "text": "Dobrý, dobrý. Umřu hlady a budeš to mít na triku.",
+  "text": "Dobrý, dobrý. Chcípnu hlady a budeš to mít na triku.",
   "mood": "upset"
  },
  {
-  "key": "bezdak-2c29915b",
+  "key": "bezdak-37fc7711",
   "v": "bezdak",
-  "text": "<scream> Au! Si normální? Šak já su už tak dost rozbitej!",
+  "text": "<scream> Au! Seš normální?! Já už sem i tak rozbitej!",
   "mood": "pain"
  },
  {
-  "key": "bezdak-b0da7b6f",
+  "key": "bezdak-6bfdcbb5",
   "v": "bezdak",
-  "text": "Jau! To sedlo jak prdel na hrnec! Teď mi dlužíš aspoň guláš.",
+  "text": "Jau! Do prdele! Teď mi dlužíš aspoň guláš!",
   "mood": "pain"
  },
  {
-  "key": "bezdak-9775dbd1",
+  "key": "bezdak-637b9883",
   "v": "bezdak",
-  "text": "<angry> Bít bezďáka?! To sa v Brně nedělá! Teda moc.",
+  "text": "<angry> Bít bezďáka?! To se u nás nedělá! Teda moc!",
   "mood": "pain"
  },
  {
-  "key": "bezdak-d5138d99",
+  "key": "bezdak-fc330e70",
   "v": "bezdak",
-  "text": "Nestřílej, šéfe! Nemám co ztratit. Akorát tyhle bačkory.",
+  "text": "Nestřílej, šéfe! Nemám co ztratit. Jenom tyhle posraný bačkory.",
   "mood": "fear"
  },
  {
-  "key": "bezdak-141fb111",
+  "key": "bezdak-b8089bde",
   "v": "bezdak",
-  "text": "Tož… konečně sa vyspím…",
+  "text": "Tak… konečně se kurva vyspím…",
   "mood": "dying"
  },
  {
-  "key": "bezdak-1e0d687a",
+  "key": "bezdak-ec74a813",
   "v": "bezdak",
-  "text": "<happy> Si anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy.",
+  "text": "<happy> Cígo! Ty vole, to je lepší než Vánoce!",
   "mood": "happy"
  },
  {
-  "key": "bezdak-31fc8ba6",
+  "key": "bezdak-6d779898",
   "v": "bezdak",
-  "text": "<happy> Cígo! Tož tohle je lepší než Vánoce.",
+  "text": "<happy> Seš anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy.",
   "mood": "happy"
  },
  {
-  "key": "bezdak-81787201",
+  "key": "bezdak-468fe647",
   "v": "bezdak",
-  "text": "<sad> Rohlík? Holej? Tož dík. Aspoň si ho osolím slzama.",
+  "text": "<sad> Rohlík? Holej? No dík, ty lakomá držko.",
   "mood": "sad"
  },
  {
@@ -3750,135 +4176,99 @@
   "mood": "happy"
  },
  {
-  "key": "bezdak-875836b9",
+  "key": "bezdak-83448562",
   "v": "bezdak",
-  "text": "<happy> Stovka?! Bude chálka, cígo a možná aj vana!",
+  "text": "<happy> Stovka?! Bude chlast, cígo a možná i vana!",
   "mood": "happy"
  },
  {
-  "key": "bezdak-8052e74d",
+  "key": "bezdak-27173aaf",
   "v": "bezdak",
-  "text": "<happy> Kilo! Chlape, ty si ze zlata jak ten trpaslík!",
+  "text": "<happy> Kilo! Chlape, ty seš ze zlata jak ten trpaslík!",
   "mood": "happy"
  },
  {
-  "key": "bezdak-2fd12cf0",
+  "key": "bezdak-94a99ff7",
   "v": "bezdak",
-  "text": "<sad> Nemáš? Tož to sme na tom stejně. Sedni si vedle, kámo.",
+  "text": "<sad> Nemáš? Tak sme na tom stejně. Sedni si vedle, kámo.",
   "mood": "sad"
  },
  {
-  "key": "bezdak-7a7cc554",
+  "key": "bezdak-323dd9bf",
   "v": "bezdak",
-  "text": "<upset> Nic? Ani vajgla? Ty si chudší než já!",
+  "text": "<upset> Nic?! Ani vajgla? Ty seš chudší než já!",
   "mood": "upset"
  },
  {
-  "key": "bezdak-8a0cf127",
+  "key": "bezdak-5a673194",
   "v": "bezdak",
-  "text": "<laugh> Makat? Já su na dovolený od roku devadesát tři!",
+  "text": "<laugh> Makat? Já mám dovolenou od roku devadesát tři, vole!",
   "mood": "happy"
  },
  {
-  "key": "bezdak-45b44a98",
+  "key": "bezdak-d5a17d9b",
   "v": "bezdak",
-  "text": "<angry> Makat?! Já si tady aspoň sedím poctivě!",
+  "text": "<angry> Makat?! Já si tady aspoň sedím poctivě, ty čuráku!",
   "mood": "angry"
  },
  {
-  "key": "bezdak-d6a43288",
+  "key": "bezdak-2f70a3c2",
   "v": "bezdak",
-  "text": "Šak nemáš ani ty! Pojď, budem žebrat spolu.",
+  "text": "Vždyť nemáš ani ty! Pojď, budem škemrat spolu.",
   "mood": "chat"
  },
  {
-  "key": "bezdak-134d57ed",
+  "key": "bezdak-eb64bc38",
   "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na východ.",
+  "text": "A za to ti povím tajemství. Mrkni na mapu, tam má ten zlatej zmrd skrejš.",
   "mood": "chat"
  },
  {
-  "key": "bezdak-6f19f379",
+  "key": "bezdak-7c90c937",
   "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jihovýchod.",
+  "text": "Toho prcka sem viděl. Máš to na mapě, vole.",
   "mood": "chat"
  },
  {
-  "key": "bezdak-70945b15",
+  "key": "bezdak-2b29f9dd",
   "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jih.",
+  "text": "A trpaslíky už máš všechny, ty hamoune jeden.",
   "mood": "chat"
  },
  {
-  "key": "bezdak-ff9455ac",
-  "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jihozápad.",
-  "mood": "chat"
- },
- {
-  "key": "bezdak-197577f8",
-  "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na západ.",
-  "mood": "chat"
- },
- {
-  "key": "bezdak-839360f8",
-  "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na severozápad.",
-  "mood": "chat"
- },
- {
-  "key": "bezdak-ed49d4a1",
-  "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na sever.",
-  "mood": "chat"
- },
- {
-  "key": "bezdak-ac9be8ed",
-  "v": "bezdak",
-  "text": "A za to ti povím tajemství. Zlatej trpaslík je na severovýchod.",
-  "mood": "chat"
- },
- {
-  "key": "bezdak-eaa442d0",
-  "v": "bezdak",
-  "text": "A trpaslíky máš všecky, ty hamoune.",
-  "mood": "chat"
- },
- {
-  "key": "tonda-9344ef05",
+  "key": "tonda-d2f36416",
   "v": "tonda",
-  "text": "Jak se máte?",
+  "text": "Jak to jde?",
   "mood": "chat"
  },
  {
-  "key": "tonda-4d470462",
+  "key": "tonda-7494b55c",
   "v": "tonda",
-  "text": "Nevíte o nějaké práci?",
+  "text": "Nevíš o kšeftu?",
   "mood": "chat"
  },
  {
-  "key": "tonda-5d3b7151",
+  "key": "tonda-f70ef3f8",
   "v": "tonda",
-  "text": "Neviděli jste zlatýho trpaslíka?",
+  "text": "Neběžel tu trpaslík?",
   "mood": "chat"
  },
  {
-  "key": "tonda-835bda47",
+  "key": "tonda-2091fe77",
   "v": "tonda",
-  "text": "Kde se tu dá sehnat něco na obranu?",
+  "text": "Kde sehnat kvér?",
   "mood": "chat"
  },
  {
-  "key": "tonda-c1675198",
+  "key": "tonda-4b1cec3b",
   "v": "tonda",
-  "text": "Nemáte drobný?",
+  "text": "Nemáš drobný?",
   "mood": "chat"
  },
  {
-  "key": "tonda-17744858",
+  "key": "tonda-f703d2ee",
   "v": "tonda",
-  "text": "Chcete slyšet vtip?",
+  "text": "Chceš vtip?",
   "mood": "chat"
  },
  {
@@ -3888,9 +4278,9 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-54412407",
+  "key": "tonda-4d8ce861",
   "v": "tonda",
-  "text": "Nedalo by se to nějak domluvit?",
+  "text": "Nedalo by se to domluvit?",
   "mood": "chat"
  },
  {
@@ -3930,39 +4320,39 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-fc4d2d92",
+  "key": "tonda-0cc78d81",
   "v": "tonda",
-  "text": "Tak co, jak to de?",
+  "text": "Čus, ještě dejcháš?",
   "mood": "chat"
  },
  {
-  "key": "tonda-1e663c7e",
+  "key": "tonda-57b593b9",
   "v": "tonda",
-  "text": "Čus, eště dýcháte?",
+  "text": "Tak co, ještě to žije?",
   "mood": "chat"
  },
  {
-  "key": "tonda-ca20af29",
+  "key": "tonda-529fb438",
   "v": "tonda",
-  "text": "Nemáte nějakou hoknu? Beru aj nelegální.",
+  "text": "Nemáš nějakou hoknu? Beru i nelegální.",
   "mood": "chat"
  },
  {
-  "key": "tonda-8ffad8e7",
+  "key": "tonda-a7c76d84",
   "v": "tonda",
-  "text": "Nevíte o kšeftu? Babka mě živí enom koláčama.",
+  "text": "Nevíš o práci? Babka mě živí jenom koláčema.",
   "mood": "chat"
  },
  {
-  "key": "tonda-e4891e45",
+  "key": "tonda-90ca37f1",
   "v": "tonda",
-  "text": "Neběžel tady zlatej trpaslík?",
+  "text": "Neběžel tudy zlatej trpaslík?",
   "mood": "chat"
  },
  {
-  "key": "tonda-b3a6971f",
+  "key": "tonda-2f8396ca",
   "v": "tonda",
-  "text": "Hledám trpaslíka. Dlužím mu vysvětlení.",
+  "text": "Hledám toho zlatýho zmrda. Trpaslíka.",
   "mood": "chat"
  },
  {
@@ -3972,45 +4362,45 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-cda5f479",
+  "key": "tonda-24163d35",
   "v": "tonda",
-  "text": "Nevíte, kde seženu něco na zajíce? Na velký zajíce.",
+  "text": "Potřebuju něco na velký zajíce.",
   "mood": "chat"
  },
  {
-  "key": "tonda-c10afd27",
+  "key": "tonda-11a97519",
   "v": "tonda",
-  "text": "Nemáte pětku? Na důchod.",
+  "text": "Půjč mi kilo, vrátím po smrti.",
   "mood": "chat"
  },
  {
-  "key": "tonda-ebcf822a",
+  "key": "tonda-977a9957",
   "v": "tonda",
-  "text": "Půjčíte kilo? Vrátím po smrti.",
+  "text": "Hoď pětku na důchod, ne?",
   "mood": "chat"
  },
  {
-  "key": "tonda-34288577",
+  "key": "tonda-41c48937",
   "v": "tonda",
-  "text": "Dáte si vtip? Je zadara.",
+  "text": "Mám fór, je zadara.",
   "mood": "chat"
  },
  {
-  "key": "tonda-99ff0ecb",
+  "key": "tonda-f2073705",
   "v": "tonda",
-  "text": "Mám fór. Smát se nemusíte, ale bylo by to hezký.",
+  "text": "Dej si vtip, vypadáš, že to potřebuješ.",
   "mood": "chat"
  },
  {
-  "key": "tonda-839b6246",
+  "key": "tonda-33a06d1d",
   "v": "tonda",
-  "text": "Dobrý den, šéfe zákona.",
+  "text": "Nazdar, šéfe zákona.",
   "mood": "chat"
  },
  {
-  "key": "tonda-fd88cd55",
+  "key": "tonda-c2e159ff",
   "v": "tonda",
-  "text": "Pane strážníku, vy dneska vypadáte unaveně.",
+  "text": "Pane strážníku, vypadáte jak po flámu.",
   "mood": "chat"
  },
  {
@@ -4026,15 +4416,15 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-fdb92a9b",
+  "key": "tonda-fdec1451",
   "v": "tonda",
-  "text": "Nevíte, kolik je? Prodal jsem hodinky.",
+  "text": "Nevíte, kolik je? Prodal sem hodinky.",
   "mood": "chat"
  },
  {
-  "key": "tonda-ed31de70",
+  "key": "tonda-f4b49f61",
   "v": "tonda",
-  "text": "Na, zapal si.",
+  "text": "Na, zapal si, chudáku.",
   "mood": "chat"
  },
  {
@@ -4050,9 +4440,9 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-6e12268b",
+  "key": "tonda-d4774a72",
   "v": "tonda",
-  "text": "Sorry, su na tom stejně.",
+  "text": "Sorry, sem na tom stejně.",
   "mood": "chat"
  },
  {
@@ -4062,21 +4452,87 @@
   "mood": "chat"
  },
  {
-  "key": "tonda-2c2d08cb",
+  "key": "tonda-3cecf558",
   "v": "tonda",
-  "text": "Peněženku. Hned. <breath> Prosím.",
+  "text": "Naval prachy. <breath> Prosím.",
   "mood": "angry"
  },
  {
-  "key": "tonda-f2071698",
+  "key": "tonda-1c3e8b0a",
   "v": "tonda",
-  "text": "Navalte peněženku. <breath> Jestli můžete.",
+  "text": "Peněženku sem, nebo ti narvu kapra do kalhot!",
   "mood": "angry"
  },
  {
-  "key": "tonda-afc8637b",
+  "key": "tonda-4e94eb66",
   "v": "tonda",
-  "text": "Tohle je přepadení. Teda takový menší.",
+  "text": "Tohle je přepadení. Takový menší, rodinný.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-1c658a8e",
+  "v": "tonda",
+  "text": "Máš ksicht jak prdel po opalování.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-fcfbf0a0",
+  "v": "tonda",
+  "text": "Smrdíš jak tchyně v tramvaji.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-31cec216",
+  "v": "tonda",
+  "text": "Tebe máma zapomněla v porodnici schválně, co?",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-7be2277e",
+  "v": "tonda",
+  "text": "Vypadáš jak nedojedená klobása.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-3ff1f0ae",
+  "v": "tonda",
+  "text": "Máš mozek jak rohlík od středy.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-ac89ff3b",
+  "v": "tonda",
+  "text": "Tebe by nechtěl ani exekutor.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-a11d2797",
+  "v": "tonda",
+  "text": "Seš taková lidská fronta na poště.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-9278aa51",
+  "v": "tonda",
+  "text": "Tvůj ksicht by měl mít varování na krabičce.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-102cacfa",
+  "v": "tonda",
+  "text": "Pane strážníku, máte pod čepicí vůbec něco?",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-9d4020b7",
+  "v": "tonda",
+  "text": "Vy jste ten nejlíp placenej semafor v okrese.",
+  "mood": "angry"
+ },
+ {
+  "key": "tonda-6f61b378",
+  "v": "tonda",
+  "text": "Šel jste k policii, protože vás nevzali do cirkusu?",
   "mood": "angry"
  },
  {
@@ -4104,9 +4560,33 @@
   "mood": "happy"
  },
  {
-  "key": "tonda-076658ed",
+  "key": "tonda-da99b7cf",
   "v": "tonda",
-  "text": "Vánoční kapr jako zbraň. Babička by měla radost.",
+  "text": "Přijde chlap k doktorovi: Všechno mě sere. Doktor: No vidíte, aspoň něco vám funguje.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-c0401383",
+  "v": "tonda",
+  "text": "Chlap říká kámošovi: Moje stará je anděl. A kámoš: Máš kliku, ta moje ještě žije.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-a5bef91e",
+  "v": "tonda",
+  "text": "Víte, proč chodí policajti po dvou? Jeden umí číst a druhej psát.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-204d8b06",
+  "v": "tonda",
+  "text": "Babka mi řekla, ať se chovám jako dospělej. Tak sem si vzal hypotéku a brečím na hajzlu.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-99ed8488",
+  "v": "tonda",
+  "text": "Vánoční kapr jako zbraň. Babička by se posrala radostí.",
   "mood": "talk"
  },
  {
@@ -4122,9 +4602,9 @@
   "mood": "talk"
  },
  {
-  "key": "tonda-4843600b",
+  "key": "tonda-df1c7870",
   "v": "tonda",
-  "text": "Samopal. Teď mě na poště pustěj dopředu.",
+  "text": "Samopal. Teď mě na poště kurva pustěj dopředu.",
   "mood": "talk"
  },
  {
@@ -4146,9 +4626,15 @@
   "mood": "talk"
  },
  {
-  "key": "tonda-f9d671ab",
+  "key": "tonda-9b346bf2",
   "v": "tonda",
-  "text": "Tumáš!",
+  "text": "Na, ty píčo!",
+  "mood": "shout"
+ },
+ {
+  "key": "tonda-94f59d14",
+  "v": "tonda",
+  "text": "Tumáš, debile!",
   "mood": "shout"
  },
  {
@@ -4158,33 +4644,27 @@
   "mood": "shout"
  },
  {
-  "key": "tonda-4f4adab1",
+  "key": "tonda-9c12e728",
   "v": "tonda",
-  "text": "Promiň! <laugh> Teda ne!",
-  "mood": "happy"
- },
- {
-  "key": "tonda-7e0dfe7c",
-  "v": "tonda",
-  "text": "To máš za ten účet!",
+  "text": "Tohle je od exekutora!",
   "mood": "shout"
  },
  {
-  "key": "tonda-9c44bf71",
+  "key": "tonda-ec60e4c4",
   "v": "tonda",
-  "text": "Šťastný a veselý!",
+  "text": "Máš po čumáku!",
   "mood": "shout"
  },
  {
-  "key": "tonda-8c7d3803",
+  "key": "tonda-e393d1d8",
   "v": "tonda",
-  "text": "Na, ty trubko!",
+  "text": "Šťastný a veselý, šmejde!",
   "mood": "shout"
  },
  {
-  "key": "tonda-b957b9d6",
+  "key": "tonda-45a74e30",
   "v": "tonda",
-  "text": "Máš to aj s mašlí!",
+  "text": "Máš to i s mašlí!",
   "mood": "shout"
  },
  {
@@ -4194,15 +4674,9 @@
   "mood": "shout"
  },
  {
-  "key": "tonda-102ab7fb",
+  "key": "tonda-48a13ef9",
   "v": "tonda",
-  "text": "Tohle je za strejdu Lojzu!",
-  "mood": "shout"
- },
- {
-  "key": "tonda-23890bf4",
-  "v": "tonda",
-  "text": "Neber si to osobně!",
+  "text": "Neber si to osobně, kokote!",
   "mood": "shout"
  },
  {
@@ -4212,9 +4686,27 @@
   "mood": "shout"
  },
  {
-  "key": "tonda-64422361",
+  "key": "tonda-53a6b7f8",
   "v": "tonda",
-  "text": "Veselý Vánoce, šmejde!",
+  "text": "Spi sladce, čuráku!",
+  "mood": "shout"
+ },
+ {
+  "key": "tonda-7e0dfe7c",
+  "v": "tonda",
+  "text": "To máš za ten účet!",
+  "mood": "shout"
+ },
+ {
+  "key": "tonda-b386fdca",
+  "v": "tonda",
+  "text": "Lehni, vole!",
+  "mood": "shout"
+ },
+ {
+  "key": "tonda-192cad61",
+  "v": "tonda",
+  "text": "Tady máš, hovado!",
   "mood": "shout"
  },
  {
@@ -4224,21 +4716,21 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-e7da9f50",
+  "key": "tonda-bd954d57",
   "v": "tonda",
-  "text": "Kufr voní po babičce.",
+  "text": "Kufr smrdí po babičce.",
   "mood": "dry"
  },
  {
-  "key": "tonda-1a279588",
+  "key": "tonda-50f57b65",
   "v": "tonda",
-  "text": "Klimatizace: okénko.",
+  "text": "Klimatizace: otevři okno, vole.",
   "mood": "dry"
  },
  {
-  "key": "tonda-f31da123",
+  "key": "tonda-e215cb4a",
   "v": "tonda",
-  "text": "Rádio chytá enom duchy.",
+  "text": "Rádio chytá jenom sračky.",
   "mood": "dry"
  },
  {
@@ -4254,15 +4746,15 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-6143d0fd",
+  "key": "tonda-f9780be5",
   "v": "tonda",
-  "text": "Pod sedačkou něco žije.",
+  "text": "Pod sedačkou něco žije a sere tam.",
   "mood": "dry"
  },
  {
-  "key": "tonda-0cb86ad4",
+  "key": "tonda-19446353",
   "v": "tonda",
-  "text": "Na leasing. Dvě splátky po termínu.",
+  "text": "Na leasing. Dvě splátky v prdeli.",
   "mood": "dry"
  },
  {
@@ -4272,9 +4764,9 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-44cbb720",
+  "key": "tonda-5576ee26",
   "v": "tonda",
-  "text": "Sedačky po někom, kdo moc spěchal.",
+  "text": "Sedačky po někom, kdo nestihl záchod.",
   "mood": "dry"
  },
  {
@@ -4296,9 +4788,9 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-9a926aeb",
+  "key": "tonda-3317a4a6",
   "v": "tonda",
-  "text": "Brzdy jsou objednaný. Dorazí na jaře.",
+  "text": "Brzdy jsou objednaný. Dorazí na jaře, do prdele.",
   "mood": "dry"
  },
  {
@@ -4320,9 +4812,9 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-a9c5ca32",
+  "key": "tonda-8ba57f5e",
   "v": "tonda",
-  "text": "Zadní sedačka zažila hrozný věci.",
+  "text": "Zadní sedačka zažila hrozný prasárny.",
   "mood": "dry"
  },
  {
@@ -4332,9 +4824,9 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-786ee403",
+  "key": "tonda-b289c88e",
   "v": "tonda",
-  "text": "Majáky fungujou, motor občas.",
+  "text": "Majáky fungujou, motor občas, policajti vůbec.",
   "mood": "dry"
  },
  {
@@ -4362,15 +4854,21 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-b7fa2f68",
+  "key": "tonda-b63b7104",
   "v": "tonda",
-  "text": "Vůně, na kterou se nezapomíná.",
+  "text": "Smrad, na kterej se nezapomíná.",
   "mood": "dry"
  },
  {
   "key": "tonda-ed4e842c",
   "v": "tonda",
   "text": "Dvacet za hodinu, sto na respektu.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-1adc047c",
+  "v": "tonda",
+  "text": "Traktor! Teď sem král Prdelic.",
   "mood": "dry"
  },
  {
@@ -4386,9 +4884,15 @@
   "mood": "shout"
  },
  {
-  "key": "cop-bb96c810",
+  "key": "cop-e777c3fc",
   "v": "cop",
-  "text": "Zastavte, mám hlad a chcu domů!",
+  "text": "<angry> Stůj, hajzle, nebo ti napíšu pokutu i za dýchání!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-68b7ff04",
+  "v": "cop",
+  "text": "Zastav, vole, já mám ploché nohy!",
   "mood": "shout"
  },
  {
@@ -4398,9 +4902,9 @@
   "mood": "shout"
  },
  {
-  "key": "cop-eef7d3b5",
+  "key": "cop-f2f1786c",
   "v": "cop",
-  "text": "Já mám za deset minut padla!",
+  "text": "Mám za deset minut padla, tak nedělej píčoviny!",
   "mood": "shout"
  },
  {
@@ -4410,28 +4914,16 @@
   "mood": "angry"
  },
  {
-  "key": "cop-79e3f63c",
+  "key": "cop-26850005",
   "v": "cop",
-  "text": "Borče, neutíkej, já mám plochý nohy!",
+  "text": "Stát! Mám nový boty a nechce se mi běhat, debile!",
   "mood": "shout"
  },
  {
-  "key": "cop-e168c01a",
+  "key": "cop-171be5f7",
   "v": "cop",
-  "text": "Stát! Mám nový boty a nechce se mi běhat!",
+  "text": "Zastav, nebo to řeknu tvojí mamince!",
   "mood": "shout"
- },
- {
-  "key": "cop-66345188",
-  "v": "cop",
-  "text": "Zastav, nebo to řeknu tvojí mamce!",
-  "mood": "shout"
- },
- {
-  "key": "cop-c183683e",
-  "v": "cop",
-  "text": "<angry> Stůj, hajzle, nebo ti napíšu pokutu aj za dýchání!",
-  "mood": "angry"
  },
  {
   "key": "cop-d74dc787",
@@ -4440,15 +4932,21 @@
   "mood": "shout"
  },
  {
-  "key": "cop-fe92f13b",
+  "key": "cop-94ab0acc",
   "v": "cop",
-  "text": "<angry> Odhoďte tu rachejtli!",
+  "text": "Neutíkej, kurva, já mám astma!",
+  "mood": "shout"
+ },
+ {
+  "key": "cop-d7a5c09d",
+  "v": "cop",
+  "text": "<angry> Odhoď tu rachejtli, magore!",
   "mood": "angry"
  },
  {
-  "key": "cop-3d273a5b",
+  "key": "cop-2c9cf916",
   "v": "cop",
-  "text": "<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!",
+  "text": "<angry> Stůj, nebo budu střílet! A tentokrát se trefím!",
   "mood": "angry"
  },
  {
@@ -4458,9 +4956,9 @@
   "mood": "shout"
  },
  {
-  "key": "cop-b3a852ef",
+  "key": "cop-185d7e3a",
   "v": "cop",
-  "text": "Ruce nahoru! Obě, neošiďte to!",
+  "text": "Ruce nahoru! Obě, neošiď to, vole!",
   "mood": "shout"
  },
  {
@@ -4470,27 +4968,27 @@
   "mood": "shout"
  },
  {
-  "key": "cop-e1287104",
+  "key": "cop-b4caf3b3",
   "v": "cop",
-  "text": "<angry> Ruce vzhůru, nebo střílím! Teda zkusím to!",
+  "text": "<angry> Ruce vzhůru, nebo střílím! Teda zkusím to, kurva!",
   "mood": "angry"
  },
  {
-  "key": "cop-f7e3e4da",
+  "key": "cop-b6c38e8a",
   "v": "cop",
-  "text": "<angry> Kapra na zem! Pomalu!",
+  "text": "<angry> Kapra na zem! Pomalu, ty zvrhlíku!",
   "mood": "angry"
  },
  {
-  "key": "cop-4401a45a",
+  "key": "cop-26032075",
   "v": "cop",
-  "text": "<scream> Strážník v ohrožení! Pošlete posily a svačinu!",
+  "text": "<scream> Strážník v prdeli! Pošlete posily a svačinu!",
   "mood": "pain"
  },
  {
-  "key": "cop-8a9799a3",
+  "key": "cop-35bb265b",
   "v": "cop",
-  "text": "Au! Tohle mi nezaplatí!",
+  "text": "Au! Tohle mi nikdo nezaplatí, kurva!",
   "mood": "pain"
  },
  {
@@ -4500,15 +4998,15 @@
   "mood": "dying"
  },
  {
-  "key": "cop-17330cc5",
+  "key": "cop-2b834f18",
   "v": "cop",
-  "text": "Jaký dobrý, když vás vidím?",
+  "text": "Co chceš, občane? Mám za deset minut padla.",
   "mood": "dry"
  },
  {
-  "key": "cop-7b3b714f",
+  "key": "cop-06955d83",
   "v": "cop",
-  "text": "Choďte, občane. Mám za deset minut padla.",
+  "text": "Neotravuj, nebo si tě zapíšu jen tak.",
   "mood": "dry"
  },
  {
@@ -4518,21 +5016,39 @@
   "mood": "dry"
  },
  {
-  "key": "cop-14b53d4b",
+  "key": "cop-776bc9b6",
   "v": "cop",
-  "text": "Je čas na vaši pokutu.",
+  "text": "Je čas na tvoji pokutu, chytráku.",
   "mood": "dry"
  },
  {
-  "key": "cop-547ec9bd",
+  "key": "cop-c8cd551d",
   "v": "cop",
-  "text": "Bez peněz si pamatuju všecko. Ruce za hlavu!",
+  "text": "Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!",
   "mood": "angry"
  },
  {
-  "key": "cop-0847e154",
+  "key": "cop-46795704",
   "v": "cop",
-  "text": "Domluvit? Máte klobásu? Od rána nic.",
+  "text": "<angry> Urážka úřední osoby! Trefná, ale urážka!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-dc8b44de",
+  "v": "cop",
+  "text": "<angry> Tak to si zapíšu. Až se naučím psát.",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-91bd857f",
+  "v": "cop",
+  "text": "<angry> Tos přehnal, chytráku. Teď budu tvůj nejhorší sen.",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-cad58099",
+  "v": "cop",
+  "text": "Domluvit? Máš klobásu? Od rána sem nežral.",
   "mood": "chat"
  },
  {
@@ -4548,9 +5064,15 @@
   "mood": "shout"
  },
  {
-  "key": "cop2-c5ef8aa6",
+  "key": "cop2-0617972e",
   "v": "cop2",
-  "text": "Zastavte, mám hlad a chcu domů!",
+  "text": "<angry> Stůj, hajzle, nebo ti napíšu pokutu i za dýchání!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-a1fc411e",
+  "v": "cop2",
+  "text": "Zastav, vole, já mám ploché nohy!",
   "mood": "shout"
  },
  {
@@ -4560,9 +5082,9 @@
   "mood": "shout"
  },
  {
-  "key": "cop2-e0b84ddf",
+  "key": "cop2-2e10b39e",
   "v": "cop2",
-  "text": "Já mám za deset minut padla!",
+  "text": "Mám za deset minut padla, tak nedělej píčoviny!",
   "mood": "shout"
  },
  {
@@ -4572,28 +5094,16 @@
   "mood": "angry"
  },
  {
-  "key": "cop2-9487c8b2",
+  "key": "cop2-bf243303",
   "v": "cop2",
-  "text": "Borče, neutíkej, já mám plochý nohy!",
+  "text": "Stát! Mám nový boty a nechce se mi běhat, debile!",
   "mood": "shout"
  },
  {
-  "key": "cop2-68dbbc3c",
+  "key": "cop2-62dc1d11",
   "v": "cop2",
-  "text": "Stát! Mám nový boty a nechce se mi běhat!",
+  "text": "Zastav, nebo to řeknu tvojí mamince!",
   "mood": "shout"
- },
- {
-  "key": "cop2-d4d08f4e",
-  "v": "cop2",
-  "text": "Zastav, nebo to řeknu tvojí mamce!",
-  "mood": "shout"
- },
- {
-  "key": "cop2-5bb8f93c",
-  "v": "cop2",
-  "text": "<angry> Stůj, hajzle, nebo ti napíšu pokutu aj za dýchání!",
-  "mood": "angry"
  },
  {
   "key": "cop2-6c53b20d",
@@ -4602,15 +5112,21 @@
   "mood": "shout"
  },
  {
-  "key": "cop2-02fb27d5",
+  "key": "cop2-839430c6",
   "v": "cop2",
-  "text": "<angry> Odhoďte tu rachejtli!",
+  "text": "Neutíkej, kurva, já mám astma!",
+  "mood": "shout"
+ },
+ {
+  "key": "cop2-db44ed43",
+  "v": "cop2",
+  "text": "<angry> Odhoď tu rachejtli, magore!",
   "mood": "angry"
  },
  {
-  "key": "cop2-380b18d1",
+  "key": "cop2-0543f20c",
   "v": "cop2",
-  "text": "<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!",
+  "text": "<angry> Stůj, nebo budu střílet! A tentokrát se trefím!",
   "mood": "angry"
  },
  {
@@ -4620,9 +5136,9 @@
   "mood": "shout"
  },
  {
-  "key": "cop2-9cf8dc51",
+  "key": "cop2-bec72bd4",
   "v": "cop2",
-  "text": "Ruce nahoru! Obě, neošiďte to!",
+  "text": "Ruce nahoru! Obě, neošiď to, vole!",
   "mood": "shout"
  },
  {
@@ -4632,27 +5148,27 @@
   "mood": "shout"
  },
  {
-  "key": "cop2-5a607f56",
+  "key": "cop2-f9eb48d1",
   "v": "cop2",
-  "text": "<angry> Ruce vzhůru, nebo střílím! Teda zkusím to!",
+  "text": "<angry> Ruce vzhůru, nebo střílím! Teda zkusím to, kurva!",
   "mood": "angry"
  },
  {
-  "key": "cop2-5b6e7480",
+  "key": "cop2-8bcd6a10",
   "v": "cop2",
-  "text": "<angry> Kapra na zem! Pomalu!",
+  "text": "<angry> Kapra na zem! Pomalu, ty zvrhlíku!",
   "mood": "angry"
  },
  {
-  "key": "cop2-d119ba08",
+  "key": "cop2-0bbfe4c3",
   "v": "cop2",
-  "text": "<scream> Strážník v ohrožení! Pošlete posily a svačinu!",
+  "text": "<scream> Strážník v prdeli! Pošlete posily a svačinu!",
   "mood": "pain"
  },
  {
-  "key": "cop2-e11a8fa9",
+  "key": "cop2-4204ca91",
   "v": "cop2",
-  "text": "Au! Tohle mi nezaplatí!",
+  "text": "Au! Tohle mi nikdo nezaplatí, kurva!",
   "mood": "pain"
  },
  {
@@ -4662,15 +5178,15 @@
   "mood": "dying"
  },
  {
-  "key": "cop2-12d234eb",
+  "key": "cop2-32ff04ba",
   "v": "cop2",
-  "text": "Jaký dobrý, když vás vidím?",
+  "text": "Co chceš, občane? Mám za deset minut padla.",
   "mood": "dry"
  },
  {
-  "key": "cop2-310625cd",
+  "key": "cop2-45429b99",
   "v": "cop2",
-  "text": "Choďte, občane. Mám za deset minut padla.",
+  "text": "Neotravuj, nebo si tě zapíšu jen tak.",
   "mood": "dry"
  },
  {
@@ -4680,21 +5196,39 @@
   "mood": "dry"
  },
  {
-  "key": "cop2-9304f759",
+  "key": "cop2-475923b8",
   "v": "cop2",
-  "text": "Je čas na vaši pokutu.",
+  "text": "Je čas na tvoji pokutu, chytráku.",
   "mood": "dry"
  },
  {
-  "key": "cop2-f5dd0aef",
+  "key": "cop2-c088f743",
   "v": "cop2",
-  "text": "Bez peněz si pamatuju všecko. Ruce za hlavu!",
+  "text": "Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!",
   "mood": "angry"
  },
  {
-  "key": "cop2-5e52070e",
+  "key": "cop2-0536a272",
   "v": "cop2",
-  "text": "Domluvit? Máte klobásu? Od rána nic.",
+  "text": "<angry> Urážka úřední osoby! Trefná, ale urážka!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-5ff83c30",
+  "v": "cop2",
+  "text": "<angry> Tak to si zapíšu. Až se naučím psát.",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-7d639e65",
+  "v": "cop2",
+  "text": "<angry> Tos přehnal, chytráku. Teď budu tvůj nejhorší sen.",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-e68f0afb",
+  "v": "cop2",
+  "text": "Domluvit? Máš klobásu? Od rána sem nežral.",
   "mood": "chat"
  },
  {
@@ -4854,9 +5388,9 @@
   "mood": "dry"
  },
  {
-  "key": "narr-03865fde",
+  "key": "narr-23d02708",
   "v": "narr",
-  "text": "Do protokolu napsali: muž, asi. Víc nevěděli.",
+  "text": "Do protokolu napsali: muž, asi debil. Víc nevěděli.",
   "mood": "dry"
  },
  {
@@ -4908,9 +5442,9 @@
   "mood": "read"
  },
  {
-  "key": "news-6f1787a7",
+  "key": "news-e00d1c32",
   "v": "news",
-  "text": "Doprava: na náměstí někdo jezdí. Pravděpodobně Tonda.",
+  "text": "Doprava: na náměstí někdo jezdí jak prase. Pravděpodobně Tonda.",
   "mood": "read"
  },
  {
@@ -4926,15 +5460,15 @@
   "mood": "read"
  },
  {
-  "key": "news-33057d95",
+  "key": "news-fe1d5c45",
   "v": "news",
-  "text": "Starosta otevřel nový chodník. Druhý den ho zavřel kvůli dírám.",
+  "text": "Starosta otevřel nový chodník. Je stejně na hovno jako ten starý.",
   "mood": "read"
  },
  {
-  "key": "news-eb9e08fc",
+  "key": "news-dd6b2ab8",
   "v": "news",
-  "text": "Horoskop pro Berany: dneska raději nevstávejte.",
+  "text": "Horoskop pro Berany: dneska radši nevstávejte, stejně to bude na hovno.",
   "mood": "read"
  },
  {
@@ -4968,9 +5502,9 @@
   "mood": "read"
  },
  {
-  "key": "news-1d42be68",
+  "key": "news-9abd3642",
   "v": "news",
-  "text": "Doprava: šalina číslo jedna nejede. Řidič si šel pro párek.",
+  "text": "Doprava: tramvaj číslo jedna nejede. Řidič si šel pro párek.",
   "mood": "read"
  },
  {
@@ -5013,6 +5547,18 @@
   "key": "news-594af2ae",
   "v": "news",
   "text": "Z potoka vylovili lednici. Byla plná. Nikdo se k ní nehlásí.",
+  "mood": "read"
+ },
+ {
+  "key": "news-26dafe1d",
+  "v": "news",
+  "text": "V Dolních Prdelicích uteklo prase. Policie pátrá, sousedé už brousí nože.",
+  "mood": "read"
+ },
+ {
+  "key": "news-903cda97",
+  "v": "news",
+  "text": "V Dolních Prdelicích proběhlo mistrovství v házení hnojem. Vítěz smrdí dodnes.",
   "mood": "read"
  },
  {
@@ -5112,15 +5658,15 @@
   "mood": "announce"
  },
  {
-  "key": "dj-c8d940d8",
+  "key": "dj-f164ba40",
   "v": "dj",
-  "text": "Sídliště ef em. V bytě čtrnáct mají novou pračku. Všichni to slyšíme.",
+  "text": "Sídliště ef em. V bytě čtrnáct mají novou pračku. Celej barák to kurva slyší.",
   "mood": "announce"
  },
  {
-  "key": "dj-bca002eb",
+  "key": "dj-002df240",
   "v": "dj",
-  "text": "Noční jízda. Jsou tři ráno. Běžte spát. Já taky nemůžu.",
+  "text": "Noční jízda. Jsou tři ráno. Běžte spát, magoři. Já taky nemůžu.",
   "mood": "announce"
  },
  {
@@ -5202,9 +5748,9 @@
   "mood": "chat"
  },
  {
-  "key": "reza-ffa24b49",
+  "key": "reza-4f7848d5",
   "v": "reza",
-  "text": "Hřebíky, šrouby, raketomety. Co to bude?",
+  "text": "Hřebíky, šrouby, raketomety. Co to bude, vole?",
   "mood": "talk"
  },
  {
@@ -5226,9 +5772,9 @@
   "mood": "talk"
  },
  {
-  "key": "reza-08fce81c",
+  "key": "reza-ba8d3615",
   "v": "reza",
-  "text": "Zavři, táhne. A policajti taky.",
+  "text": "Zavři, táhne. A policajti taky, hajzlové.",
   "mood": "talk"
  },
  {
@@ -5268,9 +5814,9 @@
   "mood": "talk"
  },
  {
-  "key": "reza-714f11f6",
+  "key": "reza-bbbf5106",
   "v": "reza",
-  "text": "Bez peněz ani hřebík.",
+  "text": "Bez peněz ani hřebík, somráku.",
   "mood": "upset"
  }
 ]

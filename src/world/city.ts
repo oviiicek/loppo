@@ -6,6 +6,7 @@ import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
 import { BRIDGES, half, HS, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
 import { buildRoads, type RoadGraph } from './roads.ts';
+import { village } from './village.ts';
 
 export const CHUNK = 96;
 const NCH = Math.ceil(WORLD / CHUNK);
@@ -13,7 +14,7 @@ const NCH = Math.ceil(WORLD / CHUNK);
 export interface Place { id: string; name: string; x: number; z: number }
 export interface ParkSpot { x: number; z: number; a: number; type?: string; color?: number }
 export interface Lamp { x: number; z: number; r: number; c: [number, number, number]; i: number; always?: boolean }
-export interface Walk { pts: [number, number][] }
+export interface Walk { pts: [number, number][]; village?: boolean }
 export interface Footprint { x0: number; z0: number; x1: number; z1: number; col: string }
 
 export interface City {
@@ -32,8 +33,8 @@ export interface City {
   roads: RoadGraph;
 }
 
-type Face = 'n' | 's' | 'e' | 'w';
-interface Rect { x0: number; z0: number; x1: number; z1: number }
+export type Face = 'n' | 's' | 'e' | 'w';
+export interface Rect { x0: number; z0: number; x1: number; z1: number }
 
 const PASTEL = [0xf6cd85, 0xeaa883, 0xd3e3ab, 0xf7e9b8, 0xbdd6e3, 0xecbcc7, 0xf2f1e8, 0xdcc6a4, 0xf4d490, 0xcdbcdc, 0xffd9b0, 0xc9e4d5];
 const ROOFS = [0xa85a42, 0x8d4a38, 0xb26c48, 0x74483c, 0x865a4c, 0x646068, 0x9d5341, 0x59606a, 0x8a7260];
@@ -1299,8 +1300,7 @@ export function buildCity(christmas: boolean): City {
   riverside(block(1, 0), 0);
   brewery(block(2, 0));
   cemetery(block(3, 0));
-  fieldBlock(block(4, 0), L.WHEAT);
-  fieldBlock(block(5, 0), L.RAPE);
+  village({ mb, ground, house, tree, bush, bench, fence, board, foot, col, parking, walks, lamps }, block(4, 0), block(5, 0));
   meadow(block(6, 0));
 
   familyBlock(block(0, 1));
@@ -1403,7 +1403,7 @@ export function buildCity(christmas: boolean): City {
   billboard(262, 77, 'POHŘEB TEĎ\nPLAŤ POZDĚJI', '#1c1c22', '#f4e7b0');
   billboard(736, 77, 'ROZVODY OD 999 Kč\nDRUHÝ ZDARMA', '#8a1f3a', '#ffffff');
   billboard(492, 77, 'VOLTE KRATOCHVÍLA\nSLIBUJE, ŽE SLÍBÍ', '#14468a', '#ffffff');
-  billboard(618, 77, 'PIVO\nPROTOŽE REALITA', '#1f5a32', '#ffe27a');
+  billboard(630, 77, 'PIVO\nPROTOŽE REALITA', '#1f5a32', '#ffe27a');
   billboard(262, 673, 'PŮJČKY HNED\nLEDVINA SE HODÍ', '#e2b21c', '#231a05');
   billboard(370, 673, 'AUTOŠKOLA SMOLÍK\nVĚTŠINA ŽÁKŮ PŘEŽILA', '#b8321f', '#fff4d6');
   billboard(640, 673, 'HLEDÁ SE TRPASLÍK\nZN. ZLATÝ', '#3a2a6b', '#ffd23a');

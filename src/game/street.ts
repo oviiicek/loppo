@@ -5,7 +5,7 @@
 import type { Speech } from '../audio/voice.ts';
 import { angleDiff, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
-import { ACTORS, BUM_BYE, BUM_CALL, TALKS } from './dialogue.ts';
+import { ACTORS, BUM_BYE, BUM_CALL, regionOf, TALKS } from './dialogue.ts';
 import type { Game } from './game.ts';
 import { voiceOf, type Ped } from './peds.ts';
 
@@ -149,7 +149,7 @@ export class Street {
       !p.cop && !p.bum && !p.busy && !p.gone && p !== g.focus.ped && (p.state === 'walk' || p.state === 'idle' || p.state === 'chat') && g.time - p.chatted > 30;
     const near = g.peds.list.filter((p) => free(p) && dist(p.x, p.z, pl.x, pl.z) < 18);
     for (const a of near) {
-      const b = a.state === 'chat' ? a.mate : near.find((o) => o !== a && o.state !== 'chat' && o.persona !== a.persona && dist(a.x, a.z, o.x, o.z) < 4);
+      const b = a.state === 'chat' ? a.mate : near.find((o) => o !== a && o.state !== 'chat' && o.persona !== a.persona && regionOf(o.persona!) === regionOf(a.persona!) && dist(a.x, a.z, o.x, o.z) < 4);
       if (b && free(b) && this.start(a, b)) return;
     }
   }

@@ -637,9 +637,8 @@ export class Missions {
         f.state = 'drive';
         f.time = 0;
         g.audio.door();
-        const side = f.gender === 'm' ? 0 : 1;
         const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
-        const hello = pick(part(HELLO, f.voice, f.actor))[side];
+        const hello = pick(part(HELLO, f.voice, f.actor));
         const actor = actorOf(f.voice, f.actor);
         g.message(`„${clean(where)} ${clean(hello)}“`, 'info');
         const first = g.voices.say(actor, where, { ch: 'street', urgent: true });

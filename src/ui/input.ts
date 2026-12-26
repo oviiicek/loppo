@@ -1,5 +1,5 @@
 /** fingers and keys turned into one set of controls */
-import type { Controls } from '../game/game.ts';
+import type { Controls, Press } from '../game/game.ts';
 
 interface Pointer { btn: string | null; stick: boolean; x: number; y: number; ox: number; oy: number; sx: number; sy: number; at: number; wandered: boolean }
 
@@ -13,7 +13,7 @@ export class Input implements Controls {
   moveX = 0;
   moveZ = 0;
   shoot = false;
-  pressed = new Set<'enter' | 'horn' | 'radio' | 'weapon'>();
+  pressed = new Set<Press>();
   inCar = false;
   onPause: () => void = () => {};
   /** a short touch on the town itself, not on a button */
@@ -43,6 +43,9 @@ export class Input implements Controls {
       if (k === 'KeyH') this.pressed.add('horn');
       if (k === 'KeyR') this.pressed.add('radio');
       if (k === 'KeyQ') this.pressed.add('weapon');
+      if (k === 'KeyT') this.pressed.add('talk');
+      const digit = /^Digit([1-7])$/.exec(k);
+      if (digit) this.pressed.add(`slot${Number(digit[1]) - 1}`);
       if (k === 'Escape' || k === 'KeyP') this.onPause();
       if (k.startsWith('Arrow') || k === 'Space') e.preventDefault();
     });
@@ -64,7 +67,7 @@ export class Input implements Controls {
     // the first thumb on the left walks; any other finger there is free to tap people
     const stick = !btn && !this.inCar && e.clientX < innerWidth * 0.55 && ![...this.pointers.values()].some((p) => p.stick);
     this.pointers.set(e.pointerId, { btn, stick, x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY, sx: e.clientX, sy: e.clientY, at: e.timeStamp, wandered: false });
-    if (btn === 'enter' || btn === 'horn' || btn === 'radio') this.pressed.add(btn);
+    if (btn === 'enter' || btn === 'horn' || btn === 'radio' || btn === 'talk') this.pressed.add(btn);
   }
 
   private move(e: PointerEvent) {

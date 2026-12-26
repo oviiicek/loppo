@@ -1,4 +1,4 @@
-"""weapons, tapping people, conversations and the shop, driven through real touches"""
+"""weapons, targeting, the interaction button, conversations and the shop, driven through real touches"""
 import sys
 from h import run
 
@@ -15,6 +15,8 @@ SETUP = """() => {
     },
     screen(q, y = 1.3) { const s = G.renderer.toScreen(q.x, y, q.z); const r = k.renderer.canvas.getBoundingClientRect(); return [s.x, s.y]; },
     clean() { G.vehicles = G.vehicles.filter((v) => Math.hypot(v.x - p.x, v.z - p.z) > 12 || v === p.vehicle); },
+    // the fire button (its keyboard twin) held down or let go
+    hold(on) { dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: 'KeyX' })); },
   };
 }"""
 
@@ -44,34 +46,53 @@ def t(g):
     g.step(0.3)
     check("counter stays shut until you walk away", not g.ev("() => kseft.game.shop"))
 
-    # tap a person
-    g.ev("() => { const G = kseft.game, p = G.player; p.place(236, 244); G.snapCamera(); T.clean(); T.tick(5); window.V = T.victim(4, 0, 'f'); G.arms.select('fists'); T.tick(10); }")
+    # tap a person: a mark, no card
+    g.ev("() => { const G = kseft.game, p = G.player; p.place(236, 244); G.snapCamera(); T.clean(); T.tick(5); window.V = T.victim(6, 0, 'f'); G.arms.select('fists'); T.tick(10); }")
     g.ev("() => kseft.panels.update()")
     g.draw()
     x, y = g.ev("() => T.screen(V)")
     g.pg.touchscreen.tap(x, y)
     check("tap targets the person", g.ev("() => kseft.game.focus.ped === V"), g.ev("() => kseft.game.focus.ped && kseft.game.focus.ped.name"))
     g.ev("() => { T.tick(2); kseft.panels.update(); }")
+    check("a mark over the head, nothing at the bottom", g.ev("() => !document.getElementById('mark').hidden && document.getElementById('talk').hidden"))
     g.shot("a3-target")
-    g.pg.tap("#t-ask")
-    g.ev("() => kseft.panels.update()")
+    check("too far for a word", g.ev("() => document.getElementById('btn-talk').hidden"))
+    g.pg.touchscreen.tap(x, y)
+    check("a second tap lets go", g.ev("() => !kseft.game.focus.ped"))
+
+    # walk up and the button appears
+    g.ev("() => { V.x = kseft.game.player.x + 2.4; V.z = kseft.game.player.z; T.tick(3); kseft.panels.update(); }")
+    check("close up: the interaction button", g.ev("() => !document.getElementById('btn-talk').hidden"), g.ev("() => document.getElementById('talkName').textContent"))
+    g.shot("a4-button")
+    g.pg.tap("#btn-talk")
+    g.ev("() => { T.tick(2); kseft.panels.update(); }")
     n = g.ev("() => document.querySelectorAll('#t-asks button').length")
-    check("questions listed", n == 6, n)
-    g.shot("a4-asks")
+    check("questions listed", g.ev("() => kseft.game.focus.talker === V") and n == 7, n)
+    g.shot("a5-asks")
+    g.pg.tap("#t-close")
+    g.ev("() => { T.tick(2); kseft.panels.update(); }")
+    check("the list closes", g.ev("() => !kseft.game.focus.talker && document.getElementById('talk').hidden"))
+    g.pg.tap("#btn-talk")
+    g.ev("() => { T.tick(2); kseft.panels.update(); }")
+    g.ev("() => { const G = kseft.game; G.player.x -= 8; T.tick(2); kseft.panels.update(); }")
+    check("walking off closes it", g.ev("() => !kseft.game.focus.talker"))
+    g.ev("() => { const G = kseft.game; G.player.x += 8; T.tick(2); kseft.panels.update(); }")
+    g.pg.tap("#btn-talk")
+    g.ev("() => { T.tick(2); kseft.panels.update(); }")
     g.pg.tap("#t-asks button >> nth=0")
     check("question starts a conversation", g.ev("() => !!kseft.game.dialog"), g.ev("() => kseft.game.dialog && kseft.game.dialog.lines.map(l => l.text)"))
     for _ in range(3):
         g.ev("() => kseft.hud.update(0.6)")
-    g.shot("a5-talk")
+    g.shot("a6-talk")
     g.ev("() => { const G = kseft.game; let n = 0; while (G.dialog && n++ < 9) G.advanceDialog(); }")
 
     # every question for a man and a woman runs to the end
     bad = g.ev("""() => {
       const G = kseft.game, p = G.player, bad = [];
-      for (const gender of ['m', 'f']) for (const id of ['how','work','gnome','gun','money','joke','rob','copHello','copDeal','copTime']) {
+      for (const gender of ['m', 'f']) for (const id of ['how','work','gnome','gun','money','joke','insult','rob','copHello','copDeal','copTime','copInsult']) {
         try {
           const q = T.victim(3, 0, gender); if (id.startsWith('cop')) q.cop = true;
-          G.focus.clear(); G.focus.ped = q; G.arms.current = 'pistol';
+          G.focus.reset(); G.focus.talker = q; G.arms.current = 'pistol';
           G.focus.ask(id);
           if (!G.dialog) { bad.push(id + ' no dialog'); continue; }
           if (G.dialog.lines.some((l) => !l.text || !l.voice)) bad.push(id + ' empty line');
@@ -84,16 +105,15 @@ def t(g):
     }""")
     check("all questions", not bad, bad)
 
-    # shoot the targeted person through the panel button
+    # shoot the targeted person with the fire button
     g.ev("() => { const G = kseft.game, p = G.player; G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('pistol'); window.V = T.victim(6, 0); G.focus.clear(); G.focus.ped = V; T.tick(3); kseft.panels.update(); }")
     ammo0 = g.ev("() => kseft.game.arms.ammoOf('pistol')")
     check("a gun pointed at someone raises their hands", g.ev("() => V.state === 'hands'"), g.ev("() => V.state"))
-    g.shot("a6-handsup")
-    g.pg.tap("#t-act")
-    g.ev("() => T.tick(20)")
+    g.shot("a6b-handsup")
+    g.ev("() => { T.hold(true); T.tick(20); }")
     g.ev("() => kseft.panels.update()")
     g.shot("a7-shooting")
-    g.ev("() => T.tick(60)")
+    g.ev("() => { T.tick(60); T.hold(false); T.tick(1); }")
     check("two pistol rounds put them down for good", g.ev("() => V.state === 'dead'"), g.ev("() => [V.state, V.hp, kseft.game.arms.ammoOf('pistol')]"))
     check("ammo used", g.ev("() => kseft.game.arms.ammoOf('pistol')") < ammo0)
     check("police take note", g.ev("() => kseft.game.wanted.stars") >= 1, g.ev("() => kseft.game.wanted.stars"))
@@ -103,15 +123,15 @@ def t(g):
     # shotgun, smg, carp and shovel
     for wid, n in (('shotgun', 3), ('smg', 30), ('carp', 8), ('shovel', 8), ('fists', 10)):
         r = g.ev("""([wid, n]) => { const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.health = 100; G.peds.list.length = 0; p.place(236, 244); G.snapCamera();
-          if (!G.arms.has(wid)) G.arms.give(wid); G.arms.select(wid); const q = T.victim(wid === 'shotgun' || wid === 'smg' ? 6 : 1.3, 0); G.focus.clear(); G.focus.ped = q; G.focus.auto = true;
-          let i = 0; for (; i < 900 && q.state !== 'dead'; i++) T.tick(1); window.V = q; return [q.state, i / 60]; }""", [wid, n])
+          if (!G.arms.has(wid)) G.arms.give(wid); G.arms.select(wid); const q = T.victim(wid === 'shotgun' || wid === 'smg' ? 6 : 1.3, 0); G.focus.clear(); G.focus.ped = q;
+          T.hold(true); let i = 0; for (; i < 900 && q.state !== 'dead'; i++) T.tick(1); T.hold(false); T.tick(1); window.V = q; return [q.state, i / 60]; }""", [wid, n])
         check(f"{wid} works", r[0] == 'dead', r)
     g.ev("() => { const G = kseft.game; G.arms.give('shovel'); G.arms.select('shovel'); window.V = T.victim(1.5, 0.3, 'f'); G.focus.clear(); G.focus.ped = V; G.arms.cooldown = 0; G.arms.fire(); T.tick(7); }")
     g.shot("a9-shovel")
 
     # melee walks up by itself
     d = g.ev("""() => { const G = kseft.game, p = G.player; G.wanted.clear(); G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('carp');
-      const q = T.victim(9, 0); G.focus.clear(); G.focus.ped = q; G.focus.auto = true; for (let i = 0; i < 240 && q.hp === q.maxHp; i++) T.tick(1); return [q.hp, Math.hypot(q.x - p.x, q.z - p.z)]; }""")
+      const q = T.victim(9, 0); G.focus.clear(); G.focus.ped = q; T.hold(true); for (let i = 0; i < 240 && q.hp === q.maxHp; i++) T.tick(1); T.hold(false); T.tick(1); return [q.hp, Math.hypot(q.x - p.x, q.z - p.z)]; }""")
     check("with a carp he walks up", d[0] < 60, d)
 
     # molotov and rocket
@@ -137,9 +157,30 @@ def t(g):
     r = g.ev("""() => { const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.health = 100; G.peds.list.length = 0; G.focus.clear();
       const v = G.spawnVehicle('kuna', 236, 244, 0); G.enterNow(v); G.snapCamera(); G.arms.give('pistol'); G.arms.select('shotgun');
       const q = G.peds.make(248, 242, false, 'm'); q.state = 'idle'; q.timer = 60; G.focus.ped = q;
-      const a = G.arms.active; G.arms.cooldown = 0; G.focus.auto = true; T.tick(60); kseft.panels.update(); return [a, q.hp, q.state]; }""")
+      const a = G.arms.active; G.arms.cooldown = 0; T.hold(true); T.tick(60); T.hold(false); T.tick(1); kseft.panels.update(); return [a, q.hp, q.state]; }""")
     check("in a car the heavy gun gives way to one that fits", r[0] != 'shotgun' and r[1] < 60, r)
     g.shot("b6-car")
+
+    # the seven places along the top: a tap takes what is there, a second tap the other thing
+    g.ev("() => { const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.vehicle = null; p.health = 100; G.focus.clear(); G.arms.reset(); for (const w of ['carp','shovel','pistol','smg','molotov']) G.arms.give(w); G.arms.select('fists'); p.place(236, 244); G.snapCamera(); T.clean(); T.tick(2); kseft.panels.update(); }")
+    check("seven places", g.ev("() => document.querySelectorAll('#weapons button').length") == 7)
+    g.pg.tap('#weapons button[data-slot="1"]')
+    first = g.ev("() => kseft.game.arms.current")
+    g.pg.tap('#weapons button[data-slot="1"]')
+    second = g.ev("() => kseft.game.arms.current")
+    check("a place with two hand weapons swaps between them", {first, second} == {'carp', 'shovel'}, [first, second])
+    g.pg.tap('#weapons button[data-slot="0"]')
+    check("fists", g.ev("() => kseft.game.arms.current") == 'fists')
+    g.pg.tap('#weapons button[data-slot="1"]')
+    check("back to the hand weapon used last", g.ev("() => kseft.game.arms.current") == second)
+    g.pg.tap('#weapons button[data-slot="4"]')
+    check("an empty place does nothing", g.ev("() => kseft.game.arms.current") == second)
+    g.pg.tap('#weapons button[data-slot="3"]')
+    g.ev("() => kseft.panels.update()")
+    check("ammo shown", g.ev("() => document.querySelector('#weapons button[data-slot=\"3\"] b').textContent") not in ('', '0'))
+    g.shot("b6b-bar")
+    r = g.ev("() => { dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit3' })); dispatchEvent(new KeyboardEvent('keyup', { code: 'Digit3' })); T.tick(2); return kseft.game.arms.current; }")
+    check("number keys pick a place", r == 'pistol', r)
 
     # pickups
     r = g.ev("""() => { const G = kseft.game, p = G.player; G.wanted.clear(); p.vehicle = null; G.focus.clear(); G.arms.reset();

@@ -1,7 +1,8 @@
-/** the weapon slot, the panel for whoever you tapped, and the ironmonger's counter */
+/** the weapons along the top, the mark over the target, what to say to people, and the ironmonger's counter */
 import type { WeaponId } from '../entities/weapons.ts';
-import { WEAPONS } from '../game/arms.ts';
+import { SLOTS, WEAPONS } from '../game/arms.ts';
 import { ASK, clean, type AskId } from '../game/dialogue.ts';
+import type { Ped } from '../game/peds.ts';
 import type { Game } from '../game/game.ts';
 import { WARES } from '../game/goods.ts';
 
@@ -32,21 +33,24 @@ const press = (el: HTMLElement, fn: () => void) =>
 export class Panels {
   private g: Game;
   private cache = new Map<string, string>();
-  private open = false;
   private shopSaid = '';
+  private slots: HTMLButtonElement[] = [];
+  /** the target's health last time, to make its mark flinch at a hit */
+  private hp = 1;
+  private marked: object | null = null;
 
   constructor(g: Game) {
     this.g = g;
-    press($('weapon'), () => {
-      this.open = !this.open;
-      g.audio.blipUi();
+    const bar = $('weapons');
+    SLOTS.forEach((ids, i) => {
+      const b = document.createElement('button');
+      b.dataset.slot = String(i);
+      b.setAttribute('aria-label', ids.map((id) => WEAPONS[id].name).join(' / '));
+      press(b, () => g.arms.pickSlot(i));
+      bar.appendChild(b);
+      this.slots.push(b);
     });
-    press($('t-close'), () => g.focus.clear());
-    press($('t-act'), () => g.focus.toggle());
-    press($('t-ask'), () => {
-      g.focus.asking = !g.focus.asking;
-      g.focus.auto = false;
-    });
+    press($('t-close'), () => g.focus.closeTalk());
     $('shop-close').addEventListener('click', () => g.goods.close());
     const list = $('shop-list');
     for (const ware of WARES) {
@@ -66,14 +70,7 @@ export class Panels {
 
   reset() {
     this.cache.clear();
-    this.open = false;
-  }
-
-  /** a touch on the town closes the weapon list first; true if it did */
-  dismiss(): boolean {
-    if (!this.open) return false;
-    this.open = false;
-    return true;
+    this.marked = null;
   }
 
   private changed(key: string, value: string) {
@@ -92,90 +89,91 @@ export class Panels {
     this.show('shop', g.shop);
     if (g.shop) this.counter();
     else this.shopSaid = '';
-    if (busy) {
-      this.open = false;
-      return;
-    }
+    document.body.classList.toggle('locked', !busy && g.focus.active);
+    document.body.classList.toggle('talking', !busy && g.focus.asking);
+    const near = busy || g.player.vehicle || g.focus.asking ? null : g.focus.near;
+    this.show('btn-talk', !!near);
+    if (near && this.changed('near', near.name)) $('talkName').textContent = near.name;
+    this.target();
+    if (busy) return;
     const car = !!g.player.vehicle;
     if (this.changed('mode', car ? 'car' : 'foot')) $('panels').dataset.mode = car ? 'car' : 'foot';
-
-    const id = g.arms.active;
-    const ammo = g.arms.ammoOf(id);
-    const count = Number.isFinite(ammo) ? String(ammo) : '∞';
-    if (this.changed('weapon', `${id}|${count}`)) {
-      $('weapon').innerHTML = `${icon(id)}<b>${count}</b>`;
-      $('shootLabel').textContent = WEAPONS[id].verb;
-    }
-
-    this.show('arsenal', this.open);
-    if (this.open) this.arsenal(car);
-    this.target();
+    if (this.changed('verb', g.arms.active)) $('shootLabel').textContent = WEAPONS[g.arms.active].verb;
+    this.weapons(car);
+    this.talk(g.focus.talker);
   }
 
-  private arsenal(car: boolean) {
+  private weapons(car: boolean) {
     const g = this.g;
-    const list = g.arms.list.filter((w) => !car || WEAPONS[w].car);
-    const key = list.map((w) => `${w}:${g.arms.ammoOf(w)}`).join() + g.arms.active;
-    if (!this.changed('arsenal', key)) return;
-    const box = $('arsenal');
-    box.textContent = '';
-    for (const id of list) {
-      const b = document.createElement('button');
-      const n = g.arms.ammoOf(id);
-      b.className = id === g.arms.active ? 'on' : '';
-      b.innerHTML = `${icon(id)}<span></span><b>${Number.isFinite(n) ? n : ''}</b>`;
-      b.querySelector('span')!.textContent = WEAPONS[id].name;
-      press(b, () => {
-        g.arms.select(id);
-        this.open = false;
-      });
-      box.appendChild(b);
-    }
+    this.slots.forEach((b, i) => {
+      const id = g.arms.shown(i);
+      const shown = id ?? SLOTS[i][0];
+      const n = id ? g.arms.ammoOf(id) : 0;
+      const on = !!id && id === g.arms.active;
+      const off = !!id && car && !WEAPONS[id].car;
+      const two = SLOTS[i].filter((w) => g.arms.has(w)).length > 1;
+      const count = !id || !Number.isFinite(n) ? '' : String(n);
+      if (!this.changed(`slot${i}`, `${shown}|${count}|${!!id}|${on}|${off}|${two}`)) return;
+      b.innerHTML = `<i>${i + 1}</i>${two ? '<u></u>' : ''}${icon(shown)}<b>${count}</b>`;
+      // the first two are for hand weapons
+      b.className = `${i < 2 ? 'hand ' : ''}${on ? 'on' : ''}${id ? '' : ' empty'}${off ? ' off' : ''}`;
+    });
   }
 
+  /** the mark over whoever is locked on to */
   private target() {
     const g = this.g;
     const f = g.focus;
-    const p = f.ped, v = f.vehicle;
-    this.show('target', f.active);
-    this.show('reticle', f.active);
-    document.body.classList.toggle('aiming', f.active);
+    this.show('mark', f.active);
+    this.show('cross', f.active);
     if (!f.active) {
-      this.cache.delete('asks');
+      this.marked = null;
       return;
     }
+    const p = f.ped, v = f.vehicle;
     const at = f.point()!;
-    const s = g.renderer.toScreen(at.x, v ? 1 : p!.state === 'down' ? 0.4 : 1.25, at.z);
-    $('reticle').style.transform = `translate(${s.x}px, ${s.y}px)`;
-    const name = p ? p.name : v!.spec.name;
-    const bio = p ? p.bio : v!.driver === 'cop' ? 'uvnitř sedí zákon' : v!.driver === 'ai' ? 'uvnitř někdo sedí' : 'nikdo uvnitř';
-    if (this.changed('who', `${name}|${bio}`)) {
-      $('t-name').textContent = name;
-      $('t-bio').textContent = bio;
+    const low = p?.state === 'down';
+    const head = g.renderer.toScreen(at.x, v ? 2.4 : low ? 1.0 : 2.55, at.z);
+    const body = g.renderer.toScreen(at.x, v ? 1 : low ? 0.4 : 1.2, at.z);
+    $('mark').style.transform = `translate(${head.x}px, ${head.y}px)`;
+    $('cross').style.transform = `translate(${body.x}px, ${body.y}px)`;
+    const hp = f.health();
+    const who = p ?? v!;
+    if (who === this.marked && hp < this.hp - 0.001) {
+      $('mark').classList.remove('hit');
+      void $('mark').offsetWidth;
+      $('mark').classList.add('hit');
     }
-    const hp = Math.max(0, Math.round(p ? (p.hp / p.maxHp) * 100 : v!.health));
-    if (this.changed('thp', String(hp))) $('t-hp').style.width = `${hp}%`;
-    const def = WEAPONS[g.arms.active];
-    const act = f.auto ? 'DOST!' : def.act.toUpperCase();
-    if (this.changed('act', act + (f.auto ? '1' : ''))) {
-      $('t-act').textContent = act;
-      $('t-act').classList.toggle('on', f.auto);
-    }
-    this.show('t-ask', !!p);
-    this.show('t-asks', !!p && f.asking);
-    if (!p || !f.asking) {
+    this.marked = who;
+    this.hp = hp;
+    // green while fresh, through yellow and orange to red
+    const colour = hp <= 0 ? '#111' : `hsl(${Math.round(hp * 115)}, 95%, ${hp > 0.5 ? 46 : 52}%)`;
+    if (this.changed('mark', colour)) $('mark').querySelector('path')!.setAttribute('fill', colour);
+  }
+
+  /** the questions for whoever the interaction button was pressed by */
+  private talk(o: Ped | null) {
+    this.show('talk', !!o);
+    if (!o) {
       this.cache.delete('asks');
       return;
     }
+    if (this.changed('who', `${o.name}|${o.bio}`)) {
+      $('t-name').textContent = o.name;
+      $('t-bio').textContent = o.bio;
+    }
+    const f = this.g.focus;
     const options = f.options();
     if (!this.changed('asks', options.join())) return;
     const box = $('t-asks');
     box.textContent = '';
     for (const id of options) {
       const b = document.createElement('button');
-      b.className = id === 'rob' ? 'rob' : '';
+      b.dataset.ask = id;
+      b.className = id === 'rob' || id === 'insult' || id === 'copInsult' ? 'rude' : '';
       b.textContent = clean(ASK[id as AskId]);
-      press(b, () => f.ask(id));
+      // on lifting the finger, so that the list can be scrolled
+      b.addEventListener('click', () => f.ask(id));
       box.appendChild(b);
     }
   }

@@ -34,7 +34,7 @@ def t(g):
     check("he asks when you come by", said, said[:2])
     g.ev("() => { kseft.game.peds.list = kseft.game.peds.list.filter((q) => q.bum || Math.hypot(q.x - B.x, q.z - B.z) > 8); }")
     g.shot("s1-beggar")
-    g.ev("() => { const G = kseft.game; G.focus.clear(); G.focus.ped = B; G.focus.asking = true; T.tick(1); kseft.panels.update(); }")
+    g.ev("() => { const G = kseft.game, p = G.player; p.x = B.x + 2; p.z = B.z; G.focus.clear(); T.tick(2); G.focus.openTalk(); T.tick(1); kseft.panels.update(); }")
     opts = g.ev("() => [...document.querySelectorAll('#t-asks button')].map((b) => b.textContent)")
     check("five things to say to him", len(opts) == 5, opts)
     g.shot("s2-beggar-asks")

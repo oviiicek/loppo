@@ -40,7 +40,7 @@
   #pause { position: absolute; right: calc(132px + var(--r)); top: calc(8px + var(--t)); width: 40px; height: 40px; border-radius: 50%; background: var(--panel); border: 2px solid rgba(255,255,255,0.35); font-weight: 900; font-size: 14px; pointer-events: auto; }
 
   /* ---- objective ---- */
-  #top { position: absolute; left: 50%; transform: translateX(-50%); top: calc(8px + var(--t)); width: min(440px, calc(100vw - 390px)); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+  #top { position: absolute; left: 50%; transform: translateX(-50%); top: calc(62px + var(--t)); width: min(440px, calc(100vw - 390px)); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
   #objective { background: var(--panel); border-radius: 10px; padding: 5px 12px; font-size: 15px; font-weight: 700; line-height: 1.25; border-bottom: 3px solid var(--green); }
   #obj-dist { color: var(--green); margin-left: 8px; white-space: nowrap; }
   #objective.offer { border-bottom-color: var(--gold); }
@@ -50,7 +50,7 @@
   #ticker { font-size: 13px; line-height: 1.3; background: rgba(120, 20, 20, 0.82); border-radius: 8px; padding: 4px 10px; animation: drop 0.3s ease-out; }
   @keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
   #lyric { font-size: 14px; font-weight: 700; font-style: italic; line-height: 1.3; background: rgba(16, 14, 22, 0.8); border-radius: 9px; padding: 4px 11px; border-left: 4px solid var(--gold); }
-  body.aiming #lyric { display: none; }
+  body.talking #lyric { display: none; }
 
   #toasts { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12px + var(--b)); width: clamp(240px, calc(100vw - 500px), 460px); display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .toast { background: var(--panel); border-radius: 9px; padding: 6px 13px; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.3; animation: pop 0.22s ease-out; border-left: 4px solid #9ab; }
@@ -58,7 +58,7 @@
   .toast.bad { border-left-color: var(--red); }
   @keyframes pop { from { transform: scale(0.8); opacity: 0; } }
 
-  #banner { position: absolute; left: 0; right: 0; top: 20%; text-align: center; padding: 8px 16px; background: linear-gradient(90deg, transparent, rgba(10,8,14,0.82) 20%, rgba(10,8,14,0.82) 80%, transparent); animation: pop 0.3s ease-out; }
+  #banner { position: absolute; left: 0; right: 0; top: max(28%, calc(108px + var(--t))); text-align: center; padding: 8px 16px; background: linear-gradient(90deg, transparent, rgba(10,8,14,0.82) 20%, rgba(10,8,14,0.82) 80%, transparent); animation: pop 0.3s ease-out; }
   #banner-title { font-size: clamp(26px, 7vmin, 48px); font-weight: 900; letter-spacing: 1px; color: var(--gold); text-shadow: 0 3px 0 #000; line-height: 1.05; }
   #banner.good #banner-title { color: var(--green); }
   #banner.bad #banner-title { color: #ff5a4a; }
@@ -101,9 +101,17 @@
   #btn-hand { right: calc(120px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; font-size: 11px; }
   #btn-shoot { right: calc(20px + var(--r)); bottom: calc(116px + var(--b)); width: 62px; height: 62px; }
   #btn-enter { right: calc(22px + var(--r)); bottom: calc(186px + var(--b)); width: 58px; height: 58px; font-size: 12px; }
+  #btn-talk { right: calc(38px + var(--r)); bottom: calc(126px + var(--b)); width: 156px; height: 58px; border-radius: 29px; flex-direction: column; gap: 1px; background: rgba(255, 210, 58, 0.92); border-color: #000; color: #1b1408; font-size: 16px; }
+  #btn-talk.on { transform: scale(0.95); background: #fff; }
+  #btn-talk span { display: flex; align-items: center; gap: 6px; }
+  #btn-talk svg { width: 19px; height: 19px; }
+  #btn-talk small { font-size: 10.5px; font-weight: 700; opacity: 0.75; pointer-events: none; }
   #btn-horn { right: calc(90px + var(--r)); bottom: calc(166px + var(--b)); width: 52px; height: 52px; font-size: 10px; }
   #btn-radio { right: calc(150px + var(--r)); bottom: calc(150px + var(--b)); width: 48px; height: 48px; font-size: 10px; }
   #controls[data-mode="foot"] :is(#btn-left, #btn-right, #btn-gas, #btn-brake, #btn-hand, #btn-horn, #btn-radio) { display: none; }
+  #controls[data-mode="car"] #btn-talk { display: none; }
+  body.locked #btn-shoot { border-color: #ff3b2e; background: rgba(230, 61, 46, 0.45); }
+  body.talking :is(#btn-shoot, #btn-enter, #btn-talk, #stickhint) { visibility: hidden; }
   #controls[data-mode="foot"] #btn-enter { right: calc(18px + var(--r)); bottom: calc(22px + var(--b)); width: 92px; height: 92px; font-size: 13px; border-color: var(--gold); }
   #controls[data-mode="foot"] #btn-shoot { right: calc(122px + var(--r)); bottom: calc(20px + var(--b)); width: 72px; height: 72px; }
   #stick { position: absolute; display: none; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; border: 2.5px solid rgba(255, 244, 214, 0.45); background: rgba(18, 16, 26, 0.3); pointer-events: none; }
@@ -111,36 +119,35 @@
   #stickhint { position: absolute; left: calc(30px + var(--l)); bottom: calc(30px + var(--b)); width: 110px; height: 110px; border-radius: 50%; border: 2px dashed rgba(255, 244, 214, 0.35); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; opacity: 0.7; pointer-events: none; }
   #controls[data-mode="car"] #stickhint { display: none; }
 
-  /* ---- weapons, targets, the shop ---- */
+  /* ---- weapons, targets, talking, the shop ---- */
   #panels > * { pointer-events: auto; }
-  #weapon { position: absolute; right: calc(128px + var(--r)); bottom: calc(100px + var(--b)); width: 66px; height: 50px; border-radius: 13px; background: var(--panel); border: 2px solid rgba(255,210,58,0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; }
-  #weapon svg { width: 30px; height: 25px; fill: var(--cream); pointer-events: none; }
-  #weapon b { font-size: 12px; pointer-events: none; }
-  #panels[data-mode="car"] #weapon { right: auto; left: calc(16px + var(--l)); bottom: calc(116px + var(--b)); }
-  #arsenal { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(160px + var(--b)); width: min(440px, 94vw); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; background: rgba(18,15,24,0.95); border: 2px solid var(--gold); border-radius: 14px; }
-  #arsenal button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 3px; border-radius: 9px; background: rgba(255,255,255,0.07); border: 2px solid transparent; min-height: 62px; touch-action: none; }
-  #arsenal button.on { border-color: var(--gold); background: rgba(255,210,58,0.16); }
-  #arsenal svg { width: 30px; height: 26px; fill: var(--cream); pointer-events: none; }
-  #arsenal span { font-size: 11px; font-weight: 700; text-align: center; line-height: 1.1; pointer-events: none; }
-  #arsenal b { font-size: 11px; color: var(--gold); pointer-events: none; }
-  #reticle { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none !important; }
-  #reticle svg { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; fill: none; stroke: #ff3b2e; stroke-width: 3; filter: drop-shadow(0 0 3px #000); animation: turn 3s linear infinite; }
-  @keyframes turn { to { transform: rotate(360deg); } }
-  #target { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(154px + var(--b)); width: min(360px, 94vw); background: rgba(18,15,24,0.93); border: 2px solid #e63d2e; border-radius: 14px; padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 6px; }
+  #weapons { position: absolute; left: 50%; transform: translateX(-50%); top: calc(6px + var(--t)); display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(16, 14, 22, 0.55); }
+  #weapons button { position: relative; width: 44px; height: 44px; border-radius: 9px; border: 2px solid rgba(255,244,214,0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; }
+  #weapons button.on { border-color: var(--gold); background: rgba(255,210,58,0.28); }
+  #weapons button.empty { opacity: 0.28; }
+  #weapons button.off { opacity: 0.4; }
+  #weapons button.hand { border-style: dashed; }
+  #weapons button.hand.on { border-style: solid; }
+  #weapons svg { width: 26px; height: 22px; fill: var(--cream); pointer-events: none; }
+  #weapons b { font-size: 10.5px; pointer-events: none; min-height: 11px; }
+  #weapons i { position: absolute; left: 3px; top: 2px; font-style: normal; font-size: 8.5px; font-weight: 900; opacity: 0.55; pointer-events: none; }
+  #weapons u { position: absolute; right: 3px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); pointer-events: none; }
+  /* the mark over whoever is locked on to: green, then yellow, then red as they weaken */
+  #mark, #cross { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none !important; }
+  #mark svg { position: absolute; left: -15px; top: -30px; width: 30px; height: 28px; stroke: #000; stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6)); animation: bob 0.7s ease-in-out infinite alternate; }
+  #mark.hit svg { animation: flinch 0.22s ease-out; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  @keyframes flinch { from { transform: scale(1.6); } to { transform: scale(1); } }
+  #cross svg { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 2; filter: drop-shadow(0 0 2px #000); }
+  #talk { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + var(--b)); width: min(380px, 94vw); max-height: 60vh; overflow-y: auto; touch-action: pan-y; background: rgba(18,15,24,0.93); border: 2px solid var(--gold); border-radius: 14px; padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 6px; }
   .t-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   #t-name { font-size: 15px; color: var(--gold); margin-right: 7px; }
   #t-bio { font-size: 12px; opacity: 0.8; }
   #t-close { flex: none; width: 34px; height: 30px; margin: -3px -4px 0 0; font-size: 17px; font-weight: 900; touch-action: none; }
-  .t-hp { height: 5px; border-radius: 3px; background: rgba(0,0,0,0.6); overflow: hidden; }
-  #t-hp { display: block; height: 100%; background: linear-gradient(#ff8a7a, var(--red)); }
-  .t-row { display: flex; gap: 7px; }
-  .t-row button { flex: 1; min-height: 40px; border-radius: 10px; font-weight: 900; font-size: 15px; border: 2px solid #000; touch-action: none; }
-  #t-act { background: var(--red); }
-  #t-act.on { background: var(--gold); color: #1b1408; }
-  #t-ask { background: var(--cream); color: #1b1408; }
   #t-asks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  #t-asks button { min-height: 38px; padding: 3px 6px; border-radius: 9px; background: rgba(255,255,255,0.1); font-size: 12.5px; font-weight: 700; line-height: 1.15; touch-action: none; }
-  #t-asks button.rob { background: rgba(230,61,46,0.45); }
+  #t-asks button { min-height: 38px; padding: 3px 6px; border-radius: 9px; background: rgba(255,255,255,0.1); font-size: 13px; font-weight: 700; line-height: 1.15; }
+  #t-asks button:active { background: rgba(255,210,58,0.35); }
+  #t-asks button.rude { background: rgba(230,61,46,0.45); }
   #shop { background: rgba(12, 9, 18, 0.95); z-index: 3; }
   #shop-line { font-size: 15px; font-weight: 700; min-height: 40px; max-width: 460px; line-height: 1.3; }
   #shop-money { font-size: 17px; font-weight: 900; color: #b6ff8a; }
@@ -197,9 +204,7 @@
     #songs .cols { flex-direction: row; align-items: stretch; justify-content: center; }
     #song-list { grid-template-columns: repeat(2, 1fr); align-content: start; }
     #song-lyrics { height: auto; max-height: 56vh; }
-    #target { bottom: calc(10px + var(--b)); width: min(340px, calc(100vw - 420px)); min-width: 280px; }
-    #arsenal { bottom: calc(10px + var(--b)); width: min(440px, calc(100vw - 420px)); min-width: 300px; }
-    body.aiming #toasts { bottom: auto; top: 96px; }
+    #talk { left: auto; right: calc(10px + var(--r)); transform: none; bottom: calc(10px + var(--b)); width: 330px; max-height: calc(100vh - 134px - var(--t)); }
   }
   @media (orientation: landscape) and (max-height: 520px) {
     #shop { gap: 5px; padding-top: calc(8px + var(--t)); padding-bottom: calc(8px + var(--b)); }
@@ -210,13 +215,16 @@
     #shop .big { padding: 7px 22px; font-size: 17px; }
   }
   @media (orientation: portrait) {
-    #top { top: calc(132px + var(--t)); width: 94vw; }
-    #banner { top: 24%; }
-    #toasts { top: 34%; bottom: auto; width: 92vw; }
+    #weapons { top: calc(126px + var(--t)); }
+    #top { top: calc(182px + var(--t)); width: 94vw; }
+    #banner { top: max(31%, calc(228px + var(--t))); }
+    #toasts { top: max(41%, calc(312px + var(--t))); bottom: auto; width: 92vw; }
     #btn-radio { right: calc(14px + var(--r)); bottom: calc(256px + var(--b)); }
     #btn-horn { right: calc(92px + var(--r)); bottom: calc(176px + var(--b)); }
-    /* driving, the pedals and switches own the bottom half: the target card goes up top */
-    #panels[data-mode="car"] #target { bottom: auto; top: calc(176px + var(--t)); }
+  }
+  @media (max-width: 380px) {
+    #weapons button { width: 40px; height: 42px; }
+    #weapons svg { width: 23px; height: 20px; }
   }
   @media (orientation: portrait) and (max-width: 420px) {
     #btn-left { width: 74px; height: 74px; left: calc(10px + var(--l)); }
@@ -240,11 +248,14 @@
   <div class="btn" data-btn="hand" id="btn-hand"><span>RUČKA</span></div>
   <div class="btn" data-btn="shoot" id="btn-shoot"><span id="shootLabel">BARVA</span></div>
   <div class="btn" data-btn="enter" id="btn-enter"><span id="enterLabel">NASTOUPIT</span></div>
+  <div class="btn" data-btn="talk" id="btn-talk" hidden><span><svg viewBox="0 0 24 24"><path d="M3 3h18a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 17h-9l-5.5 4.5V17H3a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 3 3z"/></svg>INTERAKCE</span><small id="talkName"></small></div>
   <div class="btn" data-btn="horn" id="btn-horn"><span id="hornLabel">KLAKSON</span></div>
   <div class="btn" data-btn="radio" id="btn-radio"><span>RÁDIO</span></div>
 </div>
 
 <div id="hud" class="layer" hidden>
+  <div id="cross" hidden><svg viewBox="0 0 26 26"><path d="M13 1v7M13 18v7M1 13h7M18 13h7"/></svg></div>
+  <div id="mark" hidden><svg viewBox="0 0 30 28"><path d="M3 3h24L15 25z"/></svg></div>
   <div id="bubbles"></div>
   <div id="arrow"></div>
   <div id="stats">
@@ -268,15 +279,11 @@
 </div>
 
 <div id="panels" class="layer" data-mode="foot" hidden>
-  <div id="reticle" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" stroke-dasharray="20 6.7"/><path d="M26 1v13M26 38v13M1 26h13M38 26h13"/></svg></div>
-  <div id="target" hidden>
-    <div class="t-head"><div><b id="t-name"></b><span id="t-bio"></span></div><button id="t-close" aria-label="Zrušit zaměření">✕</button></div>
-    <div class="t-hp"><i id="t-hp"></i></div>
-    <div class="t-row"><button id="t-act">STŘÍLET</button><button id="t-ask">ZEPTAT SE</button></div>
-    <div id="t-asks" hidden></div>
+  <div id="talk" hidden>
+    <div class="t-head"><div><b id="t-name"></b><span id="t-bio"></span></div><button id="t-close" aria-label="Zavřít">✕</button></div>
+    <div id="t-asks"></div>
   </div>
-  <button id="weapon" aria-label="Vybrat zbraň"></button>
-  <div id="arsenal" hidden></div>
+  <div id="weapons"></div>
 </div>
 
 <div id="shop" class="screen" hidden>
@@ -300,7 +307,7 @@
     <button class="small" data-voice></button>
     <button class="small" data-songs hidden>📻 Písničky</button>
   </div>
-  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš: můžeš se ho na něco zeptat, nebo ho přetáhnout kaprem. Žlutá značka je práce, zelená je cíl.</div>
+  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš a tlačítkem po něm vypálíš (nebo ho přetáhneš kaprem). Když k němu dojdeš, objeví se INTERAKCE. Zbraně měníš nahoře. Žlutá značka je práce, zelená je cíl.</div>
   <div class="hint credit">Hlasy jsou syntetické (ZONOS3-Mini od Zyphry, licence Apache 2.0) a písničky v rádiu nazpívala umělá inteligence (ACE-Step 1.5), žádný skutečný člověk se za nimi neskrývá. Rádio je fakt sprosté (18+).</div>
 </div>
 

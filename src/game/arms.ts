@@ -43,7 +43,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   rocket: W('Silvestrovská rachejtle', 'ODPAL', 'Odpálit', 'rocket', { cooldown: 1.3, range: 45, ammo: 3, price: 6000, heavy: true }),
 };
 
-export const ORDER: WeaponId[] = ['fists', 'carp', 'shovel', 'paint', 'pistol', 'smg', 'shotgun', 'molotov', 'rocket'];
+/** the seven places in the bar at the top: two for hand weapons, five for the rest */
+export const SLOTS: WeaponId[][] = [['fists'], ['carp', 'shovel'], ['pistol', 'paint'], ['smg'], ['shotgun'], ['molotov'], ['rocket']];
+export const ORDER: WeaponId[] = SLOTS.flat();
 const ALWAYS: WeaponId[] = ['fists', 'paint'];
 const SWING = 0.26;
 
@@ -79,6 +81,8 @@ export function handAt(x: number, z: number, a: number, pose: number, id: Weapon
 export class Arms {
   private g: Game;
   private own = new Map<WeaponId, number>();
+  /** what a place with two things in it was last used for */
+  private used = new Map<number, WeaponId>();
   current: WeaponId = 'fists';
   private carChoice: WeaponId = 'paint';
   cooldown = 0;
@@ -97,6 +101,7 @@ export class Arms {
 
   reset() {
     this.own.clear();
+    this.used.clear();
     for (const id of ALWAYS) this.own.set(id, 0);
     this.current = 'fists';
     this.carChoice = 'paint';
@@ -148,16 +153,49 @@ export class Arms {
   select(id: WeaponId) {
     if (!this.own.has(id)) return;
     this.current = id;
+    this.used.set(SLOTS.findIndex((s) => s.includes(id)), id);
     if (WEAPONS[id].car) this.carChoice = id;
     this.swing = -1;
     this.g.audio.reload();
   }
 
-  cycle() {
-    const list = this.g.player.vehicle ? this.list.filter((id) => WEAPONS[id].car) : this.list;
-    const next = list[(list.indexOf(this.active) + 1) % list.length];
+  /** what a place in the bar holds and can use right now */
+  private usable(i: number): WeaponId[] {
+    const car = !!this.g.player.vehicle;
+    return SLOTS[i].filter((id) => this.own.has(id) && (!car || WEAPONS[id].car));
+  }
+
+  /** what a place in the bar shows: what is in the hand, else what was there last; null for an empty one */
+  shown(i: number): WeaponId | null {
+    const have = SLOTS[i].filter((id) => this.own.has(id));
+    if (!have.length) return null;
+    if (have.includes(this.active)) return this.active;
+    const usable = this.usable(i);
+    const last = this.used.get(i);
+    return last && usable.includes(last) ? last : usable[usable.length - 1] ?? have[0];
+  }
+
+  /** a tap on a place: take what is there; a tap on what is already in the hand, the other thing */
+  pickSlot(i: number) {
+    const usable = this.usable(i);
+    if (!usable.length) {
+      this.g.message(SLOTS[i].some((id) => this.own.has(id)) ? 'Z auta to nepůjde.' : 'Tady zatím nic nemáš. Zkus U Reza.', 'info');
+      return;
+    }
+    const at = usable.indexOf(this.active);
+    const next = at >= 0 ? usable[(at + 1) % usable.length] : this.shown(i)!;
+    if (next === this.current && !this.g.player.vehicle) return;
     this.select(next);
     this.g.message(WEAPONS[next].name, 'info');
+  }
+
+  /** the next place along that has something in it */
+  cycle() {
+    const from = SLOTS.findIndex((s) => s.includes(this.active));
+    for (let k = 1; k <= SLOTS.length; k++) {
+      const i = (from + k) % SLOTS.length;
+      if (this.usable(i).length) return this.pickSlot(i);
+    }
   }
 
   /** the police keep everything but your hands and the paint */

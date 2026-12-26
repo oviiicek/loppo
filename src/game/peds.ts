@@ -1,8 +1,9 @@
 /** grown-ups on the sidewalks, plus police officers on foot */
 import { angleDiff, clamp, dist } from '../core/math.ts';
+import { inVillage } from '../world/layout.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { Walk } from '../world/city.ts';
-import { ACTORS, actorOf, AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, GUNFIRE, HIT, HONKED, LASTWORDS, PAINTED, part, PUNCHED, SCARED, share, SHOT, sideOf, type Pair, type Persona, type VoiceId } from './dialogue.ts';
+import { ACTORS, actorOf, AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, FOLK, GUNFIRE, HIT, HONKED, LASTWORDS, PAINTED, part, PUNCHED, regionOf, SCARED, share, SHOT, type Persona, type Reaction, type Region, type VoiceId } from './dialogue.ts';
 import type { Game } from './game.ts';
 import { ALARM, CHAT, mouth, REACT, YOU } from './street.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -68,22 +69,26 @@ const TROUSERS = [0x2b3a55, 0x3a3a40, 0x5a4a38, 0x1d1d22, 0x6a7280, 0x35465f, 0x
 const HAIR = [0x2a1c12, 0x5a3a1e, 0xb08040, 0xd8d8d8, 0x151515, 0x8a3a1a, 0xe0c070, 0x777777].map(c);
 
 const NAMES: Record<Persona, string[]> = {
-  strejc: ['Strýc Pepa', 'Stařeček Ferda', 'Pan Vomáčka', 'Soused Bedřich', 'Pan Kadlec', 'Rybář Luboš', 'Strejc Metoděj', 'Pan Šourek'],
-  brnak: ['Mirek z Bystrce', 'Borec Jarda', 'Kuřák Vašek', 'Pan Ťukal', 'Honza z Líšně', 'Pepík Šalina', 'Radek ze Žabin', 'Jarda Trubka'],
-  tetka: ['Tetka Božena', 'Paní Jarmila', 'Paní Hrubešová', 'Teta Vlasta', 'Babča Maruška', 'Sousedka Hanka', 'Paní Květa', 'Stařenka Anežka'],
-  mlada: ['Dáša z trafiky', 'Verča z Králova Pole', 'Nikol z fakulty', 'Míša z kolejí', 'Terka z Juliánova', 'Zdena z paneláku'],
+  strejc: ['Strejc Pepa', 'Stařeček Ferda', 'Strýc Metoděj', 'Jožin od Bláhů', 'Pan Vomáčka', 'Dědek Šourek', 'Soused Bedřich', 'Vašek od prasat'],
+  brnak: ['Borec Jarda', 'Pepa z herny', 'Pan Ťukal', 'Honza Dlužník', 'Mirek Kuřák', 'Radek z paneláku', 'Kamil Trubka', 'Vašek Chlast'],
+  tetka: ['Tetka Božena', 'Stařenka Anežka', 'Babča Maruška', 'Teta Vlasta', 'Sousedka Hanka', 'Květa od husí', 'Tetka Jarmila', 'Bláhovka'],
+  mlada: ['Dáša z trafiky', 'Verča ze sídliště', 'Nikol z kadeřnictví', 'Míša z večerky', 'Terka z herny', 'Zdena z paneláku'],
 };
 const AGES: Record<Persona, [number, number]> = { strejc: [56, 89], brnak: [23, 55], tetka: [47, 89], mlada: [19, 41] };
-const MEN: Persona[] = ['strejc', 'brnak'];
-const WOMEN: Persona[] = ['tetka', 'mlada'];
-const BIOS = [
-  'tři exekuce, jeden papoušek', 'sbírá víčka od jogurtů', 'čeká na zelenou od roku 2009', 'alergie na pondělky', 'mistr okresu v mariáši',
-  'má kapra ve vaně', 'dluží Frantovi osm piv', 'volá do rádia čtyřikrát denně', 'u moře nikdy nebyl, jen na Lipně', 'plete ponožky celému paneláku',
-  'staví chatu od roku 1987', 'věří horoskopům i jízdním řádům', 'vlastní půlku garáže', 'jí rohlíky jen ve slevě', 'trpaslíky nepočítá, ale ví o nich',
-];
+const BIOS: Record<Region, string[]> = {
+  town: [
+    'tři exekuce, jeden papoušek', 'sbírá víčka od jogurtů', 'čeká na zelenou od roku 2009', 'alergie na pondělky', 'mistr okresu v mariáši',
+    'má kapra ve vaně', 'dluží Frantovi osm piv', 'volá do rádia čtyřikrát denně', 'u moře nikdy nebyl, jen na Lipně', 'plete ponožky celému paneláku',
+    'věří horoskopům i jízdním řádům', 'vlastní půlku garáže', 'jí rohlíky jen ve slevě', 'kadí jen v práci, ať je to placený',
+  ],
+  village: [
+    'pálí načerno, ale poctivě', 'chová husy a zášť', 'má prase jménem Exekutor', 'v dědině se ho bojí i kozel', 'staví chalupu od roku 1987',
+    'ví o každým, kdo si prdne', 'mistr dědiny v hodu hnojem', 'sklep plný, hlava prázdná', 'byl jednou v Praze, nelíbilo se mu',
+  ],
+};
 const COPS = ['Strážmistr Bouček', 'Strážník Kulhánek', 'Nadstrážmistr Šebek', 'Strážmistr Vonásek'];
 
-const BUM_SAYS = new Map<(Pair | string)[], string[]>([
+const BUM_SAYS = new Map<Reaction | string[], string[]>([
   [HIT, BUM_HURT], [PUNCHED, BUM_HURT], [SHOT, BUM_HURT], [CARPED, BUM_HURT], [ANGRY, BUM_HURT], [PAINTED, BUM_HURT],
   [AIMED, [BUM_AIMED]], [LASTWORDS, [BUM_LAST]],
 ]);
@@ -115,13 +120,14 @@ export class Peds {
   }
 
   make(x: number, z: number, cop = false, gender: Gender = cop || Math.random() < 0.5 ? 'm' : 'f', persona?: Persona): Ped {
-    const voice = cop ? null : persona ?? pick(gender === 'm' ? MEN : WOMEN);
+    // in the village they talk Moravian, everywhere else common Czech
+    const voice = cop ? null : persona ?? FOLK[inVillage(x, z) ? 'village' : 'town'][gender === 'm' ? 0 : 1];
     const p: Ped = {
       x, z, a: Math.random() * 6.28, state: 'walk', walk: null, idx: 0, dir: 1, pace: rnd(1.1, 1.9), timer: 0,
       fx: x, fz: z, kx: 0, kz: 0, phase: Math.random() * 6.28, swing: 0, cop, grab: 0, painted: 0, gone: false,
       shirt: cop ? c(0x1c2c5e) : pick(SHIRTS), trousers: cop ? c(0x141a30) : pick(TROUSERS), hair: cop ? c(0x0f1a3c) : pick(HAIR),
-      gender, name: voice ? pick(NAMES[voice]) : pick(COPS),
-      bio: voice ? `${Math.floor(rnd(...AGES[voice]))} let · ${pick(BIOS)}` : 'padla mu za deset minut',
+      gender, name: voice ? this.freeName(voice) : pick(COPS),
+      bio: voice ? `${Math.floor(rnd(...AGES[voice]))} let · ${pick(BIOS[regionOf(voice)])}` : 'padla mu za deset minut',
       hp: cop ? 110 : 60, maxHp: cop ? 110 : 60, rate: cop ? 1 : rnd(0.95, 1.06), quiet: 0, aim: 0, cooldown: 0,
       persona: voice, actor: this.nextActor(voice ?? 'cop'), spoke: false, mate: null, chatted: -100,
     };
@@ -130,7 +136,7 @@ export class Peds {
       p.pace = rnd(0.8, 1.3);
     }
     // the bios are written for men; a few words need bending
-    if (gender === 'f') p.bio = p.bio.replace('nebyl', 'nebyla');
+    if (gender === 'f') p.bio = p.bio.replace('nebyl', 'nebyla').replace('se ho bojí', 'se jí bojí').replace('byl jednou', 'byla jednou').replace('se mu', 'se jí');
     this.list.push(p);
     return p;
   }
@@ -185,6 +191,8 @@ export class Peds {
     const x = (kostel.x + radnice.x) / 2, z = (kostel.z + radnice.z) / 2;
     const middle = [[-7, -4], ...around].map(([dx, dz]) => ({ x: x + dx, z: z + dz })).find((at) => !this.g.city.col.solid(at.x, at.z, 0.7));
     if (middle) this.corners.push({ ...middle, back: 0, ped: null });
+    // in the village: outside the pub, under the lime and by the chapel
+    for (const [vx, vz] of [[482, 29.5], [506, 58], [590, 47.5]]) if (!this.g.city.col.solid(vx, vz, 0.7)) this.corners.push({ x: vx, z: vz, back: 0, ped: null });
   }
 
   private gather(at: { x: number; z: number }): Ped {
@@ -212,14 +220,19 @@ export class Peds {
   private spawn(initial: boolean) {
     const g = this.g;
     const pl = g.player;
+    // there are few paths in the village, so near it they are picked more often
+    const nearVillage = pl.z < 160 && pl.x > 360 && pl.x < 740;
+    const village = nearVillage ? g.city.walks.filter((w) => w.village) : [];
+    // a village is not a square on market day
+    const full = this.list.filter((o) => inVillage(o.x, o.z)).length >= 16;
     for (let t = 0; t < 6; t++) {
-      const w = pick(g.city.walks);
+      const w = village.length && Math.random() < 0.55 ? pick(village) : pick(g.city.walks);
       const i = Math.floor(Math.random() * w.pts.length);
       const a = w.pts[i], b = w.pts[(i + 1) % w.pts.length];
       const k = Math.random();
       const x = a[0] + (b[0] - a[0]) * k, z = a[1] + (b[1] - a[1]) * k;
       const d = dist(x, z, pl.x, pl.z);
-      if (d < (initial ? 8 : 40) || d > 105) continue;
+      if (d < (initial ? 8 : 40) || d > 105 || (full && inVillage(x, z))) continue;
       if (!initial && g.visible(x, z, 2)) continue;
       const beat = Math.random() < 0.05 && this.list.filter((o) => o.beat).length < 2;
       const p = this.make(x, z, beat);
@@ -241,8 +254,8 @@ export class Peds {
     const side = Math.random() * 6.28;
     const x = p.x + Math.cos(side) * 1.4, z = p.z + Math.sin(side) * 1.4;
     if (this.g.city.col.solid(x, z, 0.5)) return;
-    const persona = pick([...MEN, ...WOMEN].filter((v) => v !== p.persona));
-    const q = this.make(x, z, false, MEN.includes(persona) ? 'm' : 'f', persona);
+    const male = p.gender !== 'm';
+    const q = this.make(x, z, false, male ? 'm' : 'f', FOLK[regionOf(p.persona!)][male ? 0 : 1]);
     q.walk = p.walk;
     q.idx = p.idx;
     q.dir = p.dir === 1 ? -1 : 1;
@@ -353,20 +366,28 @@ export class Peds {
     for (const o of near) if (dist(o.x, o.z, x, z) < 7) this.scare(o, x, z, 1.6);
   }
 
+  /** a name nobody around is using, while there are any left */
+  private freeName(v: Persona): string {
+    const free = NAMES[v].filter((n) => !this.list.some((q) => q.name === n));
+    return pick(free.length ? free : NAMES[v]);
+  }
+
   /** a line out of a list, in the person's own voice */
-  speak(p: Ped, lines: (Pair | string)[], prio: number = REACT) {
+  speak(p: Ped, lines: Reaction | string[], prio: number = REACT) {
     if (p.quiet > 0 && prio < ALARM) return;
+    let list: Reaction | string[] = lines;
     if (p.bum) {
       const instead = BUM_SAYS.get(lines);
       if (!instead) return;
-      lines = instead;
+      list = instead;
     }
-    const persona = p.persona;
     // (the man with nothing has lines of his own, everybody else says their share of a list)
-    const pool = !persona || p.bum ? lines : typeof lines[0] === 'string' ? share(lines, p.actor) : part(lines, persona, p.actor);
-    const side = persona ? sideOf(persona) : 0;
-    const words = (l: Pair | string) => (typeof l === 'string' ? l : l[side]);
-    const text = words(this.g.street.fresh(pool, words));
+    const persona = p.bum ? null : p.persona;
+    const pool = Array.isArray(list)
+      ? persona ? share(list, p.actor) : list
+      : persona ? part(list, persona, p.actor) : list.town.map((l) => l[0]);
+    if (!pool.length) return;
+    const text = this.g.street.fresh(pool);
     if (this.g.bark(voiceOf(p), text, mouth(p), { rate: p.rate, prio }) !== false) {
       p.quiet = 2.4;
       p.spoke = true;

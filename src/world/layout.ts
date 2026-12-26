@@ -28,6 +28,9 @@ export const QUAY = 4;
 /** horizontal streets that cross the river on a bridge */
 export const BRIDGES = [90, 320, 560];
 export const RAIL_Z = 726;
+/** Dolní Prdelice, north of town: who walks here talks Moravian */
+export const VILLAGE = { x0: 430, z0: 0, x1: 672, z1: 83 };
+export const inVillage = (x: number, z: number) => x > VILLAGE.x0 && x < VILLAGE.x1 && z < VILLAGE.z1;
 
 export const half = (s: Street) => s.w / 2 + SW;
 
