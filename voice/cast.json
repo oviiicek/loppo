@@ -1,0 +1,170 @@
+{
+ "tonda": {
+  "speaker": "Eugenio Mataracı",
+  "change": {},
+  "f0": 125.0
+ },
+ "babka": {
+  "speaker": "Tammy Grit",
+  "change": {
+   "identity.age": 2.5
+  },
+  "f0": 188.2
+ },
+ "franta": {
+  "speaker": "Aaron Dreschner",
+  "change": {},
+  "f0": 117.6
+ },
+ "boss": {
+  "speaker": "Dionisio Schuyler",
+  "change": {},
+  "f0": 93.0
+ },
+ "ruda": {
+  "speaker": "Damien Black",
+  "change": {
+   "texture.deep": 1
+  },
+  "f0": 98.2
+ },
+ "narr": {
+  "speaker": "Damjan Chapman",
+  "change": {},
+  "f0": 108.1
+ },
+ "cop": {
+  "speaker": "Ferran Simen",
+  "change": {
+   "texture.authoritative": 1
+  },
+  "f0": 118.5
+ },
+ "bezdak": {
+  "speaker": "Adde Michal",
+  "change": {
+   "texture.raspy": 2,
+   "texture.husky": 1
+  },
+  "f0": 107.4
+ },
+ "reza": {
+  "speaker": "Abrahan Mack",
+  "change": {
+   "identity.age": 1.5,
+   "texture.husky": 1.5
+  },
+  "f0": 106.7
+ },
+ "news": {
+  "speaker": "Tanja Adelina",
+  "change": {},
+  "f0": 197.5
+ },
+ "priest": {
+  "speaker": "Baldur Sanjin",
+  "change": {
+   "texture.soft": 1
+  },
+  "f0": 97.0
+ },
+ "shop": {
+  "speaker": "Marcos Rudaski",
+  "change": {},
+  "f0": 139.1
+ },
+ "dj": {
+  "speaker": "Xavier Hayasaka",
+  "change": {},
+  "f0": 142.9
+ },
+ "gnome": {
+  "speaker": "Kazuhiko Atallah",
+  "change": {},
+  "f0": 132.2
+ },
+ "cop2": {
+  "speaker": "Royston Min",
+  "change": {},
+  "f0": 115.9
+ },
+ "strejc": {
+  "speaker": "Filip Traverse",
+  "change": {
+   "identity.age": 1.5
+  },
+  "f0": 115.1
+ },
+ "strejc2": {
+  "speaker": "Kumar Dahl",
+  "change": {
+   "identity.age": 1.5
+  },
+  "f0": 113.5
+ },
+ "strejc3": {
+  "speaker": "Luis Moray",
+  "change": {
+   "identity.age": 1.5,
+   "texture.raspy": 1
+  },
+  "f0": 127.0
+ },
+ "brnak": {
+  "speaker": "Wulf Carlevaro",
+  "change": {},
+  "f0": 148.1
+ },
+ "brnak2": {
+  "speaker": "Ilkin Urbano",
+  "change": {},
+  "f0": 118.5
+ },
+ "brnak3": {
+  "speaker": "Viktor Eka",
+  "change": {},
+  "f0": 149.5
+ },
+ "tetka": {
+  "speaker": "Gracie Wise",
+  "change": {
+   "identity.age": 1
+  },
+  "f0": 207.8
+ },
+ "tetka2": {
+  "speaker": "Ana Florence",
+  "change": {
+   "identity.age": 1
+  },
+  "f0": 190.5
+ },
+ "tetka3": {
+  "speaker": "Henriette Usha",
+  "change": {
+   "identity.age": 1
+  },
+  "f0": 219.2
+ },
+ "mlada": {
+  "speaker": "Szofi Granger",
+  "change": {
+   "identity.age": -0.5
+  },
+  "f0": 246.2
+ },
+ "mlada2": {
+  "speaker": "Sofia Hellen",
+  "change": {
+   "identity.age": -0.5
+  },
+  "f0": 205.1
+ },
+ "mlada3": {
+  "speaker": "Uta Obando",
+  "change": {
+   "identity.age": -0.5
+  },
+  "f0": 246.2
+ }
+}
