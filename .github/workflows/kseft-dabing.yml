@@ -18,26 +18,8 @@ jobs:
   speak:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    permissions:
-      contents: read
-      actions: read
     steps:
       - uses: actions/checkout@v6
-      # one-off: run 51977821757 made every clip but could not push them
-      - uses: actions/download-artifact@v7
-        continue-on-error: true
-        with:
-          name: dabing
-          path: voice/prev
-          run-id: 51977821757
-          github-token: ${{ github.token }}
-      - run: |
-          if [ -d voice/prev/clips ]; then
-            rm -rf voice/clips
-            mv voice/prev/clips voice/clips
-            mv voice/prev/report.json voice/report.json
-          fi
-          rm -rf voice/prev
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

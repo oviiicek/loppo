@@ -51,9 +51,31 @@ PEDS = {
 NUMBERS = {'1': 'jedna', '2': 'dva', '3': 'tri', '4': 'ctyri', '5': 'pet', '6': 'sest', '7': 'sedm'}
 
 
+# The lines carry stage directions such as <angry>. The model reads most of them out loud in Czech
+# ("angry", "surprise"), so none reaches it: a laugh becomes a Czech one, a sigh a pause, and the
+# rest changes how fast and how high the take is.
+#           speed, pitch, loudness
+MOODS = {'<scream>': (1.12, 1.06, 1.3), '<angry>': (1.07, 0.98, 1.2), '<surprise>': (1.0, 1.05, 1.0)}
+SAY_AS = [('<laugh>', 'Chachá!'), ('<sigh>', '…'), ('<breath>', '…')]
+# words the model trips over
+RESPELL = [('diesel', 'dýzl'), ('clona', 'tslona')]
+
+
+def words(text: str) -> str:
+    """what should be heard"""
+    for tag, instead in SAY_AS:
+        text = text.replace(tag, instead)
+    text = re.sub(r'<[a-z]+>', ' ', text)
+    text = text.replace('„', '').replace('“', '').replace('’', '')
+    return re.sub(r'\s+', ' ', text).strip().lstrip('… ')
+
+
 def spoken(text: str) -> str:
-    """what the voice gets: tags stay, typographic quotes go"""
-    return text.replace('„', '').replace('“', '').replace('’', '')
+    """what the voice gets"""
+    text = words(text)
+    for word, instead in RESPELL:
+        text = text.replace(word, instead)
+    return text
 
 
 def plain(text: str) -> str:
@@ -65,7 +87,7 @@ def plain(text: str) -> str:
     return ''.join(NUMBERS.get(w, w) for w in words)
 
 
-def trim_and_level(wav: np.ndarray) -> np.ndarray:
+def trim_and_level(wav: np.ndarray, loudness: float = 1.0) -> np.ndarray:
     """cut the silence off both ends and bring every line to the same loudness"""
     env = np.abs(wav)
     loud = np.where(env > max(0.012, env.max() * 0.03))[0]
@@ -75,7 +97,7 @@ def trim_and_level(wav: np.ndarray) -> np.ndarray:
         wav = wav[a:b]
     voiced = wav[np.abs(wav) > env.max() * 0.08]
     rms = float(np.sqrt(np.mean(voiced ** 2))) if len(voiced) else 0.1
-    gain = min(0.14 / max(rms, 1e-4), 0.92 / max(float(np.abs(wav).max()), 1e-4))
+    gain = min(0.14 * loudness / max(rms, 1e-4), 0.92 / max(float(np.abs(wav).max()), 1e-4))
     wav = wav * gain
     fade = int(0.008 * RATE)
     wav[:fade] *= np.linspace(0, 1, fade)
@@ -136,7 +158,10 @@ def main():
                 voice, speed, pitch, extra = CAST[v]
             if voice not in styles:
                 styles[voice] = tts.get_voice_style(voice_name=voice)
-            want = plain(line['text'])
+            mood = [MOODS[t] for t in MOODS if t in line['text']]
+            faster, higher, louder = mood[0] if mood else (1.0, 1.0, 1.0)
+            speed, pitch = speed * faster, pitch * higher
+            want = plain(words(line['text']))
             expect = max(0.6, len(want) / 13)
             best = None
             for take, factor in enumerate([1.0, 0.95, 1.06, 0.9, 1.0]):
@@ -144,7 +169,7 @@ def main():
                 wav, _ = tts.synthesize(spoken(line['text']), voice_style=styles[voice], lang='cs',
                                         total_steps=12, speed=float(np.clip(speed * factor, 0.7, 2.0)),
                                         silence_duration=0.15)
-                wav = trim_and_level(np.asarray(wav, dtype=np.float32).reshape(-1))
+                wav = trim_and_level(np.asarray(wav, dtype=np.float32).reshape(-1), louder)
                 segs, _ = ear.transcribe(for_the_ear(wav), language='cs', beam_size=3,
                                          condition_on_previous_text=False)
                 heard = ' '.join(s.text for s in segs).strip()
