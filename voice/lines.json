@@ -1,0 +1,2512 @@
+[
+ {
+  "key": "babka-84c350c6",
+  "v": "babka",
+  "text": "Tondo! No konečně. Už jsem myslela, že tě zavřeli. <sigh> Zase."
+ },
+ {
+  "key": "babka-76492e32",
+  "v": "babka",
+  "text": "Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa."
+ },
+ {
+  "key": "babka-f2b0a0e3",
+  "v": "babka",
+  "text": "Skoč mi do večerky pro nákup a hoď mi ho domů. Tady máš seznam."
+ },
+ {
+  "key": "tonda-8e9296d5",
+  "v": "tonda",
+  "text": "Rohlíky, mlíko, bylinná… a smuteční věnec?"
+ },
+ {
+  "key": "babka-a745f3d2",
+  "v": "babka",
+  "text": "Ten je pro mě. Chci si ho vyzkoušet, dokud mě to baví."
+ },
+ {
+  "key": "babka-a055559d",
+  "v": "babka",
+  "text": "Auto si klidně vezmi. Jen ho vrať, kde’s ho vzal. Nebo aspoň kousek vedle."
+ },
+ {
+  "key": "shop-39f42f06",
+  "v": "shop",
+  "text": "Pro babičku Libuši? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhé ruky."
+ },
+ {
+  "key": "tonda-683bcd5b",
+  "v": "tonda",
+  "text": "Z druhé ruky?"
+ },
+ {
+  "key": "shop-3f262d56",
+  "v": "shop",
+  "text": "Klid. <laugh> Ten první už ho nepotřebuje."
+ },
+ {
+  "key": "babka-8ab30068",
+  "v": "babka",
+  "text": "Hodnej kluk. Tady máš pětikilo. Koláč nedostaneš, ten je na pohřeb."
+ },
+ {
+  "key": "tonda-d09bbe7a",
+  "v": "tonda",
+  "text": "Na čí?"
+ },
+ {
+  "key": "babka-37d06606",
+  "v": "babka",
+  "text": "To se uvidí. Franta v hospodě U Kance někoho shání, běž za ním."
+ },
+ {
+  "key": "franta-f173b5f0",
+  "v": "franta",
+  "text": "Tondo, katastrofa. Došlo pivo. Štamgasti začínaj mluvit o politice."
+ },
+ {
+  "key": "franta-2ff33fbe",
+  "v": "franta",
+  "text": "Pepa už řekl slovo rozpočet. Nemáme moc času."
+ },
+ {
+  "key": "tonda-308f8f49",
+  "v": "tonda",
+  "text": "A kde to pivo je?"
+ },
+ {
+  "key": "franta-03904dcd",
+  "v": "franta",
+  "text": "U pivovaru stojí zelená dodávka plná sudů. Šofér spí, klíčky v zapalování."
+ },
+ {
+  "key": "franta-b6cf403d",
+  "v": "franta",
+  "text": "Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý."
+ },
+ {
+  "key": "franta-67073711",
+  "v": "franta",
+  "text": "<laugh> Zlatej kluk! Nalejvá se! Pepo, o rozpočtu už ani slovo."
+ },
+ {
+  "key": "franta-23a2ada8",
+  "v": "franta",
+  "text": "Jo, a babka tě sháněla. Prej rodinná tragédie. Tvářila se spokojeně."
+ },
+ {
+  "key": "babka-949a28bd",
+  "v": "babka",
+  "text": "<sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel."
+ },
+ {
+  "key": "tonda-7089d905",
+  "v": "tonda",
+  "text": "To je mi líto."
+ },
+ {
+  "key": "babka-4b7898f0",
+  "v": "babka",
+  "text": "Mně taky. Dlužil mi tři stovky."
+ },
+ {
+  "key": "babka-cc18cbd0",
+  "v": "babka",
+  "text": "Pohřebák je v servisu, tak jsme ho přivázali na střechu Kuny. Odvez ho na hřbitov za pivovarem."
+ },
+ {
+  "key": "babka-e96274db",
+  "v": "babka",
+  "text": "Jen jemně. Popruhy jsou z výprodeje a Lojza má na prstě můj prsten."
+ },
+ {
+  "key": "tonda-bb908cfe",
+  "v": "tonda",
+  "text": "Vy jste mu ho dala?"
+ },
+ {
+  "key": "babka-a906c86e",
+  "v": "babka",
+  "text": "Ne. Vzal si ho. Proto s ním jedeš ty, a ne cizí lidi."
+ },
+ {
+  "key": "priest-68af120d",
+  "v": "priest",
+  "text": "Drazí pozůstalí… a Tondo."
+ },
+ {
+  "key": "priest-be27dadb",
+  "v": "priest",
+  "text": "Lojza byl člověk, který… který byl. Amen."
+ },
+ {
+  "key": "babka-f85074a2",
+  "v": "babka",
+  "text": "Krásně jsi ho dovezl. Takhle v klidu nejel ani zaživa."
+ },
+ {
+  "key": "babka-9e371561",
+  "v": "babka",
+  "text": "Vypadl jen párkrát. To on z hospody padal častějc."
+ },
+ {
+  "key": "babka-88e763fb",
+  "v": "babka",
+  "text": "Vypadl tolikrát, že jsem to přestala počítat. Aspoň se naposledy pořádně proběhl."
+ },
+ {
+  "key": "babka-7035eadd",
+  "v": "babka",
+  "text": "Prsten mám zpátky. Tady máš za odvoz."
+ },
+ {
+  "key": "ruda-de1bc78e",
+  "v": "ruda",
+  "text": "Starosta si koupil žlutýho Rysa. Za obecní, samozřejmě."
+ },
+ {
+  "key": "ruda-68747105",
+  "v": "ruda",
+  "text": "Stojí před radnicí. Přivez mi ho, dostane nový lak a nový rodný list."
+ },
+ {
+  "key": "tonda-b18fdf6b",
+  "v": "tonda",
+  "text": "To je krádež."
+ },
+ {
+  "key": "ruda-e85895e1",
+  "v": "ruda",
+  "text": "To je přerozdělování. Starosta to dělá od rána do večera a ještě za to bere plat."
+ },
+ {
+  "key": "ruda-be9da007",
+  "v": "ruda",
+  "text": "Jen mi sem nepřitáhni policajty. Posledně chtěli kafe a dva dny neodešli."
+ },
+ {
+  "key": "ruda-627c0848",
+  "v": "ruda",
+  "text": "Paráda. Přestříkám ho na mysliveckou zeleň a starosta ho nepozná ani v zrcátku."
+ },
+ {
+  "key": "ruda-99e06f4f",
+  "v": "ruda",
+  "text": "Čtyři tisíce. A Franta zase brečí kvůli frajírkům s tuningem, stav se."
+ },
+ {
+  "key": "franta-d5ee83df",
+  "v": "franta",
+  "text": "Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem."
+ },
+ {
+  "key": "franta-89693535",
+  "v": "franta",
+  "text": "Jeden má výfuk tak velkej, že v něm bydlí kuna. Ta živá."
+ },
+ {
+  "key": "franta-bb62d340",
+  "v": "franta",
+  "text": "Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět."
+ },
+ {
+  "key": "tonda-755808e8",
+  "v": "tonda",
+  "text": "Nebude to mít dohru?"
+ },
+ {
+  "key": "franta-9ebc9bfa",
+  "v": "franta",
+  "text": "Dohru má všechno. Tahle bude aspoň barevná. Každýho dvakrát. A ber barvičku, ne brokovnici."
+ },
+ {
+  "key": "franta-9204d353",
+  "v": "franta",
+  "text": "<laugh> Teď svítěj i bez neonů! Tři tisíce a pivo na účet podniku."
+ },
+ {
+  "key": "franta-b275b591",
+  "v": "franta",
+  "text": "Pan Kocourek se po tobě ptal. Bacha, ten nosí kravatu i v sauně."
+ },
+ {
+  "key": "boss-de72a778",
+  "v": "boss",
+  "text": "Pane Tondo. Posaďte se. Ne, stůjte, mám novou sedačku."
+ },
+ {
+  "key": "boss-95be0211",
+  "v": "boss",
+  "text": "Nejsem žádný korupčník. Jen pomáhám penězům najít domov."
+ },
+ {
+  "key": "boss-f87d49e8",
+  "v": "boss",
+  "text": "Dnes potřebuji, aby policie hledala někoho jiného. Konkrétně vás."
+ },
+ {
+  "key": "boss-2d4033ae",
+  "v": "boss",
+  "text": "Získejte tři hvězdy, minutu jim utíkejte a pak zmizte."
+ },
+ {
+  "key": "tonda-782d3c07",
+  "v": "tonda",
+  "text": "A když mě chytnou?"
+ },
+ {
+  "key": "boss-5693762d",
+  "v": "boss",
+  "text": "Pak se neznáme. Ani já vás, ani vy mě, ani vaše maminka vás."
+ },
+ {
+  "key": "boss-9c008952",
+  "v": "boss",
+  "text": "Výtečně. Zatímco honili vás, přestěhoval jsem účetnictví. Do kamen."
+ },
+ {
+  "key": "boss-40ae2a31",
+  "v": "boss",
+  "text": "Pět tisíc. Na faktuře bude „poradenské služby“. Jako u všeho."
+ },
+ {
+  "key": "ruda-7f0826bd",
+  "v": "ruda",
+  "text": "Dneska v noci se jede Brodský okruh. Startovný platím já, ty vyhraješ."
+ },
+ {
+  "key": "ruda-f200514c",
+  "v": "ruda",
+  "text": "Auto ti půjčím. Když rozbiješ auto, zaplatíš ho. Když sebe, platí pojišťovna."
+ },
+ {
+  "key": "tonda-7573fa77",
+  "v": "tonda",
+  "text": "A brzdy fungujou?"
+ },
+ {
+  "key": "ruda-5a175d12",
+  "v": "ruda",
+  "text": "Brzdy jsou pro lidi, co si nevěřej."
+ },
+ {
+  "key": "ruda-eb31d293",
+  "v": "ruda",
+  "text": "No vidíš! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje."
+ },
+ {
+  "key": "ruda-467f4e19",
+  "v": "ruda",
+  "text": "Kocourek má prej životní kšeft. Já bych mu nevěřil ani dobrý den."
+ },
+ {
+  "key": "boss-27abebdd",
+  "v": "boss",
+  "text": "Na radnici stojí zlatý havran. Patří městu. Takže tak trochu i nám."
+ },
+ {
+  "key": "boss-56d7d185",
+  "v": "boss",
+  "text": "Vezměte dodávku, naložte sochu a dopravte ji na nádraží. Ve vagónu sedm čekají na „zahradní nábytek“."
+ },
+ {
+  "key": "tonda-a1fffcba",
+  "v": "tonda",
+  "text": "A policie?"
+ },
+ {
+  "key": "boss-76573cda",
+  "v": "boss",
+  "text": "Ta bude. Hodně. Zmobilizovali i strážmistra v důchodu."
+ },
+ {
+  "key": "boss-a06304ee",
+  "v": "boss",
+  "text": "Nádhera! Mimochodem, ten havran je sádrový a jen natřený bronzem."
+ },
+ {
+  "key": "tonda-acd00f60",
+  "v": "tonda",
+  "text": "<surprise> Cože?!"
+ },
+ {
+  "key": "boss-05c31ab2",
+  "v": "boss",
+  "text": "Klid. Pojištěný je jako zlatý. Vítejte ve firmě, partnere. Padesát tisíc, doklad nečekejte."
+ },
+ {
+  "key": "babka-ce600a0d",
+  "v": "babka",
+  "text": "Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo."
+ },
+ {
+  "key": "pedm-da8d3b2f",
+  "v": "pedm",
+  "text": "Dobrý den. Teda, jaký dobrý…"
+ },
+ {
+  "key": "pedm-f5edd214",
+  "v": "pedm",
+  "text": "Starosta slíbil novou silnici. Tu samou jako loni."
+ },
+ {
+  "key": "pedm-c37c84a6",
+  "v": "pedm",
+  "text": "Pepík v hospodě se nehejbe od úterka. Ale platí."
+ },
+ {
+  "key": "pedm-77d54be2",
+  "v": "pedm",
+  "text": "Doktor říkal žádný stres. Tak nechodím do práce."
+ },
+ {
+  "key": "pedm-12e42492",
+  "v": "pedm",
+  "text": "Kapra mám ve vaně od roku devadesát osm. Už je to nájemník."
+ },
+ {
+  "key": "pedm-1973e212",
+  "v": "pedm",
+  "text": "Dvořáková umřela. <sigh> A zrovna mi dlužila stovku."
+ },
+ {
+  "key": "pedm-5ad283b7",
+  "v": "pedm",
+  "text": "Na Vánoce jsem nedělal nic. Tradičně."
+ },
+ {
+  "key": "pedm-da4706f2",
+  "v": "pedm",
+  "text": "Soused si koupil bazén. V prosinci. Rozvádí se."
+ },
+ {
+  "key": "pedm-02a0f550",
+  "v": "pedm",
+  "text": "Dědeček má nový zuby. Po kom, to neřekl."
+ },
+ {
+  "key": "pedm-c2027f51",
+  "v": "pedm",
+  "text": "Tchyně přežila i povodně. <sigh> Bohužel."
+ },
+ {
+  "key": "pedm-67a44e1f",
+  "v": "pedm",
+  "text": "K Vánocům jsem dostal ponožky. Jednu."
+ },
+ {
+  "key": "pedm-3291b1aa",
+  "v": "pedm",
+  "text": "Švagr si koupil dron. Teď mu lítá sousedům do ložnice."
+ },
+ {
+  "key": "pedm-cccb42d8",
+  "v": "pedm",
+  "text": "Exekutor se u nás cítí jako doma. Protože to doma bylo."
+ },
+ {
+  "key": "pedf-68e5de1f",
+  "v": "pedf",
+  "text": "Manžel šel pro cigarety. Před osmnácti lety."
+ },
+ {
+  "key": "pedf-79d4e657",
+  "v": "pedf",
+  "text": "Slyšela jsem, že Kocourek je poctivej. <laugh> Ne, vymyslela jsem si to."
+ },
+ {
+  "key": "pedf-9c0b54fc",
+  "v": "pedf",
+  "text": "Náš pes kouše jen ty, co nemá rád. Takže všechny."
+ },
+ {
+  "key": "pedf-16ab59de",
+  "v": "pedf",
+  "text": "Ukradli mi popelnici. Děda v ní naštěstí nebyl."
+ },
+ {
+  "key": "pedf-e9878e56",
+  "v": "pedf",
+  "text": "Zase mi zmizel trpaslík. Asi má holku."
+ },
+ {
+  "key": "pedf-d4ba305f",
+  "v": "pedf",
+  "text": "Tramvaj zase nejede. Řidič si dal pauzu na rozmyšlenou."
+ },
+ {
+  "key": "pedf-b9d297ac",
+  "v": "pedf",
+  "text": "Ty ceny! Na pohřeb abys měla hypotéku."
+ },
+ {
+  "key": "pedf-9103edfd",
+  "v": "pedf",
+  "text": "Na hřbitově je akce: dvě místa za cenu jednoho."
+ },
+ {
+  "key": "pedf-9153a350",
+  "v": "pedf",
+  "text": "Cukroví mi ztvrdlo. Manžel s ním spravuje dlažbu."
+ },
+ {
+  "key": "pedf-ca2f56f6",
+  "v": "pedf",
+  "text": "Kapra jsem pustila do řeky. Vrátil se. Chce bydlení."
+ },
+ {
+  "key": "pedf-15428585",
+  "v": "pedf",
+  "text": "Horoskop říká, ať dneska nikomu nevěřím. Ani horoskopu."
+ },
+ {
+  "key": "pedf-a8ed4c02",
+  "v": "pedf",
+  "text": "Dcera si vzala účetního. Aspoň nás někdo spočítá."
+ },
+ {
+  "key": "pedf-f2cf08c1",
+  "v": "pedf",
+  "text": "Od Vánoc držím dietu. Jedu jen cukroví z loňska."
+ },
+ {
+  "key": "pedm-2f065f9d",
+  "v": "pedm",
+  "text": "<scream> Ježíšmarjá!"
+ },
+ {
+  "key": "pedf-03b75116",
+  "v": "pedf",
+  "text": "<scream> Ježíšmarjá!"
+ },
+ {
+  "key": "pedm-763d8979",
+  "v": "pedm",
+  "text": "Bacha, mám novej kyčel!"
+ },
+ {
+  "key": "pedf-f177b062",
+  "v": "pedf",
+  "text": "Bacha, mám novej kyčel!"
+ },
+ {
+  "key": "pedm-796828f8",
+  "v": "pedm",
+  "text": "Koukej, kam jedeš, formule!"
+ },
+ {
+  "key": "pedf-c23a673b",
+  "v": "pedf",
+  "text": "Koukej, kam jedeš, formule!"
+ },
+ {
+  "key": "pedm-3941a278",
+  "v": "pedm",
+  "text": "Mám dvě děti a tři exekuce!"
+ },
+ {
+  "key": "pedf-042e81eb",
+  "v": "pedf",
+  "text": "Mám dvě děti a tři exekuce!"
+ },
+ {
+  "key": "pedm-1c7dcf38",
+  "v": "pedm",
+  "text": "Ne dneska, mám lístky na zítřek!"
+ },
+ {
+  "key": "pedf-965fa943",
+  "v": "pedf",
+  "text": "Ne dneska, mám lístky na zítřek!"
+ },
+ {
+  "key": "pedm-88d8f437",
+  "v": "pedm",
+  "text": "Ten řidičák jsi vyhrál v tombole?"
+ },
+ {
+  "key": "pedf-9d99a97c",
+  "v": "pedf",
+  "text": "Ten řidičák jsi vyhrál v tombole?"
+ },
+ {
+  "key": "pedm-1b534e8d",
+  "v": "pedm",
+  "text": "Já ještě nechci! Mám rozpečený koláč!"
+ },
+ {
+  "key": "pedf-550d9af6",
+  "v": "pedf",
+  "text": "Já ještě nechci! Mám rozpečený koláč!"
+ },
+ {
+  "key": "pedm-56236bc3",
+  "v": "pedm",
+  "text": "Brzda je ta prostřední!"
+ },
+ {
+  "key": "pedf-1c9268d0",
+  "v": "pedf",
+  "text": "Brzda je ta prostřední!"
+ },
+ {
+  "key": "pedm-c2e04455",
+  "v": "pedm",
+  "text": "Au! Můj oblíbenej kyčel!"
+ },
+ {
+  "key": "pedf-4753758e",
+  "v": "pedf",
+  "text": "Au! Můj oblíbenej kyčel!"
+ },
+ {
+  "key": "pedm-dbac0df7",
+  "v": "pedm",
+  "text": "Díky! Zítra nemusím do práce."
+ },
+ {
+  "key": "pedf-0c39cec4",
+  "v": "pedf",
+  "text": "Díky! Zítra nemusím do práce."
+ },
+ {
+  "key": "pedm-a927c2ba",
+  "v": "pedm",
+  "text": "Viděl jsem tunel. Na konci byla trafika."
+ },
+ {
+  "key": "pedf-f45325d0",
+  "v": "pedf",
+  "text": "Viděla jsem tunel. Na konci byla trafika."
+ },
+ {
+  "key": "pedm-1b38facd",
+  "v": "pedm",
+  "text": "Tohle bude na nemocenskou. Paráda!"
+ },
+ {
+  "key": "pedf-324ffe76",
+  "v": "pedf",
+  "text": "Tohle bude na nemocenskou. Paráda!"
+ },
+ {
+  "key": "pedm-835f5be6",
+  "v": "pedm",
+  "text": "Proběhl mi život před očima. Nuda."
+ },
+ {
+  "key": "pedf-220fd025",
+  "v": "pedf",
+  "text": "Proběhl mi život před očima. Nuda."
+ },
+ {
+  "key": "pedm-e0da7f78",
+  "v": "pedm",
+  "text": "Pojišťovna z tebe bude mít radost."
+ },
+ {
+  "key": "pedf-249974ab",
+  "v": "pedf",
+  "text": "Pojišťovna z tebe bude mít radost."
+ },
+ {
+  "key": "pedm-f9b91e5c",
+  "v": "pedm",
+  "text": "Aspoň mám o čem mluvit na Silvestra."
+ },
+ {
+  "key": "pedf-08efcda7",
+  "v": "pedf",
+  "text": "Aspoň mám o čem mluvit na Silvestra."
+ },
+ {
+  "key": "pedm-3d27071f",
+  "v": "pedm",
+  "text": "Řekněte manželce, že to její kafe je hnusný."
+ },
+ {
+  "key": "pedf-506503fc",
+  "v": "pedf",
+  "text": "Řekněte manželovi, že ten jeho guláš je hnusnej."
+ },
+ {
+  "key": "pedm-54bea2f8",
+  "v": "pedm",
+  "text": "Nic mi není. Teda nic novýho."
+ },
+ {
+  "key": "pedf-4be7d89b",
+  "v": "pedf",
+  "text": "Nic mi není. Teda nic novýho."
+ },
+ {
+  "key": "pedm-9e6681fd",
+  "v": "pedm",
+  "text": "Volám policajty! Až mi dobijou mobil."
+ },
+ {
+  "key": "pedf-3268ed96",
+  "v": "pedf",
+  "text": "Volám policajty! Až mi dobijou mobil."
+ },
+ {
+  "key": "pedm-075e29c1",
+  "v": "pedm",
+  "text": "<angry> Já si tě pamatuju! Teda do večera."
+ },
+ {
+  "key": "pedf-7e2f398a",
+  "v": "pedf",
+  "text": "<angry> Já si tě pamatuju! Teda do večera."
+ },
+ {
+  "key": "pedm-67b7f284",
+  "v": "pedm",
+  "text": "Za tohle ti dám na internetu jednu hvězdičku!"
+ },
+ {
+  "key": "pedf-82640f4f",
+  "v": "pedf",
+  "text": "Za tohle ti dám na internetu jednu hvězdičku!"
+ },
+ {
+  "key": "pedm-498afe67",
+  "v": "pedm",
+  "text": "Moje brejle! Teď nevidím, komu nadávám!"
+ },
+ {
+  "key": "pedf-b21ef9cc",
+  "v": "pedf",
+  "text": "Moje brejle! Teď nevidím, komu nadávám!"
+ },
+ {
+  "key": "pedm-c9e48d64",
+  "v": "pedm",
+  "text": "Ještě jsem neumřel, ty jelito!"
+ },
+ {
+  "key": "pedf-a6fe2c16",
+  "v": "pedf",
+  "text": "Ještě jsem neumřela, ty jelito!"
+ },
+ {
+  "key": "pedm-6063b6dc",
+  "v": "pedm",
+  "text": "Moje auto! Teda leasingovky…"
+ },
+ {
+  "key": "pedf-c7978bf7",
+  "v": "pedf",
+  "text": "Moje auto! Teda leasingovky…"
+ },
+ {
+  "key": "pedm-3b0d9a28",
+  "v": "pedm",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
+ },
+ {
+  "key": "pedf-9314f38b",
+  "v": "pedf",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
+ },
+ {
+  "key": "pedm-0844b027",
+  "v": "pedm",
+  "text": "V kufru mám kapra! Živýho!"
+ },
+ {
+  "key": "pedf-aa574d3c",
+  "v": "pedf",
+  "text": "V kufru mám kapra! Živýho!"
+ },
+ {
+  "key": "pedm-f68914a1",
+  "v": "pedm",
+  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!"
+ },
+ {
+  "key": "pedf-67c23d4a",
+  "v": "pedf",
+  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!"
+ },
+ {
+  "key": "pedm-88ea4068",
+  "v": "pedm",
+  "text": "Brzdy nefungujou! Jen abys věděl!"
+ },
+ {
+  "key": "pedf-8a95aa9b",
+  "v": "pedf",
+  "text": "Brzdy nefungujou! Jen abys věděl!"
+ },
+ {
+  "key": "pedm-eb32b1aa",
+  "v": "pedm",
+  "text": "Ještě jsem za něj nezaplatil ani první splátku!"
+ },
+ {
+  "key": "pedf-3228c1b0",
+  "v": "pedf",
+  "text": "Ještě jsem za něj nezaplatila ani první splátku!"
+ },
+ {
+  "key": "pedm-79622d21",
+  "v": "pedm",
+  "text": "Moje jediná pohřební bunda!"
+ },
+ {
+  "key": "pedf-565637b0",
+  "v": "pedf",
+  "text": "Moje jediný pohřební šaty!"
+ },
+ {
+  "key": "pedm-d44f6318",
+  "v": "pedm",
+  "text": "Teď vypadám jako kraslice!"
+ },
+ {
+  "key": "pedf-b4653943",
+  "v": "pedf",
+  "text": "Teď vypadám jako kraslice!"
+ },
+ {
+  "key": "pedm-b4ddcee6",
+  "v": "pedm",
+  "text": "To nepůjde vyprat! Ani vyžehlit!"
+ },
+ {
+  "key": "pedf-466fa825",
+  "v": "pedf",
+  "text": "To nepůjde vyprat! Ani vyžehlit!"
+ },
+ {
+  "key": "pedm-2af7fd77",
+  "v": "pedm",
+  "text": "Paintball?! V mým věku?!"
+ },
+ {
+  "key": "pedf-6dec0b8c",
+  "v": "pedf",
+  "text": "Paintball?! V mým věku?!"
+ },
+ {
+  "key": "pedm-3c7ee17a",
+  "v": "pedm",
+  "text": "Konečně trochu barvy v tomhle městě."
+ },
+ {
+  "key": "pedf-2f5431c9",
+  "v": "pedf",
+  "text": "Konečně trochu barvy v tomhle městě."
+ },
+ {
+  "key": "pedm-5e51a14e",
+  "v": "pedm",
+  "text": "Zrovna jsem šel z čistírny!"
+ },
+ {
+  "key": "pedf-128cce04",
+  "v": "pedf",
+  "text": "Zrovna jsem šla od kadeřnice!"
+ },
+ {
+  "key": "pedm-a7a6d5c7",
+  "v": "pedm",
+  "text": "Jo, jo, vidím tě!"
+ },
+ {
+  "key": "pedf-273d1a2c",
+  "v": "pedf",
+  "text": "Jo, jo, vidím tě!"
+ },
+ {
+  "key": "pedm-a310e29b",
+  "v": "pedm",
+  "text": "<angry> Zatrub si doma, frajere!"
+ },
+ {
+  "key": "pedf-ee30b5c0",
+  "v": "pedf",
+  "text": "<angry> Zatrub si doma, frajere!"
+ },
+ {
+  "key": "pedm-b717bd05",
+  "v": "pedm",
+  "text": "Mám ucpaný uši, zatrub znova!"
+ },
+ {
+  "key": "pedf-a6977186",
+  "v": "pedf",
+  "text": "Mám ucpaný uši, zatrub znova!"
+ },
+ {
+  "key": "pedm-a4632a68",
+  "v": "pedm",
+  "text": "To je pohřební pochod? Ne? Škoda."
+ },
+ {
+  "key": "pedf-d35418fb",
+  "v": "pedf",
+  "text": "To je pohřební pochod? Ne? Škoda."
+ },
+ {
+  "key": "pedm-ba3695b0",
+  "v": "pedm",
+  "text": "Netrub, spí mi noha!"
+ },
+ {
+  "key": "pedf-8e1c3c0b",
+  "v": "pedf",
+  "text": "Netrub, spí mi noha!"
+ },
+ {
+  "key": "pedm-cce97220",
+  "v": "pedm",
+  "text": "Trub si, trub. Stejně tu budu stát."
+ },
+ {
+  "key": "pedf-0f722c83",
+  "v": "pedf",
+  "text": "Trub si, trub. Stejně tu budu stát."
+ },
+ {
+  "key": "pedm-120cc038",
+  "v": "pedm",
+  "text": "<scream> Střílí se! Silvestr je letos dřív!"
+ },
+ {
+  "key": "pedf-e11f6cfb",
+  "v": "pedf",
+  "text": "<scream> Střílí se! Silvestr je letos dřív!"
+ },
+ {
+  "key": "pedm-ca2b7d83",
+  "v": "pedm",
+  "text": "Schovejte se, šílenec!"
+ },
+ {
+  "key": "pedf-2bd8d720",
+  "v": "pedf",
+  "text": "Schovejte se, šílenec!"
+ },
+ {
+  "key": "pedm-dc305110",
+  "v": "pedm",
+  "text": "Zavolejte policii! Nebo radši rovnou pohřebáky!"
+ },
+ {
+  "key": "pedf-315b09a3",
+  "v": "pedf",
+  "text": "Zavolejte policii! Nebo radši rovnou pohřebáky!"
+ },
+ {
+  "key": "pedm-0d7e66b2",
+  "v": "pedm",
+  "text": "Já mám jen lístek do tomboly, neberte mi ho!"
+ },
+ {
+  "key": "pedf-4cae7e89",
+  "v": "pedf",
+  "text": "Já mám jen lístek do tomboly, neberte mi ho!"
+ },
+ {
+  "key": "pedm-c528c292",
+  "v": "pedm",
+  "text": "To jsem si neobjednal!"
+ },
+ {
+  "key": "pedf-e0a1e948",
+  "v": "pedf",
+  "text": "To jsem si neobjednala!"
+ },
+ {
+  "key": "pedm-f19e616a",
+  "v": "pedm",
+  "text": "Jé, ohňostroj! Teda ne!"
+ },
+ {
+  "key": "pedf-f235e391",
+  "v": "pedf",
+  "text": "Jé, ohňostroj! Teda ne!"
+ },
+ {
+  "key": "pedm-7639afbe",
+  "v": "pedm",
+  "text": "<scream> Au! To nebylo v ceně!"
+ },
+ {
+  "key": "pedf-b7a8f185",
+  "v": "pedf",
+  "text": "<scream> Au! To nebylo v ceně!"
+ },
+ {
+  "key": "pedm-9f6f8f1f",
+  "v": "pedm",
+  "text": "Vy mě střílíte? A bez formuláře?!"
+ },
+ {
+  "key": "pedf-61215154",
+  "v": "pedf",
+  "text": "Vy mě střílíte? A bez formuláře?!"
+ },
+ {
+  "key": "pedm-290a359b",
+  "v": "pedm",
+  "text": "Mě nikdo nestřílel od vojny!"
+ },
+ {
+  "key": "pedf-5ba23b17",
+  "v": "pedf",
+  "text": "Mě nikdo nestřílel od svatby!"
+ },
+ {
+  "key": "pedm-ac47e5cf",
+  "v": "pedm",
+  "text": "Ještě jednou a řeknu to mamince!"
+ },
+ {
+  "key": "pedf-f0ee1d24",
+  "v": "pedf",
+  "text": "Ještě jednou a řeknu to mamince!"
+ },
+ {
+  "key": "pedm-91dec324",
+  "v": "pedm",
+  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!"
+ },
+ {
+  "key": "pedf-970f6877",
+  "v": "pedf",
+  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!"
+ },
+ {
+  "key": "pedm-b97bfe06",
+  "v": "pedm",
+  "text": "Aspoň to nebyla tlačenka!"
+ },
+ {
+  "key": "pedf-680257ad",
+  "v": "pedf",
+  "text": "Aspoň to nebyla tlačenka!"
+ },
+ {
+  "key": "pedm-d5dfdc7d",
+  "v": "pedm",
+  "text": "Dostal jsem kapra. Konečně nějaký dárek."
+ },
+ {
+  "key": "pedf-58168893",
+  "v": "pedf",
+  "text": "Dostala jsem kapra. Konečně nějaký dárek."
+ },
+ {
+  "key": "pedm-8fe1e232",
+  "v": "pedm",
+  "text": "Tchyně… dostane… všechno…"
+ },
+ {
+  "key": "pedf-2c3067bf",
+  "v": "pedf",
+  "text": "Snacha… dostane… všechno…"
+ },
+ {
+  "key": "pedm-c21aed6a",
+  "v": "pedm",
+  "text": "Řekněte… že jsem platil…"
+ },
+ {
+  "key": "pedf-793bf078",
+  "v": "pedf",
+  "text": "Řekněte… že jsem platila…"
+ },
+ {
+  "key": "pedm-be5cb9d2",
+  "v": "pedm",
+  "text": "Aspoň… nemusím… na poštu…"
+ },
+ {
+  "key": "pedf-e1f99529",
+  "v": "pedf",
+  "text": "Aspoň… nemusím… na poštu…"
+ },
+ {
+  "key": "pedm-118200c8",
+  "v": "pedm",
+  "text": "Zhasněte… elektřina je drahá…"
+ },
+ {
+  "key": "pedf-34355e23",
+  "v": "pedf",
+  "text": "Zhasněte… elektřina je drahá…"
+ },
+ {
+  "key": "pedm-5a86e60e",
+  "v": "pedm",
+  "text": "Kdo teď… nakrmí… mýho kapra…"
+ },
+ {
+  "key": "pedf-adc999b5",
+  "v": "pedf",
+  "text": "Kdo teď… nakrmí… mýho kapra…"
+ },
+ {
+  "key": "pedm-6e68ec08",
+  "v": "pedm",
+  "text": "Já jsem… ještě měl… slevovej kupon…"
+ },
+ {
+  "key": "pedf-54093052",
+  "v": "pedf",
+  "text": "Já jsem… ještě měla… slevovej kupon…"
+ },
+ {
+  "key": "pedm-3a0bba10",
+  "v": "pedm",
+  "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!"
+ },
+ {
+  "key": "pedf-5b92f483",
+  "v": "pedf",
+  "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!"
+ },
+ {
+  "key": "pedm-588bc4c4",
+  "v": "pedm",
+  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
+ },
+ {
+  "key": "pedf-7cd3627f",
+  "v": "pedf",
+  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
+ },
+ {
+  "key": "pedm-29ee614f",
+  "v": "pedm",
+  "text": "Tohle mi v horoskopu nenapsali!"
+ },
+ {
+  "key": "pedf-b627174c",
+  "v": "pedf",
+  "text": "Tohle mi v horoskopu nenapsali!"
+ },
+ {
+  "key": "pedm-091df0c9",
+  "v": "pedm",
+  "text": "Nestřílejte, jsem jen komparz!"
+ },
+ {
+  "key": "pedf-79f8e392",
+  "v": "pedf",
+  "text": "Nestřílejte, jsem jen komparz!"
+ },
+ {
+  "key": "pedm-33fa1ad8",
+  "v": "pedm",
+  "text": "Dobře, dobře! Jsou tam jen účtenky a fotka tchyně!"
+ },
+ {
+  "key": "pedf-326878fa",
+  "v": "pedf",
+  "text": "Dobře, dobře! Jsou tam jen účtenky a fotka vnoučat!"
+ },
+ {
+  "key": "pedm-58f87706",
+  "v": "pedm",
+  "text": "Vemte si to, stejně je to prázdný!"
+ },
+ {
+  "key": "pedf-1d841d75",
+  "v": "pedf",
+  "text": "Vemte si to, stejně je to prázdný!"
+ },
+ {
+  "key": "pedm-e439f0e5",
+  "v": "pedm",
+  "text": "Tady máte! A pozdravujte exekutora, byl tu dřív."
+ },
+ {
+  "key": "pedf-e5210fee",
+  "v": "pedf",
+  "text": "Tady máte! A pozdravujte exekutora, byl tu dřív."
+ },
+ {
+  "key": "pedm-44731dca",
+  "v": "pedm",
+  "text": "<angry> Moje karoserie! Já vystupuju!"
+ },
+ {
+  "key": "pedf-8cc68169",
+  "v": "pedf",
+  "text": "<angry> Moje karoserie! Já vystupuju!"
+ },
+ {
+  "key": "pedm-f618626f",
+  "v": "pedm",
+  "text": "Já mám jenom povinný ručení!"
+ },
+ {
+  "key": "pedf-6b9cf4f4",
+  "v": "pedf",
+  "text": "Já mám jenom povinný ručení!"
+ },
+ {
+  "key": "pedm-d67c9ce8",
+  "v": "pedm",
+  "text": "Blbě. Díky za optání, to se ptají jen exekutoři."
+ },
+ {
+  "key": "pedf-6e7f705b",
+  "v": "pedf",
+  "text": "Blbě. Díky za optání, to se ptají jen exekutoři."
+ },
+ {
+  "key": "pedm-b576e52f",
+  "v": "pedm",
+  "text": "Líp než minulej tejden. To jsem byl na operaci."
+ },
+ {
+  "key": "pedf-a2f56e5d",
+  "v": "pedf",
+  "text": "Líp než minulej tejden. To jsem byla na operaci."
+ },
+ {
+  "key": "pedm-706b7ba6",
+  "v": "pedm",
+  "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic."
+ },
+ {
+  "key": "pedf-63301035",
+  "v": "pedf",
+  "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic."
+ },
+ {
+  "key": "pedm-1b83c022",
+  "v": "pedm",
+  "text": "Skvěle! Zdražili úplně všechno."
+ },
+ {
+  "key": "pedf-768407c1",
+  "v": "pedf",
+  "text": "Skvěle! Zdražili úplně všechno."
+ },
+ {
+  "key": "pedm-04a3c232",
+  "v": "pedm",
+  "text": "Manželka odjela k matce. Takže krásně."
+ },
+ {
+  "key": "pedf-2095f60c",
+  "v": "pedf",
+  "text": "Manžel je na rybách. Takže krásně."
+ },
+ {
+  "key": "pedm-2ce73556",
+  "v": "pedm",
+  "text": "Stojím, dýchám, neplatím. Ideál."
+ },
+ {
+  "key": "pedf-734e3f9d",
+  "v": "pedf",
+  "text": "Stojím, dýchám, neplatím. Ideál."
+ },
+ {
+  "key": "pedm-589a11ba",
+  "v": "pedm",
+  "text": "Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce."
+ },
+ {
+  "key": "pedf-c657ee89",
+  "v": "pedf",
+  "text": "Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce."
+ },
+ {
+  "key": "pedm-72f78030",
+  "v": "pedm",
+  "text": "Koukněte na žlutou značku. Platí v koláčích a ve výčitkách."
+ },
+ {
+  "key": "pedf-132783b3",
+  "v": "pedf",
+  "text": "Koukněte na žlutou značku. Platí v koláčích a ve výčitkách."
+ },
+ {
+  "key": "pedm-fbd6d3dc",
+  "v": "pedm",
+  "text": "Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje."
+ },
+ {
+  "key": "pedf-bb5ea207",
+  "v": "pedf",
+  "text": "Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje."
+ },
+ {
+  "key": "pedm-82abe541",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na východ. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-6c032a3f",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na východ. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-2108a3cd",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na jihovýchod. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-baac812b",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na jihovýchod. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-d24c9439",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na jih. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-de1a4a27",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na jih. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-5b813d24",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na jihozápad. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-87670df2",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na jihozápad. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-c1a8cd50",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na západ. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-07c2c85e",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na západ. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-6d0dfb40",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na severozápad. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-9651d15e",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na severozápad. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-9679a975",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na sever. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-5520bb53",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na sever. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-41271571",
+  "v": "pedm",
+  "text": "Viděl jsem ho! Běžte na severovýchod. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedf-20f7db3f",
+  "v": "pedf",
+  "text": "Viděla jsem ho! Běžte na severovýchod. A nedívejte se mu do očí."
+ },
+ {
+  "key": "pedm-aee8390c",
+  "v": "pedm",
+  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou."
+ },
+ {
+  "key": "pedf-622c4547",
+  "v": "pedf",
+  "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou."
+ },
+ {
+  "key": "pedm-bb2d58c7",
+  "v": "pedm",
+  "text": "U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží."
+ },
+ {
+  "key": "pedf-17b2ecec",
+  "v": "pedf",
+  "text": "U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží."
+ },
+ {
+  "key": "pedm-af1465ed",
+  "v": "pedm",
+  "text": "Tady máte dvacku. <angry> Ale ne na chlast!"
+ },
+ {
+  "key": "pedf-3496656e",
+  "v": "pedf",
+  "text": "Tady máte dvacku. <angry> Ale ne na chlast!"
+ },
+ {
+  "key": "pedm-b41a0490",
+  "v": "pedm",
+  "text": "Mám jen tohle. Šetřil jsem si na pohřeb."
+ },
+ {
+  "key": "pedf-232626be",
+  "v": "pedf",
+  "text": "Mám jen tohle. Šetřila jsem si na pohřeb."
+ },
+ {
+  "key": "pedm-62aecb91",
+  "v": "pedm",
+  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky."
+ },
+ {
+  "key": "pedf-663b32ba",
+  "v": "pedf",
+  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky."
+ },
+ {
+  "key": "pedm-b1767bbc",
+  "v": "pedm",
+  "text": "Drobný mám akorát na záchod. A ten je zavřenej."
+ },
+ {
+  "key": "pedf-ff7fec67",
+  "v": "pedf",
+  "text": "Drobný mám akorát na záchod. A ten je zavřenej."
+ },
+ {
+  "key": "pedm-80d19782",
+  "v": "pedm",
+  "text": "Mladej, vypadáte jako poslanec. Nic."
+ },
+ {
+  "key": "pedf-1f2c0549",
+  "v": "pedf",
+  "text": "Mladej, vypadáte jako poslanec. Nic."
+ },
+ {
+  "key": "pedm-c9f7e6d5",
+  "v": "pedm",
+  "text": "<angry> Drobný?! Já ti dám drobný!"
+ },
+ {
+  "key": "pedf-e0444dbe",
+  "v": "pedf",
+  "text": "<angry> Drobný?! Já ti dám drobný!"
+ },
+ {
+  "key": "pedm-145fabf8",
+  "v": "pedm",
+  "text": "<angry> Já tě naučím žebrat, ty lenochu!"
+ },
+ {
+  "key": "pedf-1bf5995b",
+  "v": "pedf",
+  "text": "<angry> Já tě naučím žebrat, ty lenochu!"
+ },
+ {
+  "key": "pedm-761d6c7b",
+  "v": "pedm",
+  "text": "To není vtip. To je můj život."
+ },
+ {
+  "key": "pedf-9ab3f0c0",
+  "v": "pedf",
+  "text": "To není vtip. To je můj život."
+ },
+ {
+  "key": "pedm-5bc71906",
+  "v": "pedm",
+  "text": "Ten jsem slyšel už v osmdesátým devátým."
+ },
+ {
+  "key": "pedf-71918c80",
+  "v": "pedf",
+  "text": "Ten jsem slyšela už v osmdesátým devátým."
+ },
+ {
+  "key": "pedm-02701c22",
+  "v": "pedm",
+  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý."
+ },
+ {
+  "key": "pedf-eb3c1391",
+  "v": "pedf",
+  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý."
+ },
+ {
+  "key": "pedm-0758be8e",
+  "v": "pedm",
+  "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije."
+ },
+ {
+  "key": "pedf-a2cdefe5",
+  "v": "pedf",
+  "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije."
+ },
+ {
+  "key": "pedm-b7ee15fb",
+  "v": "pedm",
+  "text": "Za takový vtipy by se měly dávat pokuty."
+ },
+ {
+  "key": "pedf-5c2fcd98",
+  "v": "pedf",
+  "text": "Za takový vtipy by se měly dávat pokuty."
+ },
+ {
+  "key": "pedm-f7d331ac",
+  "v": "pedm",
+  "text": "A nemluvte na mě."
+ },
+ {
+  "key": "pedf-d77ecbe7",
+  "v": "pedf",
+  "text": "A nemluvte na mě."
+ },
+ {
+  "key": "pedm-3e91845f",
+  "v": "pedm",
+  "text": "Jedeme za tchyní, takže pomalu."
+ },
+ {
+  "key": "pedf-931abdc4",
+  "v": "pedf",
+  "text": "Jedeme za tchyní, takže pomalu."
+ },
+ {
+  "key": "pedm-811a897d",
+  "v": "pedm",
+  "text": "A jeďte, jako by vás honili. Mě honěj."
+ },
+ {
+  "key": "pedf-4d7caa4e",
+  "v": "pedf",
+  "text": "A jeďte, jako by vás honili. Mě honěj."
+ },
+ {
+  "key": "pedm-3e711042",
+  "v": "pedm",
+  "text": "Kufr mi neotvírejte."
+ },
+ {
+  "key": "pedf-4edac4d9",
+  "v": "pedf",
+  "text": "Kufr mi neotvírejte."
+ },
+ {
+  "key": "pedm-0c435c36",
+  "v": "pedm",
+  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě."
+ },
+ {
+  "key": "pedf-8237b97d",
+  "v": "pedf",
+  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě."
+ },
+ {
+  "key": "pedm-c68306cc",
+  "v": "pedm",
+  "text": "Spěchám. Mám za hodinu svatbu a ještě nevím s kým."
+ },
+ {
+  "key": "pedf-d702e2e1",
+  "v": "pedf",
+  "text": "Rodím! <laugh> Ne, dělám si srandu. Ale spěchám."
+ },
+ {
+  "key": "pedm-a9ca1f5b",
+  "v": "pedm",
+  "text": "Díky! Byl to zážitek. Nevratný."
+ },
+ {
+  "key": "pedf-c5113df0",
+  "v": "pedf",
+  "text": "Díky! Byl to zážitek. Nevratný."
+ },
+ {
+  "key": "pedm-9418fad7",
+  "v": "pedm",
+  "text": "Tady máte. Drobný si nechte na psychologa."
+ },
+ {
+  "key": "pedf-3bc35bdc",
+  "v": "pedf",
+  "text": "Tady máte. Drobný si nechte na psychologa."
+ },
+ {
+  "key": "pedm-66d0adfb",
+  "v": "pedm",
+  "text": "Jezdíte jako moje bývalá. Proto je bývalá."
+ },
+ {
+  "key": "pedf-d915f19a",
+  "v": "pedf",
+  "text": "Jezdíte jako můj bývalej. Proto je bývalej."
+ },
+ {
+  "key": "pedm-e232680d",
+  "v": "pedm",
+  "text": "Dík. <sigh> Už nikdy."
+ },
+ {
+  "key": "pedf-b68320a6",
+  "v": "pedf",
+  "text": "Dík. <sigh> Už nikdy."
+ },
+ {
+  "key": "pedm-2f1aff07",
+  "v": "pedm",
+  "text": "Krása, hned bych jel znova. Jinam. S někým jiným."
+ },
+ {
+  "key": "pedf-488a99d9",
+  "v": "pedf",
+  "text": "Krása, hned bych jela znova. Jinam. S někým jiným."
+ },
+ {
+  "key": "pedm-6391d9b2",
+  "v": "pedm",
+  "text": "Práci? Vy? Vždyť jste už vyřídil celý město."
+ },
+ {
+  "key": "pedf-75c2e041",
+  "v": "pedf",
+  "text": "Práci? Vy? Vždyť jste už vyřídil celý město."
+ },
+ {
+  "key": "pedm-699e0676",
+  "v": "pedm",
+  "text": "Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbce."
+ },
+ {
+  "key": "pedf-7c2d5739",
+  "v": "pedf",
+  "text": "Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbou."
+ },
+ {
+  "key": "pedm-b9445e8c",
+  "v": "pedm",
+  "text": "Na radnici, prosím."
+ },
+ {
+  "key": "pedf-3457421f",
+  "v": "pedf",
+  "text": "Na radnici, prosím."
+ },
+ {
+  "key": "pedm-7aae2eae",
+  "v": "pedm",
+  "text": "Do hospody U Kance!"
+ },
+ {
+  "key": "pedf-5d8f72ad",
+  "v": "pedf",
+  "text": "Do hospody U Kance!"
+ },
+ {
+  "key": "pedm-21f77aea",
+  "v": "pedm",
+  "text": "Ke svatýmu Havranovi."
+ },
+ {
+  "key": "pedf-6841dcd9",
+  "v": "pedf",
+  "text": "Ke svatýmu Havranovi."
+ },
+ {
+  "key": "pedm-6439d071",
+  "v": "pedm",
+  "text": "Na hřbitov. Ne, ještě tam nezůstávám."
+ },
+ {
+  "key": "pedf-1e874022",
+  "v": "pedf",
+  "text": "Na hřbitov. Ne, ještě tam nezůstávám."
+ },
+ {
+  "key": "pedm-44c5e8fd",
+  "v": "pedm",
+  "text": "Do parku."
+ },
+ {
+  "key": "pedf-985f3afe",
+  "v": "pedf",
+  "text": "Do parku."
+ },
+ {
+  "key": "pedm-af799f83",
+  "v": "pedm",
+  "text": "Do nemocnice."
+ },
+ {
+  "key": "pedf-f0e63340",
+  "v": "pedf",
+  "text": "Do nemocnice."
+ },
+ {
+  "key": "pedm-7124acde",
+  "v": "pedm",
+  "text": "Na obvodní oddělení. Udat souseda."
+ },
+ {
+  "key": "pedf-8a84842d",
+  "v": "pedf",
+  "text": "Na obvodní oddělení. Udat souseda."
+ },
+ {
+  "key": "pedm-fe5c8bc4",
+  "v": "pedm",
+  "text": "Do základky. Třídní schůzky. <sigh> Bohužel."
+ },
+ {
+  "key": "pedf-824b5607",
+  "v": "pedf",
+  "text": "Do základky. Třídní schůzky. <sigh> Bohužel."
+ },
+ {
+  "key": "pedm-0e8cd56a",
+  "v": "pedm",
+  "text": "K Rudovi do autoservisu."
+ },
+ {
+  "key": "pedf-4e577c21",
+  "v": "pedf",
+  "text": "K Rudovi do autoservisu."
+ },
+ {
+  "key": "pedm-916229f3",
+  "v": "pedm",
+  "text": "Do lakovny. Nikomu to neříkejte."
+ },
+ {
+  "key": "pedf-3ed7c190",
+  "v": "pedf",
+  "text": "Do lakovny. Nikomu to neříkejte."
+ },
+ {
+  "key": "pedm-dc9cc36c",
+  "v": "pedm",
+  "text": "Ke Kocourkovi. Nesu obálku."
+ },
+ {
+  "key": "pedf-cdce657f",
+  "v": "pedf",
+  "text": "Ke Kocourkovi. Nesu obálku."
+ },
+ {
+  "key": "pedm-fdf03557",
+  "v": "pedm",
+  "text": "Do pivovaru! Honem!"
+ },
+ {
+  "key": "pedf-a0e27c84",
+  "v": "pedf",
+  "text": "Do pivovaru! Honem!"
+ },
+ {
+  "key": "pedm-258bcc24",
+  "v": "pedm",
+  "text": "Na nádraží."
+ },
+ {
+  "key": "pedf-9efa8337",
+  "v": "pedf",
+  "text": "Na nádraží."
+ },
+ {
+  "key": "pedm-a87974a8",
+  "v": "pedm",
+  "text": "K trafice babky Libuše."
+ },
+ {
+  "key": "pedf-b546dd0b",
+  "v": "pedf",
+  "text": "K trafice babky Libuše."
+ },
+ {
+  "key": "pedm-5f36bbd8",
+  "v": "pedm",
+  "text": "Do večerky."
+ },
+ {
+  "key": "pedf-2ec919cb",
+  "v": "pedf",
+  "text": "Do večerky."
+ },
+ {
+  "key": "pedm-ecda07ea",
+  "v": "pedm",
+  "text": "K paneláku na sídlišti."
+ },
+ {
+  "key": "pedf-c733d031",
+  "v": "pedf",
+  "text": "K paneláku na sídlišti."
+ },
+ {
+  "key": "pedm-6f158419",
+  "v": "pedm",
+  "text": "Do železářství U Reza."
+ },
+ {
+  "key": "pedf-65a07dba",
+  "v": "pedf",
+  "text": "Do železářství U Reza."
+ },
+ {
+  "key": "tonda-9344ef05",
+  "v": "tonda",
+  "text": "Jak se máte?"
+ },
+ {
+  "key": "tonda-4d470462",
+  "v": "tonda",
+  "text": "Nevíte o nějaké práci?"
+ },
+ {
+  "key": "tonda-5d3b7151",
+  "v": "tonda",
+  "text": "Neviděli jste zlatýho trpaslíka?"
+ },
+ {
+  "key": "tonda-835bda47",
+  "v": "tonda",
+  "text": "Kde se tu dá sehnat něco na obranu?"
+ },
+ {
+  "key": "tonda-c1675198",
+  "v": "tonda",
+  "text": "Nemáte drobný?"
+ },
+ {
+  "key": "tonda-17744858",
+  "v": "tonda",
+  "text": "Chcete slyšet vtip?"
+ },
+ {
+  "key": "tonda-2c2d08cb",
+  "v": "tonda",
+  "text": "Peněženku. Hned. <breath> Prosím."
+ },
+ {
+  "key": "tonda-39e36b2c",
+  "v": "tonda",
+  "text": "Dobrý den, pane strážníku."
+ },
+ {
+  "key": "tonda-54412407",
+  "v": "tonda",
+  "text": "Nedalo by se to nějak domluvit?"
+ },
+ {
+  "key": "tonda-e15e3a1f",
+  "v": "tonda",
+  "text": "Kolik je hodin?"
+ },
+ {
+  "key": "tonda-e1c66f6b",
+  "v": "tonda",
+  "text": "Říká doktor: Mám dobrou a špatnou zprávu. Ta dobrá: hypotéku už nedoplatíte."
+ },
+ {
+  "key": "tonda-1713484e",
+  "v": "tonda",
+  "text": "Jaký je rozdíl mezi tchyní a exekutorem? Exekutor za sebou aspoň zavře."
+ },
+ {
+  "key": "tonda-13f3689d",
+  "v": "tonda",
+  "text": "Víte, proč má hřbitov plot? Protože je tam hroznej nával."
+ },
+ {
+  "key": "tonda-a8139480",
+  "v": "tonda",
+  "text": "Přijde trpaslík do banky pro půjčku. A ručit budete čím? Jsem ze zlata. To říkali všichni, pane Kocourku."
+ },
+ {
+  "key": "tonda-076658ed",
+  "v": "tonda",
+  "text": "Vánoční kapr jako zbraň. Babička by měla radost."
+ },
+ {
+  "key": "tonda-7654bf24",
+  "v": "tonda",
+  "text": "Lopata. Nástroj s tisícem využití. Tohle je tisící první."
+ },
+ {
+  "key": "tonda-979d54b9",
+  "v": "tonda",
+  "text": "Dědova pistole. Děda z ní nikdy nestřílel. Prej."
+ },
+ {
+  "key": "tonda-4843600b",
+  "v": "tonda",
+  "text": "Samopal. Teď mě na poště pustěj dopředu."
+ },
+ {
+  "key": "tonda-70c0c41e",
+  "v": "tonda",
+  "text": "Myslivecká dvojka. Zajíci můžou klidně spát."
+ },
+ {
+  "key": "tonda-14a16f38",
+  "v": "tonda",
+  "text": "Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít."
+ },
+ {
+  "key": "tonda-de521e98",
+  "v": "tonda",
+  "text": "Silvestrovská rachejtle. Návod byl čínsky, tak to bude překvapení."
+ },
+ {
+  "key": "tonda-f9d671ab",
+  "v": "tonda",
+  "text": "Tumáš!"
+ },
+ {
+  "key": "tonda-923cb524",
+  "v": "tonda",
+  "text": "Za babku!"
+ },
+ {
+  "key": "tonda-4f4adab1",
+  "v": "tonda",
+  "text": "Promiň! <laugh> Teda ne!"
+ },
+ {
+  "key": "tonda-7e0dfe7c",
+  "v": "tonda",
+  "text": "To máš za ten účet!"
+ },
+ {
+  "key": "tonda-9c44bf71",
+  "v": "tonda",
+  "text": "Šťastný a veselý!"
+ },
+ {
+  "key": "tonda-7fb23c2d",
+  "v": "tonda",
+  "text": "Jede to. Většinou."
+ },
+ {
+  "key": "tonda-e7da9f50",
+  "v": "tonda",
+  "text": "Kufr voní po babičce."
+ },
+ {
+  "key": "tonda-1a279588",
+  "v": "tonda",
+  "text": "Klimatizace: okénko."
+ },
+ {
+  "key": "tonda-e7e9b2be",
+  "v": "tonda",
+  "text": "Najeto šest set tisíc, na tachometru devadesát."
+ },
+ {
+  "key": "tonda-0cbbf941",
+  "v": "tonda",
+  "text": "Poctivý diesel. Smrdí upřímně."
+ },
+ {
+  "key": "tonda-0cb86ad4",
+  "v": "tonda",
+  "text": "Na leasing. Dvě splátky po termínu."
+ },
+ {
+  "key": "tonda-e8186a29",
+  "v": "tonda",
+  "text": "Spotřeba: ano."
+ },
+ {
+  "key": "tonda-44cbb720",
+  "v": "tonda",
+  "text": "Sedačky po někom, kdo moc spěchal."
+ },
+ {
+  "key": "tonda-28001ddb",
+  "v": "tonda",
+  "text": "Instalatéři Zeman a synovec. Synovec je asi pořád vzadu."
+ },
+ {
+  "key": "tonda-929f7a82",
+  "v": "tonda",
+  "text": "Vzadu něco cinká. Snad trubky."
+ },
+ {
+  "key": "tonda-9a926aeb",
+  "v": "tonda",
+  "text": "Brzdy jsou objednaný. Dorazí na jaře."
+ },
+ {
+  "key": "tonda-b59e7264",
+  "v": "tonda",
+  "text": "Couvat zásadně naslepo."
+ },
+ {
+  "key": "tonda-70954ad6",
+  "v": "tonda",
+  "text": "Taxametr počítá i city."
+ },
+ {
+  "key": "tonda-e49f5931",
+  "v": "tonda",
+  "text": "Voňavý stromeček z roku devadesát čtyři."
+ },
+ {
+  "key": "tonda-52b4369d",
+  "v": "tonda",
+  "text": "Na sedačce nedojedený párek. Důkazní materiál."
+ },
+ {
+  "key": "tonda-786ee403",
+  "v": "tonda",
+  "text": "Majáky fungujou, motor občas."
+ },
+ {
+  "key": "tonda-923c52a0",
+  "v": "tonda",
+  "text": "Spotřeba: dvanáct litrů a jeden pacient."
+ },
+ {
+  "key": "tonda-65c203ff",
+  "v": "tonda",
+  "text": "Siréna zdarma, lehátko za příplatek."
+ },
+ {
+  "key": "tonda-bfa95442",
+  "v": "tonda",
+  "text": "Hadice děravá, ale siréna parádní."
+ },
+ {
+  "key": "tonda-8548aec6",
+  "v": "tonda",
+  "text": "Nikdo se neptá, co vezeš."
+ },
+ {
+  "key": "tonda-b7fa2f68",
+  "v": "tonda",
+  "text": "Vůně, na kterou se nezapomíná."
+ },
+ {
+  "key": "tonda-ed4e842c",
+  "v": "tonda",
+  "text": "Dvacet za hodinu, sto na respektu."
+ },
+ {
+  "key": "cop-af719a4e",
+  "v": "cop",
+  "text": "<angry> Stát, policie!"
+ },
+ {
+  "key": "cop-6380aebb",
+  "v": "cop",
+  "text": "Stůj, nebo budu psát!"
+ },
+ {
+  "key": "cop-5733bbd4",
+  "v": "cop",
+  "text": "Zastavte, mám hlad a chci domů!"
+ },
+ {
+  "key": "cop-138acc48",
+  "v": "cop",
+  "text": "Doklady! Nebo aspoň klobásu!"
+ },
+ {
+  "key": "cop-eef7d3b5",
+  "v": "cop",
+  "text": "Já mám za deset minut padla!"
+ },
+ {
+  "key": "cop-fe92f13b",
+  "v": "cop",
+  "text": "<angry> Odhoďte tu rachejtli!"
+ },
+ {
+  "key": "cop-3d273a5b",
+  "v": "cop",
+  "text": "<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!"
+ },
+ {
+  "key": "cop-3e3b1bb0",
+  "v": "cop",
+  "text": "Zbraň na zem! A opatrně, ať neupadne!"
+ },
+ {
+  "key": "cop-b3a852ef",
+  "v": "cop",
+  "text": "Ruce nahoru! Obě, neošiďte to!"
+ },
+ {
+  "key": "cop-f7e3e4da",
+  "v": "cop",
+  "text": "<angry> Kapra na zem! Pomalu!"
+ },
+ {
+  "key": "cop-4401a45a",
+  "v": "cop",
+  "text": "<scream> Strážník v ohrožení! Pošlete posily a svačinu!"
+ },
+ {
+  "key": "cop-8a9799a3",
+  "v": "cop",
+  "text": "Au! Tohle mi nezaplatí!"
+ },
+ {
+  "key": "cop-6df62ab9",
+  "v": "cop",
+  "text": "Já měl… za pět minut… padla…"
+ },
+ {
+  "key": "cop-17330cc5",
+  "v": "cop",
+  "text": "Jaký dobrý, když vás vidím?"
+ },
+ {
+  "key": "cop-7b3b714f",
+  "v": "cop",
+  "text": "Choďte, občane. Mám za deset minut padla."
+ },
+ {
+  "key": "cop-c0801ba3",
+  "v": "cop",
+  "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno."
+ },
+ {
+  "key": "cop-ac349b20",
+  "v": "cop",
+  "text": "Bez peněz si pamatuju všechno. Ruce za hlavu!"
+ },
+ {
+  "key": "cop-0847e154",
+  "v": "cop",
+  "text": "Domluvit? Máte klobásu? Od rána nic."
+ },
+ {
+  "key": "cop-14b53d4b",
+  "v": "cop",
+  "text": "Je čas na vaši pokutu."
+ },
+ {
+  "key": "narr-d5cf4386",
+  "v": "narr",
+  "text": "Úkol splněn!"
+ },
+ {
+  "key": "narr-46ae6bee",
+  "v": "narr",
+  "text": "Úkol nevyšel!"
+ },
+ {
+  "key": "narr-15a3cb52",
+  "v": "narr",
+  "text": "Konec příběhu! Díky za hraní!"
+ },
+ {
+  "key": "narr-f89dd379",
+  "v": "narr",
+  "text": "Sebrali tě!"
+ },
+ {
+  "key": "narr-86784e08",
+  "v": "narr",
+  "text": "Skončil jsi v špitále!"
+ },
+ {
+  "key": "narr-5b40576a",
+  "v": "narr",
+  "text": "Setřásl jsi je!"
+ },
+ {
+  "key": "narr-403bb938",
+  "v": "narr",
+  "text": "Tři!"
+ },
+ {
+  "key": "narr-7a769c74",
+  "v": "narr",
+  "text": "Dva!"
+ },
+ {
+  "key": "narr-b3accdfb",
+  "v": "narr",
+  "text": "Jedna!"
+ },
+ {
+  "key": "narr-101fa448",
+  "v": "narr",
+  "text": "Jeď!"
+ },
+ {
+  "key": "narr-f2f56cf8",
+  "v": "narr",
+  "text": "Dispečink: máš zákazníka!"
+ },
+ {
+  "key": "narr-7d26b09d",
+  "v": "narr",
+  "text": "<scream> Hoří! Vyskoč!"
+ },
+ {
+  "key": "narr-d9d70de2",
+  "v": "narr",
+  "text": "Celé město je na nohou!"
+ },
+ {
+  "key": "narr-9a39a275",
+  "v": "narr",
+  "text": "Nákup pro babku"
+ },
+ {
+  "key": "narr-b8933419",
+  "v": "narr",
+  "text": "Pivo musí dotéct"
+ },
+ {
+  "key": "narr-a40598a9",
+  "v": "narr",
+  "text": "Poslední jízda strejdy Lojzy"
+ },
+ {
+  "key": "narr-cd0bd08c",
+  "v": "narr",
+  "text": "Starostův Rys"
+ },
+ {
+  "key": "narr-7e4ffc8e",
+  "v": "narr",
+  "text": "Barevná odveta"
+ },
+ {
+  "key": "narr-c531177e",
+  "v": "narr",
+  "text": "Kouřová clona"
+ },
+ {
+  "key": "narr-f5f0453b",
+  "v": "narr",
+  "text": "Brodský okruh"
+ },
+ {
+  "key": "narr-7fb3699d",
+  "v": "narr",
+  "text": "Velký kšeft"
+ },
+ {
+  "key": "narr-4ea97935",
+  "v": "narr",
+  "text": "Strážmistr Vonásek ti vzal tkaničky a důstojnost. Vrátil jen tkaničky."
+ },
+ {
+  "key": "narr-c1919afb",
+  "v": "narr",
+  "text": "Noc na služebně. Hrál se mariáš. Prohráli i policajti."
+ },
+ {
+  "key": "narr-62f595ee",
+  "v": "narr",
+  "text": "Pokutu šlo zaplatit hotově, kartou nebo klobásou."
+ },
+ {
+  "key": "narr-1b6b27a7",
+  "v": "narr",
+  "text": "Výslech trval tři hodiny. Dvě z toho hledali pásku do psacího stroje."
+ },
+ {
+  "key": "narr-45ed64eb",
+  "v": "narr",
+  "text": "Pustili tě, protože došlo kafe."
+ },
+ {
+  "key": "narr-03865fde",
+  "v": "narr",
+  "text": "Do protokolu napsali: muž, asi. Víc nevěděli."
+ },
+ {
+  "key": "narr-35800578",
+  "v": "narr",
+  "text": "Doktor ti ukázal účet. Radši jsi omdlel znova."
+ },
+ {
+  "key": "narr-d42ccb05",
+  "v": "narr",
+  "text": "Diagnóza: Tonda. Nevyléčitelné."
+ },
+ {
+  "key": "narr-15b0280e",
+  "v": "narr",
+  "text": "Sestřička tě poznala. Potřetí tenhle týden."
+ },
+ {
+  "key": "narr-86a111b0",
+  "v": "narr",
+  "text": "Farář už měl proslov hotovej. Teď je zklamanej."
+ },
+ {
+  "key": "narr-569ad8d2",
+  "v": "narr",
+  "text": "V márnici bylo plno, tak tě pustili domů."
+ },
+ {
+  "key": "narr-938de1e0",
+  "v": "narr",
+  "text": "Dostal jsi sádru, čaj a leták na pohřební pojištění."
+ },
+ {
+  "key": "narr-a2a1be70",
+  "v": "narr",
+  "text": "Primář říká, že jsi zázrak. Myslel to jako stížnost."
+ },
+ {
+  "key": "news-5a328cbf",
+  "v": "news",
+  "text": "Počasí: zataženo, místy bída."
+ },
+ {
+  "key": "news-6f1787a7",
+  "v": "news",
+  "text": "Doprava: na náměstí někdo jezdí. Pravděpodobně Tonda."
+ },
+ {
+  "key": "news-f28bd9ea",
+  "v": "news",
+  "text": "Reklama: Pohřební služba Veselý konec. Pohřbíme dnes, platíte, až ožijete."
+ },
+ {
+  "key": "news-5e795478",
+  "v": "news",
+  "text": "Hledá se trpaslík, zlatý, reaguje na jméno Karel."
+ },
+ {
+  "key": "news-33057d95",
+  "v": "news",
+  "text": "Starosta otevřel nový chodník. Druhý den ho zavřel kvůli dírám."
+ },
+ {
+  "key": "news-eb9e08fc",
+  "v": "news",
+  "text": "Horoskop pro Berany: dneska raději nevstávejte."
+ },
+ {
+  "key": "news-ba53765c",
+  "v": "news",
+  "text": "V Dolní Lhotě shořela hasičská zbrojnice. Hasiči byli v hospodě."
+ },
+ {
+  "key": "news-0b9fcd5d",
+  "v": "news",
+  "text": "Sbírka na opravu kostela vynesla tři knoflíky a lístek do tomboly."
+ },
+ {
+  "key": "news-373b5c79",
+  "v": "news",
+  "text": "Vědci zjistili, že tchyně žijí déle. Vědci dostali azyl."
+ },
+ {
+  "key": "news-5a8a06cf",
+  "v": "news",
+  "text": "Důchodkyně ubránila poslední rohlík ve slevě. Útočník je v péči lékařů."
+ },
+ {
+  "key": "news-9fd431af",
+  "v": "news",
+  "text": "Železářství U Reza hlásí: nové zboží. Policie hlásí: nové starosti."
+ },
+ {
+  "key": "news-239dbd0e",
+  "v": "news",
+  "text": "Policie hledá muže v bundě. Našli tři, ani jeden to není."
+ },
+ {
+  "key": "news-82639daf",
+  "v": "news",
+  "text": "Strážmistr Vonásek vyrazil na honičku. Na kole, ale s odhodláním."
+ },
+ {
+  "key": "news-060bc7bf",
+  "v": "news",
+  "text": "Centrum Vraního Brodu je uzavřené. Důvod: Tonda."
+ },
+ {
+  "key": "news-98b4a20f",
+  "v": "news",
+  "text": "Starosta vyhlásil stav nouze a odjel na chatu."
+ },
+ {
+  "key": "news-ae6e99eb",
+  "v": "news",
+  "text": "Policie povolala posily: dva strážníky v důchodu a jezevčíka."
+ },
+ {
+  "key": "news-d0e2cbcb",
+  "v": "news",
+  "text": "Ve městě se střílí. Starosta tvrdí, že jde o plánovaný ohňostroj."
+ },
+ {
+  "key": "news-529beb77",
+  "v": "news",
+  "text": "Počasí: prší. Meteorologové jsou překvapeni, že to tentokrát vyšlo."
+ },
+ {
+  "key": "news-060dcd4d",
+  "v": "news",
+  "text": "Babička Libuše koupila rohlíky. Trh reaguje nervózně."
+ },
+ {
+  "key": "news-215f7131",
+  "v": "news",
+  "text": "V hospodě U Kance opět teče pivo. Politická debata byla odvrácena."
+ },
+ {
+  "key": "news-a48ce3d7",
+  "v": "news",
+  "text": "Pohřeb pana Lojzy se obešel bez zranění. Až na nebožtíka."
+ },
+ {
+  "key": "news-aee178b9",
+  "v": "news",
+  "text": "Starostovi zmizel služební vůz. Starosta tvrdí, že žádný neměl."
+ },
+ {
+  "key": "news-266877dd",
+  "v": "news",
+  "text": "Pět tuningových aut změnilo barvu. Odborníci říkají, že k lepšímu."
+ },
+ {
+  "key": "news-c593ffec",
+  "v": "news",
+  "text": "Neznámý muž hodinu trápil policii. Policie: Byl to plánovaný výcvik."
+ },
+ {
+  "key": "news-0e62e10c",
+  "v": "news",
+  "text": "Noční závod? Policie nic neviděla, měla noční směnu."
+ },
+ {
+  "key": "news-dcf159ac",
+  "v": "news",
+  "text": "Z radnice zmizela zlatá socha. Starosta tvrdí, že byla sádrová. Pojišťovna tvrdí opak."
+ },
+ {
+  "key": "dj-1c2b7be0",
+  "v": "dj",
+  "text": "Posloucháte Dechovku Brod. Nejlepší dechovku v okrese. A jedinou."
+ },
+ {
+  "key": "dj-c8d940d8",
+  "v": "dj",
+  "text": "Sídliště ef em. V bytě čtrnáct mají novou pračku. Všichni to slyšíme."
+ },
+ {
+  "key": "dj-bca002eb",
+  "v": "dj",
+  "text": "Noční jízda. Jsou tři ráno. Běžte spát. Já taky nemůžu."
+ },
+ {
+  "key": "dj-2fa1bde7",
+  "v": "dj",
+  "text": "Ticho. <breath> Konečně."
+ },
+ {
+  "key": "gnome-0bf36b25",
+  "v": "gnome",
+  "text": "Díky! Ta zahrádka bylo peklo."
+ },
+ {
+  "key": "gnome-346a1974",
+  "v": "gnome",
+  "text": "<sigh> Nikomu neříkej, že jsem tu pil."
+ },
+ {
+  "key": "gnome-c0c43941",
+  "v": "gnome",
+  "text": "Viděl jsem věci. Hlavně zezadu."
+ },
+ {
+  "key": "gnome-df7aa26c",
+  "v": "gnome",
+  "text": "Jsem zlatej. Teda natřenej, ale pst."
+ },
+ {
+  "key": "gnome-379674ba",
+  "v": "gnome",
+  "text": "Soused mě v noci přendával. Mám z toho trauma."
+ },
+ {
+  "key": "gnome-46c08584",
+  "v": "gnome",
+  "text": "Vezmi mě domů. Jen ne k babce, ta si mě dá na hrob."
+ },
+ {
+  "key": "gnome-41360ffe",
+  "v": "gnome",
+  "text": "V životě jsem ukradl jen jednu jahodu."
+ },
+ {
+  "key": "gnome-a731d600",
+  "v": "gnome",
+  "text": "Ten záhon se škvárou už jsem nedával."
+ },
+ {
+  "key": "gnome-78880a2a",
+  "v": "gnome",
+  "text": "Ostatní utekli do Chorvatska."
+ },
+ {
+  "key": "gnome-56bab66b",
+  "v": "gnome",
+  "text": "Máš cigáro? Ne? Tak mě tu nech."
+ },
+ {
+  "key": "gnome-3ae637b7",
+  "v": "gnome",
+  "text": "Mám hypotéku na muchomůrku."
+ },
+ {
+  "key": "gnome-e263658b",
+  "v": "gnome",
+  "text": "Jsem poslední. Ostatní si vzala babka."
+ },
+ {
+  "key": "reza-ffa24b49",
+  "v": "reza",
+  "text": "Hřebíky, šrouby, raketomety. Co to bude?"
+ },
+ {
+  "key": "reza-bda9cba4",
+  "v": "reza",
+  "text": "Vítejte. Slevu dávám jenom rodině. Rodinu nemám."
+ },
+ {
+  "key": "reza-81328795",
+  "v": "reza",
+  "text": "Dobrej. Reklamace neberu, zvlášť ne od mrtvejch."
+ },
+ {
+  "key": "reza-6ed214d9",
+  "v": "reza",
+  "text": "Výborná volba. Účtenku nevystavuju, tiskárna je na zabíjačce."
+ },
+ {
+  "key": "reza-9aae05d7",
+  "v": "reza",
+  "text": "A kdyby se někdo ptal, koupil jste to u konkurence."
+ },
+ {
+  "key": "reza-b29882d9",
+  "v": "reza",
+  "text": "Na to je záruka dva roky. Nebo dvacet sekund."
+ },
+ {
+  "key": "reza-714f11f6",
+  "v": "reza",
+  "text": "Bez peněz ani hřebík."
+ }
+]
