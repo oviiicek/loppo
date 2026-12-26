@@ -1,8 +1,9 @@
 /** wanted level and police chases */
 import { angleDiff, clamp, dist } from '../core/math.ts';
-import { pick } from '../core/rng.ts';
+import { pick, rnd } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import { COP_CARP, COP_GUN, COP_SHOUTS, NARR } from './dialogue.ts';
+import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -82,6 +83,15 @@ export class Wanted {
     if (g.player.vehicle || id === 'fists' || id === 'paint') return pick(COP_SHOUTS);
     if (id === 'carp') return COP_CARP;
     return WEAPONS[id].kind === 'melee' ? pick(COP_SHOUTS) : pick(COP_GUN);
+  }
+
+  private shoutAgain = 0;
+
+  /** one officer at a time, and not all the time */
+  holler(text: string, follow: () => { x: number; y: number; z: number } | null, megaphone = false) {
+    const g = this.g;
+    if (g.time < this.shoutAgain) return;
+    if (g.bark('cop', text, follow, { bad: true, prio: ALARM, fx: megaphone ? 'mega' : 'street' }) !== false) this.shoutAgain = g.time + rnd(6, 10);
   }
 
   bust() {
@@ -195,7 +205,7 @@ export class Wanted {
           const c = Math.cos(v.a), s = Math.sin(v.a);
           const cop = g.peds.make(v.x + s * 1.8, v.z - c * 1.8, true);
           cop.state = 'walk';
-          g.bark('cop', this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }), { bad: true, urgent: true });
+          this.holler(this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }));
         }
       } else {
         const ps = pv.speed;
@@ -225,7 +235,7 @@ export class Wanted {
     }
 
     // the loudspeaker, and from four stars up a sidearm out of the window
-    if (d < 24 && Math.random() < dt * 0.09) g.bark('cop', this.shout(), () => (v.dead ? null : { x: v.x, y: 3.2, z: v.z }), { bad: true });
+    if (d < 24 && Math.random() < dt * 0.09) this.holler(this.shout(), () => (v.dead ? null : { x: v.x, y: 3.2, z: v.z }), true);
     ch.shot -= dt;
     if (stars >= 4 && ch.shot <= 0 && d < 20 && !g.over && g.city.col.clear(v.x, v.z, p.x, p.z, 0.15)) {
       ch.shot = 2 + Math.random() * 2;

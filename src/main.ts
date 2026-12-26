@@ -8,6 +8,7 @@ import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
 import { paintLayers, paintSigns } from './gfx/textures.ts';
 import { Hud } from './ui/hud.ts';
 import { Input } from './ui/input.ts';
+import { Jukebox } from './ui/jukebox.ts';
 import { TownMap } from './ui/map.ts';
 import { Panels } from './ui/panels.ts';
 import { pick } from './core/rng.ts';
@@ -83,6 +84,11 @@ async function boot() {
   const hud = new Hud(game, input, map);
   const panels = new Panels(game);
   game.voices.enabled = settings.voice;
+  // closing the list in a paused game puts the sound back to sleep
+  const jukebox = new Jukebox(audio, () => {
+    if (state === 'pause') audio.suspend();
+  });
+  document.querySelectorAll('[data-songs]').forEach((b) => b.addEventListener('click', () => jukebox.open()));
 
   let state: 'menu' | 'play' | 'pause' = 'menu';
   let sinceSave = 0;
@@ -91,6 +97,8 @@ async function boot() {
     document.querySelectorAll('[data-quality]').forEach((b) => (b.textContent = QUALITY_NAMES[settings.quality]));
     document.querySelectorAll('[data-sound]').forEach((b) => (b.textContent = settings.sound ? 'Zvuk: zapnutý' : 'Zvuk: vypnutý'));
     document.querySelectorAll('[data-voice]').forEach((b) => (b.textContent = settings.voice ? 'Dabing: zapnutý' : 'Dabing: vypnutý'));
+    // (the songs sit at the very end of the page and may arrive after the first menu)
+    document.querySelectorAll<HTMLElement>('[data-songs]').forEach((b) => (b.hidden = !audio.radio.songs.length));
   };
   document.querySelectorAll('[data-quality]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -196,13 +204,14 @@ async function boot() {
   };
   const resume = () => {
     if (state !== 'pause') return;
+    jukebox.close();
     state = 'play';
     $('pausemenu').hidden = true;
     $('controls').hidden = false;
     audio.resume();
     input.clear();
   };
-  input.onPause = () => (state === 'pause' ? resume() : game.shop ? game.goods.close() : pause());
+  input.onPause = () => (jukebox.shown ? jukebox.close() : state === 'pause' ? resume() : game.shop ? game.goods.close() : pause());
   input.onTap = (x, y) => {
     if (state === 'play' && !panels.dismiss()) game.focus.tapAt(x, y);
   };
@@ -219,6 +228,7 @@ async function boot() {
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      audio.radio.stop();
       if (state === 'play') pause();
       else audio.suspend();
     } else if (state !== 'pause') audio.resume();
@@ -239,6 +249,7 @@ async function boot() {
     requestAnimationFrame(frame);
     const dt = Math.min(0.1, Math.max(0, (t - last) / 1000));
     last = t;
+    jukebox.update();
     if (state === 'pause') return;
     input.inCar = !!game.player.vehicle;
     input.poll(dt);
@@ -279,7 +290,11 @@ async function boot() {
   $('loading').hidden = true;
   requestAnimationFrame(frame);
   // unpacking the recorded lines takes a moment; do it while the menu is up
-  setTimeout(() => game.voices.warm(), 300);
+  setTimeout(() => {
+    game.voices.warm();
+    labels();
+  }, 300);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labels, { once: true });
 
   // when a new version of the page replaces the running one, carry straight on
   type Kept = { playing?: boolean };

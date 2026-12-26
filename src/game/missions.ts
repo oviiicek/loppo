@@ -4,8 +4,9 @@ import { pick, rnd } from '../core/rng.ts';
 import type { Marker } from '../gfx/renderer.ts';
 import { Coffin } from './coffin.ts';
 import type { Game } from './game.ts';
-import { BYE, clean, GNOMES, HELLO, NARR, NEWS_AFTER, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line } from './dialogue.ts';
+import { BYE, clean, fareVoice, GNOMES, HELLO, NARR, NEWS_AFTER, own, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line, type Persona } from './dialogue.ts';
 import type { Ped } from './peds.ts';
+import { sayTime, YOU } from './street.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
@@ -360,7 +361,7 @@ export const STORY: Mission[] = [
 
 // ---------------------------------------------------------------------------
 
-interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { id: string; name: string }; time: number; gender: 'm' | 'f' }
+interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { id: string; name: string }; time: number; gender: 'm' | 'f'; voice: Persona }
 
 export class Missions {
   g: Game;
@@ -567,7 +568,7 @@ export class Missions {
       g.fx.sparks(n.x, 0.8, n.z, 24);
       g.message(all ? 'Máš všech 12 zlatých trpaslíků! +10 000 Kč navíc.' : `Zlatý trpaslík ${this.gnomes.size}/${g.city.gnomes.length}`, 'good');
       g.audio.pickup();
-      g.bark('gnome', GNOMES[(this.gnomes.size - 1) % GNOMES.length], () => ({ x: n.x, y: 1.8, z: n.z }), { urgent: true, vol: 1.2, life: 4 });
+      g.bark('gnome', GNOMES[(this.gnomes.size - 1) % GNOMES.length], () => ({ x: n.x, y: 1.8, z: n.z }), { prio: YOU, vol: 1.2, life: 4 });
       g.save();
     });
   }
@@ -603,10 +604,12 @@ export class Missions {
       const from = pick(pts);
       const places = Object.values(g.city.places).filter((q) => dist(q.x, q.z, from.x, from.z) > 160);
       const to = pick(places);
-      const ped = g.peds.make(from.x, from.z);
+      // the passenger's voice is one that has this destination recorded
+      const woman = Math.random() < 0.5;
+      const ped = g.peds.make(from.x, from.z, false, woman ? 'f' : 'm', fareVoice(to.id, woman));
       ped.state = 'idle';
       ped.timer = 999;
-      this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender };
+      this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender, voice: ped.persona! };
       g.message('Dispečink: máš zákazníka!', 'info');
       g.narrate(NARR.fare);
       return;
@@ -632,11 +635,11 @@ export class Missions {
         g.audio.door();
         const side = f.gender === 'm' ? 0 : 1;
         const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
-        const hello = pick(HELLO)[side];
+        const hello = pick(own(HELLO, f.voice))[side];
         g.message(`„${clean(where)} ${clean(hello)}“`, 'info');
-        const voice = f.gender === 'm' ? 'pedm' : 'pedf';
-        const first = g.voices.say(voice, where, { ch: 'street', urgent: true });
-        g.voices.say(voice, hello, { ch: 'street', urgent: true, after: first });
+        const first = g.voices.say(f.voice, where, { ch: 'street', urgent: true });
+        g.voices.say(f.voice, hello, { ch: 'street', urgent: true, after: first });
+        g.street.take(YOU, first, sayTime(where) + sayTime(hello));
       }
       return;
     }
@@ -652,9 +655,9 @@ export class Missions {
       g.fx.money(v.x, v.z, pay);
       g.audio.coin();
       g.save();
-      const out = g.peds.make(v.x + rnd(-2, 2), v.z + 2.2, false, f.gender);
+      const out = g.peds.make(v.x + rnd(-2, 2), v.z + 2.2, false, f.gender, f.voice);
       out.state = 'walk';
-      g.peds.speak(out, BYE, true);
+      g.peds.speak(out, BYE, YOU);
       this.fare = null;
       this.objective = '';
       this.target = null;

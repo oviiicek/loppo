@@ -1,64 +1,161 @@
 name: KŠEFT dabing
 
-# makes the voice clips for lines that do not have one yet and commits them
+# Voices the lines of voice/lines.json with ZONOS3-Mini and commits the clips.
+# Lines already spoken stay; voice/cast.json remembers who sounds how.
 on:
   push:
-    branches: [kseft]
-    paths: ['voice/lines.json', 'tools/dabing.py', '.github/workflows/kseft-dabing.yml']
+    branches: [kseft, kseft-hlasy]
+    paths: ['voice/lines.json', 'tools/hlasy.py', '.github/workflows/kseft-dabing.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: kseft-dabing
+  group: kseft-dabing-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  ZONOS3_CODE: 9d9dfaae33f8b8303f22966e7b047fb976f261b2
+  ZONOS3_REV: 2921b8821772b0bd10a04456863d21abf9d2f283
+  ZONOS3_MODELS: /home/runner/zonos-models
+  ZONOS3_SERVER: /home/runner/zonos/servers/ggml/build/zonos3-server
+  ZONOS3_HEADS: /home/runner/zonos/assets/laci_heads/zonos3_mini_heads_cs.json
+  SHARDS: 8
+
 jobs:
-  speak:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          pip install -q numpy
+          echo "todo=$(python3 tools/hlasy.py plan)" >> "$GITHUB_OUTPUT"
+
+  # builds the voice server, fetches the models and picks a voice for everybody
+  cast:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/cache@v5
         with:
+          path: ~/zonos
+          key: kseft-zonos3-server-9d9dfaae-1
+      - uses: actions/cache@v5
+        with:
           path: |
-            ~/.cache/supertonic3
+            ~/zonos-models
             ~/.cache/huggingface
-          key: kseft-voice-models-1
+            ~/.cache/torch
+          key: kseft-zonos3-2921b882-2
+          restore-keys: kseft-zonos3-2921b882-
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: pip install supertonic==1.3.1 faster-whisper==1.2.1
-      - run: python tools/dabing.py
+      - name: build the voice server
+        run: |
+          [ -x "$ZONOS3_SERVER" ] && exit 0
+          rm -rf ~/zonos && git init -q ~/zonos && cd ~/zonos
+          git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini "$ZONOS3_CODE"
+          git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+          cmake -S servers/ggml -B servers/ggml/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build servers/ggml/build -j"$(nproc)" --target zonos3-server spk-encoder-cli
+      - name: fetch the models
+        run: |
+          mkdir -p "$ZONOS3_MODELS" && cd "$ZONOS3_MODELS"
+          for f in backbone-ptq.gguf zac-keep2.gguf zac.gguf spk-encoder.gguf steer.gguf; do
+            [ -s "$f" ] || { curl -fSL --retry 3 -o "$f.part" "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/$ZONOS3_REV/gguf/$f" && mv "$f.part" "$f"; }
+          done
+          ls -l
+      - run: |
+          pip install -q faster-whisper==1.2.1 numpy
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      # (fetches the line checker's models too, so the speaking jobs find them in the cache)
+      - run: |
+          python -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8')"
+          python tools/hlasy.py obsazeni voice/out
       - uses: actions/upload-artifact@v6
         with:
-          name: dabing
-          path: voice/out
+          name: cast
+          path: voice/out/cast.json
           retention-days: 7
 
-  # the only job that may write to the repository; it runs no third-party packages
+  speak:
+    needs: cast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/zonos
+          key: kseft-zonos3-server-9d9dfaae-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/zonos-models
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: kseft-zonos3-2921b882-2
+          fail-on-cache-miss: true
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: |
+          pip install -q faster-whisper==1.2.1 numpy
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v7
+        with:
+          name: cast
+          path: voice/out
+      - run: python tools/hlasy.py namluv ${{ matrix.shard }} "$SHARDS" voice/out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: clips-${{ matrix.shard }}
+          path: |
+            voice/out/clips
+            voice/out/report-*.json
+          retention-days: 7
+
+  # the only job that may write to the repository; it runs no third-party packages but numpy
   keep:
-    needs: speak
-    runs-on: ubuntu-latest
+    needs: [cast, speak]
+    # whatever got spoken is kept, even if a shard failed: the next run fills the gaps
+    if: ${{ !cancelled() && needs.cast.result == 'success' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: dabing
-          path: voice/out
+          path: ${{ runner.temp }}/dabing
       - run: |
-          rm -rf voice/clips
-          mv voice/out/clips voice/clips
-          mv voice/out/report.json voice/report.json
-          rm -f voice/redo.json
-          rmdir voice/out
+          pip install -q numpy
+          python tools/hlasy.py hotovo "$RUNNER_TEMP/dabing"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A voice
+          git add -A voice/clips voice/report.json voice/cast.json
           git diff --cached --quiet && exit 0
           git commit -m 'KŠEFT dabing: namluvené repliky'
           git pull --rebase origin "refs/heads/$GITHUB_REF_NAME"

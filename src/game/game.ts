@@ -1,6 +1,6 @@
 /** the whole simulation: everything that moves, and what one frame of it looks like */
 import { Audio } from '../audio/audio.ts';
-import { Voices, type VoiceOpts } from '../audio/voice.ts';
+import { Voices, type Speech, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
 import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
@@ -19,6 +19,7 @@ import { Peds } from './peds.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
 import { Rail } from './rail.ts';
+import { ALARM, CHAT, REACT, sayTime, Street, YOU } from './street.ts';
 import { Traffic } from './traffic.ts';
 import { collideCars, Vehicle, type CarType } from './vehicle.ts';
 
@@ -64,6 +65,7 @@ export class Game {
   vehicles: Vehicle[] = [];
   readonly player: Player;
   readonly peds: Peds;
+  readonly street: Street;
   readonly traffic: Traffic;
   readonly rail: Rail;
   readonly wanted: Wanted;
@@ -124,11 +126,13 @@ export class Game {
     this.input = input;
     this.player = new Player(this);
     this.peds = new Peds(this);
+    this.street = new Street(this);
     this.traffic = new Traffic(this);
     this.rail = new Rail(this);
     this.wanted = new Wanted(this);
     this.missions = new Missions(this);
     this.voices = new Voices(audio);
+    audio.radio.hush = () => (this.voices.speaking('radio') ? 2 : this.voices.talking ? 1 : 0);
     this.arms = new Arms(this);
     this.focus = new Focus(this);
     this.goods = new Goods(this);
@@ -151,6 +155,7 @@ export class Game {
     this.statue = null;
     this.vehicles = [];
     this.peds.reset();
+    this.street.reset();
     this.traffic.reset();
     this.wanted.clear();
     this.renderer.clearDecals();
@@ -180,6 +185,7 @@ export class Game {
     this.reset();
     this.attracting = false;
     this.audio.quiet = false;
+    this.audio.radio.rewind();
     this.missions.done.clear();
     this.missions.gnomes.clear();
     this.player.money = 0;
@@ -336,20 +342,33 @@ export class Game {
     d.done?.();
   }
 
-  /** somebody in the street says something: a bubble, and a voice if near enough */
-  bark(v: VoiceId, text: string, follow: () => { x: number; y: number; z: number } | null, o: VoiceOpts & { bad?: boolean; life?: number } = {}) {
+  /**
+   * Somebody in the street says something: a bubble, and a voice if near enough.
+   * false: somebody else has the floor, so it goes unsaid. true: only the bubble.
+   */
+  bark(v: VoiceId, text: string, follow: () => { x: number; y: number; z: number } | null, o: VoiceOpts & { bad?: boolean; life?: number; prio?: number; flowing?: boolean } = {}): Speech | boolean {
     const at = follow();
-    if (!at) return;
+    if (!at) return false;
     const d = dist(at.x, at.z, this.player.x, this.player.z);
+    const heard = d <= 30 && !this.attracting;
+    const prio = o.prio ?? CHAT;
+    if (heard && !this.street.may(prio, o.flowing)) return false;
     this.fx.say(clean(text), follow, o.life ?? 1.4 + clean(text).length * 0.045, o.bad ? 'bad' : 'say');
-    if (d > 30 || this.attracting) return;
+    if (!heard) return true;
     const vol = clamp(1.15 - d / 30, 0.12, 1) * (o.vol ?? 1);
-    this.voices.say(v, text, { ch: 'street', ...o, vol, pan: clamp((at.x - this.camX) / 16, -0.8, 0.8), fx: o.fx ?? (v === 'cop' ? 'mega' : 'none') });
+    const speech = this.voices.say(v, text, {
+      ...o, ch: 'street', urgent: true, vol, pan: clamp((at.x - this.camX) / 16, -0.8, 0.8), fx: o.fx ?? 'street',
+      // the further off, the duller it sounds
+      cut: clamp(15000 - d * 430, 2800, 15000),
+    });
+    this.street.take(prio, speech, sayTime(clean(text)));
+    this.street.note(text);
+    return speech ?? true;
   }
 
   /** the hero thinking out loud */
-  tonda(text: string) {
-    this.bark('tonda', text, () => ({ x: this.player.x, y: 2.8, z: this.player.z }), { urgent: true, life: 1.8 + clean(text).length * 0.05 });
+  tonda(text: string, prio: number = REACT) {
+    this.bark('tonda', text, () => ({ x: this.player.x, y: 2.8, z: this.player.z }), { prio, life: 1.8 + clean(text).length * 0.05 });
   }
 
   narrate(text: string, after?: ReturnType<Voices['say']>) {
@@ -371,9 +390,9 @@ export class Game {
     const quips = CAR_QUIPS[v.type];
     const quip = quips ? pick(quips) : '';
     this.message(quip ? `${v.spec.name} · ${clean(quip)}` : v.spec.name, 'info');
-    if (quip && this.time - this.quipAt > 18 && Math.random() < 0.75) {
+    if (quip && this.time - this.quipAt > 18 && Math.random() < 0.75 && this.street.may(REACT)) {
       this.quipAt = this.time;
-      this.voices.say('tonda', quip, { ch: 'street', urgent: true });
+      this.street.take(REACT, this.voices.say('tonda', quip, { ch: 'street', urgent: true }), sayTime(quip));
     }
   }
 
@@ -510,7 +529,7 @@ export class Game {
     const side = v.spec.wid / 2 + 0.7;
     const out = this.peds.make(v.x + s * side, v.z - c * side);
     this.peds.scare(out, this.player.x, this.player.z, 7);
-    this.peds.speak(out, BAIL, true);
+    this.peds.speak(out, BAIL, YOU);
     v.driver = 'none';
     v.ai = null;
     v.throttle = v.brake = v.steer = 0;
@@ -586,7 +605,7 @@ export class Game {
       if (p.cop) this.wanted.crime(35, p.x, p.z, true);
       else {
         this.peds.scare(p, this.player.x, this.player.z, 4);
-        this.peds.speak(p, PAINTED);
+        this.peds.speak(p, PAINTED, YOU);
         this.wanted.crime(8, p.x, p.z);
       }
       return true;
@@ -683,6 +702,7 @@ export class Game {
     this.rail.update(dt);
     this.updateVehicles(dt);
     this.peds.update(dt);
+    this.street.update(dt);
     this.runOver();
     this.arms.update(dt);
     this.updateShots(dt);
@@ -891,7 +911,8 @@ export class Game {
     if (i >= 0) {
       this.broadcast(this.newsQueue.splice(i, 1)[0].text);
       this.newsTimer = Math.max(this.newsTimer, 30);
-    } else if (this.newsTimer <= 0) {
+    } else if (this.newsTimer <= 0 && !this.audio.radio.busy) {
+      // idle chatter waits for the song to finish
       this.newsTimer = rnd(45, 75);
       if (this.player.vehicle && this.audio.station < 3) this.broadcast(pick(NEWS_IDLE));
     }
@@ -1034,6 +1055,8 @@ export class Game {
       else if (o.aim > 0) pose = o.cop && o.state !== 'attack' ? -1 : -3 - clamp(1 - o.aim / 0.3, 0, 1);
       put(o.gender === 'f' ? this.inst.woman : this.inst.person, o.x, 0, o.z, o.a, o.shirt[0], o.shirt[1], o.shirt[2], o.phase, o.trousers[0], o.trousers[1], o.trousers[2], pose, o.hair[0], o.hair[1], o.hair[2], o.swing);
       if (pose === -1 && o.cop) hold('pistol', o.x, o.z, o.a, pose);
+      // the man with nothing to eat is never without a bottle
+      if (o.bum && pose === 0) hold('molotov', o.x, o.z, o.a, pose);
     }
     if (!v && !this.attracting) {
       const downed = p.down > 0 || !!this.over;

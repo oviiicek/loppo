@@ -29,8 +29,10 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 - zbraně: pěsti, vánoční kapr, lopata po hrobníkovi, barvička, dědova pistole, samopal, myslivecká dvojka, slivovice a silvestrovská rachejtle
 - Železářství U Reza (na mapě „Zbraně“) prodává, něco se taky válí po městě
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
+- lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku
 - český dabing postav, vypravěče a rádia (dá se vypnout v menu)
-- 9 druhů aut, tramvaj, vlak, chodci s názorem, rádio se zprávami o tobě
+- 9 druhů aut, tramvaj, vlak, chodci s názorem
+- rádio v autě s vlastními sprostými písničkami (18+), titulky a zprávami o tobě
 - 12 zlatých trpaslíků
 - postup se ukládá sám
 
@@ -42,13 +44,19 @@ npm install
 ./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
+python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
+python3 test/radio.py   # rádio v autě a seznam písniček
 ```
 
 ## Dabing
 
-Všechny repliky jsou v `src/game/dialogue.ts`. Po jejich změně spusť `node tools/lines.ts` a pošli `voice/lines.json` do větve: GitHub Actions namluví, co chybí (`tools/dabing.py`), zkontroluje to rozpoznávačem řeči a nahrávky uloží do `voice/clips`.
+Všechny repliky jsou v `src/game/dialogue.ts`. Po jejich změně spusť `node tools/lines.ts` a pošli `voice/lines.json` do větve: GitHub Actions namluví, co chybí (`tools/hlasy.py`), zkontroluje to rozpoznávačem řeči a nahrávky uloží do `voice/clips`. Kdo má jaký hlas, je v `voice/cast.json` (smaž postavu, ať se obsadí znovu).
 
-Hlasy jsou **syntetické**, vytvořené modelem [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (Supertone, licence OpenRAIL-M). Žádný skutečný člověk je nenamluvil a nikoho nenapodobují.
+Hlasy jsou **syntetické**, vytvořené modelem [ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) (Zyphra, licence Apache 2.0) z jeho hotových hlasů (některé namíchané ze dvou). Žádný skutečný člověk tyhle repliky nenamluvil a nikoho známého nenapodobují.
+
+## Rádio
+
+Texty a nálady písniček jsou v `radio/songs.json` (jsou fakt sprosté, 18+). Po jejich změně je GitHub Actions nazpívá umělou inteligencí ([ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5), licence MIT), vybere lepší pokus, změří, kdy se co zpívá, a uloží je do `radio/songs` (`tools/radio.py`).
 
 `src/world` staví město, `src/game` je hra a úkoly, `src/gfx` vykreslování, `src/ui` ovládání a HUD.
 

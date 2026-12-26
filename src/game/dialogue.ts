@@ -4,9 +4,23 @@
  * or names glued in at run time.
  */
 
+/** the people in the street: an old Moravian and a man from Brno, a village auntie and a young woman */
+export type Persona = 'strejc' | 'brnak' | 'tetka' | 'mlada';
+
 export type VoiceId =
   | 'tonda' | 'babka' | 'franta' | 'ruda' | 'boss' | 'shop' | 'priest' | 'reza'
-  | 'cop' | 'pedm' | 'pedf' | 'narr' | 'news' | 'dj' | 'gnome';
+  | 'cop' | 'bezdak' | 'narr' | 'news' | 'dj' | 'gnome' | Persona;
+
+const MEN: Persona[] = ['strejc', 'brnak'];
+const WOMEN: Persona[] = ['tetka', 'mlada'];
+/** 0 for a man, 1 for a woman: which half of a Pair */
+export const sideOf = (p: Persona) => (MEN.includes(p) ? 0 : 1);
+const halfOf = (p: Persona) => (p === 'strejc' || p === 'tetka' ? 0 : 1);
+
+/** each of the two voices of a sex has its own half of a list of lines */
+export function own<T>(list: T[], p: Persona): T[] {
+  return list.length < 2 ? list : list.filter((_, i) => i % 2 === halfOf(p));
+}
 
 /** one thing somebody says */
 export interface Say { v: VoiceId; t: string }
@@ -37,7 +51,7 @@ export const L = (who: string, ...texts: string[]): Line[] => texts.map((text) =
 // ---------------------------------------------------------------- story
 
 export const SCRIPT = {
-  nakup1: L(BABKA, 'Tondo! No konečně. Už jsem myslela, že tě zavřeli. <sigh> Zase.', 'Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.', 'Skoč mi do večerky pro nákup a hoď mi ho domů. Tady máš seznam.'),
+  nakup1: L(BABKA, 'Tondo! Ogare! Tož už sem myslela, že tě zavřeli. <sigh> Zase.', 'Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.', 'Skoč mi do večerky pro nákup a hoď mi ho dom. Tady máš seznam.'),
   nakup2: L(ME, 'Rohlíky, mlíko, bylinná… a smuteční věnec?'),
   nakup3: L(BABKA, 'Ten je pro mě. Chci si ho vyzkoušet, dokud mě to baví.', 'Auto si klidně vezmi. Jen ho vrať, kde’s ho vzal. Nebo aspoň kousek vedle.'),
   nakup4: L(SHOPMAN, 'Pro babičku Libuši? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhé ruky.'),
@@ -47,10 +61,10 @@ export const SCRIPT = {
   nakup8: L(ME, 'Na čí?'),
   nakup9: L(BABKA, 'To se uvidí. Franta v hospodě U Kance někoho shání, běž za ním.'),
 
-  pivo1: L(FRANTA, 'Tondo, katastrofa. Došlo pivo. Štamgasti začínaj mluvit o politice.', 'Pepa už řekl slovo rozpočet. Nemáme moc času.'),
+  pivo1: L(FRANTA, 'Tondo, katastrofa. Došlo pivo. Štamgasti začínajú mluvit o politice.', 'Pepa už řekl slovo rozpočet. Nemáme moc času.'),
   pivo2: L(ME, 'A kde to pivo je?'),
   pivo3: L(FRANTA, 'U pivovaru stojí zelená dodávka plná sudů. Šofér spí, klíčky v zapalování.', 'Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý.'),
-  pivo4: L(FRANTA, '<laugh> Zlatej kluk! Nalejvá se! Pepo, o rozpočtu už ani slovo.', 'Jo, a babka tě sháněla. Prej rodinná tragédie. Tvářila se spokojeně.'),
+  pivo4: L(FRANTA, '<laugh> Zlatej ogar! Šak sa zas nalejvá! Pepo, o rozpočtu už ani slovo.', 'Jo, a babka tě sháněla. Prej rodinná tragédie. Tvářila se spokojeně.'),
 
   pohreb1: L(BABKA, '<sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.'),
   pohreb2: L(ME, 'To je mi líto.'),
@@ -94,59 +108,105 @@ export const SCRIPT = {
 
 // ---------------------------------------------------------------- people in the street
 
-/** idle chatter; men and women say different things */
-export const CHAT_M = [
-  'Dobrý den. Teda, jaký dobrý…',
-  'Starosta slíbil novou silnici. Tu samou jako loni.',
-  'Pepík v hospodě se nehejbe od úterka. Ale platí.',
-  'Doktor říkal žádný stres. Tak nechodím do práce.',
-  'Kapra mám ve vaně od roku devadesát osm. Už je to nájemník.',
-  'Dvořáková umřela. <sigh> A zrovna mi dlužila stovku.',
-  'Na Vánoce jsem nedělal nic. Tradičně.',
-  'Soused si koupil bazén. V prosinci. Rozvádí se.',
-  'Dědeček má nový zuby. Po kom, to neřekl.',
-  'Tchyně přežila i povodně. <sigh> Bohužel.',
-  'K Vánocům jsem dostal ponožky. Jednu.',
-  'Švagr si koupil dron. Teď mu lítá sousedům do ložnice.',
-  'Exekutor se u nás cítí jako doma. Protože to doma bylo.',
-];
-export const CHAT_F = [
-  'Manžel šel pro cigarety. Před osmnácti lety.',
-  'Slyšela jsem, že Kocourek je poctivej. <laugh> Ne, vymyslela jsem si to.',
-  'Náš pes kouše jen ty, co nemá rád. Takže všechny.',
-  'Ukradli mi popelnici. Děda v ní naštěstí nebyl.',
-  'Zase mi zmizel trpaslík. Asi má holku.',
-  'Tramvaj zase nejede. Řidič si dal pauzu na rozmyšlenou.',
-  'Ty ceny! Na pohřeb abys měla hypotéku.',
-  'Na hřbitově je akce: dvě místa za cenu jednoho.',
-  'Cukroví mi ztvrdlo. Manžel s ním spravuje dlažbu.',
-  'Kapra jsem pustila do řeky. Vrátil se. Chce bydlení.',
-  'Horoskop říká, ať dneska nikomu nevěřím. Ani horoskopu.',
-  'Dcera si vzala účetního. Aspoň nás někdo spočítá.',
-  'Od Vánoc držím dietu. Jedu jen cukroví z loňska.',
+/** what each of them mutters while walking about */
+export const CHAT: Record<Persona, string[]> = {
+  strejc: [
+    'Tož vítám. Jak sa daří? Mě bolí všecko, ale jinak dobrý.',
+    'Slivovica je lék. Doktor ju zakázal, tak ju piju potajmu.',
+    'Letos trnky neurodily. Budeme pálit z toho, co kdo vyhodí.',
+    'Za mojich časů stálo pivo dvě koruny. A chutnalo jak za tři.',
+    'Stará sa furt ptá, kde su. Šak su tady! Bohužel.',
+    'Soused si koupil traktor. Nemá pole. Má ale závist.',
+    'Včera byla zabíjačka. Pašík to nesl statečně. Švagr ne.',
+    'Já už nepiju. Enom ochutnávám. Od rána do večera.',
+    'Šak počkaj, až ti bude sedumdesát. Budeš čůrat na etapy.',
+  ],
+  brnak: [
+    'Šalina zase nejede. Tak du pěšky, jak nějakej chudák.',
+    'Čórli mi šalinkartu. Teď jezdím načerno a s čistým svědomím.',
+    'Hoknu hledám už třetí rok. Dobře se potvora schovává.',
+    'Na Prýglu sem viděl sumca většího jak moja bývalá.',
+    'Love nemám, ale mám názor. A ten je zadara.',
+    'Dneska sem se probudil v cizích bačkorách. Neřeš.',
+    'Borec, ta čurina včera byla maso. Nepamatuju si nic.',
+    'V hospodě mi řekli, ať už nechodím. Tak tam jezdím šalinou.',
+    'Augle mám červený jak králík. Z práce to není.',
+  ],
+  tetka: [
+    'Slyšeli ste? Jarčina cérka chodí s účetním. Chudinka.',
+    'Já nejsu drbna, ale Pepa od Nováků nosí dva týdny jedny tepláky.',
+    'Frgálů sem napekla. Můj je sežral i s plechem.',
+    'Náš dědek usnul u televize v roce devadesát šest. Nebudíme ho, šetříme.',
+    'Ty ceny! Vajíčko stojí jak malý auto a slepica dělá, že za to nemože.',
+    'Kostel je plnej enom na Vánoce. Hospoda furt.',
+    'Sousedka má novej kožich. Já mám novej důvod ju nenávidět.',
+    'Chlap sa pozná podle toho, jak dlouho vydrží na záchodě. Můj je přeborník.',
+    'Stařenka suší nějaký bylinky. Jaký, to sa neví. Ale směje sa celej den.',
+  ],
+  mlada: [
+    'Kámo, po třech týdnech mi napsal čus. Co to jako znamená?',
+    'Sem na dietě. Jím enom to, co vidím.',
+    'Nájem stojí víc než moje ledvina. A tu už sem prodala.',
+    'Zkoušku mám zítra. Dneska sem otevřela skripta. A zase zavřela.',
+    'Šalina mi ujela před nosem. Řidič se mi díval do očí a smál sa.',
+    'Na seznamce mi chlap napsal, že sem jak rohlík. Křupavá, nebo za tři koruny?',
+    'Máma volala, jestli mám co jíst. Mám. Suchej chleba a sebevědomí.',
+    'Bydlím se šesti holkama a jedním sporákem. Je to válka.',
+    'Ten kebab byl tak čerstvej, že ráno eště mečel.',
+  ],
+};
+
+/** two people stopping for a word: who, and the lines, turn and turn about */
+export const TALKS: { who: [Persona, Persona]; lines: string[] }[] = [
+  { who: ['strejc', 'brnak'], lines: ['Tož ogare, kam pádíš?', 'Do hokny, strejdo.', 'V sobotu? Šak dneska je neděla.', 'Tak to sem v prdeli už druhej den.'] },
+  { who: ['strejc', 'tetka'], lines: ['Boženo, kde máš starýho?', 'Leží.', 'Nemocnej?', 'Ne. Vožralej, jak zákon káže.', 'Tož to je zdravej.'] },
+  { who: ['tetka', 'mlada'], lines: ['Cérko, a kdy už bude ta svatba?', 'Až najdu chlapa.', 'Šak jich je plná hospoda!', 'No právě, teto.'] },
+  { who: ['brnak', 'mlada'], lines: ['Čus, nemáš love na šalinu?', 'Kámo, šalina nejede.', 'Tak na pivo. To jede vždycky.'] },
+  { who: ['strejc', 'brnak'], lines: ['Viděls to? Starosta si před radnicu postavil nový bourák.', 'Jo, a hnedka mu na něj nasral holub.', 'No to sedlo jak prdel na hrnec!'] },
+  { who: ['mlada', 'tetka'], lines: ['Teto, půjčíte mi na nájem?', 'A kolik?', 'Patnáct tisíc.', 'Tož si běž sednout na chodník. Čepicu ti půjčím.'] },
+  { who: ['tetka', 'strejc'], lines: ['Pepo, tebe sem neviděla od pohřbu.', 'Čího?', 'Tvýho. Prej si umřel.', 'Tož to mi nikdo neřek. Ráno sem šel normálně na pivo.'] },
+  { who: ['brnak', 'tetka'], lines: ['Paní, nevíte, kde je tu hospoda?', 'Běž po čuchu, ogare.', 'Po čuchu cítím enom vás.', '<angry> Ty drzoune! Šak sem se v neděli koupala!'] },
+  { who: ['mlada', 'brnak'], lines: ['Proč smrdíš jak popelnica za kebabem?', 'Protože sem tam spal.', 'Fuj. A vyspal ses aspoň?', 'Královsky. Dostal sem aj snídani.'] },
+  { who: ['strejc', 'tetka'], lines: ['Ta slivovica od Franty je taková, že po ní aj slepice kokrhá.', 'To není slivovica, to je ředidlo.', 'Šak proto je tak laciná.'] },
+  { who: ['brnak', 'strejc'], lines: ['Strejdo, váš pes mi pochcal bágl.', 'Tož to je na štěstí.', 'Na čí štěstí?', 'Na moje. Mohl pochcat mě.'] },
+  { who: ['tetka', 'mlada'], lines: ['Slyšela si, že farář sází na fotbal?', 'Aspoň se za to může pomodlit.', 'Modlil sa. Prohrál sbírku i zvony.'] },
+  { who: ['mlada', 'strejc'], lines: ['Dědo, nevíte, kde je tu internet?', 'Kdo?', 'Internet!', 'Tož běž do hospody. Franta ví všecko.'] },
 ];
 
 export const SCARED: Pair[] = [
   ['<scream> Ježíšmarjá!', '<scream> Ježíšmarjá!'],
   ['Bacha, mám novej kyčel!', 'Bacha, mám novej kyčel!'],
-  ['Koukej, kam jedeš, formule!', 'Koukej, kam jedeš, formule!'],
-  ['Mám dvě děti a tři exekuce!', 'Mám dvě děti a tři exekuce!'],
-  ['Ne dneska, mám lístky na zítřek!', 'Ne dneska, mám lístky na zítřek!'],
-  ['Ten řidičák jsi vyhrál v tombole?', 'Ten řidičák jsi vyhrál v tombole?'],
-  ['Já ještě nechci! Mám rozpečený koláč!', 'Já ještě nechci! Mám rozpečený koláč!'],
+  ['Kam čumíš, vole?!', 'Kam čumíš, vole?!'],
+  ['Koukej na cestu, formulo!', 'Koukej na cestu, formulo!'],
+  ['Ten řidičák si vyhrál v tombole?', 'Ten řidičák si vyhrál v tombole?'],
+  ['Já eště nechcu! Mám rozpečenej koláč!', 'Já eště nechcu! Mám rozpečenej koláč!'],
   ['Brzda je ta prostřední!', 'Brzda je ta prostřední!'],
+  ['<scream> Nejsu kuželka!', '<scream> Nejsu kuželka!'],
 ];
 
 export const HIT: Pair[] = [
   ['Au! Můj oblíbenej kyčel!', 'Au! Můj oblíbenej kyčel!'],
-  ['Díky! Zítra nemusím do práce.', 'Díky! Zítra nemusím do práce.'],
-  ['Viděl jsem tunel. Na konci byla trafika.', 'Viděla jsem tunel. Na konci byla trafika.'],
+  ['Díky! Zítra nemusím do hokny.', 'Díky! Zítra nemusím do hokny.'],
+  ['Viděl sem tunel. Na konci byla trafika.', 'Viděla sem tunel. Na konci byla trafika.'],
   ['Tohle bude na nemocenskou. Paráda!', 'Tohle bude na nemocenskou. Paráda!'],
   ['Proběhl mi život před očima. Nuda.', 'Proběhl mi život před očima. Nuda.'],
   ['Pojišťovna z tebe bude mít radost.', 'Pojišťovna z tebe bude mít radost.'],
-  ['Aspoň mám o čem mluvit na Silvestra.', 'Aspoň mám o čem mluvit na Silvestra.'],
+  ['Ty kráso, letěl sem jak šalina z kopca!', 'Ty kráso, letěla sem jak šalina z kopca!'],
   ['Řekněte manželce, že to její kafe je hnusný.', 'Řekněte manželovi, že ten jeho guláš je hnusnej.'],
   ['Nic mi není. Teda nic novýho.', 'Nic mi není. Teda nic novýho.'],
+  ['Aspoň mám o čem kecat na Silvestra.', 'Aspoň mám o čem kecat na Silvestra.'],
+];
+
+/** a fist, a shovel */
+export const PUNCHED: Pair[] = [
+  ['<scream> Au, ty vole! To bolelo jak sviňa!', '<scream> Au, ty vole! To bolelo jak sviňa!'],
+  ['Jau! To sedlo jak prdel na hrnec!', 'Jau! To sedlo jak prdel na hrnec!'],
+  ['Co blbneš, kámo?! Mám křehký kosti!', 'Co blbneš, kámo?! Mám křehký kosti!'],
+  ['Moje zuby! Teda ty falešný.', 'Moje zuby! Teda ty falešný.'],
+  ['Takovou facku sem nedostal od tchyně!', 'Takovou facku sem nedostala od tchyně!'],
+  ['Pozor na ledviny! Ty mám na splátky!', 'Pozor na ledviny! Ty mám na splátky!'],
+  ['<laugh> To je všecko? Babka od Nováků mlátí líp!', '<laugh> To je všecko? Babka od Nováků mlátí líp!'],
+  ['<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!', '<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!'],
 ];
 
 /** getting up again */
@@ -154,8 +214,10 @@ export const ANGRY: Pair[] = [
   ['Volám policajty! Až mi dobijou mobil.', 'Volám policajty! Až mi dobijou mobil.'],
   ['<angry> Já si tě pamatuju! Teda do večera.', '<angry> Já si tě pamatuju! Teda do večera.'],
   ['Za tohle ti dám na internetu jednu hvězdičku!', 'Za tohle ti dám na internetu jednu hvězdičku!'],
+  ['<angry> Ty hovado jedno dřevěný!', '<angry> Ty hovado jedno dřevěný!'],
   ['Moje brejle! Teď nevidím, komu nadávám!', 'Moje brejle! Teď nevidím, komu nadávám!'],
-  ['Ještě jsem neumřel, ty jelito!', 'Ještě jsem neumřela, ty jelito!'],
+  ['<angry> Eště sem neumřel, ty jelito!', '<angry> Eště sem neumřela, ty jelito!'],
+  ['<angry> Tož počkaj, ogare, já si tě najdu!', '<angry> Tož počkaj, ogare, já si tě najdu!'],
 ];
 
 export const CARJACK: Pair[] = [
@@ -163,8 +225,8 @@ export const CARJACK: Pair[] = [
   ['<angry> Zloděj! Vrať mi aspoň deku z kufru!', '<angry> Zloděj! Vrať mi aspoň deku z kufru!'],
   ['V kufru mám kapra! Živýho!', 'V kufru mám kapra! Živýho!'],
   ['To auto umřelo už v roce dva tisíce devět, hodně štěstí!', 'To auto umřelo už v roce dva tisíce devět, hodně štěstí!'],
-  ['Brzdy nefungujou! Jen abys věděl!', 'Brzdy nefungujou! Jen abys věděl!'],
-  ['Ještě jsem za něj nezaplatil ani první splátku!', 'Ještě jsem za něj nezaplatila ani první splátku!'],
+  ['Brzdy nefungujou! Enom abys věděl!', 'Brzdy nefungujou! Enom abys věděl!'],
+  ['Eště sem za něj nezaplatil ani první splátku!', 'Eště sem za něj nezaplatila ani první splátku!'],
 ];
 
 export const PAINTED: Pair[] = [
@@ -173,7 +235,7 @@ export const PAINTED: Pair[] = [
   ['To nepůjde vyprat! Ani vyžehlit!', 'To nepůjde vyprat! Ani vyžehlit!'],
   ['Paintball?! V mým věku?!', 'Paintball?! V mým věku?!'],
   ['Konečně trochu barvy v tomhle městě.', 'Konečně trochu barvy v tomhle městě.'],
-  ['Zrovna jsem šel z čistírny!', 'Zrovna jsem šla od kadeřnice!'],
+  ['Zrovna sem šel z čistírny!', 'Zrovna sem šla od kadeřnice!'],
 ];
 
 export const HONKED: Pair[] = [
@@ -182,16 +244,17 @@ export const HONKED: Pair[] = [
   ['Mám ucpaný uši, zatrub znova!', 'Mám ucpaný uši, zatrub znova!'],
   ['To je pohřební pochod? Ne? Škoda.', 'To je pohřební pochod? Ne? Škoda.'],
   ['Netrub, spí mi noha!', 'Netrub, spí mi noha!'],
-  ['Trub si, trub. Stejně tu budu stát.', 'Trub si, trub. Stejně tu budu stát.'],
+  ['Trub si, trub. Šak já sa neposunu.', 'Trub si, trub. Šak já sa neposunu.'],
+  ['Co troubíš, si slon?!', 'Co troubíš, si slon?!'],
 ];
 
 /** somebody is shooting */
 export const GUNFIRE: Pair[] = [
-  ['<scream> Střílí se! Silvestr je letos dřív!', '<scream> Střílí se! Silvestr je letos dřív!'],
-  ['Schovejte se, šílenec!', 'Schovejte se, šílenec!'],
-  ['Zavolejte policii! Nebo radši rovnou pohřebáky!', 'Zavolejte policii! Nebo radši rovnou pohřebáky!'],
-  ['Já mám jen lístek do tomboly, neberte mi ho!', 'Já mám jen lístek do tomboly, neberte mi ho!'],
-  ['To jsem si neobjednal!', 'To jsem si neobjednala!'],
+  ['<scream> Střílí sa! Silvestr je letos dřív!', '<scream> Střílí sa! Silvestr je letos dřív!'],
+  ['<scream> Schovejte sa, šílenec!', '<scream> Schovejte sa, šílenec!'],
+  ['Zavolejte policajty! Nebo radši rovnou pohřebáky!', 'Zavolejte policajty! Nebo radši rovnou pohřebáky!'],
+  ['Já mám enom lístek do tomboly, neberte mi ho!', 'Já mám enom lístek do tomboly, neberte mi ho!'],
+  ['<scream> Do prdele, zrovna mám čistý gatě!', '<scream> Do prdele, zrovna mám čistou halenku!'],
   ['Jé, ohňostroj! Teda ne!', 'Jé, ohňostroj! Teda ne!'],
 ];
 
@@ -199,41 +262,45 @@ export const SHOT: Pair[] = [
   ['<scream> Au! To nebylo v ceně!', '<scream> Au! To nebylo v ceně!'],
   ['Vy mě střílíte? A bez formuláře?!', 'Vy mě střílíte? A bez formuláře?!'],
   ['Mě nikdo nestřílel od vojny!', 'Mě nikdo nestřílel od svatby!'],
-  ['Ještě jednou a řeknu to mamince!', 'Ještě jednou a řeknu to mamince!'],
+  ['<scream> Kurňa, mám díru v bundě!', '<scream> Kurňa, mám díru v kabátě!'],
 ];
 
 export const CARPED: Pair[] = [
   ['<surprise> Kaprem?! Zrovna o Vánocích?!', '<surprise> Kaprem?! Zrovna o Vánocích?!'],
   ['Aspoň to nebyla tlačenka!', 'Aspoň to nebyla tlačenka!'],
-  ['Dostal jsem kapra. Konečně nějaký dárek.', 'Dostala jsem kapra. Konečně nějaký dárek.'],
+  ['Dostal sem kapra. Konečně nějakej dárek.', 'Dostala sem kapra. Konečně nějakej dárek.'],
+  ['Kaprem po hubě! To sem eště nezažil.', 'Kaprem po hubě! To sem eště nezažila.'],
 ];
 
 export const LASTWORDS: Pair[] = [
-  ['Tchyně… dostane… všechno…', 'Snacha… dostane… všechno…'],
-  ['Řekněte… že jsem platil…', 'Řekněte… že jsem platila…'],
+  ['Tchyně… dostane… všecko…', 'Snacha… dostane… všecko…'],
+  ['Řekněte… že sem platil…', 'Řekněte… že sem platila…'],
   ['Aspoň… nemusím… na poštu…', 'Aspoň… nemusím… na poštu…'],
   ['Zhasněte… elektřina je drahá…', 'Zhasněte… elektřina je drahá…'],
   ['Kdo teď… nakrmí… mýho kapra…', 'Kdo teď… nakrmí… mýho kapra…'],
-  ['Já jsem… ještě měl… slevovej kupon…', 'Já jsem… ještě měla… slevovej kupon…'],
+  ['Já sem… eště měl… slevovej kupon…', 'Já sem… eště měla… slevovej kupon…'],
 ];
 
 /** somebody is aiming at me */
 export const AIMED: Pair[] = [
   ['Proč na mě míříte?! Mám v pátek kolonoskopii!', 'Proč na mě míříte?! Mám v pátek kolonoskopii!'],
   ['Neblbněte! Mám doma rozpečenou bábovku!', 'Neblbněte! Mám doma rozpečenou bábovku!'],
+  ['Nestřílejte, su enom komparz!', 'Nestřílejte, su enom komparz!'],
+  ['Šak sem eště neochutnal letošní slivovicu!', 'Šak sem eště neochutnala letošní slivovicu!'],
   ['Tohle mi v horoskopu nenapsali!', 'Tohle mi v horoskopu nenapsali!'],
-  ['Nestřílejte, jsem jen komparz!', 'Nestřílejte, jsem jen komparz!'],
+  ['Dobrý, dobrý! Vemte si aj stařenku!', 'Dobrý, dobrý! Vemte si aj stařečka!'],
 ];
 
 export const ROBBED: Pair[] = [
-  ['Dobře, dobře! Jsou tam jen účtenky a fotka tchyně!', 'Dobře, dobře! Jsou tam jen účtenky a fotka vnoučat!'],
+  ['Dobře, dobře! Jsou tam enom účtenky a fotka tchyně!', 'Dobře, dobře! Jsou tam enom účtenky a fotka vnoučat!'],
   ['Vemte si to, stejně je to prázdný!', 'Vemte si to, stejně je to prázdný!'],
   ['Tady máte! A pozdravujte exekutora, byl tu dřív.', 'Tady máte! A pozdravujte exekutora, byl tu dřív.'],
+  ['Berte, borče, ale slevový kupony mi nechte!', 'Berte, borče, ale slevový kupony mi nechte!'],
 ];
 
 export const BAIL: Pair[] = [
   ['<angry> Moje karoserie! Já vystupuju!', '<angry> Moje karoserie! Já vystupuju!'],
-  ['Já mám jenom povinný ručení!', 'Já mám jenom povinný ručení!'],
+  ['Já mám enom povinný ručení!', 'Já mám enom povinný ručení!'],
 ];
 
 // ---------------------------------------------------------------- talking to people
@@ -249,43 +316,50 @@ export const ASK = {
   copHello: 'Dobrý den, pane strážníku.',
   copDeal: 'Nedalo by se to nějak domluvit?',
   copTime: 'Kolik je hodin?',
+  bumCigo: 'Tady máš cígo.',
+  bumRohlik: 'Koupím ti rohlík.',
+  bumStovka: 'Tady máš stovku.',
+  bumNo: 'Dneska nic nemám.',
+  bumWork: 'Běž makat!',
 } as const;
 export type AskId = keyof typeof ASK;
 
 export const HOW: Pair[] = [
-  ['Blbě. Díky za optání, to se ptají jen exekutoři.', 'Blbě. Díky za optání, to se ptají jen exekutoři.'],
-  ['Líp než minulej tejden. To jsem byl na operaci.', 'Líp než minulej tejden. To jsem byla na operaci.'],
+  ['Blbě. Díky za optání, na to sa ptajú enom exekutoři.', 'Blbě. Díky za optání, na to sa ptajú enom exekutoři.'],
+  ['Líp než minulej tejden. To sem byl na operaci.', 'Líp než minulej tejden. To sem byla na operaci.'],
   ['Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic.', 'Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic.'],
-  ['Skvěle! Zdražili úplně všechno.', 'Skvěle! Zdražili úplně všechno.'],
-  ['Manželka odjela k matce. Takže krásně.', 'Manžel je na rybách. Takže krásně.'],
+  ['Skvěle! Zdražili úplně všecko.', 'Skvěle! Zdražili úplně všecko.'],
+  ['Stará odjela k matce. Takže krásně.', 'Starej je na rybách. Takže krásně.'],
   ['Stojím, dýchám, neplatím. Ideál.', 'Stojím, dýchám, neplatím. Ideál.'],
 ];
 
 export const WORK: Pair[] = [
-  ['Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce.', 'Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce.'],
-  ['Koukněte na žlutou značku. Platí v koláčích a ve výčitkách.', 'Koukněte na žlutou značku. Platí v koláčích a ve výčitkách.'],
-  ['Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje.', 'Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje.'],
+  ['Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.', 'Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca.'],
+  ['Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.', 'Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách.'],
+  ['Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje.', 'Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje.'],
+  ['Hokna? Žlutej kroužek, borče. Ale já sem vás neviděl.', 'Hokna? Žlutej kroužek, borče. Ale já sem vás neviděla.'],
 ];
-export const NOWORK: Pair = ['Práci? Vy? Vždyť jste už vyřídil celý město.', 'Práci? Vy? Vždyť jste už vyřídil celý město.'];
+export const NOWORK: Pair = ['Práci? Vy? Šak ste už vyřídil celý město.', 'Práci? Vy? Šak ste už vyřídil celý město.'];
 
 /** which way to walk, the eight points of the compass, clockwise from east */
 export const DIRS = ['na východ', 'na jihovýchod', 'na jih', 'na jihozápad', 'na západ', 'na severozápad', 'na sever', 'na severovýchod'];
-export const GNOMEDIR: Pair[] = DIRS.map((d) => [`Viděl jsem ho! Běžte ${d}. A nedívejte se mu do očí.`, `Viděla jsem ho! Běžte ${d}. A nedívejte se mu do očí.`] as Pair);
-export const NOGNOME: Pair = ['Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbce.', 'Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbou.'];
+export const GNOMEDIR: Pair[] = DIRS.map((d) => [`Viděl sem ho! Běžte ${d}. A nedívejte sa mu do očí.`, `Viděla sem ho! Běžte ${d}. A nedívejte sa mu do očí.`] as Pair);
+export const NOGNOME: Pair = ['Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca.', 'Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku.'];
 
 export const GUNS: Pair[] = [
   ['V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.', 'V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou.'],
-  ['U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží.', 'U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží.'],
+  ['U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.', 'U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží.'],
 ];
 
 export const GIVE: Pair[] = [
   ['Tady máte dvacku. <angry> Ale ne na chlast!', 'Tady máte dvacku. <angry> Ale ne na chlast!'],
-  ['Mám jen tohle. Šetřil jsem si na pohřeb.', 'Mám jen tohle. Šetřila jsem si na pohřeb.'],
+  ['Mám enom tohle. Šetřil sem si na pohřeb.', 'Mám enom tohle. Šetřila sem si na pohřeb.'],
   ['Vemte si. Stejně to jsou drobný z kostelní sbírky.', 'Vemte si. Stejně to jsou drobný z kostelní sbírky.'],
 ];
 export const REFUSE: Pair[] = [
-  ['Drobný mám akorát na záchod. A ten je zavřenej.', 'Drobný mám akorát na záchod. A ten je zavřenej.'],
+  ['Drobný mám akorát na hajzl. A ten je zavřenej.', 'Drobný mám akorát na hajzl. A ten je zavřenej.'],
   ['Mladej, vypadáte jako poslanec. Nic.', 'Mladej, vypadáte jako poslanec. Nic.'],
+  ['Tož běž do hokny, ogare!', 'Tož běž do hokny, ogare!'],
 ];
 export const RAGE: Pair[] = [
   ['<angry> Drobný?! Já ti dám drobný!', '<angry> Drobný?! Já ti dám drobný!'],
@@ -300,20 +374,55 @@ export const JOKES = [
 ];
 export const LAUGH: Pair[] = [
   ['To není vtip. To je můj život.', 'To není vtip. To je můj život.'],
-  ['Ten jsem slyšel už v osmdesátým devátým.', 'Ten jsem slyšela už v osmdesátým devátým.'],
+  ['Ten sem slyšel už v osmdesátým devátým.', 'Ten sem slyšela už v osmdesátým devátým.'],
   ['<laugh> Dobrý. Teda špatný. Ale dobrý.', '<laugh> Dobrý. Teda špatný. Ale dobrý.'],
-  ['<laugh> Tak to musím říct tchyni. Ta to nepřežije.', '<laugh> Tak to musím říct tchyni. Ta to nepřežije.'],
+  ['<laugh> Tož to musím říct tchyni. Ta to nepřežije.', '<laugh> Tož to musím říct tchyni. Ta to nepřežije.'],
   ['Za takový vtipy by se měly dávat pokuty.', 'Za takový vtipy by se měly dávat pokuty.'],
 ];
+
+// ---------------------------------------------------------------- the man who needs a smoke
+
+export const BUM_CALL = [
+  'Šéfe! Nemáš chálku? Od rána sem neměl nic. Enom jednu slivovicu, a ta sa nepočítá.',
+  'Borče, nemáš cígo?',
+  'Nemáš cíígo? Aspoň vajgla, šéfíku!',
+  'Hoď love na chálku, kámo. Aspoň polovička nepude na chlast.',
+  'Psst! Nemáš rohlík? Beru aj z pondělka.',
+  'Nemáš drobný? Šetřím na vilu v Chorvatsku.',
+];
+export const BUM_BYE = [
+  'No jasně, běž. Určitě máš schůzku s bohatším bezďákem.',
+  '<angry> Šak já si tě zapamatuju, lakomče!',
+  'Dobrý, dobrý. Umřu hlady a budeš to mít na triku.',
+];
+export const BUM_HURT = [
+  '<scream> Au! Si normální? Šak já su už tak dost rozbitej!',
+  'Jau! To sedlo jak prdel na hrnec! Teď mi dlužíš aspoň guláš.',
+  '<angry> Bít bezďáka?! To sa v Brně nedělá! Teda moc.',
+];
+export const BUM_AIMED = 'Nestřílej, šéfe! Nemám co ztratit. Akorát tyhle bačkory.';
+export const BUM_LAST = 'Tož… konečně sa vyspím…';
+export const BUM_REPLY: Record<'bumCigo' | 'bumRohlik' | 'bumStovka' | 'bumNo' | 'bumWork', string> = {
+  bumCigo: 'Si anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy.',
+  bumRohlik: 'Rohlík? Holej? Tož dík. Aspoň si ho osolím slzama.',
+  bumStovka: 'Stovka?! Bude chálka, cígo a možná aj vana!',
+  bumNo: 'Nemáš? Tož to sme na tom stejně. Sedni si vedle, kámo.',
+  bumWork: '<laugh> Makat? Já su na dovolený od roku devadesát tři!',
+};
+export const BUM_POOR = 'Šak nemáš ani ty! Pojď, budem žebrat spolu.';
+export const BUM_GNOME = DIRS.map((d) => `A za to ti povím tajemství. Zlatej trpaslík je ${d}.`);
+export const BUM_NOGNOME = 'A trpaslíky máš všecky, ty hamoune.';
 
 // ---------------------------------------------------------------- police
 
 export const COP_SHOUTS = [
   '<angry> Stát, policie!',
   'Stůj, nebo budu psát!',
-  'Zastavte, mám hlad a chci domů!',
+  'Zastavte, mám hlad a chcu domů!',
   'Doklady! Nebo aspoň klobásu!',
   'Já mám za deset minut padla!',
+  '<angry> Stůj, ty jelito jedno!',
+  'Borče, neutíkej, já mám plochý nohy!',
 ];
 export const COP_GUN = [
   '<angry> Odhoďte tu rachejtli!',
@@ -327,7 +436,7 @@ export const COP_DOWN = 'Já měl… za pět minut… padla…';
 
 export const COP_HELLO = ['Jaký dobrý, když vás vidím?', 'Choďte, občane. Mám za deset minut padla.'];
 export const COP_DEAL = 'Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.';
-export const COP_POOR = 'Bez peněz si pamatuju všechno. Ruce za hlavu!';
+export const COP_POOR = 'Bez peněz si pamatuju všecko. Ruce za hlavu!';
 export const COP_CLEAN = 'Domluvit? Máte klobásu? Od rána nic.';
 export const COP_TIME = 'Je čas na vaši pokutu.';
 
@@ -391,6 +500,8 @@ export const NEWS_IDLE = [
   'Vědci zjistili, že tchyně žijí déle. Vědci dostali azyl.',
   'Důchodkyně ubránila poslední rohlík ve slevě. Útočník je v péči lékařů.',
   'Železářství U Reza hlásí: nové zboží. Policie hlásí: nové starosti.',
+  'Doprava: šalina číslo jedna nejede. Řidič si šel pro párek.',
+  'Od přehrady hlásí: voda je zelená, sumci spokojení.',
 ];
 export const NEWS_STARS = [
   'Policie hledá muže v bundě. Našli tři, ani jeden to není.',
@@ -430,7 +541,7 @@ export const PICKUP: Record<string, string> = {
   molotov: 'Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.',
   rocket: 'Silvestrovská rachejtle. Návod byl čínsky, tak to bude překvapení.',
 };
-export const BARKS = ['Tumáš!', 'Za babku!', 'Promiň! <laugh> Teda ne!', 'To máš za ten účet!', 'Šťastný a veselý!'];
+export const BARKS = ['Tumáš!', 'Za babku!', 'Promiň! <laugh> Teda ne!', 'To máš za ten účet!', 'Šťastný a veselý!', 'Na, ty trubko!'];
 
 export const CAR_QUIPS: Record<string, string[]> = {
   kuna: ['Jede to. Většinou.', 'Kufr voní po babičce.', 'Klimatizace: okénko.'],
@@ -523,21 +634,22 @@ export function allSays(): Say[] {
   const add = (v: VoiceId, ...ts: string[]) => {
     for (const t of ts) out.push({ v, t });
   };
+  // a list of pairs: each voice of a sex records its own half (see own())
   const pairs = (list: Pair[]) => {
-    for (const [m, f] of list) {
-      add('pedm', m);
-      add('pedf', f);
-    }
+    for (const p of [...MEN, ...WOMEN]) for (const pair of own(list, p)) add(p, pair[sideOf(p)]);
   };
   for (const lines of Object.values(SCRIPT)) for (const l of lines) add(l.voice, l.text);
-  add('pedm', ...CHAT_M);
-  add('pedf', ...CHAT_F);
-  for (const list of [SCARED, HIT, ANGRY, CARJACK, PAINTED, HONKED, GUNFIRE, SHOT, CARPED, LASTWORDS, AIMED, ROBBED, BAIL, HOW, WORK, GNOMEDIR, GUNS, GIVE, REFUSE, RAGE, LAUGH, HELLO, BYE]) pairs(list);
-  pairs([NOWORK, NOGNOME]);
-  for (const t of Object.values(TO)) {
-    add('pedm', t);
-    add('pedf', t);
-  }
+  for (const p of [...MEN, ...WOMEN]) add(p, ...CHAT[p]);
+  for (const t of TALKS) t.lines.forEach((line, i) => add(t.who[i % 2], line));
+  for (const list of [SCARED, HIT, PUNCHED, ANGRY, CARJACK, PAINTED, HONKED, GUNFIRE, SHOT, CARPED, LASTWORDS, AIMED, ROBBED, BAIL, HOW, WORK, GUNS, GIVE, REFUSE, RAGE, LAUGH, HELLO, BYE]) pairs(list);
+  // these are asked for by name, so both voices need all of them
+  for (const pair of [NOWORK, NOGNOME, ...GNOMEDIR]) for (const p of [...MEN, ...WOMEN]) add(p, pair[sideOf(p)]);
+  // a passenger is cast to suit the destination (see fareVoice)
+  Object.values(TO).forEach((t, i) => {
+    add(MEN[i % 2], t);
+    add(WOMEN[i % 2], t);
+  });
+  add('bezdak', ...BUM_CALL, ...BUM_BYE, ...BUM_HURT, BUM_AIMED, BUM_LAST, ...Object.values(BUM_REPLY), BUM_POOR, ...BUM_GNOME, BUM_NOGNOME);
   add('tonda', ...Object.values(ASK), ...JOKES, ...Object.values(PICKUP), ...BARKS, ...Object.values(CAR_QUIPS).flat());
   add('cop', ...COP_SHOUTS, ...COP_GUN, COP_CARP, ...COP_HIT, COP_DOWN, ...COP_HELLO, COP_DEAL, COP_POOR, COP_CLEAN, COP_TIME);
   add('narr', ...Object.values(NARR), ...Object.values(TITLES), ...BUSTED, ...WASTED);
@@ -546,6 +658,12 @@ export function allSays(): Say[] {
   add('gnome', ...GNOMES);
   add('reza', ...REZA_HELLO, ...REZA_SOLD, REZA_POOR);
   return out;
+}
+
+/** which passenger's voice has the destination recorded */
+export function fareVoice(place: string, female: boolean): Persona {
+  const i = Object.keys(TO).indexOf(place);
+  return (female ? WOMEN : MEN)[Math.max(0, i) % 2];
 }
 
 /** the file name of a clip */

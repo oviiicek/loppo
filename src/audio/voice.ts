@@ -2,8 +2,8 @@
 import { voiceKey, type VoiceId } from '../game/dialogue.ts';
 import type { Audio } from './audio.ts';
 
-export type VoiceFx = 'none' | 'radio' | 'mega' | 'church';
-/** talk and narr replace what they were saying; street allows two at once */
+export type VoiceFx = 'none' | 'street' | 'radio' | 'mega' | 'church';
+/** talk and narr replace what they were saying; the street has one voice at a time */
 export type Channel = 'talk' | 'narr' | 'radio' | 'street';
 
 export interface VoiceOpts {
@@ -15,6 +15,8 @@ export interface VoiceOpts {
   pan?: number;
   /** let it cut off an older street voice */
   urgent?: boolean;
+  /** muffle above this many Hz: somebody further off */
+  cut?: number;
   /** play after this one has finished */
   after?: Speech | null;
 }
@@ -27,7 +29,7 @@ export interface Speech {
   then(fn: () => void): void;
 }
 
-const BITRATE = 4000; // bytes per second of the clips (32 kbit/s)
+const BITRATE = 5000; // bytes per second of the clips (40 kbit/s)
 
 export class Voices {
   enabled = true;
@@ -69,6 +71,11 @@ export class Voices {
     return false;
   }
 
+  /** somebody is speaking on this channel right now */
+  speaking(ch: Channel) {
+    return this.busy(ch).length > 0;
+  }
+
   private busy(ch: Channel): Speech[] {
     return [...this.live].filter(([s, c]) => c === ch && !s.done).map(([s]) => s);
   }
@@ -82,9 +89,10 @@ export class Voices {
     const ch = o.ch ?? 'street';
     const same = this.busy(ch);
     if (ch === 'street') {
-      if (same.length >= 2) {
+      // (a line waiting for the one before it is not somebody else butting in)
+      if (same.length && !o.after) {
         if (!o.urgent) return null;
-        same[0].stop();
+        for (const s of same) s.stop();
       }
     } else if (ch === 'radio') {
       if (same.length) return null;
@@ -129,6 +137,13 @@ export class Voices {
         const gain = ctx.createGain();
         gain.gain.value = o.vol ?? 1;
         let node: AudioNode = source.connect(gain);
+        if (o.cut) {
+          const far = ctx.createBiquadFilter();
+          far.type = 'lowpass';
+          far.frequency.value = o.cut;
+          far.Q.value = 0.5;
+          node = node.connect(far);
+        }
         if (o.pan && ctx.createStereoPanner) {
           const p = ctx.createStereoPanner();
           p.pan.value = o.pan;
@@ -198,6 +213,23 @@ export class Voices {
       g.gain.value = 0.7;
       a.connect(b).connect(drive(4)).connect(c).connect(g).connect(out);
       node = a;
+    } else if (fx === 'street') {
+      // walls and pavement throw a voice back: a few early echoes and a short tail
+      const dry = ctx.createGain();
+      dry.connect(out);
+      const rev = ctx.createConvolver();
+      const len = Math.floor(ctx.sampleRate * 0.32);
+      const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const d = ir.getChannelData(c);
+        for (const at of c ? [0.013, 0.031, 0.058] : [0.017, 0.039, 0.071]) d[Math.floor(at * ctx.sampleRate)] = 0.6 - at * 4;
+        for (let i = Math.floor(0.02 * ctx.sampleRate); i < len; i++) d[i] += (Math.random() * 2 - 1) * 0.05 * Math.pow(1 - i / len, 2.5);
+      }
+      rev.buffer = ir;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.22;
+      dry.connect(rev).connect(wet).connect(out);
+      node = dry;
     } else if (fx === 'church') {
       const dry = ctx.createGain();
       dry.connect(out);
