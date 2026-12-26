@@ -75,7 +75,7 @@ def t(g):
       G.wanted.setStars(2); for (let i = 0; i < 5; i++) { const c = G.peds.make(236 + 8 * Math.cos(i), 244 + 8 * Math.sin(i), true); c.state = 'walk'; }
       const cops = G.peds.list.filter((q) => q.cop); LOG.length = 0; const t0 = G.time;
       for (let i = 0; i < 40 * 60; i++) { for (const c of cops) c.grab = 0; if (G.wanted.stars < 2) G.wanted.setStars(2); p.health = 100; T.tick(1); }
-      return LOG.filter((l) => l.v === 'cop').map((l) => +(l.t - t0).toFixed(1)); }""")
+      return LOG.filter((l) => l.v.startsWith('cop')).map((l) => +(l.t - t0).toFixed(1)); }""")
     gaps = [round(r[i + 1] - r[i], 1) for i in range(len(r) - 1)]
     check("one officer at a time, seconds apart", len(r) >= 2 and all(x >= 5.9 for x in gaps), gaps)
 
