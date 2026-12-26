@@ -14,12 +14,10 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import unicodedata
 from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 from faster_whisper import WhisperModel
 from supertonic import TTS
 
@@ -85,6 +83,14 @@ def trim_and_level(wav: np.ndarray) -> np.ndarray:
     return wav.astype(np.float32)
 
 
+def for_the_ear(wav: np.ndarray) -> np.ndarray:
+    """16 kHz for the recogniser (handing it samples keeps PyAV out of it)"""
+    cmd = ['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', 'pipe:0',
+           '-ar', '16000', '-ac', '1', '-f', 'f32le', 'pipe:1']
+    out = subprocess.run(cmd, input=wav.tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(out, dtype=np.float32).copy()
+
+
 def encode(wav: np.ndarray, pitch: float, extra: str | None, path: Path):
     filters = []
     if abs(pitch - 1) > 0.005:
@@ -121,7 +127,6 @@ def main():
         ear = WhisperModel('small', device='cpu', compute_type='int8')
         styles = {}
         counts = {'pedm': 0, 'pedf': 0}
-        tmp = Path(tempfile.mkdtemp())
         for n, (i, line) in enumerate(todo):
             v = line['v']
             if v in PEDS:
@@ -140,8 +145,7 @@ def main():
                                         total_steps=12, speed=float(np.clip(speed * factor, 0.7, 2.0)),
                                         silence_duration=0.15)
                 wav = trim_and_level(np.asarray(wav, dtype=np.float32).reshape(-1))
-                sf.write(tmp / 'take.wav', wav, RATE)
-                segs, _ = ear.transcribe(str(tmp / 'take.wav'), language='cs', beam_size=3,
+                segs, _ = ear.transcribe(for_the_ear(wav), language='cs', beam_size=3,
                                          condition_on_previous_text=False)
                 heard = ' '.join(s.text for s in segs).strip()
                 score = difflib.SequenceMatcher(None, want, plain(heard), autojunk=False).ratio()
