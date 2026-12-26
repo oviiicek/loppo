@@ -53,6 +53,8 @@ export interface Ped {
   /** who they are standing and talking with, and when they last did */
   mate: Ped | null;
   chatted: number;
+  /** waiting for something (a taxi): not to be drawn into a chat */
+  busy?: boolean;
   /** the man with no food and no cigarettes: where he sits, when he asks next */
   bum?: { home: { x: number; z: number }; next: number; waiting: boolean };
 }
@@ -161,10 +163,16 @@ export class Peds {
       this.spots.push({ ...at, back: 0 });
       this.settle(at);
     }
+    const around = [[5, 4], [-5, 4], [5, -4], [-5, -4], [6, 0], [-6, 0], [0, 6], [0, -6]];
     for (const id of ['kostel', 'radnice', 'trafika', 'vecerka', 'skola', 'park']) {
-      const at = this.spotBy(id, [[5, 4], [-5, 4], [5, -4], [-5, -4], [6, 0], [-6, 0], [0, 6], [0, -6]]);
+      const at = this.spotBy(id, around);
       if (at) this.corners.push({ ...at, back: 0, ped: null });
     }
+    // and the middle of the square, between the church and the town hall
+    const { kostel, radnice } = this.g.city.places;
+    const x = (kostel.x + radnice.x) / 2, z = (kostel.z + radnice.z) / 2;
+    const middle = [[-7, -4], ...around].map(([dx, dz]) => ({ x: x + dx, z: z + dz })).find((at) => !this.g.city.col.solid(at.x, at.z, 0.7));
+    if (middle) this.corners.push({ ...middle, back: 0, ped: null });
   }
 
   private gather(at: { x: number; z: number }): Ped {
@@ -373,7 +381,7 @@ export class Peds {
     }
     this.chatter -= dt;
     if (this.chatter <= 0) {
-      this.chatter = rnd(9, 17);
+      this.chatter = rnd(16, 30);
       // now and then somebody passing by mutters something to themselves
       const near = this.list.filter((p) => !p.cop && !p.bum && p.state === 'walk' && dist(p.x, p.z, pl.x, pl.z) < 14);
       if (near.length && !g.street.chatting) {

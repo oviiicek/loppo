@@ -94,7 +94,7 @@ export class Street {
     if (this.speaking) this.said!.speech?.stop();
     const until = this.g.time + seconds;
     this.said = { prio, speech, until };
-    this.restUntil = until + rnd(1.5, 3.5);
+    this.restUntil = until + rnd(2, 4.5);
   }
 
   update(dt: number) {
@@ -137,7 +137,8 @@ export class Street {
     const g = this.g;
     const pl = g.player;
     if (g.dialog || g.over || g.focus.asking) return;
-    const free = (p: Ped) => !p.cop && !p.bum && !p.gone && (p.state === 'walk' || p.state === 'idle' || p.state === 'chat') && g.time - p.chatted > 30;
+    const free = (p: Ped) =>
+      !p.cop && !p.bum && !p.busy && !p.gone && p !== g.focus.ped && (p.state === 'walk' || p.state === 'idle' || p.state === 'chat') && g.time - p.chatted > 30;
     const near = g.peds.list.filter((p) => free(p) && dist(p.x, p.z, pl.x, pl.z) < 18);
     for (const a of near) {
       const b = a.state === 'chat' ? a.mate : near.find((o) => o !== a && o.state !== 'chat' && o.persona !== a.persona && dist(a.x, a.z, o.x, o.z) < 4);
@@ -171,7 +172,7 @@ export class Street {
     // and off they go, each their own way
     m.b.dir = m.a.dir === 1 ? -1 : 1;
     this.meeting = null;
-    this.nextMeeting = rnd(6, 12);
+    this.nextMeeting = rnd(14, 24);
   }
 
   // ---------- the man who needs a smoke ----------

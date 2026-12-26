@@ -609,6 +609,7 @@ export class Missions {
       const ped = g.peds.make(from.x, from.z, false, woman ? 'f' : 'm', fareVoice(to.id, woman));
       ped.state = 'idle';
       ped.timer = 999;
+      ped.busy = true;
       this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender, voice: ped.persona! };
       g.message('Dispečink: máš zákazníka!', 'info');
       g.narrate(NARR.fare);
