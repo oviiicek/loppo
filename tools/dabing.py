@@ -56,9 +56,9 @@ NUMBERS = {'1': 'jedna', '2': 'dva', '3': 'tri', '4': 'ctyri', '5': 'pet', '6': 
 # rest changes how fast and how high the take is.
 #           speed, pitch, loudness
 MOODS = {'<scream>': (1.12, 1.06, 1.3), '<angry>': (1.07, 0.98, 1.2), '<surprise>': (1.0, 1.05, 1.0)}
-SAY_AS = [('<laugh>', 'Chachá!'), ('<sigh>', '…'), ('<breath>', '…')]
+SAY_AS = [('<laugh>', 'Haha!'), ('<sigh>', '…'), ('<breath>', '…')]
 # words the model trips over
-RESPELL = [('diesel', 'dýzl'), ('clona', 'tslona')]
+RESPELL = [('diesel', 'dýzl')]
 
 
 def words(text: str) -> str:
@@ -134,14 +134,21 @@ def main():
     if (ROOT / 'voice' / 'report.json').exists():
         old_report = {r['key']: r for r in json.loads((ROOT / 'voice' / 'report.json').read_text(encoding='utf-8'))}
 
+    # voice/redo.json asks for another try: a "force" clip is replaced whatever the new score,
+    # a "better" one only by a take the recogniser follows better
+    redo_file = ROOT / 'voice' / 'redo.json'
+    redo = json.loads(redo_file.read_text(encoding='utf-8')) if redo_file.exists() else {}
+    force, better = set(redo.get('force', [])), set(redo.get('better', []))
+
     todo, report = [], []
     for i, line in enumerate(lines):
         old = OLD / f"{line['key']}.mp3"
         if old.exists():
             shutil.copy(old, OUT / 'clips' / old.name)
-            report.append(old_report.get(line['key'], {'key': line['key'], 'text': line['text']}))
-        else:
-            todo.append((i, line))
+            if line['key'] not in force | better:
+                report.append(old_report.get(line['key'], {'key': line['key'], 'text': line['text']}))
+                continue
+        todo.append((i, line))
     print(f'{len(lines)} lines, {len(todo)} to make', flush=True)
 
     if todo:
@@ -164,8 +171,10 @@ def main():
             want = plain(words(line['text']))
             expect = max(0.6, len(want) / 13)
             best = None
-            for take, factor in enumerate([1.0, 0.95, 1.06, 0.9, 1.0]):
-                np.random.seed(1000 + i * 7 + take)
+            again = line['key'] in force | better
+            tries = [1.0, 0.95, 1.06, 0.9, 1.0] + ([0.93, 1.03, 1.0] if again else [])
+            for take, factor in enumerate(tries):
+                np.random.seed((5000 if again else 1000) + i * 11 + take)
                 wav, _ = tts.synthesize(spoken(line['text']), voice_style=styles[voice], lang='cs',
                                         total_steps=12, speed=float(np.clip(speed * factor, 0.7, 2.0)),
                                         silence_duration=0.15)
@@ -179,9 +188,13 @@ def main():
                 rank = score - (0.3 if seconds > expect * 2.6 + 1.0 else 0)
                 if best is None or rank > best[0]:
                     best = (rank, score, heard, wav, seconds, take)
-                if rank >= (0.82 if len(want) >= 12 else 0.6):
+                if rank >= (0.96 if again else 0.9 if len(want) >= 12 else 0.75):
                     break
             rank, score, heard, wav, seconds, take = best
+            before = old_report.get(line['key'])
+            if line['key'] in better and before and before.get('score', 0) >= score and (OLD / f"{line['key']}.mp3").exists():
+                report.append(before)
+                continue
             encode(wav, pitch, extra, OUT / 'clips' / f"{line['key']}.mp3")
             report.append({'key': line['key'], 'voice': voice, 'text': line['text'], 'heard': heard,
                            'score': round(score, 3), 'seconds': round(seconds, 2), 'take': take})

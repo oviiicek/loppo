@@ -4,12 +4,11 @@ import { pick, rnd } from '../core/rng.ts';
 import type { Marker } from '../gfx/renderer.ts';
 import { Coffin } from './coffin.ts';
 import type { Game } from './game.ts';
-import { GNOMES, NEWS_AFTER, TAXI_BYE, TAXI_HELLO } from './lines.ts';
+import { BYE, clean, GNOMES, HELLO, NARR, NEWS_AFTER, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line } from './dialogue.ts';
 import type { Ped } from './peds.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
-export interface Line { who: string; text: string }
 export interface Target { x: number; z: number }
 type Script = Generator<void, void, void>;
 
@@ -29,13 +28,6 @@ class Fail {
   }
 }
 
-const L = (who: string, ...texts: string[]): Line[] => texts.map((text) => ({ who, text }));
-const ME = 'Tonda';
-const BABKA = 'Babka Libuše';
-const FRANTA = 'Hospodský Franta';
-const RUDA = 'Mechanik Ruda';
-const BOSS = 'Pan Kocourek';
-
 const YELLOW: [number, number, number] = [1, 0.78, 0.1];
 const GREEN: [number, number, number] = [0.25, 1, 0.45];
 
@@ -43,53 +35,29 @@ const GREEN: [number, number, number] = [0.25, 1, 0.45];
 
 function* groceries(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(BABKA, 'Tondo! No konečně. Už jsem myslela, že tě zavřeli. Zase.', 'Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.', 'Skoč mi do večerky pro nákup a hoď mi ho domů. Tady máš seznam.'),
-    L(ME, 'Rohlíky, mlíko, bylinná… a smuteční věnec?'),
-    L(BABKA, 'Ten je pro mě. Chci si ho vyzkoušet, dokud mě to baví.', 'Auto si klidně vezmi. Jen ho vrať, kde’s ho vzal. Nebo aspoň kousek vedle.'),
-  );
+  yield* m.say(SCRIPT.nakup1, SCRIPT.nakup2, SCRIPT.nakup3);
   g.message('Zelená záře ukazuje cíl. U auta zmáčkni NASTOUPIT.', 'info');
   yield* m.reach(g.city.places.vecerka, 3.6, 'Dojdi (nebo dojeď) do večerky', { stop: true });
-  yield* m.say(
-    L('Prodavač', 'Pro babičku Libuši? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhé ruky.'),
-    L(ME, 'Z druhé ruky?'),
-    L('Prodavač', 'Klid. Ten první už ho nepotřebuje.'),
-  );
+  yield* m.say(SCRIPT.nakup4, SCRIPT.nakup5, SCRIPT.nakup6);
   yield* m.reach(g.city.places.panelak, 4.5, 'Odvez nákup k babčinu paneláku', { stop: true });
-  yield* m.say(
-    L(BABKA, 'Hodnej kluk. Tady máš pětikilo. Koláč nedostaneš, ten je na pohřeb.'),
-    L(ME, 'Na čí?'),
-    L(BABKA, 'To se uvidí. Franta v hospodě U Kance někoho shání, běž za ním.'),
-  );
+  yield* m.say(SCRIPT.nakup7, SCRIPT.nakup8, SCRIPT.nakup9);
 }
 
 function* beer(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(FRANTA, 'Tondo, katastrofa. Došlo pivo. Štamgasti začínaj mluvit o politice.', 'Pepa už řekl slovo „rozpočet“. Nemáme moc času.'),
-    L(ME, 'A kde to pivo je?'),
-    L(FRANTA, 'U pivovaru stojí zelená dodávka plná sudů. Šofér spí, klíčky v zapalování.', 'Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý.'),
-  );
+  yield* m.say(SCRIPT.pivo1, SCRIPT.pivo2, SCRIPT.pivo3);
   const van = m.car('mravenec', 262, 60, Math.PI, [0.16, 0.5, 0.26]);
   yield* m.getIn(van, 'Nasedni do pivovarské dodávky');
   m.timer = 80;
   m.check(() => (van.health < 50 ? 'Sudy popraskaly a kanály v Brodě jsou šťastný.' : null));
   m.status = () => `Sudy: ${Math.max(0, Math.round((van.health - 50) * 2))} % celých`;
   yield* m.reach(g.city.places.hospoda, 6.5, 'Zavez pivo ke Kanci', { vehicle: van, stop: true });
-  yield* m.say(
-    L(FRANTA, 'Zlatej kluk! Nalejvá se! Pepo, o rozpočtu už ani slovo.', 'Jo, a babka tě sháněla. Prej rodinná tragédie. Tvářila se spokojeně.'),
-  );
+  yield* m.say(SCRIPT.pivo4);
 }
 
 function* funeral(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(BABKA, 'Tondo, mám smutnou zprávu. Strejda Lojza umřel.'),
-    L(ME, 'To je mi líto.'),
-    L(BABKA, 'Mně taky. Dlužil mi tři stovky.', 'Pohřebák je v servisu, tak jsme ho přivázali na střechu Kuny. Odvez ho na hřbitov za pivovarem.', 'Jen jemně. Popruhy jsou z výprodeje a Lojza má na prstě můj prsten.'),
-    L(ME, 'Vy jste mu ho dala?'),
-    L(BABKA, 'Ne. Vzal si ho. Proto s ním jedeš ty, a ne cizí lidi.'),
-  );
+  yield* m.say(SCRIPT.pohreb1, SCRIPT.pohreb2, SCRIPT.pohreb3, SCRIPT.pohreb4, SCRIPT.pohreb5);
   const kuna = m.car('kuna', 236, 312.4, 0, [0.12, 0.12, 0.14]);
   const coffin = (g.coffin = new Coffin(kuna));
   yield* m.getIn(kuna, 'Nasedni do smuteční Kuny před trafikou');
@@ -120,19 +88,12 @@ function* funeral(m: Missions): Script {
   m.take(kuna);
   g.coffin = null;
   const falls = coffin.falls;
-  yield* m.say(
-    L('Farář', 'Drazí pozůstalí… a Tondo.', 'Lojza byl člověk, který… který byl. Amen.'),
-    L(BABKA, falls === 0 ? 'Krásně jsi ho dovezl. Takhle v klidu nejel ani zaživa.' : falls < 3 ? `Vypadl jen ${falls}×. To on z hospody padal častějc.` : `Vypadl ${falls}×. Aspoň se naposledy pořádně proběhl.`, 'Prsten mám zpátky. Tady máš za odvoz.'),
-  );
+  yield* m.say(SCRIPT.pohreb6, falls === 0 ? SCRIPT.pohrebOk : falls < 3 ? SCRIPT.pohrebPar : SCRIPT.pohrebHodne, SCRIPT.pohreb7);
 }
 
 function* yellowLynx(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(RUDA, 'Starosta si koupil žlutýho Rysa. Za obecní, samozřejmě.', 'Stojí před radnicí. Přivez mi ho, dostane nový lak a nový rodný list.'),
-    L(ME, 'To je krádež.'),
-    L(RUDA, 'To je přerozdělování. Starosta to dělá od rána do večera a ještě za to bere plat.', 'Jen mi sem nepřitáhni policajty. Posledně chtěli kafe a dva dny neodešli.'),
-  );
+  yield* m.say(SCRIPT.rys1, SCRIPT.rys2, SCRIPT.rys3);
   const rys = m.car('rys', 379, 357, 0, [0.97, 0.78, 0.08]);
   rys.tag = 'starosta';
   yield* m.getIn(rys, 'Vezmi starostův žlutý Rys před radnicí');
@@ -155,16 +116,14 @@ function* yellowLynx(m: Missions): Script {
     yield;
   }
   m.take(rys);
-  yield* m.say(L(RUDA, 'Paráda. Přestříkám ho na mysliveckou zeleň a starosta ho nepozná ani v zrcátku.', 'Čtyři tisíce. A Franta zase brečí kvůli frajírkům s tuningem, stav se.'));
+  yield* m.say(SCRIPT.rys4);
 }
 
 function* paintRevenge(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(FRANTA, 'Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem.', 'Jeden má výfuk tak velkej, že v něm bydlí kuna. Ta živá.', 'Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět.'),
-    L(ME, 'Nebude to mít dohru?'),
-    L(FRANTA, 'Dohru má všechno. Tahle bude aspoň barevná. Každýho dvakrát, tlačítko BARVA.'),
-  );
+  yield* m.say(SCRIPT.barva1, SCRIPT.barva2, SCRIPT.barva3);
+  g.arms.select('paint');
+  g.message('Drž BARVA (nebo klepni na auto). Každýho dvakrát.', 'info');
   const neon: [number, number, number][] = [[0.2, 1, 0.3], [1, 0.2, 0.75], [0.1, 0.85, 1], [1, 0.5, 0.05], [0.65, 0.25, 1]];
   const spots = [[2, 3, 3, 3], [3, 2, 4, 2], [4, 3, 4, 4], [2, 2, 2, 3], [3, 4, 2, 4]];
   const cars = spots.map(([i, j, k, l], n) => {
@@ -200,16 +159,12 @@ function* paintRevenge(m: Missions): Script {
     m.objective = `Obarvi tuningáře (2 zásahy): ${hit.size}/${cars.length}`;
     yield;
   }
-  yield* m.say(L(FRANTA, 'Teď svítěj i bez neonů! Tři tisíce a pivo na účet podniku.', 'Pan Kocourek se po tobě ptal. Bacha, ten nosí kravatu i v sauně.'));
+  yield* m.say(SCRIPT.barva4);
 }
 
 function* smokescreen(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(BOSS, 'Pane Tondo. Posaďte se. Ne, stůjte, mám novou sedačku.', 'Nejsem žádný korupčník. Jen pomáhám penězům najít domov.', 'Dnes potřebuji, aby policie hledala někoho jiného. Konkrétně vás.', 'Získejte tři hvězdy, minutu jim utíkejte a pak zmizte.'),
-    L(ME, 'A když mě chytnou?'),
-    L(BOSS, 'Pak se neznáme. Ani já vás, ani vy mě, ani vaše maminka vás.'),
-  );
+  yield* m.say(SCRIPT.clona1, SCRIPT.clona2, SCRIPT.clona3);
   m.target = null;
   while (g.wanted.stars < 3) {
     m.objective = 'Naštvi policii na 3 hvězdy';
@@ -228,7 +183,7 @@ function* smokescreen(m: Missions): Script {
     m.target = g.city.places.lakovna;
     yield;
   }
-  yield* m.say(L(BOSS, 'Výtečně. Zatímco honili vás, přestěhoval jsem účetnictví. Do kamen.', 'Pět tisíc. Na faktuře bude „poradenské služby“. Jako u všeho.'));
+  yield* m.say(SCRIPT.clona4);
 }
 
 /** race route as [column, row] of crossroads */
@@ -236,11 +191,7 @@ const RACE: [number, number][] = [[4, 5], [4, 3], [2, 3], [2, 1], [4, 1], [4, 2]
 
 function* nightRace(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(RUDA, 'Dneska v noci se jede Brodský okruh. Startovný platím já, ty vyhraješ.', 'Auto ti půjčím. Když rozbiješ auto, zaplatíš ho. Když sebe, platí pojišťovna.'),
-    L(ME, 'A brzdy fungujou?'),
-    L(RUDA, 'Brzdy jsou pro lidi, co si nevěřej.'),
-  );
+  yield* m.say(SCRIPT.zavod1, SCRIPT.zavod2, SCRIPT.zavod3);
   g.clock = 22.2 * 60;
   g.wanted.clear();
   const pts = RACE.map(([i, j]) => {
@@ -266,6 +217,7 @@ function* nightRace(m: Missions): Script {
   for (let n = 3; n > 0; n--) {
     g.message(String(n), 'info');
     g.audio.count(false);
+    g.narrate(n === 3 ? NARR.three : n === 2 ? NARR.two : NARR.one);
     let t = 1;
     while (t > 0) {
       t -= m.dt;
@@ -277,6 +229,7 @@ function* nightRace(m: Missions): Script {
   }
   g.message('JEĎ!', 'good');
   g.audio.count(true);
+  g.narrate(NARR.go);
   let next = 1;
   let stuck = 0;
   m.check(() => (me.wreck ? 'Závodní auto je na odpis.' : null));
@@ -341,16 +294,12 @@ function* nightRace(m: Missions): Script {
     yield;
   }
   for (const r of rivals) g.player.release(r.car);
-  yield* m.say(L(RUDA, 'No vidíš! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje.', 'Kocourek má prej životní kšeft. Já bych mu nevěřil ani dobrý den.'));
+  yield* m.say(SCRIPT.zavod4);
 }
 
 function* bigJob(m: Missions): Script {
   const g = m.g;
-  yield* m.say(
-    L(BOSS, 'Na radnici stojí zlatý havran. Patří městu. Takže tak trochu i nám.', 'Vezměte dodávku, naložte sochu a dopravte ji na nádraží. Ve vagónu sedm čekají na „zahradní nábytek“.'),
-    L(ME, 'A policie?'),
-    L(BOSS, 'Ta bude. Hodně. Zmobilizovali i strážmistra v důchodu.'),
-  );
+  yield* m.say(SCRIPT.kseft1, SCRIPT.kseft2, SCRIPT.kseft3);
   const van = m.car('mravenec', 752, 646, Math.PI, [0.92, 0.92, 0.9]);
   m.check(() => (van.wreck ? 'Dodávka shořela i se sochou.' : null));
   yield* m.getIn(van, 'Nasedni do Kocourkovy dodávky');
@@ -377,6 +326,7 @@ function* bigJob(m: Missions): Script {
   g.audio.pickup();
   g.wanted.setStars(4);
   g.message('Celé město je na nohou!', 'bad');
+  g.narrate(NARR.city);
   m.timer = 160;
   const station = g.city.places.nadrazi;
   m.status = () => `Dodávka: ${Math.max(0, Math.round(van.health))} %`;
@@ -394,12 +344,7 @@ function* bigJob(m: Missions): Script {
   }
   g.wanted.clear();
   m.take(van);
-  yield* m.say(
-    L(BOSS, 'Nádhera! Mimochodem, ten havran je sádrový a jen natřený bronzem.'),
-    L(ME, 'Cože?!'),
-    L(BOSS, 'Klid. Pojištěný je jako zlatý. Vítejte ve firmě, partnere. Padesát tisíc, doklad nečekejte.'),
-    L(BABKA, 'Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo.'),
-  );
+  yield* m.say(SCRIPT.kseft4, SCRIPT.kseft5, SCRIPT.kseft6, SCRIPT.kseft7);
 }
 
 export const STORY: Mission[] = [
@@ -415,7 +360,7 @@ export const STORY: Mission[] = [
 
 // ---------------------------------------------------------------------------
 
-interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { name: string }; time: number }
+interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { id: string; name: string }; time: number; gender: 'm' | 'f' }
 
 export class Missions {
   g: Game;
@@ -511,6 +456,7 @@ export class Missions {
     this.stop();
     this.g.showBanner('ÚKOL NEVYŠEL', `${title} — ${why}`, 'bad');
     this.g.audio.fail();
+    this.g.narrate(NARR.failed);
   }
 
   private succeed() {
@@ -521,7 +467,8 @@ export class Missions {
     this.g.player.money += pay;
     this.g.showBanner(m.id === 'kseft' ? 'KONEC PŘÍBĚHU' : 'ÚKOL SPLNĚN', m.id === 'kseft' ? `Velký kšeft vyšel! +${pay.toLocaleString('cs-CZ')} Kč · Díky za hraní.` : `${m.title} · +${pay.toLocaleString('cs-CZ')} Kč`, 'good');
     this.g.audio.success();
-    this.g.news(NEWS_AFTER[m.id], 6);
+    this.g.narrate(m.id === 'kseft' ? NARR.end : NARR.done);
+    this.g.news(NEWS_AFTER[m.id], 9);
     this.g.save();
   }
 
@@ -562,6 +509,7 @@ export class Missions {
     this.active = m;
     this.gen = m.run(this);
     this.g.showBanner(m.title, m.who, 'info');
+    this.g.narrate(TITLES[m.id]);
   }
 
   update(dt: number) {
@@ -617,8 +565,9 @@ export class Missions {
       g.player.money += all ? 10500 : 500;
       g.fx.money(n.x, n.z, all ? 10500 : 500);
       g.fx.sparks(n.x, 0.8, n.z, 24);
-      g.message(all ? 'Máš všech 12 zlatých trpaslíků! +10 000 Kč navíc.' : `Zlatý trpaslík ${this.gnomes.size}/${g.city.gnomes.length}: ${GNOMES[(this.gnomes.size - 1) % GNOMES.length]}`, 'good');
+      g.message(all ? 'Máš všech 12 zlatých trpaslíků! +10 000 Kč navíc.' : `Zlatý trpaslík ${this.gnomes.size}/${g.city.gnomes.length}`, 'good');
       g.audio.pickup();
+      g.bark('gnome', GNOMES[(this.gnomes.size - 1) % GNOMES.length], () => ({ x: n.x, y: 1.8, z: n.z }), { urgent: true, vol: 1.2, life: 4 });
       g.save();
     });
   }
@@ -657,8 +606,9 @@ export class Missions {
       const ped = g.peds.make(from.x, from.z);
       ped.state = 'idle';
       ped.timer = 999;
-      this.fare = { state: 'pickup', ped, from, to, time: 0 };
+      this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender };
       g.message('Dispečink: máš zákazníka!', 'info');
+      g.narrate(NARR.fare);
       return;
     }
     const f = this.fare;
@@ -680,7 +630,13 @@ export class Missions {
         f.state = 'drive';
         f.time = 0;
         g.audio.door();
-        g.message(`„${pick(TAXI_HELLO).replace('{kam}', f.to.name)}“`, 'info');
+        const side = f.gender === 'm' ? 0 : 1;
+        const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
+        const hello = pick(HELLO)[side];
+        g.message(`„${clean(where)} ${clean(hello)}“`, 'info');
+        const voice = f.gender === 'm' ? 'pedm' : 'pedf';
+        const first = g.voices.say(voice, where, { ch: 'street', urgent: true });
+        g.voices.say(voice, hello, { ch: 'street', urgent: true, after: first });
       }
       return;
     }
@@ -696,9 +652,9 @@ export class Missions {
       g.fx.money(v.x, v.z, pay);
       g.audio.coin();
       g.save();
-      const out = g.peds.make(v.x + rnd(-2, 2), v.z + 2.2);
+      const out = g.peds.make(v.x + rnd(-2, 2), v.z + 2.2, false, f.gender);
       out.state = 'walk';
-      g.peds.speak(out, TAXI_BYE);
+      g.peds.speak(out, BYE, true);
       this.fare = null;
       this.objective = '';
       this.target = null;

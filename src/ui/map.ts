@@ -6,7 +6,7 @@ import { half, HS, RAIL_Z, RIVER, QUAY, VS, WORLD } from '../world/layout.ts';
 const LABELS: [string, string, number, number][] = [
   ['trafika', 'Trafika', 0, -1], ['hospoda', 'Hospoda', -1.6, 0], ['ruda', 'Autoservis', 0, 1.6], ['lakovna', 'Lakovna', 0, -1],
   ['kocourek', 'Kocourek', -0.8, -1], ['nemocnice', 'Špitál', 0, -1], ['policie', 'Policie', 0, 1.6], ['hrbitov', 'Hřbitov', 0.8, 1.4],
-  ['pivovar', 'Pivovar', -0.8, -1], ['nadrazi', 'Nádraží', 0, -1], ['radnice', 'Radnice', 0, -1], ['vecerka', 'Večerka', 1.2, -0.6],
+  ['pivovar', 'Pivovar', -0.8, -1], ['nadrazi', 'Nádraží', 0, -1], ['radnice', 'Radnice', 0, -1], ['vecerka', 'Večerka', 1.2, -0.6], ['zbrane', 'Zbraně', 1.6, -0.5],
 ];
 
 export class TownMap {

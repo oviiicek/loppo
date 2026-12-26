@@ -1,6 +1,7 @@
-/** the hero: walking, getting in and out of cars, the paintball marker */
-import { angleDiff, clamp, dist } from '../core/math.ts';
+/** the hero: walking, getting in and out of cars */
+import { angleDiff, clamp } from '../core/math.ts';
 import { Surf } from '../world/layout.ts';
+import { CARJACK } from './dialogue.ts';
 import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -17,7 +18,6 @@ export class Player {
   phase = 0;
   swing = 0;
   down = 0;
-  cooldown = 0;
   sinceHurt = 99;
   private g: Game;
 
@@ -43,7 +43,6 @@ export class Player {
   update(dt: number) {
     const g = this.g;
     const input = g.input;
-    this.cooldown -= dt;
     this.sinceHurt += dt;
     if (this.sinceHurt > 7 && this.health > 0 && this.health < 100) this.health = Math.min(100, this.health + 3 * dt);
     const v = this.vehicle;
@@ -69,6 +68,13 @@ export class Player {
       return;
     }
     let mx = input.moveX, mz = input.moveZ;
+    if (Math.hypot(mx, mz) <= 0.12) {
+      const at = g.focus.approach();
+      if (at) {
+        mx = at.x;
+        mz = at.z;
+      }
+    }
     const m = Math.hypot(mx, mz);
     let speed = 0;
     if (m > 0.12) {
@@ -172,7 +178,7 @@ export class Player {
       const out = g.peds.make(v.x + s * (v.spec.wid / 2 + 0.7), v.z - c * (v.spec.wid / 2 + 0.7), cop);
       if (!cop) {
         g.peds.scare(out, v.x, v.z, 6);
-        g.peds.speak(out, ['Moje auto!', 'Zloděj!', 'Vrať mi to!', 'Volám policajty!', 'Ještě mám leasing!']);
+        g.peds.speak(out, CARJACK, true);
       }
       g.wanted.crime(cop ? 70 : 28, v.x, v.z, cop);
     } else if (v.type === 'policie') g.wanted.crime(55, v.x, v.z, false);
@@ -232,36 +238,5 @@ export class Player {
     v.driver = 'ai';
     v.ai = newAi('cruise', n.id, n.links[0]);
     v.ai.path = [{ x: n.x, z: n.z, speed: 9 }];
-  }
-
-  shoot() {
-    const g = this.g;
-    if (this.cooldown > 0 || this.down > 0) return;
-    this.cooldown = 0.24;
-    const v = this.vehicle;
-    const ox = v ? v.x : this.x, oz = v ? v.z : this.z;
-    const heading = v ? v.a : this.a;
-    const cone = v ? 2.2 : 0.95;
-    let best = 30, aim = heading;
-    const consider = (x: number, z: number, weight: number) => {
-      const d = dist(ox, oz, x, z);
-      if (d > 30 || d < 0.5) return;
-      const off = Math.abs(angleDiff(heading, Math.atan2(z - oz, x - ox)));
-      if (off > cone) return;
-      const score = d * (1 + off) * weight;
-      if (score < best && g.city.col.clear(ox, oz, x, z, 0.15)) {
-        best = score;
-        aim = Math.atan2(z - oz, x - ox);
-      }
-    };
-    for (const t of g.vehicles) {
-      if (t === v || t.wreck) continue;
-      const lead = dist(ox, oz, t.x, t.z) / 46;
-      consider(t.x + t.vx * lead, t.z + t.vz * lead, t.tag === 'target' ? 0.3 : t.driver === 'cop' ? 0.7 : t.driver === 'none' ? 1.8 : 1.2);
-    }
-    for (const p of g.peds.list) if (p.state !== 'down') consider(p.x, p.z, p.cop ? 0.7 : 1.6);
-    if (!v) this.a = aim;
-    const off = v ? v.spec.len / 2 : 0.6;
-    g.shoot(ox + Math.cos(aim) * off, oz + Math.sin(aim) * off, aim, v);
   }
 }

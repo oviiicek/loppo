@@ -306,7 +306,7 @@ export function buildVehicle(type: VehicleType): ArrayBuffer {
 }
 
 /** people: parts are animated in the shader (see worldVS) */
-export function buildPerson(): ArrayBuffer {
+export function buildPerson(female = false): ArrayBuffer {
   const m = new MeshBuilder();
   const S = 1.22;
   const skin = 0xf0bd98;
@@ -323,6 +323,12 @@ export function buildPerson(): ArrayBuffer {
   box(0, 0.85, 0.32, 0.13, 0.14, 0.13, 10, skin);
   m.ball(0, 1.68 * S, 0, 0.18 * S, 0.19 * S, 0.18 * S, { col: skin, layer: L.WHITE, part: 5 }, 8, 6);
   m.ball(-0.035 * S, 1.75 * S, 0, 0.2 * S, 0.16 * S, 0.2 * S, { col: 0xffffff, layer: L.WHITE, part: 6 }, 8, 5);
+  if (female) {
+    // long hair down the back and a skirt in the colour of the top
+    box(-0.16, 1.55, 0, 0.12, 0.36, 0.34, 6, 0xffffff);
+    box(0, 0.82, 0, 0.36, 0.22, 0.54, 0, 0xffffff);
+    box(0, 0.68, 0, 0.42, 0.1, 0.6, 0, 0xffffff);
+  }
   return m.data();
 }
 

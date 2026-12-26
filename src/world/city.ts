@@ -1,6 +1,7 @@
 /** builds the whole town of Vraní Brod: meshes, obstacles, roads, sidewalks and points of interest */
 import { MeshBuilder, Mat, type Look, type P3 } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
+import { addWeapon } from '../entities/weapons.ts';
 import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
 import { BRIDGES, half, HS, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
@@ -1420,6 +1421,39 @@ export function buildCity(christmas: boolean): City {
       signals.push({ x, y: 4.95, z, node: id, axis });
     }
   });
+
+  // ---------- Reza's ironmongery: a stall in the courtyard behind the trafika ----------
+  {
+    const x = 244, z = 281;
+    const m = mb(x, z);
+    const wood: Look = { col: 0xa8743f, layer: L.WOOD };
+    m.box(x, 0.55, z, 4.6, 1.1, 1.0, 0, wood);
+    m.box(x, 1.13, z, 4.8, 0.08, 1.14, 0, { col: 0x8a5a2c, layer: L.WOOD });
+    solidBox(x - 2.3, z - 0.5, x + 2.3, z + 0.5);
+    for (const sx of [-2.35, 2.35]) {
+      m.box(x + sx, 1.55, z - 2.1, 0.16, 3.1, 0.16, 0, { col: 0x55565c, layer: L.WHITE });
+      col.circle(x + sx, z - 2.1, 0.12);
+    }
+    // a striped canvas over the back half, so the counter stays in view
+    for (let i = 0; i < 8; i++) {
+      const x0 = x - 2.6 + i * 0.65, x1 = x0 + 0.65;
+      m.quad([x0, 2.75, z - 0.95], [x1, 2.75, z - 0.95], [x1, 3.15, z - 2.2], [x0, 3.15, z - 2.2], { col: i % 2 ? 0xf2efe4 : 0xc0392b, layer: L.WHITE });
+    }
+    // shelves of tins and crates behind
+    m.box(x, 0.8, z - 2.3, 4.4, 1.6, 0.35, 0, wood);
+    for (let i = 0; i < 9; i++) m.box(x - 1.9 + i * 0.47, 1.75, z - 2.3, 0.3, 0.3, 0.3, 0, { col: [0x7d8a96, 0xb8552f, 0x3f7a3c][i % 3], layer: L.WHITE });
+    for (const [bx, bz] of [[-3.1, -0.4], [-3.2, -1.4], [3.15, -1.0]] as const) {
+      m.box(x + bx, 0.45, z + bz, 0.9, 0.9, 0.9, 0.3, { col: 0xc89a5a, layer: L.WOOD });
+      col.circle(x + bx, z + bz, 0.45);
+    }
+    addWeapon(m, 'shovel', x - 1.6, 1.24, z + 0.1, 1.05);
+    addWeapon(m, 'shotgun', x - 0.1, 1.24, z - 0.18, 1.1);
+    addWeapon(m, 'pistol', x + 1.0, 1.3, z + 0.2, 1.3);
+    addWeapon(m, 'rocket', x + 1.55, 1.22, z - 0.15, 0.9);
+    board(x, 3.2, z - 2.35, 6, 1.6, 'ŽELEZÁŘSTVÍ\nU REZA', '#1f2730', '#ffd23a');
+    lamps.push({ x, z: z + 0.8, r: 6, c: [1, 0.85, 0.55], i: 0.9 });
+    place('zbrane', 'Železářství U Reza', x, z + 1.9);
+  }
 
   place('trafika', 'Trafika babky Libuše', shopDoors.TRAFIKA.x, shopDoors.TRAFIKA.z);
   place('vecerka', 'Večerka', shopDoors['VEČERKA'].x, shopDoors['VEČERKA'].z);

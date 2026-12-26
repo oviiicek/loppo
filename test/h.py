@@ -49,7 +49,7 @@ class Game:
         return self.ev("""([n, fn]) => { const k = window.kseft; for (let i = 0; i < n; i++) { if (fn === 'update') { k.input.inCar = !!k.game.player.vehicle; k.input.poll(1/60); } k.game[fn](1/60); } }""", [int(seconds * 60), fn])
 
     def draw(self, hud=True):
-        self.ev("""(hud) => { const k = window.kseft; k.renderer.render(k.game.frame()); if (hud && k.state === 'play') for (let i = 0; i < 3; i++) k.hud.update(0.1); }""", hud)
+        self.ev("""(hud) => { const k = window.kseft; k.renderer.render(k.game.frame()); if (hud && k.state === 'play') { for (let i = 0; i < 3; i++) k.hud.update(0.1); k.panels?.update(); } }""", hud)
 
     def shot(self, name, draw=True):
         if draw:

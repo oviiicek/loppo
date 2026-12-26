@@ -1,7 +1,7 @@
 /** fingers and keys turned into one set of controls */
 import type { Controls } from '../game/game.ts';
 
-interface Pointer { btn: string | null; stick: boolean; x: number; y: number; ox: number; oy: number }
+interface Pointer { btn: string | null; stick: boolean; x: number; y: number; ox: number; oy: number; sx: number; sy: number; at: number; wandered: boolean }
 
 const STICK_R = 52;
 
@@ -13,9 +13,11 @@ export class Input implements Controls {
   moveX = 0;
   moveZ = 0;
   shoot = false;
-  pressed = new Set<'enter' | 'horn' | 'radio'>();
+  pressed = new Set<'enter' | 'horn' | 'radio' | 'weapon'>();
   inCar = false;
   onPause: () => void = () => {};
+  /** a short touch on the town itself, not on a button */
+  onTap: (x: number, y: number) => void = () => {};
   private pointers = new Map<number, Pointer>();
   private keys = new Set<string>();
   private layer: HTMLElement;
@@ -40,6 +42,7 @@ export class Input implements Controls {
       if (k === 'KeyE' || k === 'KeyF' || k === 'Enter') this.pressed.add('enter');
       if (k === 'KeyH') this.pressed.add('horn');
       if (k === 'KeyR') this.pressed.add('radio');
+      if (k === 'KeyQ') this.pressed.add('weapon');
       if (k === 'Escape' || k === 'KeyP') this.onPause();
       if (k.startsWith('Arrow') || k === 'Space') e.preventDefault();
     });
@@ -53,11 +56,14 @@ export class Input implements Controls {
   }
 
   private down(e: PointerEvent) {
+    // panels inside the control layer handle their own touches
+    if ((e.target as HTMLElement).closest?.('[data-ui]')) return;
     e.preventDefault();
     const el = this.buttonAt(e.clientX, e.clientY);
     const btn = el?.dataset.btn ?? null;
-    const stick = !btn && !this.inCar && e.clientX < innerWidth * 0.55;
-    this.pointers.set(e.pointerId, { btn, stick, x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY });
+    // the first thumb on the left walks; any other finger there is free to tap people
+    const stick = !btn && !this.inCar && e.clientX < innerWidth * 0.55 && ![...this.pointers.values()].some((p) => p.stick);
+    this.pointers.set(e.pointerId, { btn, stick, x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY, sx: e.clientX, sy: e.clientY, at: e.timeStamp, wandered: false });
     if (btn === 'enter' || btn === 'horn' || btn === 'radio') this.pressed.add(btn);
   }
 
@@ -67,6 +73,7 @@ export class Input implements Controls {
     e.preventDefault();
     p.x = e.clientX;
     p.y = e.clientY;
+    if (Math.hypot(p.x - p.sx, p.y - p.sy) > 14) p.wandered = true;
     if (p.stick) {
       // the stick's centre follows a thumb that wanders too far
       const dx = p.x - p.ox, dy = p.y - p.oy, d = Math.hypot(dx, dy);
@@ -84,7 +91,9 @@ export class Input implements Controls {
   }
 
   private up(e: PointerEvent) {
+    const p = this.pointers.get(e.pointerId);
     this.pointers.delete(e.pointerId);
+    if (p && e.type === 'pointerup' && !p.btn && !p.wandered && e.timeStamp - p.at < 320) this.onTap(e.clientX, e.clientY);
   }
 
   clear() {

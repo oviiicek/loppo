@@ -54,10 +54,11 @@ jobs:
           rm -rf voice/clips
           mv voice/out/clips voice/clips
           mv voice/out/report.json voice/report.json
+          rm -f voice/redo.json
           rmdir voice/out
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A voice/clips voice/report.json
+          git add -A voice
           git diff --cached --quiet && exit 0
           git commit -m 'KŠEFT dabing: namluvené repliky'
           git pull --rebase origin "refs/heads/$GITHUB_REF_NAME"

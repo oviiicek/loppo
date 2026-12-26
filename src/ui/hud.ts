@@ -1,4 +1,6 @@
 /** everything drawn in HTML over the town */
+import type { Speech } from '../audio/voice.ts';
+import { clean, ME } from '../game/dialogue.ts';
 import type { Game } from '../game/game.ts';
 import type { Input } from './input.ts';
 import type { TownMap } from './map.ts';
@@ -17,6 +19,8 @@ export class Hud {
   private toastKey = '';
   private typed = 0;
   private lineKey = '';
+  private said: Speech | null = null;
+  private lingered = 0;
 
   constructor(g: Game, input: Input, map: TownMap) {
     this.g = g;
@@ -34,7 +38,7 @@ export class Hud {
   tapDialog() {
     const d = this.g.dialog;
     if (!d) return;
-    const text = d.lines[d.i].text;
+    const text = clean(d.lines[d.i].text);
     if (this.typed < text.length) this.typed = text.length;
     else this.g.advanceDialog();
   }
@@ -188,19 +192,28 @@ export class Hud {
       return;
     }
     const line = d.lines[d.i];
+    const text = clean(line.text);
     const key = `${d.i}|${line.who}|${line.text}`;
+    // let the announcer finish the title before anybody answers
+    const waiting = !!this.g.narration && !this.g.narration.done;
     if (key !== this.lineKey) {
       this.lineKey = key;
       this.typed = 0;
+      this.lingered = 0;
+      this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'none', after: waiting ? this.g.narration : undefined });
       $('who').textContent = line.who;
-      $('dialog').classList.toggle('me', line.who === 'Tonda');
+      $('dialog').classList.toggle('me', line.who === ME);
+      this.set('line', '');
     }
-    if (this.typed < line.text.length) {
+    if (this.said && waiting) return;
+    if (this.typed < text.length) {
       const before = Math.floor(this.typed);
-      this.typed = Math.min(line.text.length, this.typed + dt * 55);
-      if (Math.floor(this.typed / 3) !== Math.floor(before / 3)) this.g.audio.talk();
-    }
-    this.set('line', line.text.slice(0, Math.floor(this.typed)));
+      // with a voice the letters keep pace with it
+      const speed = this.said ? Math.max(16, text.length / Math.max(0.6, this.said.duration - 0.2)) : 55;
+      this.typed = Math.min(text.length, this.typed + dt * speed);
+      if (!this.said && Math.floor(this.typed / 3) !== Math.floor(before / 3)) this.g.audio.talk();
+    } else if (this.said?.done && (this.lingered += dt) > 0.7) this.g.advanceDialog();
+    this.set('line', text.slice(0, Math.floor(this.typed)));
   }
 
   private speech() {

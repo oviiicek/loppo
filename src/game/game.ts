@@ -1,6 +1,8 @@
 /** the whole simulation: everything that moves, and what one frame of it looks like */
 import { Audio } from '../audio/audio.ts';
+import { Voices, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
+import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
 import { clamp, damp, dist, lerp, smoothstep, TAU } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
@@ -8,8 +10,11 @@ import type { City } from '../world/city.ts';
 import { RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
 import { Fx } from './fx.ts';
-import { BUSTED, CAR_QUIPS, NEWS_IDLE, NEWS_STARS, PAINTED, WASTED } from './lines.ts';
-import { Missions, type Line } from './missions.ts';
+import { Arms, handAt } from './arms.ts';
+import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
+import { Focus } from './focus.ts';
+import { Goods } from './goods.ts';
+import { Missions } from './missions.ts';
 import { Peds } from './peds.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
@@ -26,12 +31,16 @@ export interface Controls {
   moveZ: number;
   shoot: boolean;
   /** one-off presses, emptied every step */
-  pressed: Set<'enter' | 'horn' | 'radio'>;
+  pressed: Set<'enter' | 'horn' | 'radio' | 'weapon'>;
 }
 
 export interface Instances {
   vehicles: Record<VehicleType, Instanced>;
   person: Instanced;
+  woman: Instanced;
+  /** in a hand, and lying about town */
+  held: Record<WeaponId, Instanced | null>;
+  loose: Record<WeaponId, Instanced | null>;
   gnome: Instanced;
   statue: Instanced;
   coffin: Instanced;
@@ -39,6 +48,8 @@ export interface Instances {
 
 export interface Toast { text: string; kind: 'good' | 'bad' | 'info'; t: number }
 export interface Banner { title: string; sub: string; kind: 'good' | 'bad' | 'info'; t: number }
+/** a line of a conversation; rate nudges the pitch of a passer-by */
+export type Spoken = Line & { rate?: number };
 interface Shot { x: number; z: number; vx: number; vz: number; life: number; owner: Vehicle | null; color: [number, number, number] }
 
 const PAINT: [number, number, number][] = [[1, 0.18, 0.55], [0.2, 0.95, 0.3], [0.15, 0.6, 1], [1, 0.78, 0.08], [0.72, 0.28, 1]];
@@ -58,6 +69,16 @@ export class Game {
   readonly wanted: Wanted;
   readonly missions: Missions;
   readonly fx = new Fx();
+  readonly voices: Voices;
+  readonly arms: Arms;
+  readonly focus: Focus;
+  readonly goods: Goods;
+  /** the ironmonger's counter is open and the town waits */
+  shop = false;
+  /** somewhere a passer-by pointed to */
+  waypoint: { x: number; z: number; label: string; t: number } | null = null;
+  private shotNews = -999;
+  private quipAt = -999;
   coffin: Coffin | null = null;
 
   /** true while the town is only the backdrop of the main menu */
@@ -70,7 +91,8 @@ export class Game {
   private rain = false;
   private weatherTimer = 100;
 
-  dialog: { lines: Line[]; i: number } | null = null;
+  dialog: { lines: Spoken[]; i: number; done?: () => void } | null = null;
+  narration: ReturnType<Voices['say']> = null;
   toasts: Toast[] = [];
   banner: Banner | null = null;
   ticker: { text: string; t: number } | null = null;
@@ -92,7 +114,7 @@ export class Game {
   private lights = new Batch(12, 1400);
   private particles = new Batch(12, 2600);
   private markerList: Marker[] = [];
-  stats = { knocked: 0, stolen: 0, wrecked: 0, painted: 0, km: 0, busted: 0, wasted: 0, fines: 0 };
+  stats = { knocked: 0, stolen: 0, wrecked: 0, painted: 0, km: 0, busted: 0, wasted: 0, fines: 0, killed: 0 };
 
   constructor(city: City, renderer: Renderer, inst: Instances, audio: Audio, input: Controls) {
     this.city = city;
@@ -106,6 +128,10 @@ export class Game {
     this.rail = new Rail(this);
     this.wanted = new Wanted(this);
     this.missions = new Missions(this);
+    this.voices = new Voices(audio);
+    this.arms = new Arms(this);
+    this.focus = new Focus(this);
+    this.goods = new Goods(this);
   }
 
   // ---------- life cycle ----------
@@ -140,7 +166,14 @@ export class Game {
     this.starsWere = 0;
     this.damageFlash = 0;
     this.span = 30;
-    this.stats = { knocked: 0, stolen: 0, wrecked: 0, painted: 0, km: 0, busted: 0, wasted: 0, fines: 0 };
+    this.stats = { knocked: 0, stolen: 0, wrecked: 0, painted: 0, km: 0, busted: 0, wasted: 0, fines: 0, killed: 0 };
+    this.arms.reset();
+    this.focus.clear();
+    this.goods.reset();
+    this.voices.stop();
+    this.shop = false;
+    this.waypoint = null;
+    this.shotNews = this.quipAt = -999;
   }
 
   begin(continueSaved: boolean) {
@@ -161,6 +194,7 @@ export class Game {
         for (const id of s.done ?? []) this.missions.done.add(String(id));
         for (const i of s.gnomes ?? []) this.missions.gnomes.add(Number(i));
         Object.assign(this.stats, s.stats ?? {});
+        this.arms.load(s.arms);
         at = { x: 368, z: 366 };
       } catch {
         /* a broken save just starts over */
@@ -238,7 +272,7 @@ export class Game {
 
   save() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save() }));
     } catch {
       /* private mode: play without saving */
     }
@@ -287,13 +321,43 @@ export class Game {
     if (text) this.newsQueue.push({ text, delay });
   }
 
-  talk(lines: Line[]) {
-    this.dialog = lines.length ? { lines, i: 0 } : null;
+  talk(lines: Spoken[], done?: () => void) {
+    this.focus.asking = false;
+    this.dialog = lines.length ? { lines, i: 0, done } : null;
+    if (!this.dialog) done?.();
   }
 
   advanceDialog() {
-    if (!this.dialog) return;
-    if (++this.dialog.i >= this.dialog.lines.length) this.dialog = null;
+    const d = this.dialog;
+    if (!d) return;
+    this.voices.stop('talk');
+    if (++d.i < d.lines.length) return;
+    this.dialog = null;
+    d.done?.();
+  }
+
+  /** somebody in the street says something: a bubble, and a voice if near enough */
+  bark(v: VoiceId, text: string, follow: () => { x: number; y: number; z: number } | null, o: VoiceOpts & { bad?: boolean; life?: number } = {}) {
+    const at = follow();
+    if (!at) return;
+    const d = dist(at.x, at.z, this.player.x, this.player.z);
+    this.fx.say(clean(text), follow, o.life ?? 1.4 + clean(text).length * 0.045, o.bad ? 'bad' : 'say');
+    if (d > 30 || this.attracting) return;
+    const vol = clamp(1.15 - d / 30, 0.12, 1) * (o.vol ?? 1);
+    this.voices.say(v, text, { ch: 'street', ...o, vol, pan: clamp((at.x - this.camX) / 16, -0.8, 0.8), fx: o.fx ?? (v === 'cop' ? 'mega' : 'none') });
+  }
+
+  /** the hero thinking out loud */
+  tonda(text: string) {
+    this.bark('tonda', text, () => ({ x: this.player.x, y: 2.8, z: this.player.z }), { urgent: true, life: 1.8 + clean(text).length * 0.05 });
+  }
+
+  narrate(text: string, after?: ReturnType<Voices['say']>) {
+    return (this.narration = this.voices.say('narr', text, { ch: 'narr', after }));
+  }
+
+  setWaypoint(at: { x: number; z: number }, label: string) {
+    this.waypoint = { x: at.x, z: at.z, label, t: 90 };
   }
 
   showStatue(x: number, z: number) {
@@ -305,7 +369,12 @@ export class Game {
 
   carEntered(v: Vehicle) {
     const quips = CAR_QUIPS[v.type];
-    this.message(quips ? `${v.spec.name} · ${pick(quips)}` : v.spec.name, 'info');
+    const quip = quips ? pick(quips) : '';
+    this.message(quip ? `${v.spec.name} · ${clean(quip)}` : v.spec.name, 'info');
+    if (quip && this.time - this.quipAt > 18 && Math.random() < 0.75) {
+      this.quipAt = this.time;
+      this.voices.say('tonda', quip, { ch: 'street', urgent: true });
+    }
   }
 
   // ---------- damage ----------
@@ -325,7 +394,10 @@ export class Game {
     if (v.health <= 0 && v.burn < 0) {
       v.health = 0;
       v.burn = 4.2;
-      if (mine) this.message('Hoří! Vyskoč!', 'bad');
+      if (mine) {
+        this.message('Hoří! Vyskoč!', 'bad');
+        this.narrate(NARR.fire);
+      }
     }
   }
 
@@ -359,11 +431,7 @@ export class Game {
       o.w += rnd(-4, 4) * k;
       this.damageVehicle(o, 65 * k, (o.x + v.x) / 2, (o.z + v.z) / 2, 10 * k);
     }
-    for (const p of this.peds.list) {
-      const pd = dist(p.x, p.z, v.x, v.z);
-      if (pd < 9) this.peds.knock(p, ((p.x - v.x) / (pd || 1)) * 9, ((p.z - v.z) / (pd || 1)) * 9);
-      else if (pd < 30) this.peds.scare(p, v.x, v.z, 6);
-    }
+    this.blastPeople(v.x, v.z, 9);
     if (!this.player.vehicle && !this.over) {
       const pd = dist(this.player.x, this.player.z, v.x, v.z);
       if (pd < 8) this.player.hurt(70 * (1 - pd / 8), ((this.player.x - v.x) / (pd || 1)) * 9, ((this.player.z - v.z) / (pd || 1)) * 9);
@@ -371,8 +439,101 @@ export class Game {
     this.wanted.crime(20, v.x, v.z);
   }
 
+  private blastPeople(x: number, z: number, radius: number) {
+    let dead = 0;
+    for (const p of this.peds.list) {
+      if (p.state === 'dead') continue;
+      const d = dist(p.x, p.z, x, z);
+      if (d < radius) {
+        const ux = (p.x - x) / (d || 1), uz = (p.z - z) / (d || 1);
+        if (this.peds.damage(p, d < radius * 0.45 ? 120 : 30, ux * 9, uz * 9, 'blast') === 'dead') dead++;
+      } else if (d < radius * 3.3) this.peds.scare(p, x, z, 6);
+    }
+    return dead;
+  }
+
+  /** a New Year's rocket goes off where it lands */
+  fireworks(x: number, z: number) {
+    const d = dist(x, z, this.camX, this.camZ);
+    this.fx.explosion(x, z);
+    for (const [r, g, b] of [[3.4, 0.5, 0.7], [0.5, 3.2, 0.9], [0.6, 1.3, 3.6], [3.4, 2.6, 0.4], [2.6, 0.7, 3.4]]) {
+      for (let i = 0; i < 14; i++)
+        this.fx.add({ x, y: 2.5, z, vx: rnd(-11, 11), vy: rnd(2, 13), vz: rnd(-11, 11), life: rnd(0.7, 1.5), size: rnd(0.14, 0.26), r, g, b, a: 1, kind: 1, gravity: 9, drag: 1.3 });
+      this.fx.flash(x + rnd(-5, 5), z + rnd(-5, 5), 9, [r / 3.4, g / 3.4, b / 3.4], 1.6, rnd(0.4, 1.1));
+    }
+    this.fx.shake = Math.max(this.fx.shake, clamp(1 - d / 60, 0, 1));
+    this.audio.explosion(d);
+    this.audio.crackle(d);
+    this.renderer.addSplat(x, z, 3.4, [0.03, 0.03, 0.03], 0.55);
+    for (const o of [...this.vehicles]) {
+      const od = dist(o.x, o.z, x, z);
+      if (od > 7.5) continue;
+      const k = 1 - od / 9;
+      o.vx += ((o.x - x) / (od || 1)) * 11 * k;
+      o.vz += ((o.z - z) / (od || 1)) * 11 * k;
+      o.w += rnd(-4, 4) * k;
+      this.damageVehicle(o, 120 * k, (o.x + x) / 2, (o.z + z) / 2, 9 * k);
+    }
+    const dead = this.blastPeople(x, z, 7.5);
+    const p = this.player;
+    if (!p.vehicle && !this.over) {
+      const pd = dist(p.x, p.z, x, z);
+      if (pd < 6) p.hurt(60 * (1 - pd / 6), ((p.x - x) / (pd || 1)) * 9, ((p.z - z) / (pd || 1)) * 9);
+    }
+    this.gunfire(x, z, 14 + dead * 40);
+  }
+
+  /** bangs clear the street, make the news and interest the police */
+  gunfire(x: number, z: number, heat: number) {
+    this.peds.gunfire(x, z, heat > 10 ? 40 : 22);
+    if (this.time - this.shotNews > 100) {
+      this.shotNews = this.time;
+      this.news(NEWS_SHOOTING, 5);
+    }
+    this.wanted.crime(heat, x, z);
+  }
+
+  /** bullets, shovels and the like against a car */
+  shotCar(v: Vehicle, amount: number, x: number, z: number) {
+    this.damageVehicle(v, amount, x, z, 2);
+    if (v.driver === 'cop') this.wanted.crime(26, v.x, v.z, true);
+    else if (v.driver === 'ai') {
+      this.wanted.crime(5, v.x, v.z);
+      if (Math.random() < 0.25 || v.health < 55) this.bail(v);
+      else v.horn = 0.6;
+    } else this.wanted.crime(2, v.x, v.z);
+  }
+
+  /** the driver has had enough and gets out */
+  private bail(v: Vehicle) {
+    const c = Math.cos(v.a), s = Math.sin(v.a);
+    const side = v.spec.wid / 2 + 0.7;
+    const out = this.peds.make(v.x + s * side, v.z - c * side);
+    this.peds.scare(out, this.player.x, this.player.z, 7);
+    this.peds.speak(out, BAIL, true);
+    v.driver = 'none';
+    v.ai = null;
+    v.throttle = v.brake = v.steer = 0;
+    v.idle = 0;
+  }
+
+  copShot(x: number, z: number, stars: number) {
+    this.arms.copShot(x, z, stars);
+  }
+
+  soul(x: number, z: number) {
+    for (let i = 0; i < 9; i++)
+      this.fx.add({ x: x + rnd(-0.2, 0.2), y: 0.5 + i * 0.07, z: z + rnd(-0.2, 0.2), vy: 1.5, life: rnd(1.4, 2), size: 0.34 - i * 0.022, r: 1.5, g: 1.7, b: 2.4, a: 0.75, kind: 1 });
+    // and a little halo on top
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * TAU;
+      this.fx.add({ x: x + Math.cos(a) * 0.42, y: 1.55, z: z + Math.sin(a) * 0.42, vy: 1.5, life: 1.8, size: 0.09, r: 3, g: 2.4, b: 0.6, a: 1, kind: 1 });
+    }
+    this.audio.soul(dist(x, z, this.camX, this.camZ));
+  }
+
   // ---------- the marker ----------
-  shoot(x: number, z: number, a: number, owner: Vehicle | null) {
+  shootPaint(x: number, z: number, a: number, owner: Vehicle | null) {
     const color = pick(PAINT);
     const j = a + rnd(-0.025, 0.025);
     this.shots.push({ x, z, vx: Math.cos(j) * 46 + (owner?.vx ?? 0) * 0.5, vz: Math.sin(j) * 46 + (owner?.vz ?? 0) * 0.5, life: 0.75, owner, color });
@@ -419,7 +580,7 @@ export class Game {
       return true;
     }
     for (const p of this.peds.list) {
-      if (p.state === 'down' || Math.abs(p.x - s.x) > 1 || dist(p.x, p.z, s.x, s.z) > 0.55) continue;
+      if (p.state === 'down' || p.state === 'dead' || Math.abs(p.x - s.x) > 1 || dist(p.x, p.z, s.x, s.z) > 0.55) continue;
       burst(1.3);
       p.shirt = [...s.color];
       if (p.cop) this.wanted.crime(35, p.x, p.z, true);
@@ -439,17 +600,24 @@ export class Game {
 
   // ---------- police and hospital ----------
   arrest() {
-    if (this.over) return;
-    this.stats.busted++;
-    this.over = { kind: 'police', t: 4.2, line: pick(BUSTED) };
-    this.audio.fail();
+    this.end('police');
   }
 
   die() {
+    this.end('hospital');
+  }
+
+  private end(kind: 'police' | 'hospital') {
     if (this.over) return;
-    this.stats.wasted++;
-    this.over = { kind: 'hospital', t: 4.2, line: pick(WASTED) };
+    if (kind === 'police') this.stats.busted++;
+    else this.stats.wasted++;
+    const line = pick(kind === 'police' ? BUSTED : WASTED);
+    this.over = { kind, t: 4.2 + line.length * 0.03, line };
+    this.shop = false;
+    this.focus.clear();
+    this.voices.stop();
     this.audio.fail();
+    this.narrate(line, this.narrate(kind === 'police' ? NARR.busted : NARR.wasted));
   }
 
   private respawn() {
@@ -463,6 +631,7 @@ export class Game {
     }
     if (this.missions.active) this.missions.fail(kind === 'police' ? 'Sebrali tě.' : 'Skončil jsi v nemocnici.');
     this.wanted.clear();
+    if (kind === 'police' && this.arms.confiscate()) this.message('Zbraně ti sebrali. I kapra.', 'bad');
     this.peds.list = this.peds.list.filter((p) => !p.cop);
     for (const c of [...this.vehicles]) if (c.type === 'policie' && c.parkSpot < 0 && dist(c.x, c.z, this.player.x, this.player.z) < 60) this.removeVehicle(c);
     const at = this.city.places[kind === 'police' ? 'policie' : 'nemocnice'];
@@ -481,7 +650,7 @@ export class Game {
     for (const t of this.toasts) t.t -= dt;
     this.toasts = this.toasts.filter((t) => t.t > 0);
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
-    if (this.dialog) {
+    if (this.dialog || this.shop) {
       input.pressed.clear();
       this.audio.update({ speed: null, throttle: 0, heavy: false, slide: 0, siren: Infinity });
       return;
@@ -502,9 +671,11 @@ export class Game {
     }
     if (input.pressed.has('enter')) p.toggleCar();
     if (input.pressed.has('horn') && p.vehicle) this.honk(p.vehicle);
-    if (input.pressed.has('radio') && p.vehicle) this.message(`📻 ${this.audio.cycleStation()}`, 'info');
+    if (input.pressed.has('radio') && p.vehicle) this.tune();
+    if (input.pressed.has('weapon') && !this.over) this.arms.cycle();
     input.pressed.clear();
-    if (input.shoot) p.shoot();
+    if (input.shoot) this.arms.fire();
+    this.focus.update();
 
     p.update(dt);
     this.traffic.update(dt);
@@ -513,7 +684,10 @@ export class Game {
     this.updateVehicles(dt);
     this.peds.update(dt);
     this.runOver();
+    this.arms.update(dt);
     this.updateShots(dt);
+    this.goods.update(dt);
+    if (this.waypoint && ((this.waypoint.t -= dt) <= 0 || dist(p.x, p.z, this.waypoint.x, this.waypoint.z) < 3)) this.waypoint = null;
     this.coffin?.update(dt, this);
     this.lakovna();
     if (!this.over) this.missions.update(dt);
@@ -530,9 +704,16 @@ export class Game {
     if (this.weatherTimer <= 0) {
       this.rain = !this.rain && Math.random() < 0.4;
       this.weatherTimer = this.rain ? rnd(50, 90) : rnd(90, 180);
-      if (this.rain) this.news('Počasí: prší. Meteorologové jsou překvapeni, že to tentokrát vyšlo.');
+      if (this.rain) this.news(NEWS_RAIN);
     }
     this.wet = clamp(this.wet + (this.rain ? dt * 0.09 : -dt * 0.03), 0, 1);
+  }
+
+  private tune() {
+    const name = this.audio.cycleStation();
+    this.message(`📻 ${name}`, 'info');
+    this.voices.stop('radio');
+    this.voices.say('dj', STATION_LINES[this.audio.station], { ch: 'radio', fx: 'radio' });
   }
 
   private honk(v: Vehicle) {
@@ -639,7 +820,7 @@ export class Game {
       const sp = v.speed;
       if (sp < 2.8) continue;
       for (const p of this.peds.list) {
-        if (p.state === 'down' || Math.abs(p.x - v.x) > 6 || Math.abs(p.z - v.z) > 6 || v.distanceTo(p.x, p.z) > 0.32) continue;
+        if (p.state === 'down' || p.state === 'dead' || Math.abs(p.x - v.x) > 6 || Math.abs(p.z - v.z) > 6 || v.distanceTo(p.x, p.z) > 0.32) continue;
         if (sp < 4.5) {
           const dx = p.x - v.x, dz = p.z - v.z, d = Math.hypot(dx, dz) || 1;
           p.x += (dx / d) * 0.25;
@@ -708,12 +889,18 @@ export class Game {
     if (this.ticker) return;
     const i = this.newsQueue.findIndex((n) => n.delay <= 0);
     if (i >= 0) {
-      this.ticker = { text: this.newsQueue.splice(i, 1)[0].text, t: 9 };
+      this.broadcast(this.newsQueue.splice(i, 1)[0].text);
       this.newsTimer = Math.max(this.newsTimer, 30);
     } else if (this.newsTimer <= 0) {
       this.newsTimer = rnd(45, 75);
-      if (this.player.vehicle && this.audio.station < 3) this.ticker = { text: pick(NEWS_IDLE), t: 9 };
+      if (this.player.vehicle && this.audio.station < 3) this.broadcast(pick(NEWS_IDLE));
     }
+  }
+
+  private broadcast(text: string) {
+    this.ticker = { text: clean(text), t: 9 };
+    // you only hear it if there is a radio about
+    if (this.player.vehicle && this.audio.station < 3) this.voices.say('news', text, { ch: 'radio', fx: 'radio' });
   }
 
   private updateAudio() {
@@ -788,7 +975,8 @@ export class Game {
     lights.clear();
     parts.clear();
     for (const m of Object.values(this.inst.vehicles)) m.n = 0;
-    this.inst.person.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
+    this.inst.person.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
+    for (const set of [this.inst.held, this.inst.loose]) for (const id of HELD) if (set[id]) set[id]!.n = 0;
 
     const put = (it: Instanced, ...f: number[]) => {
       if ((it.n + 1) * 16 > it.data.length) return;
@@ -831,15 +1019,41 @@ export class Game {
       }
       if (lightsOn && c.type !== 'wagon') point(c.x, c.z, 5.5, [1, 0.85, 0.55], 0.55 * night);
     }
-    const lying = (it: number) => (it ? 1 : 0);
+    // a held thing: (x, y, z, angle), paint untouched, "lights" -1 and the tip angle
+    const hold = (id: WeaponId, x: number, z: number, a: number, pose: number) => {
+      const it = this.inst.held[id];
+      if (!it) return;
+      const h = handAt(x, z, a, pose, id);
+      put(it, h.x, h.y, h.z, a, 1, 1, 1, 0, -1, h.pitch, 0, 0);
+    };
     for (const o of this.peds.list) {
       if (!near(o.x, o.z)) continue;
-      put(this.inst.person, o.x, 0, o.z, o.a, o.shirt[0], o.shirt[1], o.shirt[2], o.phase, o.trousers[0], o.trousers[1], o.trousers[2], lying(o.state === 'down' ? 1 : 0), o.hair[0], o.hair[1], o.hair[2], o.swing);
+      let pose = 0;
+      if (o.state === 'down' || o.state === 'dead') pose = 1;
+      else if (o.state === 'hands') pose = -5;
+      else if (o.aim > 0) pose = o.cop && o.state !== 'attack' ? -1 : -3 - clamp(1 - o.aim / 0.3, 0, 1);
+      put(o.gender === 'f' ? this.inst.woman : this.inst.person, o.x, 0, o.z, o.a, o.shirt[0], o.shirt[1], o.shirt[2], o.phase, o.trousers[0], o.trousers[1], o.trousers[2], pose, o.hair[0], o.hair[1], o.hair[2], o.swing);
+      if (pose === -1 && o.cop) hold('pistol', o.x, o.z, o.a, pose);
     }
     if (!v && !this.attracting) {
-      put(this.inst.person, p.x, 0, p.z, p.a, 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, lying(p.down > 0 || this.over ? 1 : 0), 0.3, 0.18, 0.08, p.swing);
+      const downed = p.down > 0 || !!this.over;
+      const pose = downed ? 1 : this.arms.pose();
+      put(this.inst.person, p.x, 0, p.z, p.a, 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, pose, 0.3, 0.18, 0.08, p.swing);
+      if (!downed && this.arms.current !== 'fists') hold(this.arms.current, p.x, p.z, p.a, pose);
       if (night > 0.2) point(p.x, p.z, 5.5, [0.8, 0.85, 1], 0.4 * night);
     }
+    for (const b of this.arms.bottles) {
+      const it = this.inst.held.molotov;
+      if (it) put(it, b.x, b.y, b.z, Math.atan2(b.vz, b.vx), 1, 1, 1, 0, -1, this.time * 14, 0, 0);
+    }
+    for (const f of this.arms.fires) if (near(f.x, f.z)) point(f.x, f.z, 9 * Math.min(1, f.t / 1.5), [1, 0.5, 0.15], 1.3 + Math.random() * 0.5);
+    if (!this.attracting)
+      for (const s of this.goods.list) {
+        if (s.wait > 0 || !near(s.x, s.z)) continue;
+        const it = this.inst.loose[s.id];
+        if (it) put(it, s.x, 1.05 + Math.sin(this.time * 2.6 + s.x) * 0.16, s.z, this.time * 1.7 + s.z, 1, 1, 1, 0, -1, 0, 0, 0);
+        point(s.x, s.z, 3.6, [1, 0.62, 0.2], 0.55 + 0.25 * Math.sin(this.time * 4 + s.x));
+      }
     const gold: [number, number, number] = [1, 0.74, 0.16];
     this.city.gnomes.forEach((g, i) => {
       if (!this.missions.gnomes.has(i) && near(g.x, g.z)) put(this.inst.gnome, g.x, Math.abs(Math.sin(this.time * 2 + i)) * 0.12, g.z, this.time * 1.4 + i, gold[0], gold[1], gold[2], 0);
@@ -871,6 +1085,14 @@ export class Game {
     markers.length = 0;
     if (!this.attracting) this.missions.markers(markers);
     if (!v && !this.over && !this.attracting) markers.push({ x: p.x, z: p.z, r: 0.85, h: 0.04, color: [0.5, 0.55, 0.6] });
+    if (!this.attracting) {
+      for (const s of this.goods.list) if (s.wait <= 0 && near(s.x, s.z)) markers.push({ x: s.x, z: s.z, r: 0.9, h: 0.25, color: [1, 0.55, 0.12] });
+      const shop = this.city.places.zbrane;
+      if (near(shop.x, shop.z)) markers.push({ x: shop.x, z: shop.z, r: 1.5, h: 0.5, color: [1, 0.55, 0.12] });
+      if (this.waypoint) markers.push({ x: this.waypoint.x, z: this.waypoint.z, r: 2.2, h: 1.6, color: [0.25, 0.7, 1] });
+      const aimed = this.focus.point();
+      if (aimed) markers.push({ x: aimed.x, z: aimed.z, r: this.focus.vehicle ? 2.6 : 0.95, h: this.focus.auto ? 0.9 : 0.35, color: [1, 0.12, 0.08] });
+    }
     if (this.coffin && !this.coffin.loaded && this.coffin.loading > 0) markers.push({ x: this.coffin.box.x, z: this.coffin.box.z, r: 3 - this.coffin.loading * 1.4, h: 0.3, color: [1, 1, 1] });
 
     const shake = this.fx.shake * this.fx.shake;

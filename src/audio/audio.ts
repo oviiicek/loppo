@@ -1,13 +1,6 @@
 /** all sound is synthesised: engine, effects and three radio stations */
 
 export const STATIONS = ['Dechovka Brod', 'Sídliště FM', 'Noční jízda', 'Rádio vypnuto'];
-export const STATION_LINES = [
-  'Posloucháte nejlepší dechovku v okrese. A jedinou.',
-  'V bytě 14 mají novou pračku. Všichni to slyšíme.',
-  'Jsou tři ráno. Běžte spát. Já taky nemůžu.',
-  'Ticho. Konečně.',
-];
-
 export interface EngineState {
   /** null when on foot */
   speed: number | null;
@@ -40,6 +33,9 @@ export class Audio {
   private master!: GainNode;
   private sfx!: GainNode;
   private music!: GainNode;
+  /** everything but the voices, turned down while somebody talks */
+  private bed!: GainNode;
+  voiceOut: GainNode | null = null;
   private noiseBuf!: AudioBuffer;
   private engine!: { a: OscillatorNode; b: OscillatorNode; gain: GainNode; filter: BiquadFilterNode };
   private skid!: GainNode;
@@ -69,11 +65,16 @@ export class Audio {
     this.master.gain.value = this.muted ? 0 : 0.9;
     const comp = ctx.createDynamicsCompressor();
     this.master.connect(comp).connect(ctx.destination);
+    this.bed = ctx.createGain();
+    this.bed.connect(this.master);
+    this.voiceOut = ctx.createGain();
+    this.voiceOut.gain.value = 1.15;
+    this.voiceOut.connect(this.master);
     this.sfx = ctx.createGain();
-    this.sfx.connect(this.master);
+    this.sfx.connect(this.bed);
     this.music = ctx.createGain();
     this.music.gain.value = 0;
-    this.music.connect(this.master);
+    this.music.connect(this.bed);
     this.noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = this.noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -128,6 +129,20 @@ export class Audio {
     this.sirenO.start();
     lfo.start();
     this.nextNote = ctx.currentTime + 0.1;
+  }
+
+  get context() {
+    return this.ctx;
+  }
+
+  blipUi() {
+    if (!this.gate('ui', 0.08)) return;
+    this.blip(84, 0.07, 'square', 0.05);
+    this.blip(91, 0.07, 'square', 0.05, 0.05);
+  }
+
+  duck(level: number) {
+    if (this.ctx) this.bed.gain.setTargetAtTime(level, this.ctx.currentTime, level < 1 ? 0.06 : 0.35);
   }
 
   setMuted(m: boolean) {
@@ -412,6 +427,85 @@ export class Audio {
   count(go: boolean) {
     this.blip(go ? 84 : 72, go ? 0.5 : 0.18, 'square', 0.1, 0, 2400);
   }
+  /** one shot, by the kind of weapon */
+  gun(kind: 'pistol' | 'smg' | 'shotgun' | 'rocket', dist = 0) {
+    if (dist > 75 || !this.gate(`gun-${kind}`, kind === 'smg' ? 0.06 : 0.1)) return;
+    const v = 1 - dist / 85;
+    const t = this.ctx!.currentTime;
+    if (kind === 'pistol') {
+      this.noise(0.09, 1500, 'bandpass', 0.55 * v);
+      this.noise(0.22, 500, 'lowpass', 0.3 * v);
+      this.kick(t, 0.45 * v, this.sfx);
+    } else if (kind === 'smg') {
+      this.noise(0.05, 2100, 'bandpass', 0.42 * v);
+      this.kick(t, 0.22 * v, this.sfx);
+    } else if (kind === 'shotgun') {
+      this.noise(0.28, 900, 'lowpass', 0.8 * v);
+      this.noise(0.1, 2600, 'bandpass', 0.35 * v);
+      this.kick(t, 0.7 * v, this.sfx);
+    } else {
+      // a rocket whooshes off with a whistle
+      this.noise(0.5, 700, 'bandpass', 0.35 * v);
+      const o = this.ctx!.createOscillator(), g = this.ctx!.createGain();
+      o.frequency.setValueAtTime(420, t);
+      o.frequency.exponentialRampToValueAtTime(1500, t + 0.6);
+      g.gain.setValueAtTime(0.08 * v, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+      o.connect(g).connect(this.sfx);
+      o.start(t);
+      o.stop(t + 0.7);
+    }
+  }
+  /** fireworks crackle after the bang */
+  crackle(dist: number) {
+    if (dist > 90 || !this.gate('crackle', 0.3)) return;
+    for (let i = 0; i < 14; i++) this.noise(0.03, 3000 + Math.random() * 3000, 'bandpass', 0.22 * (1 - dist / 100), 0.15 + Math.random() * 0.7);
+  }
+  swing() {
+    if (!this.gate('swing', 0.1)) return;
+    this.noise(0.12, 900, 'bandpass', 0.12);
+  }
+  /** what a melee hit sounds like depends on what you hit with */
+  hitSound(with_: 'fists' | 'shovel' | 'carp') {
+    if (!this.gate('hit', 0.1)) return;
+    const t = this.ctx!.currentTime;
+    if (with_ === 'shovel') {
+      this.blip(67, 0.3, 'triangle', 0.22);
+      this.blip(79.3, 0.22, 'sine', 0.12);
+      this.noise(0.08, 800, 'lowpass', 0.35);
+    } else if (with_ === 'carp') {
+      this.noise(0.09, 1200, 'lowpass', 0.6);
+      this.noise(0.14, 450, 'lowpass', 0.45, 0.03);
+      this.blip(40, 0.08, 'sine', 0.2, 0.02);
+    } else {
+      this.kick(t, 0.35, this.sfx);
+      this.noise(0.05, 900, 'lowpass', 0.3);
+    }
+  }
+  glass(dist: number) {
+    if (dist > 60 || !this.gate('glass', 0.1)) return;
+    for (let i = 0; i < 6; i++) this.blip(96 + Math.random() * 14, 0.08, 'triangle', 0.08, i * 0.025);
+    this.noise(0.5, 600, 'lowpass', 0.4, 0.05);
+  }
+  empty() {
+    if (!this.gate('empty', 0.3)) return;
+    this.noise(0.02, 2500, 'bandpass', 0.2);
+  }
+  reload() {
+    if (!this.gate('reload', 0.3)) return;
+    this.noise(0.05, 1800, 'bandpass', 0.25);
+    this.noise(0.06, 1100, 'bandpass', 0.3, 0.11);
+  }
+  /** somebody's soul leaving */
+  soul(dist: number) {
+    if (dist > 45 || !this.gate('soul', 0.4)) return;
+    [79, 83, 86, 91].forEach((n, i) => this.blip(n, 0.35, 'sine', 0.05 * (1 - dist / 50), i * 0.09));
+  }
+  heal() {
+    if (!this.gate('heal', 0.4)) return;
+    [72, 76, 79].forEach((n, i) => this.blip(n, 0.2, 'sine', 0.12, i * 0.08));
+  }
+
   /** a slide whistle, for things that fall off */
   fall() {
     if (!this.ctx || !this.gate('fall', 0.5)) return;

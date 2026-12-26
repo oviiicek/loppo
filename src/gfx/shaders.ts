@@ -41,6 +41,12 @@ void main() {
 #endif
 #ifdef VEHICLE
   // iPos: x,y,z,angle | iA: paint rgb, damage | iB: lights, brake, beacon, roll
+  // a negative "lights" marks something held in a hand: iB.y is how far it is tipped
+  if (iB.x < -0.5) {
+    float cp = cos(iB.y), sp = sin(iB.y);
+    p.xy = vec2(p.x*cp - p.y*sp, p.x*sp + p.y*cp);
+    n.xy = vec2(n.x*cp - n.y*sp, n.x*sp + n.y*cp);
+  }
   p.z += p.y * iB.w;
   float c = cos(iPos.w), s = sin(iPos.w);
   p = vec3(iPos.x + c*p.x - s*p.z, iPos.y + p.y, iPos.z + s*p.x + c*p.z);
@@ -58,6 +64,16 @@ void main() {
   else if (part == 2) { ang = -sw; pivot = 0.92; }
   else if (part == 3 || part == 9) { ang = -sw*0.85; pivot = 1.48; }
   else if (part == 4 || part == 10) { ang = sw*0.85; pivot = 1.48; }
+  // iB.a below zero is a pose: -1 aim right, -2 aim both, -3..-4 a swing, -5 hands up
+  float pose = iB.a;
+  bool arm = part == 3 || part == 4 || part == 9 || part == 10;
+  bool right = part == 4 || part == 10;
+  if (pose < -0.5 && arm) {
+    if (pose > -1.5) { if (right) { ang = 1.52; pivot = 1.74; } }
+    else if (pose > -2.5) { ang = right ? 1.5 : 1.36; pivot = 1.74; }
+    else if (pose > -4.5) { if (right) { ang = mix(3.0, 0.5, clamp(-pose - 3.0, 0.0, 1.0)); pivot = 1.74; } }
+    else { ang = 2.9; pivot = 1.74; }
+  }
   if (pivot > 0.0) {
     float ca = cos(ang), sa = sin(ang);
     vec2 r = vec2(p.x, p.y - pivot);
@@ -69,8 +85,8 @@ void main() {
   else if (part == 1 || part == 2) col *= iB.rgb;
   else if (part == 6) col *= iC.rgb;
   if (iB.a > 0.5) {
-    p = vec3(p.y - 0.9, 0.18 + max(p.x, -0.15)*0.7, p.z);
-    n = vec3(n.y, n.x, n.z);
+    p = vec3(p.y - 0.9, 0.18 + max(p.x, -0.15)*0.7, -p.z);
+    n = vec3(n.y, n.x, -n.z);
   }
   float c = cos(iPos.w), s = sin(iPos.w);
   p = vec3(iPos.x + c*p.x - s*p.z, iPos.y + p.y, iPos.z + s*p.x + c*p.z);

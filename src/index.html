@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>KŠEFT</title>
-<meta name="claude:search" content="KŠEFT is a top-down 3D driving and crime-comedy game in Czech, set in the small town of Vraní Brod and made for phones. Walk, borrow cars, take eight story jobs full of dark humor, dodge the police and hunt golden garden gnomes. It plays like old top-down city crime games.">
+<meta name="claude:search" content="KŠEFT is a top-down 3D driving and crime-comedy game in Czech with voiced characters, set in the small town of Vraní Brod and made for phones. Walk, borrow cars, take eight story jobs full of dark humor, tap people to talk to them or target them, collect cartoonish weapons, dodge the police and hunt golden garden gnomes.">
 <!--HEAD-->
 <style>
   :root { --ink: #15131a; --cream: #fff4d6; --gold: #ffd23a; --red: #e63d2e; --green: #43ff7a; --panel: rgba(16, 14, 22, 0.72);
@@ -109,6 +109,50 @@
   #stickhint { position: absolute; left: calc(30px + var(--l)); bottom: calc(30px + var(--b)); width: 110px; height: 110px; border-radius: 50%; border: 2px dashed rgba(255, 244, 214, 0.35); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; opacity: 0.7; pointer-events: none; }
   #controls[data-mode="car"] #stickhint { display: none; }
 
+  /* ---- weapons, targets, the shop ---- */
+  #panels > * { pointer-events: auto; }
+  #weapon { position: absolute; right: calc(128px + var(--r)); bottom: calc(100px + var(--b)); width: 66px; height: 50px; border-radius: 13px; background: var(--panel); border: 2px solid rgba(255,210,58,0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; }
+  #weapon svg { width: 30px; height: 25px; fill: var(--cream); pointer-events: none; }
+  #weapon b { font-size: 12px; pointer-events: none; }
+  #panels[data-mode="car"] #weapon { right: auto; left: calc(16px + var(--l)); bottom: calc(116px + var(--b)); }
+  #arsenal { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(160px + var(--b)); width: min(440px, 94vw); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; background: rgba(18,15,24,0.95); border: 2px solid var(--gold); border-radius: 14px; }
+  #arsenal button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 3px; border-radius: 9px; background: rgba(255,255,255,0.07); border: 2px solid transparent; min-height: 62px; touch-action: none; }
+  #arsenal button.on { border-color: var(--gold); background: rgba(255,210,58,0.16); }
+  #arsenal svg { width: 30px; height: 26px; fill: var(--cream); pointer-events: none; }
+  #arsenal span { font-size: 11px; font-weight: 700; text-align: center; line-height: 1.1; pointer-events: none; }
+  #arsenal b { font-size: 11px; color: var(--gold); pointer-events: none; }
+  #reticle { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none !important; }
+  #reticle svg { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; fill: none; stroke: #ff3b2e; stroke-width: 3; filter: drop-shadow(0 0 3px #000); animation: turn 3s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  #target { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(154px + var(--b)); width: min(360px, 94vw); background: rgba(18,15,24,0.93); border: 2px solid #e63d2e; border-radius: 14px; padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 6px; }
+  .t-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  #t-name { font-size: 15px; color: var(--gold); margin-right: 7px; }
+  #t-bio { font-size: 12px; opacity: 0.8; }
+  #t-close { flex: none; width: 34px; height: 30px; margin: -3px -4px 0 0; font-size: 17px; font-weight: 900; touch-action: none; }
+  .t-hp { height: 5px; border-radius: 3px; background: rgba(0,0,0,0.6); overflow: hidden; }
+  #t-hp { display: block; height: 100%; background: linear-gradient(#ff8a7a, var(--red)); }
+  .t-row { display: flex; gap: 7px; }
+  .t-row button { flex: 1; min-height: 40px; border-radius: 10px; font-weight: 900; font-size: 15px; border: 2px solid #000; touch-action: none; }
+  #t-act { background: var(--red); }
+  #t-act.on { background: var(--gold); color: #1b1408; }
+  #t-ask { background: var(--cream); color: #1b1408; }
+  #t-asks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  #t-asks button { min-height: 38px; padding: 3px 6px; border-radius: 9px; background: rgba(255,255,255,0.1); font-size: 12.5px; font-weight: 700; line-height: 1.15; touch-action: none; }
+  #t-asks button.rob { background: rgba(230,61,46,0.45); }
+  #shop { background: rgba(12, 9, 18, 0.95); z-index: 3; }
+  #shop-line { font-size: 15px; font-weight: 700; min-height: 40px; max-width: 460px; line-height: 1.3; }
+  #shop-money { font-size: 17px; font-weight: 900; color: #b6ff8a; }
+  #shop-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; width: min(520px, 94vw); flex: none; }
+  .ware { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 11px; background: var(--panel); border: 2px solid rgba(255,244,214,0.3); text-align: left; min-height: 52px; }
+  .ware:active { background: rgba(255,210,58,0.3); }
+  .ware svg { width: 30px; height: 30px; fill: var(--gold); flex: none; }
+  .ware span { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+  .ware b { font-size: 14px; }
+  .ware small { font-size: 11px; opacity: 0.7; }
+  .ware em { font-style: normal; font-weight: 900; font-size: 13px; color: #b6ff8a; white-space: nowrap; }
+  .ware.poor { opacity: 0.5; }
+  .ware.poor em { color: #ff7a66; }
+
   /* ---- menus ---- */
   .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; touch-action: pan-y; text-align: center; padding: calc(14px + var(--t)) 16px calc(14px + var(--b)); gap: 9px; }
   #loading { background: var(--ink); z-index: 5; }
@@ -125,6 +169,7 @@
   .big.alt { background: var(--cream); }
   .small { padding: 8px 14px; border-radius: 10px; background: var(--panel); border: 2px solid rgba(255,244,214,0.4); font-weight: 700; font-size: 14px; }
   .hint { font-size: 13px; opacity: 0.8; max-width: 520px; line-height: 1.4; }
+  .hint.credit { font-size: 11px; opacity: 0.6; }
   #tip { font-size: 15px; font-weight: 700; max-width: 440px; }
   .spin { width: 42px; height: 42px; border-radius: 50%; border: 5px solid rgba(255,210,58,0.25); border-top-color: var(--gold); animation: spin 0.9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -133,12 +178,27 @@
   #pausemenu .cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
   #pausemenu .side { display: flex; flex-direction: column; gap: 9px; align-items: center; max-width: 380px; }
 
+  @media (orientation: landscape) {
+    #target { bottom: calc(10px + var(--b)); width: min(340px, calc(100vw - 420px)); min-width: 280px; }
+    #arsenal { bottom: calc(10px + var(--b)); width: min(440px, calc(100vw - 420px)); min-width: 300px; }
+    body.aiming #toasts { bottom: auto; top: 96px; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    #shop { gap: 5px; padding-top: calc(8px + var(--t)); padding-bottom: calc(8px + var(--b)); }
+    #shop h2 { font-size: 20px; }
+    #shop-line { min-height: 20px; font-size: 14px; max-width: 700px; }
+    #shop-list { width: min(760px, 96vw); grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    #shop .ware { min-height: 50px; padding: 5px 8px; gap: 7px; }
+    #shop .big { padding: 7px 22px; font-size: 17px; }
+  }
   @media (orientation: portrait) {
     #top { top: calc(132px + var(--t)); width: 94vw; }
     #banner { top: 24%; }
     #toasts { top: 34%; bottom: auto; width: 92vw; }
     #btn-radio { right: calc(14px + var(--r)); bottom: calc(256px + var(--b)); }
     #btn-horn { right: calc(92px + var(--r)); bottom: calc(176px + var(--b)); }
+    /* driving, the pedals and switches own the bottom half: the target card goes up top */
+    #panels[data-mode="car"] #target { bottom: auto; top: calc(176px + var(--t)); }
   }
   @media (orientation: portrait) and (max-width: 420px) {
     #btn-left { width: 74px; height: 74px; left: calc(10px + var(--l)); }
@@ -160,7 +220,7 @@
   <div class="btn" data-btn="gas" id="btn-gas"><span>PLYN</span></div>
   <div class="btn" data-btn="brake" id="btn-brake"><span>BRZDA</span></div>
   <div class="btn" data-btn="hand" id="btn-hand"><span>RUČKA</span></div>
-  <div class="btn" data-btn="shoot" id="btn-shoot"><span>BARVA</span></div>
+  <div class="btn" data-btn="shoot" id="btn-shoot"><span id="shootLabel">BARVA</span></div>
   <div class="btn" data-btn="enter" id="btn-enter"><span id="enterLabel">NASTOUPIT</span></div>
   <div class="btn" data-btn="horn" id="btn-horn"><span id="hornLabel">KLAKSON</span></div>
   <div class="btn" data-btn="radio" id="btn-radio"><span>RÁDIO</span></div>
@@ -188,6 +248,26 @@
   <div id="dialog" hidden><div id="who"></div><p id="line"></p><span id="more">klepni ▸</span></div>
 </div>
 
+<div id="panels" class="layer" data-mode="foot" hidden>
+  <div id="reticle" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="17" stroke-dasharray="20 6.7"/><path d="M26 1v13M26 38v13M1 26h13M38 26h13"/></svg></div>
+  <div id="target" hidden>
+    <div class="t-head"><div><b id="t-name"></b><span id="t-bio"></span></div><button id="t-close" aria-label="Zrušit zaměření">✕</button></div>
+    <div class="t-hp"><i id="t-hp"></i></div>
+    <div class="t-row"><button id="t-act">STŘÍLET</button><button id="t-ask">ZEPTAT SE</button></div>
+    <div id="t-asks" hidden></div>
+  </div>
+  <button id="weapon" aria-label="Vybrat zbraň"></button>
+  <div id="arsenal" hidden></div>
+</div>
+
+<div id="shop" class="screen" hidden>
+  <h2>ŽELEZÁŘSTVÍ U REZA</h2>
+  <div id="shop-line"></div>
+  <div id="shop-money"></div>
+  <div id="shop-list"></div>
+  <button class="big" id="shop-close">ZAVŘÍT</button>
+</div>
+
 <div id="menu" class="screen" hidden>
   <h1>KŠEFT</h1>
   <div class="tag">Vraní Brod · město, kde se krade slušně</div>
@@ -198,8 +278,10 @@
   <div class="row">
     <button class="small" data-quality></button>
     <button class="small" data-sound></button>
+    <button class="small" data-voice></button>
   </div>
-  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Žlutá značka je práce, zelená je cíl.</div>
+  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš: můžeš se ho na něco zeptat, nebo ho přetáhnout kaprem. Žlutá značka je práce, zelená je cíl.</div>
+  <div class="hint credit">Hlasy jsou syntetické (Supertonic 3, licence OpenRAIL-M), žádný skutečný člověk se za nimi neskrývá.</div>
 </div>
 
 <div id="pausemenu" class="screen" hidden>
@@ -211,6 +293,7 @@
       <div class="row">
         <button class="small" data-quality></button>
         <button class="small" data-sound></button>
+        <button class="small" data-voice></button>
         <button class="small" id="unstuck">Jsem zaseklý</button>
         <button class="small" id="quit">Hlavní menu</button>
       </div>

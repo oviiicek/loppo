@@ -1,6 +1,7 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
 import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
+import { buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
 import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
@@ -8,6 +9,7 @@ import { paintLayers, paintSigns } from './gfx/textures.ts';
 import { Hud } from './ui/hud.ts';
 import { Input } from './ui/input.ts';
 import { TownMap } from './ui/map.ts';
+import { Panels } from './ui/panels.ts';
 import { pick } from './core/rng.ts';
 import { buildCity } from './world/city.ts';
 
@@ -20,17 +22,21 @@ const QUALITY: Record<string, Quality> = {
 };
 const QUALITY_NAMES: Record<string, string> = { auto: 'Grafika: auto', nizka: 'Grafika: nízká', stredni: 'Grafika: střední', vysoka: 'Grafika: vysoká' };
 
-interface Settings { quality: string; sound: boolean }
+interface Settings { quality: string; sound: boolean; voice: boolean }
 
 const loadSettings = (): Settings => {
   try {
-    return { quality: 'auto', sound: true, ...JSON.parse(localStorage.getItem('kseft.settings') ?? '{}') };
+    return { quality: 'auto', sound: true, voice: true, ...JSON.parse(localStorage.getItem('kseft.settings') ?? '{}') };
   } catch {
-    return { quality: 'auto', sound: true };
+    return { quality: 'auto', sound: true, voice: true };
   }
 };
 
 const paintFrame = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+/** one mesh for every kind of weapon; bare hands need none */
+const weapons = (renderer: Renderer, scale: number, cap: number, grow: Partial<Record<WeaponId, number>> = {}) =>
+  ({ fists: null, ...Object.fromEntries(HELD.map((id) => [id, renderer.addInstanced(buildWeapon(id, scale * (grow[id] ?? 1)), 'vehicle', cap)])) }) as Record<WeaponId, Instanced | null>;
 
 async function boot() {
   $('tip').textContent = pick(LOADING_TIPS);
@@ -59,6 +65,9 @@ async function boot() {
   const inst: Instances = {
     vehicles: Object.fromEntries(types.map((t, i) => [t, renderer.addInstanced(meshes[i], 'vehicle', 40)])) as Record<VehicleType, Instanced>,
     person: renderer.addInstanced(buildPerson(), 'person', 96),
+    woman: renderer.addInstanced(buildPerson(true), 'person', 64),
+    held: weapons(renderer, 1.45, 14, IN_HAND),
+    loose: weapons(renderer, 2.3, 4),
     gnome: renderer.addInstanced(buildGnome(), 'vehicle', 12),
     statue: renderer.addInstanced(buildStatue(), 'vehicle', 1),
     coffin: renderer.addInstanced(buildCoffin(), 'vehicle', 1),
@@ -72,6 +81,8 @@ async function boot() {
   const game = new Game(city, renderer, inst, audio, input);
   const map = new TownMap(game);
   const hud = new Hud(game, input, map);
+  const panels = new Panels(game);
+  game.voices.enabled = settings.voice;
 
   let state: 'menu' | 'play' | 'pause' = 'menu';
   let sinceSave = 0;
@@ -79,6 +90,7 @@ async function boot() {
   const labels = () => {
     document.querySelectorAll('[data-quality]').forEach((b) => (b.textContent = QUALITY_NAMES[settings.quality]));
     document.querySelectorAll('[data-sound]').forEach((b) => (b.textContent = settings.sound ? 'Zvuk: zapnutý' : 'Zvuk: vypnutý'));
+    document.querySelectorAll('[data-voice]').forEach((b) => (b.textContent = settings.voice ? 'Dabing: zapnutý' : 'Dabing: vypnutý'));
   };
   document.querySelectorAll('[data-quality]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -98,6 +110,14 @@ async function boot() {
       labels();
     }),
   );
+  document.querySelectorAll('[data-voice]').forEach((b) =>
+    b.addEventListener('click', () => {
+      settings.voice = game.voices.enabled = !settings.voice;
+      if (!settings.voice) game.voices.stop();
+      saveSettings();
+      labels();
+    }),
+  );
   labels();
 
   const goFullscreen = () => {
@@ -108,7 +128,7 @@ async function boot() {
   const openMenu = () => {
     state = 'menu';
     $('menu').hidden = false;
-    $('hud').hidden = $('controls').hidden = $('pausemenu').hidden = true;
+    $('hud').hidden = $('controls').hidden = $('pausemenu').hidden = $('panels').hidden = $('shop').hidden = true;
     $('continue').hidden = !Game.hasSave();
     input.clear();
     game.attractStart();
@@ -122,6 +142,7 @@ async function boot() {
     $('hud').hidden = $('controls').hidden = false;
     input.clear();
     hud.reset();
+    panels.reset();
     game.begin(saved);
     state = 'play';
   };
@@ -151,6 +172,7 @@ async function boot() {
       `Úkoly: ${game.missions.done.size}/8`,
       `Trpaslíci: ${game.missions.gnomes.size}/12`,
       `Sražení důchodci: ${s.knocked}`,
+      `Natažené bačkory: ${s.killed}`,
       `Omluvy: 0`,
       `Půjčená auta: ${s.stolen}`,
       `Vraky: ${s.wrecked}`,
@@ -180,7 +202,10 @@ async function boot() {
     audio.resume();
     input.clear();
   };
-  input.onPause = () => (state === 'pause' ? resume() : pause());
+  input.onPause = () => (state === 'pause' ? resume() : game.shop ? game.goods.close() : pause());
+  input.onTap = (x, y) => {
+    if (state === 'play' && !panels.dismiss()) game.focus.tapAt(x, y);
+  };
   $('pause').addEventListener('click', pause);
   $('resume').addEventListener('click', resume);
   $('quit').addEventListener('click', () => {
@@ -226,6 +251,7 @@ async function boot() {
     renderer.render(game.frame());
     if (state === 'play') {
       hud.update(dt);
+      panels.update();
       // money and gnomes should survive a closed tab
       if ((sinceSave += dt) > 20) {
         sinceSave = 0;
@@ -252,6 +278,8 @@ async function boot() {
   openMenu();
   $('loading').hidden = true;
   requestAnimationFrame(frame);
+  // unpacking the recorded lines takes a moment; do it while the menu is up
+  setTimeout(() => game.voices.warm(), 300);
 
   // when a new version of the page replaces the running one, carry straight on
   type Kept = { playing?: boolean };
@@ -268,7 +296,7 @@ async function boot() {
   if (hot?.ready) hot.ready(carryOn);
   else carryOn(hot?.data);
   // handles for automated tests
-  Object.assign(window, { kseft: { game, renderer, input, hud, play, pause, resume, get state() { return state; } } });
+  Object.assign(window, { kseft: { game, renderer, input, hud, panels, voices: game.voices, audio: game.audio, play, pause, resume, get state() { return state; } } });
 }
 
 boot().catch((e) => {
