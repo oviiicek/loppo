@@ -2,6 +2,7 @@
 import { angleDiff, clamp } from '../core/math.ts';
 import { Surf } from '../world/layout.ts';
 import { CARJACK } from './dialogue.ts';
+import { YOU } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -178,7 +179,7 @@ export class Player {
       const out = g.peds.make(v.x + s * (v.spec.wid / 2 + 0.7), v.z - c * (v.spec.wid / 2 + 0.7), cop);
       if (!cop) {
         g.peds.scare(out, v.x, v.z, 6);
-        g.peds.speak(out, CARJACK, true);
+        g.peds.speak(out, CARJACK, YOU);
       }
       g.wanted.crime(cop ? 70 : 28, v.x, v.z, cop);
     } else if (v.type === 'policie') g.wanted.crime(55, v.x, v.z, false);

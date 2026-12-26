@@ -3,8 +3,8 @@ import { dist } from '../core/math.ts';
 import { pick } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import {
-  ASK, COP_CLEAN, COP_DEAL, COP_HELLO, COP_POOR, COP_TIME, GIVE, GNOMEDIR, GUNS, HOW, JOKES, L, LAUGH, ME, NOGNOME, NOWORK, RAGE, REFUSE, ROBBED, WORK,
-  type AskId, type Pair,
+  ASK, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_POOR, COP_TIME, GIVE, GNOMEDIR, GUNS, HOW, JOKES, L, LAUGH, ME, NOGNOME, NOWORK,
+  own, RAGE, REFUSE, ROBBED, sideOf, WORK, type AskId, type Pair,
 } from './dialogue.ts';
 import type { Game, Spoken } from './game.ts';
 import type { Ped } from './peds.ts';
@@ -142,6 +142,7 @@ export class Focus {
   options(): AskId[] {
     if (!this.ped) return [];
     if (this.ped.cop) return ['copHello', 'copDeal', 'copTime'];
+    if (this.ped.bum) return ['bumCigo', 'bumRohlik', 'bumStovka', 'bumNo', 'bumWork'];
     const list: AskId[] = ['how', 'work', 'gnome', 'gun', 'money', 'joke'];
     if (this.armed) list.push('rob');
     return list;
@@ -161,10 +162,29 @@ export class Focus {
     o.a = Math.atan2(pl.z - o.z, pl.x - o.x);
     pl.a = o.a + Math.PI;
 
-    const voice = o.cop ? 'cop' : o.gender === 'm' ? 'pedm' : 'pedf';
+    const persona = o.persona ?? 'brnak';
+    const voice = o.cop ? 'cop' : o.bum ? 'bezdak' : persona;
     const reply = (text: string): Spoken => ({ who: o.name, text, voice, rate: o.rate });
-    const pair = (list: Pair[]) => pick(list)[o.gender === 'm' ? 0 : 1];
-    const one = (p: Pair) => p[o.gender === 'm' ? 0 : 1];
+    const pair = (list: Pair[]) => pick(own(list, persona))[sideOf(persona)];
+    const one = (p: Pair) => p[sideOf(persona)];
+    /** which of the eight directions the nearest gnome still hiding lies in */
+    const gnomeWay = () => {
+      let near: { x: number; z: number } | null = null, best = Infinity;
+      g.city.gnomes.forEach((q, i) => {
+        const d = dist(q.x, q.z, o.x, o.z);
+        if (!g.missions.gnomes.has(i) && d < best) {
+          best = d;
+          near = q;
+        }
+      });
+      if (!near) return null;
+      const n = near as { x: number; z: number };
+      return { at: n, way: (Math.round(Math.atan2(n.z - o.z, n.x - o.x) / (Math.PI / 4)) + 8) % 8 };
+    };
+    if (o.bum) {
+      o.bum.waiting = false;
+      o.bum.next = g.time + 25;
+    }
     const coins = (min: number, max: number) => min + Math.floor((Math.random() * (max - min)) / 10) * 10;
     const cash = (amount: number) => {
       pl.money += amount;
@@ -183,21 +203,34 @@ export class Focus {
         lines = [reply(g.missions.next && !g.missions.active ? pair(WORK) : one(NOWORK))];
         break;
       case 'gnome': {
-        let near: { x: number; z: number } | null = null, best = Infinity;
-        g.city.gnomes.forEach((q, i) => {
-          const d = dist(q.x, q.z, o.x, o.z);
-          if (!g.missions.gnomes.has(i) && d < best) {
-            best = d;
-            near = q;
-          }
-        });
-        if (near) {
-          const n = near as { x: number; z: number };
-          const way = (Math.round(Math.atan2(n.z - o.z, n.x - o.x) / (Math.PI / 4)) + 8) % 8;
-          lines = [reply(one(GNOMEDIR[way]))];
-        } else lines = [reply(one(NOGNOME))];
+        const hint = gnomeWay();
+        lines = [reply(one(hint ? GNOMEDIR[hint.way] : NOGNOME))];
         break;
       }
+      case 'bumCigo':
+      case 'bumNo':
+      case 'bumWork':
+        lines = [reply(BUM_REPLY[id])];
+        break;
+      case 'bumRohlik':
+        if (pl.money < 5) lines = [reply(BUM_POOR)];
+        else {
+          lines = [reply(BUM_REPLY.bumRohlik)];
+          after = () => cash(-5);
+        }
+        break;
+      case 'bumStovka':
+        if (pl.money < 100) lines = [reply(BUM_POOR)];
+        else {
+          // a generous sir gets a secret for it
+          const hint = gnomeWay();
+          lines = [reply(BUM_REPLY.bumStovka), reply(hint ? BUM_GNOME[hint.way] : BUM_NOGNOME)];
+          after = () => {
+            cash(-100);
+            if (hint) g.setWaypoint(hint.at, 'Trpaslík (prý)');
+          };
+        }
+        break;
       case 'gun':
         lines = [reply(pair(GUNS))];
         after = () => g.setWaypoint(g.city.places.zbrane, 'Železářství U Reza');

@@ -49,6 +49,8 @@
   #status.hurry { color: #ff5a4a; animation: blink 0.6s steps(2) infinite; }
   #ticker { font-size: 13px; line-height: 1.3; background: rgba(120, 20, 20, 0.82); border-radius: 8px; padding: 4px 10px; animation: drop 0.3s ease-out; }
   @keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
+  #lyric { font-size: 14px; font-weight: 700; font-style: italic; line-height: 1.3; background: rgba(16, 14, 22, 0.8); border-radius: 9px; padding: 4px 11px; border-left: 4px solid var(--gold); }
+  body.aiming #lyric { display: none; }
 
   #toasts { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12px + var(--b)); width: clamp(240px, calc(100vw - 500px), 460px); display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .toast { background: var(--panel); border-radius: 9px; padding: 6px 13px; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.3; animation: pop 0.22s ease-out; border-left: 4px solid #9ab; }
@@ -178,7 +180,23 @@
   #pausemenu .cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
   #pausemenu .side { display: flex; flex-direction: column; gap: 9px; align-items: center; max-width: 380px; }
 
+  /* ---- the song list ---- */
+  #songs { background: rgba(12, 9, 18, 0.96); z-index: 6; }
+  #songs .cols { display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(760px, 94vw); flex: none; }
+  #song-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; width: 100%; max-width: 440px; }
+  .song { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px; background: var(--panel); border: 2px solid rgba(255,244,214,0.3); text-align: left; min-height: 52px; }
+  .song i { font-style: normal; font-size: 17px; width: 18px; flex: none; color: var(--gold); text-align: center; }
+  .song span { display: flex; flex-direction: column; line-height: 1.15; }
+  .song b { font-size: 13.5px; }
+  .song small { font-size: 11px; opacity: 0.7; }
+  .song.on { border-color: var(--gold); background: rgba(255,210,58,0.16); }
+  #song-lyrics { width: 100%; max-width: 440px; height: 30vh; min-height: 130px; overflow-y: auto; touch-action: pan-y; font-size: 15px; line-height: 1.45; border-radius: 11px; background: rgba(0,0,0,0.35); padding: 10px 12px; }
+  #song-lyrics p.now { color: var(--gold); font-weight: 900; }
+
   @media (orientation: landscape) {
+    #songs .cols { flex-direction: row; align-items: stretch; justify-content: center; }
+    #song-list { grid-template-columns: repeat(2, 1fr); align-content: start; }
+    #song-lyrics { height: auto; max-height: 56vh; }
     #target { bottom: calc(10px + var(--b)); width: min(340px, calc(100vw - 420px)); min-width: 280px; }
     #arsenal { bottom: calc(10px + var(--b)); width: min(440px, calc(100vw - 420px)); min-width: 300px; }
     body.aiming #toasts { bottom: auto; top: 96px; }
@@ -241,6 +259,7 @@
     <div id="objective" hidden><span id="obj-text"></span><span id="obj-dist"></span></div>
     <div id="status" hidden></div>
     <div id="ticker" hidden>📻 <span id="ticker-text"></span></div>
+    <div id="lyric" hidden>♪ <span id="lyric-text"></span></div>
   </div>
   <div id="toasts"></div>
   <div id="banner" hidden><div id="banner-title"></div><div id="banner-sub"></div></div>
@@ -279,9 +298,10 @@
     <button class="small" data-quality></button>
     <button class="small" data-sound></button>
     <button class="small" data-voice></button>
+    <button class="small" data-songs hidden>📻 Písničky</button>
   </div>
   <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš: můžeš se ho na něco zeptat, nebo ho přetáhnout kaprem. Žlutá značka je práce, zelená je cíl.</div>
-  <div class="hint credit">Hlasy jsou syntetické (Supertonic 3, licence OpenRAIL-M), žádný skutečný člověk se za nimi neskrývá.</div>
+  <div class="hint credit">Hlasy jsou syntetické (ZONOS3-Mini od Zyphry, licence Apache 2.0) a písničky v rádiu nazpívala umělá inteligence (ACE-Step 1.5), žádný skutečný člověk se za nimi neskrývá. Rádio je fakt sprosté (18+).</div>
 </div>
 
 <div id="pausemenu" class="screen" hidden>
@@ -294,12 +314,23 @@
         <button class="small" data-quality></button>
         <button class="small" data-sound></button>
         <button class="small" data-voice></button>
+        <button class="small" data-songs hidden>📻 Písničky</button>
         <button class="small" id="unstuck">Jsem zaseklý</button>
         <button class="small" id="quit">Hlavní menu</button>
       </div>
       <div id="stats-list"></div>
     </div>
   </div>
+</div>
+
+<div id="songs" class="screen" hidden>
+  <h2>PÍSNIČKY Z RÁDIA</h2>
+  <div class="cols">
+    <div id="song-list"></div>
+    <div id="song-lyrics"></div>
+  </div>
+  <div class="hint" id="song-mute" hidden>Zvuk máš vypnutý, zapni ho v menu.</div>
+  <button class="big" id="songs-close">ZPĚT</button>
 </div>
 
 <div id="loading" class="screen">

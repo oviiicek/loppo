@@ -121,6 +121,10 @@ export class Hud {
     this.show('ticker', !!g.ticker && !g.dialog);
     if (g.ticker) this.set('ticker-text', g.ticker.text);
 
+    const lyric = g.audio.radio.caption();
+    this.show('lyric', !!lyric && !g.dialog && !g.over);
+    if (lyric) this.set('lyric-text', lyric);
+
     this.show('toasts', !g.dialog);
     const key = g.toasts.map((x) => x.text).join('|');
     if (key !== this.toastKey) {
@@ -200,7 +204,7 @@ export class Hud {
       this.lineKey = key;
       this.typed = 0;
       this.lingered = 0;
-      this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'none', after: waiting ? this.g.narration : undefined });
+      this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'street', after: waiting ? this.g.narration : undefined });
       $('who').textContent = line.who;
       $('dialog').classList.toggle('me', line.who === ME);
       this.set('line', '');

@@ -1,4 +1,5 @@
-/** all sound is synthesised: engine, effects and three radio stations */
+/** engine and effects are synthesised; the radio plays its recorded songs (or the old synth band if there are none) */
+import { Radio } from './radio.ts';
 
 export const STATIONS = ['Dechovka Brod', 'Sídliště FM', 'Noční jízda', 'Rádio vypnuto'];
 export interface EngineState {
@@ -36,6 +37,8 @@ export class Audio {
   /** everything but the voices, turned down while somebody talks */
   private bed!: GainNode;
   voiceOut: GainNode | null = null;
+  readonly radio = new Radio(this);
+  private soloed = false;
   private noiseBuf!: AudioBuffer;
   private engine!: { a: OscillatorNode; b: OscillatorNode; gain: GainNode; filter: BiquadFilterNode };
   private skid!: GainNode;
@@ -142,7 +145,25 @@ export class Audio {
   }
 
   duck(level: number) {
-    if (this.ctx) this.bed.gain.setTargetAtTime(level, this.ctx.currentTime, level < 1 ? 0.06 : 0.35);
+    if (this.ctx && !this.soloed) this.bed.gain.setTargetAtTime(level, this.ctx.currentTime, level < 1 ? 0.06 : 0.35);
+  }
+
+  /** where the radio plays in the game, under everything that ducks */
+  get bedIn() {
+    return this.ctx ? this.bed : null;
+  }
+  get masterIn() {
+    return this.ctx ? this.master : null;
+  }
+
+  /** the song list in the menu: nothing but the song */
+  solo(on: boolean) {
+    this.soloed = on;
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.bed.gain.cancelScheduledValues(t);
+    this.bed.gain.setValueAtTime(on ? 0 : 1, t);
+    this.voiceOut!.gain.setValueAtTime(on ? 0 : 1.15, t);
   }
 
   setMuted(m: boolean) {
@@ -192,13 +213,16 @@ export class Audio {
     set(this.rumble.gain, this.rumbleTarget, 0.2);
     this.rumbleTarget *= 0.9;
 
-    const audible = s.speed !== null && this.station < 3;
-    if (audible !== this.radioAudible) {
-      this.radioAudible = audible;
-      set(this.music.gain, audible ? 0.55 : 0, 0.15);
-      if (audible) this.nextNote = t + 0.1;
+    const inCar = s.speed !== null && this.station < 3 && !this.quiet;
+    const songs = this.radio.has(this.station);
+    this.radio.update(this.station, inCar && songs);
+    const synth = inCar && !songs;
+    if (synth !== this.radioAudible) {
+      this.radioAudible = synth;
+      set(this.music.gain, synth ? 0.55 : 0, 0.15);
+      if (synth) this.nextNote = t + 0.1;
     }
-    if (audible) this.schedule();
+    if (synth) this.schedule();
   }
 
   // ---------- radio ----------

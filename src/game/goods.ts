@@ -5,6 +5,7 @@ import type { WeaponId } from '../entities/weapons.ts';
 import { Surf } from '../world/layout.ts';
 import { WEAPONS } from './arms.ts';
 import { PICKUP, REZA_HELLO, REZA_POOR, REZA_SOLD } from './dialogue.ts';
+import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
 
 export interface Pickup { id: WeaponId; x: number; z: number; wait: number }
@@ -82,7 +83,7 @@ export class Goods {
       g.audio.coin();
       g.audio.reload();
       g.message(def.ammo ? `${def.name} +${def.ammo}` : def.name, 'good');
-      if (fresh) g.tonda(PICKUP[s.id]);
+      if (fresh) g.tonda(PICKUP[s.id], ALARM);
       g.save();
     }
     const shop = g.city.places.zbrane;

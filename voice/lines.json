@@ -1,8 +1,8 @@
 [
  {
-  "key": "babka-84c350c6",
+  "key": "babka-5393b8fd",
   "v": "babka",
-  "text": "Tondo! No konečně. Už jsem myslela, že tě zavřeli. <sigh> Zase."
+  "text": "Tondo! Ogare! Tož už sem myslela, že tě zavřeli. <sigh> Zase."
  },
  {
   "key": "babka-76492e32",
@@ -10,9 +10,9 @@
   "text": "Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa."
  },
  {
-  "key": "babka-f2b0a0e3",
+  "key": "babka-0391b0ff",
   "v": "babka",
-  "text": "Skoč mi do večerky pro nákup a hoď mi ho domů. Tady máš seznam."
+  "text": "Skoč mi do večerky pro nákup a hoď mi ho dom. Tady máš seznam."
  },
  {
   "key": "tonda-8e9296d5",
@@ -60,9 +60,9 @@
   "text": "To se uvidí. Franta v hospodě U Kance někoho shání, běž za ním."
  },
  {
-  "key": "franta-f173b5f0",
+  "key": "franta-8ea47382",
   "v": "franta",
-  "text": "Tondo, katastrofa. Došlo pivo. Štamgasti začínaj mluvit o politice."
+  "text": "Tondo, katastrofa. Došlo pivo. Štamgasti začínajú mluvit o politice."
  },
  {
   "key": "franta-2ff33fbe",
@@ -85,9 +85,9 @@
   "text": "Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý."
  },
  {
-  "key": "franta-67073711",
+  "key": "franta-c29d9ae6",
   "v": "franta",
-  "text": "<laugh> Zlatej kluk! Nalejvá se! Pepo, o rozpočtu už ani slovo."
+  "text": "<laugh> Zlatej ogar! Šak sa zas nalejvá! Pepo, o rozpočtu už ani slovo."
  },
  {
   "key": "franta-23a2ada8",
@@ -340,1424 +340,2144 @@
   "text": "Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo."
  },
  {
-  "key": "pedm-da8d3b2f",
-  "v": "pedm",
-  "text": "Dobrý den. Teda, jaký dobrý…"
+  "key": "strejc-8a60b380",
+  "v": "strejc",
+  "text": "Tož vítám. Jak sa daří? Mě bolí všecko, ale jinak dobrý."
  },
  {
-  "key": "pedm-f5edd214",
-  "v": "pedm",
-  "text": "Starosta slíbil novou silnici. Tu samou jako loni."
+  "key": "strejc-24135198",
+  "v": "strejc",
+  "text": "Slivovica je lék. Doktor ju zakázal, tak ju piju potajmu."
  },
  {
-  "key": "pedm-c37c84a6",
-  "v": "pedm",
-  "text": "Pepík v hospodě se nehejbe od úterka. Ale platí."
+  "key": "strejc-5b25b6a9",
+  "v": "strejc",
+  "text": "Letos trnky neurodily. Budeme pálit z toho, co kdo vyhodí."
  },
  {
-  "key": "pedm-77d54be2",
-  "v": "pedm",
-  "text": "Doktor říkal žádný stres. Tak nechodím do práce."
+  "key": "strejc-daf34355",
+  "v": "strejc",
+  "text": "Za mojich časů stálo pivo dvě koruny. A chutnalo jak za tři."
  },
  {
-  "key": "pedm-12e42492",
-  "v": "pedm",
-  "text": "Kapra mám ve vaně od roku devadesát osm. Už je to nájemník."
+  "key": "strejc-64aa1a8d",
+  "v": "strejc",
+  "text": "Stará sa furt ptá, kde su. Šak su tady! Bohužel."
  },
  {
-  "key": "pedm-1973e212",
-  "v": "pedm",
-  "text": "Dvořáková umřela. <sigh> A zrovna mi dlužila stovku."
+  "key": "strejc-8c7654c8",
+  "v": "strejc",
+  "text": "Soused si koupil traktor. Nemá pole. Má ale závist."
  },
  {
-  "key": "pedm-5ad283b7",
-  "v": "pedm",
-  "text": "Na Vánoce jsem nedělal nic. Tradičně."
+  "key": "strejc-7b3cc552",
+  "v": "strejc",
+  "text": "Včera byla zabíjačka. Pašík to nesl statečně. Švagr ne."
  },
  {
-  "key": "pedm-da4706f2",
-  "v": "pedm",
-  "text": "Soused si koupil bazén. V prosinci. Rozvádí se."
+  "key": "strejc-2ecff052",
+  "v": "strejc",
+  "text": "Já už nepiju. Enom ochutnávám. Od rána do večera."
  },
  {
-  "key": "pedm-02a0f550",
-  "v": "pedm",
-  "text": "Dědeček má nový zuby. Po kom, to neřekl."
+  "key": "strejc-105d6209",
+  "v": "strejc",
+  "text": "Šak počkaj, až ti bude sedumdesát. Budeš čůrat na etapy."
  },
  {
-  "key": "pedm-c2027f51",
-  "v": "pedm",
-  "text": "Tchyně přežila i povodně. <sigh> Bohužel."
+  "key": "brnak-05208d43",
+  "v": "brnak",
+  "text": "Šalina zase nejede. Tak du pěšky, jak nějakej chudák."
  },
  {
-  "key": "pedm-67a44e1f",
-  "v": "pedm",
-  "text": "K Vánocům jsem dostal ponožky. Jednu."
+  "key": "brnak-08edba3d",
+  "v": "brnak",
+  "text": "Čórli mi šalinkartu. Teď jezdím načerno a s čistým svědomím."
  },
  {
-  "key": "pedm-3291b1aa",
-  "v": "pedm",
-  "text": "Švagr si koupil dron. Teď mu lítá sousedům do ložnice."
+  "key": "brnak-2eb6ed01",
+  "v": "brnak",
+  "text": "Hoknu hledám už třetí rok. Dobře se potvora schovává."
  },
  {
-  "key": "pedm-cccb42d8",
-  "v": "pedm",
-  "text": "Exekutor se u nás cítí jako doma. Protože to doma bylo."
+  "key": "brnak-e790b362",
+  "v": "brnak",
+  "text": "Na Prýglu sem viděl sumca většího jak moja bývalá."
  },
  {
-  "key": "pedf-68e5de1f",
-  "v": "pedf",
-  "text": "Manžel šel pro cigarety. Před osmnácti lety."
+  "key": "brnak-dfb9e756",
+  "v": "brnak",
+  "text": "Love nemám, ale mám názor. A ten je zadara."
  },
  {
-  "key": "pedf-79d4e657",
-  "v": "pedf",
-  "text": "Slyšela jsem, že Kocourek je poctivej. <laugh> Ne, vymyslela jsem si to."
+  "key": "brnak-a9c9542a",
+  "v": "brnak",
+  "text": "Dneska sem se probudil v cizích bačkorách. Neřeš."
  },
  {
-  "key": "pedf-9c0b54fc",
-  "v": "pedf",
-  "text": "Náš pes kouše jen ty, co nemá rád. Takže všechny."
+  "key": "brnak-d4260a98",
+  "v": "brnak",
+  "text": "Borec, ta čurina včera byla maso. Nepamatuju si nic."
  },
  {
-  "key": "pedf-16ab59de",
-  "v": "pedf",
-  "text": "Ukradli mi popelnici. Děda v ní naštěstí nebyl."
+  "key": "brnak-23091964",
+  "v": "brnak",
+  "text": "V hospodě mi řekli, ať už nechodím. Tak tam jezdím šalinou."
  },
  {
-  "key": "pedf-e9878e56",
-  "v": "pedf",
-  "text": "Zase mi zmizel trpaslík. Asi má holku."
+  "key": "brnak-3d3fedd9",
+  "v": "brnak",
+  "text": "Augle mám červený jak králík. Z práce to není."
  },
  {
-  "key": "pedf-d4ba305f",
-  "v": "pedf",
-  "text": "Tramvaj zase nejede. Řidič si dal pauzu na rozmyšlenou."
+  "key": "tetka-3b5ee946",
+  "v": "tetka",
+  "text": "Slyšeli ste? Jarčina cérka chodí s účetním. Chudinka."
  },
  {
-  "key": "pedf-b9d297ac",
-  "v": "pedf",
-  "text": "Ty ceny! Na pohřeb abys měla hypotéku."
+  "key": "tetka-e8db0a51",
+  "v": "tetka",
+  "text": "Já nejsu drbna, ale Pepa od Nováků nosí dva týdny jedny tepláky."
  },
  {
-  "key": "pedf-9103edfd",
-  "v": "pedf",
-  "text": "Na hřbitově je akce: dvě místa za cenu jednoho."
+  "key": "tetka-09f7758f",
+  "v": "tetka",
+  "text": "Frgálů sem napekla. Můj je sežral i s plechem."
  },
  {
-  "key": "pedf-9153a350",
-  "v": "pedf",
-  "text": "Cukroví mi ztvrdlo. Manžel s ním spravuje dlažbu."
+  "key": "tetka-58ef9597",
+  "v": "tetka",
+  "text": "Náš dědek usnul u televize v roce devadesát šest. Nebudíme ho, šetříme."
  },
  {
-  "key": "pedf-ca2f56f6",
-  "v": "pedf",
-  "text": "Kapra jsem pustila do řeky. Vrátil se. Chce bydlení."
+  "key": "tetka-d86b7fe6",
+  "v": "tetka",
+  "text": "Ty ceny! Vajíčko stojí jak malý auto a slepica dělá, že za to nemože."
  },
  {
-  "key": "pedf-15428585",
-  "v": "pedf",
-  "text": "Horoskop říká, ať dneska nikomu nevěřím. Ani horoskopu."
+  "key": "tetka-e28f75ab",
+  "v": "tetka",
+  "text": "Kostel je plnej enom na Vánoce. Hospoda furt."
  },
  {
-  "key": "pedf-a8ed4c02",
-  "v": "pedf",
-  "text": "Dcera si vzala účetního. Aspoň nás někdo spočítá."
+  "key": "tetka-0b569abb",
+  "v": "tetka",
+  "text": "Sousedka má novej kožich. Já mám novej důvod ju nenávidět."
  },
  {
-  "key": "pedf-f2cf08c1",
-  "v": "pedf",
-  "text": "Od Vánoc držím dietu. Jedu jen cukroví z loňska."
+  "key": "tetka-af03fc6a",
+  "v": "tetka",
+  "text": "Chlap sa pozná podle toho, jak dlouho vydrží na záchodě. Můj je přeborník."
  },
  {
-  "key": "pedm-2f065f9d",
-  "v": "pedm",
+  "key": "tetka-2e8d731c",
+  "v": "tetka",
+  "text": "Stařenka suší nějaký bylinky. Jaký, to sa neví. Ale směje sa celej den."
+ },
+ {
+  "key": "mlada-66d175dc",
+  "v": "mlada",
+  "text": "Kámo, po třech týdnech mi napsal čus. Co to jako znamená?"
+ },
+ {
+  "key": "mlada-e0021637",
+  "v": "mlada",
+  "text": "Sem na dietě. Jím enom to, co vidím."
+ },
+ {
+  "key": "mlada-1f4a8b9a",
+  "v": "mlada",
+  "text": "Nájem stojí víc než moje ledvina. A tu už sem prodala."
+ },
+ {
+  "key": "mlada-183261f2",
+  "v": "mlada",
+  "text": "Zkoušku mám zítra. Dneska sem otevřela skripta. A zase zavřela."
+ },
+ {
+  "key": "mlada-d89ae5e0",
+  "v": "mlada",
+  "text": "Šalina mi ujela před nosem. Řidič se mi díval do očí a smál sa."
+ },
+ {
+  "key": "mlada-ae3490e5",
+  "v": "mlada",
+  "text": "Na seznamce mi chlap napsal, že sem jak rohlík. Křupavá, nebo za tři koruny?"
+ },
+ {
+  "key": "mlada-8bbdb814",
+  "v": "mlada",
+  "text": "Máma volala, jestli mám co jíst. Mám. Suchej chleba a sebevědomí."
+ },
+ {
+  "key": "mlada-19f21080",
+  "v": "mlada",
+  "text": "Bydlím se šesti holkama a jedním sporákem. Je to válka."
+ },
+ {
+  "key": "mlada-efe6270a",
+  "v": "mlada",
+  "text": "Ten kebab byl tak čerstvej, že ráno eště mečel."
+ },
+ {
+  "key": "strejc-cb0bc30e",
+  "v": "strejc",
+  "text": "Tož ogare, kam pádíš?"
+ },
+ {
+  "key": "brnak-b55758c6",
+  "v": "brnak",
+  "text": "Do hokny, strejdo."
+ },
+ {
+  "key": "strejc-86168305",
+  "v": "strejc",
+  "text": "V sobotu? Šak dneska je neděla."
+ },
+ {
+  "key": "brnak-b2aa6cae",
+  "v": "brnak",
+  "text": "Tak to sem v prdeli už druhej den."
+ },
+ {
+  "key": "strejc-24ba7f95",
+  "v": "strejc",
+  "text": "Boženo, kde máš starýho?"
+ },
+ {
+  "key": "tetka-cc4a2aad",
+  "v": "tetka",
+  "text": "Leží."
+ },
+ {
+  "key": "strejc-e8677624",
+  "v": "strejc",
+  "text": "Nemocnej?"
+ },
+ {
+  "key": "tetka-5f3bf662",
+  "v": "tetka",
+  "text": "Ne. Vožralej, jak zákon káže."
+ },
+ {
+  "key": "strejc-63fcafb4",
+  "v": "strejc",
+  "text": "Tož to je zdravej."
+ },
+ {
+  "key": "tetka-fab0d372",
+  "v": "tetka",
+  "text": "Cérko, a kdy už bude ta svatba?"
+ },
+ {
+  "key": "mlada-ed25b62d",
+  "v": "mlada",
+  "text": "Až najdu chlapa."
+ },
+ {
+  "key": "tetka-56859c70",
+  "v": "tetka",
+  "text": "Šak jich je plná hospoda!"
+ },
+ {
+  "key": "mlada-7fd2d010",
+  "v": "mlada",
+  "text": "No právě, teto."
+ },
+ {
+  "key": "brnak-87f1c3a8",
+  "v": "brnak",
+  "text": "Čus, nemáš love na šalinu?"
+ },
+ {
+  "key": "mlada-4dfa15f6",
+  "v": "mlada",
+  "text": "Kámo, šalina nejede."
+ },
+ {
+  "key": "brnak-1fde1f0e",
+  "v": "brnak",
+  "text": "Tak na pivo. To jede vždycky."
+ },
+ {
+  "key": "strejc-035a4418",
+  "v": "strejc",
+  "text": "Viděls to? Starosta si před radnicu postavil nový bourák."
+ },
+ {
+  "key": "brnak-28b3a4d6",
+  "v": "brnak",
+  "text": "Jo, a hnedka mu na něj nasral holub."
+ },
+ {
+  "key": "strejc-f536b7d8",
+  "v": "strejc",
+  "text": "No to sedlo jak prdel na hrnec!"
+ },
+ {
+  "key": "mlada-b3c67a87",
+  "v": "mlada",
+  "text": "Teto, půjčíte mi na nájem?"
+ },
+ {
+  "key": "tetka-e44ed7fa",
+  "v": "tetka",
+  "text": "A kolik?"
+ },
+ {
+  "key": "mlada-6ae041df",
+  "v": "mlada",
+  "text": "Patnáct tisíc."
+ },
+ {
+  "key": "tetka-5854e088",
+  "v": "tetka",
+  "text": "Tož si běž sednout na chodník. Čepicu ti půjčím."
+ },
+ {
+  "key": "tetka-e6282a67",
+  "v": "tetka",
+  "text": "Pepo, tebe sem neviděla od pohřbu."
+ },
+ {
+  "key": "strejc-b38b7e42",
+  "v": "strejc",
+  "text": "Čího?"
+ },
+ {
+  "key": "tetka-447ef3ae",
+  "v": "tetka",
+  "text": "Tvýho. Prej si umřel."
+ },
+ {
+  "key": "strejc-dd785365",
+  "v": "strejc",
+  "text": "Tož to mi nikdo neřek. Ráno sem šel normálně na pivo."
+ },
+ {
+  "key": "brnak-63790193",
+  "v": "brnak",
+  "text": "Paní, nevíte, kde je tu hospoda?"
+ },
+ {
+  "key": "tetka-6846e3fb",
+  "v": "tetka",
+  "text": "Běž po čuchu, ogare."
+ },
+ {
+  "key": "brnak-ddc99fbe",
+  "v": "brnak",
+  "text": "Po čuchu cítím enom vás."
+ },
+ {
+  "key": "tetka-4829c6be",
+  "v": "tetka",
+  "text": "<angry> Ty drzoune! Šak sem se v neděli koupala!"
+ },
+ {
+  "key": "mlada-13f3ab20",
+  "v": "mlada",
+  "text": "Proč smrdíš jak popelnica za kebabem?"
+ },
+ {
+  "key": "brnak-5401a13c",
+  "v": "brnak",
+  "text": "Protože sem tam spal."
+ },
+ {
+  "key": "mlada-6624b34f",
+  "v": "mlada",
+  "text": "Fuj. A vyspal ses aspoň?"
+ },
+ {
+  "key": "brnak-07c2858a",
+  "v": "brnak",
+  "text": "Královsky. Dostal sem aj snídani."
+ },
+ {
+  "key": "strejc-2dde67fb",
+  "v": "strejc",
+  "text": "Ta slivovica od Franty je taková, že po ní aj slepice kokrhá."
+ },
+ {
+  "key": "tetka-743e7d00",
+  "v": "tetka",
+  "text": "To není slivovica, to je ředidlo."
+ },
+ {
+  "key": "strejc-89013520",
+  "v": "strejc",
+  "text": "Šak proto je tak laciná."
+ },
+ {
+  "key": "brnak-0bb2837f",
+  "v": "brnak",
+  "text": "Strejdo, váš pes mi pochcal bágl."
+ },
+ {
+  "key": "strejc-a0c71713",
+  "v": "strejc",
+  "text": "Tož to je na štěstí."
+ },
+ {
+  "key": "brnak-ff668ed2",
+  "v": "brnak",
+  "text": "Na čí štěstí?"
+ },
+ {
+  "key": "strejc-3f1027c7",
+  "v": "strejc",
+  "text": "Na moje. Mohl pochcat mě."
+ },
+ {
+  "key": "tetka-269302e9",
+  "v": "tetka",
+  "text": "Slyšela si, že farář sází na fotbal?"
+ },
+ {
+  "key": "mlada-6bd38b6b",
+  "v": "mlada",
+  "text": "Aspoň se za to může pomodlit."
+ },
+ {
+  "key": "tetka-f15f2b0c",
+  "v": "tetka",
+  "text": "Modlil sa. Prohrál sbírku i zvony."
+ },
+ {
+  "key": "mlada-a0d28682",
+  "v": "mlada",
+  "text": "Dědo, nevíte, kde je tu internet?"
+ },
+ {
+  "key": "strejc-d10e5937",
+  "v": "strejc",
+  "text": "Kdo?"
+ },
+ {
+  "key": "mlada-1ff0644e",
+  "v": "mlada",
+  "text": "Internet!"
+ },
+ {
+  "key": "strejc-f21ece4f",
+  "v": "strejc",
+  "text": "Tož běž do hospody. Franta ví všecko."
+ },
+ {
+  "key": "strejc-1885d428",
+  "v": "strejc",
   "text": "<scream> Ježíšmarjá!"
  },
  {
-  "key": "pedf-03b75116",
-  "v": "pedf",
+  "key": "strejc-57238224",
+  "v": "strejc",
+  "text": "Kam čumíš, vole?!"
+ },
+ {
+  "key": "strejc-39e9a8f0",
+  "v": "strejc",
+  "text": "Ten řidičák si vyhrál v tombole?"
+ },
+ {
+  "key": "strejc-2f3c9d7a",
+  "v": "strejc",
+  "text": "Brzda je ta prostřední!"
+ },
+ {
+  "key": "brnak-53bdf651",
+  "v": "brnak",
+  "text": "Bacha, mám novej kyčel!"
+ },
+ {
+  "key": "brnak-3a0c3e1e",
+  "v": "brnak",
+  "text": "Koukej na cestu, formulo!"
+ },
+ {
+  "key": "brnak-6ba2f1ed",
+  "v": "brnak",
+  "text": "Já eště nechcu! Mám rozpečenej koláč!"
+ },
+ {
+  "key": "brnak-862fce22",
+  "v": "brnak",
+  "text": "<scream> Nejsu kuželka!"
+ },
+ {
+  "key": "tetka-b636b636",
+  "v": "tetka",
   "text": "<scream> Ježíšmarjá!"
  },
  {
-  "key": "pedm-763d8979",
-  "v": "pedm",
-  "text": "Bacha, mám novej kyčel!"
+  "key": "tetka-7dc1ee2a",
+  "v": "tetka",
+  "text": "Kam čumíš, vole?!"
  },
  {
-  "key": "pedf-f177b062",
-  "v": "pedf",
-  "text": "Bacha, mám novej kyčel!"
+  "key": "tetka-cc537a8e",
+  "v": "tetka",
+  "text": "Ten řidičák si vyhrál v tombole?"
  },
  {
-  "key": "pedm-796828f8",
-  "v": "pedm",
-  "text": "Koukej, kam jedeš, formule!"
- },
- {
-  "key": "pedf-c23a673b",
-  "v": "pedf",
-  "text": "Koukej, kam jedeš, formule!"
- },
- {
-  "key": "pedm-3941a278",
-  "v": "pedm",
-  "text": "Mám dvě děti a tři exekuce!"
- },
- {
-  "key": "pedf-042e81eb",
-  "v": "pedf",
-  "text": "Mám dvě děti a tři exekuce!"
- },
- {
-  "key": "pedm-1c7dcf38",
-  "v": "pedm",
-  "text": "Ne dneska, mám lístky na zítřek!"
- },
- {
-  "key": "pedf-965fa943",
-  "v": "pedf",
-  "text": "Ne dneska, mám lístky na zítřek!"
- },
- {
-  "key": "pedm-88d8f437",
-  "v": "pedm",
-  "text": "Ten řidičák jsi vyhrál v tombole?"
- },
- {
-  "key": "pedf-9d99a97c",
-  "v": "pedf",
-  "text": "Ten řidičák jsi vyhrál v tombole?"
- },
- {
-  "key": "pedm-1b534e8d",
-  "v": "pedm",
-  "text": "Já ještě nechci! Mám rozpečený koláč!"
- },
- {
-  "key": "pedf-550d9af6",
-  "v": "pedf",
-  "text": "Já ještě nechci! Mám rozpečený koláč!"
- },
- {
-  "key": "pedm-56236bc3",
-  "v": "pedm",
+  "key": "tetka-6bbccc70",
+  "v": "tetka",
   "text": "Brzda je ta prostřední!"
  },
  {
-  "key": "pedf-1c9268d0",
-  "v": "pedf",
-  "text": "Brzda je ta prostřední!"
+  "key": "mlada-301a9a2c",
+  "v": "mlada",
+  "text": "Bacha, mám novej kyčel!"
  },
  {
-  "key": "pedm-c2e04455",
-  "v": "pedm",
+  "key": "mlada-b0fde62f",
+  "v": "mlada",
+  "text": "Koukej na cestu, formulo!"
+ },
+ {
+  "key": "mlada-ebfe9efc",
+  "v": "mlada",
+  "text": "Já eště nechcu! Mám rozpečenej koláč!"
+ },
+ {
+  "key": "mlada-f0914237",
+  "v": "mlada",
+  "text": "<scream> Nejsu kuželka!"
+ },
+ {
+  "key": "strejc-2d3821d8",
+  "v": "strejc",
   "text": "Au! Můj oblíbenej kyčel!"
  },
  {
-  "key": "pedf-4753758e",
-  "v": "pedf",
-  "text": "Au! Můj oblíbenej kyčel!"
+  "key": "strejc-9f73d941",
+  "v": "strejc",
+  "text": "Viděl sem tunel. Na konci byla trafika."
  },
  {
-  "key": "pedm-dbac0df7",
-  "v": "pedm",
-  "text": "Díky! Zítra nemusím do práce."
- },
- {
-  "key": "pedf-0c39cec4",
-  "v": "pedf",
-  "text": "Díky! Zítra nemusím do práce."
- },
- {
-  "key": "pedm-a927c2ba",
-  "v": "pedm",
-  "text": "Viděl jsem tunel. Na konci byla trafika."
- },
- {
-  "key": "pedf-f45325d0",
-  "v": "pedf",
-  "text": "Viděla jsem tunel. Na konci byla trafika."
- },
- {
-  "key": "pedm-1b38facd",
-  "v": "pedm",
-  "text": "Tohle bude na nemocenskou. Paráda!"
- },
- {
-  "key": "pedf-324ffe76",
-  "v": "pedf",
-  "text": "Tohle bude na nemocenskou. Paráda!"
- },
- {
-  "key": "pedm-835f5be6",
-  "v": "pedm",
+  "key": "strejc-c5cb6163",
+  "v": "strejc",
   "text": "Proběhl mi život před očima. Nuda."
  },
  {
-  "key": "pedf-220fd025",
-  "v": "pedf",
-  "text": "Proběhl mi život před očima. Nuda."
+  "key": "strejc-8dea68b7",
+  "v": "strejc",
+  "text": "Ty kráso, letěl sem jak šalina z kopca!"
  },
  {
-  "key": "pedm-e0da7f78",
-  "v": "pedm",
+  "key": "strejc-af25069d",
+  "v": "strejc",
+  "text": "Nic mi není. Teda nic novýho."
+ },
+ {
+  "key": "brnak-b1a8b9f1",
+  "v": "brnak",
+  "text": "Díky! Zítra nemusím do hokny."
+ },
+ {
+  "key": "brnak-89405b45",
+  "v": "brnak",
+  "text": "Tohle bude na nemocenskou. Paráda!"
+ },
+ {
+  "key": "brnak-a0a68820",
+  "v": "brnak",
   "text": "Pojišťovna z tebe bude mít radost."
  },
  {
-  "key": "pedf-249974ab",
-  "v": "pedf",
-  "text": "Pojišťovna z tebe bude mít radost."
- },
- {
-  "key": "pedm-f9b91e5c",
-  "v": "pedm",
-  "text": "Aspoň mám o čem mluvit na Silvestra."
- },
- {
-  "key": "pedf-08efcda7",
-  "v": "pedf",
-  "text": "Aspoň mám o čem mluvit na Silvestra."
- },
- {
-  "key": "pedm-3d27071f",
-  "v": "pedm",
+  "key": "brnak-881a7f37",
+  "v": "brnak",
   "text": "Řekněte manželce, že to její kafe je hnusný."
  },
  {
-  "key": "pedf-506503fc",
-  "v": "pedf",
+  "key": "brnak-cf61b60b",
+  "v": "brnak",
+  "text": "Aspoň mám o čem kecat na Silvestra."
+ },
+ {
+  "key": "tetka-56e3212e",
+  "v": "tetka",
+  "text": "Au! Můj oblíbenej kyčel!"
+ },
+ {
+  "key": "tetka-8036813a",
+  "v": "tetka",
+  "text": "Viděla sem tunel. Na konci byla trafika."
+ },
+ {
+  "key": "tetka-c9b8a845",
+  "v": "tetka",
+  "text": "Proběhl mi život před očima. Nuda."
+ },
+ {
+  "key": "tetka-4b9e0284",
+  "v": "tetka",
+  "text": "Ty kráso, letěla sem jak šalina z kopca!"
+ },
+ {
+  "key": "tetka-29555c3b",
+  "v": "tetka",
+  "text": "Nic mi není. Teda nic novýho."
+ },
+ {
+  "key": "mlada-4b9b28b0",
+  "v": "mlada",
+  "text": "Díky! Zítra nemusím do hokny."
+ },
+ {
+  "key": "mlada-b4241c2c",
+  "v": "mlada",
+  "text": "Tohle bude na nemocenskou. Paráda!"
+ },
+ {
+  "key": "mlada-99469419",
+  "v": "mlada",
+  "text": "Pojišťovna z tebe bude mít radost."
+ },
+ {
+  "key": "mlada-7a71c4a2",
+  "v": "mlada",
   "text": "Řekněte manželovi, že ten jeho guláš je hnusnej."
  },
  {
-  "key": "pedm-54bea2f8",
-  "v": "pedm",
-  "text": "Nic mi není. Teda nic novýho."
+  "key": "mlada-c7096d82",
+  "v": "mlada",
+  "text": "Aspoň mám o čem kecat na Silvestra."
  },
  {
-  "key": "pedf-4be7d89b",
-  "v": "pedf",
-  "text": "Nic mi není. Teda nic novýho."
+  "key": "strejc-d2064842",
+  "v": "strejc",
+  "text": "<scream> Au, ty vole! To bolelo jak sviňa!"
  },
  {
-  "key": "pedm-9e6681fd",
-  "v": "pedm",
+  "key": "strejc-eb29ba3f",
+  "v": "strejc",
+  "text": "Co blbneš, kámo?! Mám křehký kosti!"
+ },
+ {
+  "key": "strejc-d0d00f90",
+  "v": "strejc",
+  "text": "Takovou facku sem nedostal od tchyně!"
+ },
+ {
+  "key": "strejc-435e0108",
+  "v": "strejc",
+  "text": "<laugh> To je všecko? Babka od Nováků mlátí líp!"
+ },
+ {
+  "key": "brnak-f2194a43",
+  "v": "brnak",
+  "text": "Jau! To sedlo jak prdel na hrnec!"
+ },
+ {
+  "key": "brnak-573f220d",
+  "v": "brnak",
+  "text": "Moje zuby! Teda ty falešný."
+ },
+ {
+  "key": "brnak-c8373a14",
+  "v": "brnak",
+  "text": "Pozor na ledviny! Ty mám na splátky!"
+ },
+ {
+  "key": "brnak-f34be023",
+  "v": "brnak",
+  "text": "<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!"
+ },
+ {
+  "key": "tetka-c202c7f0",
+  "v": "tetka",
+  "text": "<scream> Au, ty vole! To bolelo jak sviňa!"
+ },
+ {
+  "key": "tetka-17aa7661",
+  "v": "tetka",
+  "text": "Co blbneš, kámo?! Mám křehký kosti!"
+ },
+ {
+  "key": "tetka-3015e107",
+  "v": "tetka",
+  "text": "Takovou facku sem nedostala od tchyně!"
+ },
+ {
+  "key": "tetka-14a059de",
+  "v": "tetka",
+  "text": "<laugh> To je všecko? Babka od Nováků mlátí líp!"
+ },
+ {
+  "key": "mlada-3369c872",
+  "v": "mlada",
+  "text": "Jau! To sedlo jak prdel na hrnec!"
+ },
+ {
+  "key": "mlada-d4d15ed8",
+  "v": "mlada",
+  "text": "Moje zuby! Teda ty falešný."
+ },
+ {
+  "key": "mlada-15b2358d",
+  "v": "mlada",
+  "text": "Pozor na ledviny! Ty mám na splátky!"
+ },
+ {
+  "key": "mlada-357afc86",
+  "v": "mlada",
+  "text": "<angry> Počkaj, ty chachare! Vrátím ti to i s úrokama!"
+ },
+ {
+  "key": "strejc-fbb9177c",
+  "v": "strejc",
   "text": "Volám policajty! Až mi dobijou mobil."
  },
  {
-  "key": "pedf-3268ed96",
-  "v": "pedf",
+  "key": "strejc-1e641ba9",
+  "v": "strejc",
+  "text": "Za tohle ti dám na internetu jednu hvězdičku!"
+ },
+ {
+  "key": "strejc-2cdb4a8e",
+  "v": "strejc",
+  "text": "Moje brejle! Teď nevidím, komu nadávám!"
+ },
+ {
+  "key": "strejc-c2f48808",
+  "v": "strejc",
+  "text": "<angry> Tož počkaj, ogare, já si tě najdu!"
+ },
+ {
+  "key": "brnak-50af1a09",
+  "v": "brnak",
+  "text": "<angry> Já si tě pamatuju! Teda do večera."
+ },
+ {
+  "key": "brnak-083a146f",
+  "v": "brnak",
+  "text": "<angry> Ty hovado jedno dřevěný!"
+ },
+ {
+  "key": "brnak-2cc835d1",
+  "v": "brnak",
+  "text": "<angry> Eště sem neumřel, ty jelito!"
+ },
+ {
+  "key": "tetka-19589536",
+  "v": "tetka",
   "text": "Volám policajty! Až mi dobijou mobil."
  },
  {
-  "key": "pedm-075e29c1",
-  "v": "pedm",
-  "text": "<angry> Já si tě pamatuju! Teda do večera."
- },
- {
-  "key": "pedf-7e2f398a",
-  "v": "pedf",
-  "text": "<angry> Já si tě pamatuju! Teda do večera."
- },
- {
-  "key": "pedm-67b7f284",
-  "v": "pedm",
+  "key": "tetka-3cbae0af",
+  "v": "tetka",
   "text": "Za tohle ti dám na internetu jednu hvězdičku!"
  },
  {
-  "key": "pedf-82640f4f",
-  "v": "pedf",
-  "text": "Za tohle ti dám na internetu jednu hvězdičku!"
- },
- {
-  "key": "pedm-498afe67",
-  "v": "pedm",
+  "key": "tetka-51bcc02c",
+  "v": "tetka",
   "text": "Moje brejle! Teď nevidím, komu nadávám!"
  },
  {
-  "key": "pedf-b21ef9cc",
-  "v": "pedf",
-  "text": "Moje brejle! Teď nevidím, komu nadávám!"
+  "key": "tetka-5b8fc87a",
+  "v": "tetka",
+  "text": "<angry> Tož počkaj, ogare, já si tě najdu!"
  },
  {
-  "key": "pedm-c9e48d64",
-  "v": "pedm",
-  "text": "Ještě jsem neumřel, ty jelito!"
+  "key": "mlada-db001fa8",
+  "v": "mlada",
+  "text": "<angry> Já si tě pamatuju! Teda do večera."
  },
  {
-  "key": "pedf-a6fe2c16",
-  "v": "pedf",
-  "text": "Ještě jsem neumřela, ty jelito!"
+  "key": "mlada-66ea2296",
+  "v": "mlada",
+  "text": "<angry> Ty hovado jedno dřevěný!"
  },
  {
-  "key": "pedm-6063b6dc",
-  "v": "pedm",
+  "key": "mlada-ec018205",
+  "v": "mlada",
+  "text": "<angry> Eště sem neumřela, ty jelito!"
+ },
+ {
+  "key": "strejc-fb02bec1",
+  "v": "strejc",
   "text": "Moje auto! Teda leasingovky…"
  },
  {
-  "key": "pedf-c7978bf7",
-  "v": "pedf",
+  "key": "strejc-b8bd6bae",
+  "v": "strejc",
+  "text": "V kufru mám kapra! Živýho!"
+ },
+ {
+  "key": "strejc-d93d622d",
+  "v": "strejc",
+  "text": "Brzdy nefungujou! Enom abys věděl!"
+ },
+ {
+  "key": "brnak-80d4a150",
+  "v": "brnak",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
+ },
+ {
+  "key": "brnak-f06c2429",
+  "v": "brnak",
+  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!"
+ },
+ {
+  "key": "brnak-fafd824a",
+  "v": "brnak",
+  "text": "Eště sem za něj nezaplatil ani první splátku!"
+ },
+ {
+  "key": "tetka-0523d597",
+  "v": "tetka",
   "text": "Moje auto! Teda leasingovky…"
  },
  {
-  "key": "pedm-3b0d9a28",
-  "v": "pedm",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
- },
- {
-  "key": "pedf-9314f38b",
-  "v": "pedf",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
- },
- {
-  "key": "pedm-0844b027",
-  "v": "pedm",
+  "key": "tetka-8bf5985c",
+  "v": "tetka",
   "text": "V kufru mám kapra! Živýho!"
  },
  {
-  "key": "pedf-aa574d3c",
-  "v": "pedf",
-  "text": "V kufru mám kapra! Živýho!"
+  "key": "tetka-9143af1b",
+  "v": "tetka",
+  "text": "Brzdy nefungujou! Enom abys věděl!"
  },
  {
-  "key": "pedm-f68914a1",
-  "v": "pedm",
+  "key": "mlada-45259755",
+  "v": "mlada",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!"
+ },
+ {
+  "key": "mlada-7c5f0768",
+  "v": "mlada",
   "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!"
  },
  {
-  "key": "pedf-67c23d4a",
-  "v": "pedf",
-  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!"
+  "key": "mlada-6f771466",
+  "v": "mlada",
+  "text": "Eště sem za něj nezaplatila ani první splátku!"
  },
  {
-  "key": "pedm-88ea4068",
-  "v": "pedm",
-  "text": "Brzdy nefungujou! Jen abys věděl!"
- },
- {
-  "key": "pedf-8a95aa9b",
-  "v": "pedf",
-  "text": "Brzdy nefungujou! Jen abys věděl!"
- },
- {
-  "key": "pedm-eb32b1aa",
-  "v": "pedm",
-  "text": "Ještě jsem za něj nezaplatil ani první splátku!"
- },
- {
-  "key": "pedf-3228c1b0",
-  "v": "pedf",
-  "text": "Ještě jsem za něj nezaplatila ani první splátku!"
- },
- {
-  "key": "pedm-79622d21",
-  "v": "pedm",
+  "key": "strejc-997aec58",
+  "v": "strejc",
   "text": "Moje jediná pohřební bunda!"
  },
  {
-  "key": "pedf-565637b0",
-  "v": "pedf",
+  "key": "strejc-2c789213",
+  "v": "strejc",
+  "text": "To nepůjde vyprat! Ani vyžehlit!"
+ },
+ {
+  "key": "strejc-d0302617",
+  "v": "strejc",
+  "text": "Konečně trochu barvy v tomhle městě."
+ },
+ {
+  "key": "brnak-5635ee70",
+  "v": "brnak",
+  "text": "Teď vypadám jako kraslice!"
+ },
+ {
+  "key": "brnak-2746ea4f",
+  "v": "brnak",
+  "text": "Paintball?! V mým věku?!"
+ },
+ {
+  "key": "brnak-7a4bc544",
+  "v": "brnak",
+  "text": "Zrovna sem šel z čistírny!"
+ },
+ {
+  "key": "tetka-12c13590",
+  "v": "tetka",
   "text": "Moje jediný pohřební šaty!"
  },
  {
-  "key": "pedm-d44f6318",
-  "v": "pedm",
-  "text": "Teď vypadám jako kraslice!"
- },
- {
-  "key": "pedf-b4653943",
-  "v": "pedf",
-  "text": "Teď vypadám jako kraslice!"
- },
- {
-  "key": "pedm-b4ddcee6",
-  "v": "pedm",
+  "key": "tetka-89b9db05",
+  "v": "tetka",
   "text": "To nepůjde vyprat! Ani vyžehlit!"
  },
  {
-  "key": "pedf-466fa825",
-  "v": "pedf",
-  "text": "To nepůjde vyprat! Ani vyžehlit!"
- },
- {
-  "key": "pedm-2af7fd77",
-  "v": "pedm",
-  "text": "Paintball?! V mým věku?!"
- },
- {
-  "key": "pedf-6dec0b8c",
-  "v": "pedf",
-  "text": "Paintball?! V mým věku?!"
- },
- {
-  "key": "pedm-3c7ee17a",
-  "v": "pedm",
+  "key": "tetka-15e5d7e9",
+  "v": "tetka",
   "text": "Konečně trochu barvy v tomhle městě."
  },
  {
-  "key": "pedf-2f5431c9",
-  "v": "pedf",
-  "text": "Konečně trochu barvy v tomhle městě."
+  "key": "mlada-e0b1021d",
+  "v": "mlada",
+  "text": "Teď vypadám jako kraslice!"
  },
  {
-  "key": "pedm-5e51a14e",
-  "v": "pedm",
-  "text": "Zrovna jsem šel z čistírny!"
+  "key": "mlada-bffab8e2",
+  "v": "mlada",
+  "text": "Paintball?! V mým věku?!"
  },
  {
-  "key": "pedf-128cce04",
-  "v": "pedf",
-  "text": "Zrovna jsem šla od kadeřnice!"
+  "key": "mlada-5717b694",
+  "v": "mlada",
+  "text": "Zrovna sem šla od kadeřnice!"
  },
  {
-  "key": "pedm-a7a6d5c7",
-  "v": "pedm",
+  "key": "strejc-0bf4b34e",
+  "v": "strejc",
   "text": "Jo, jo, vidím tě!"
  },
  {
-  "key": "pedf-273d1a2c",
-  "v": "pedf",
+  "key": "strejc-f19ece1c",
+  "v": "strejc",
+  "text": "Mám ucpaný uši, zatrub znova!"
+ },
+ {
+  "key": "strejc-918879bd",
+  "v": "strejc",
+  "text": "Netrub, spí mi noha!"
+ },
+ {
+  "key": "strejc-ebef4067",
+  "v": "strejc",
+  "text": "Co troubíš, si slon?!"
+ },
+ {
+  "key": "brnak-f053f663",
+  "v": "brnak",
+  "text": "<angry> Zatrub si doma, frajere!"
+ },
+ {
+  "key": "brnak-c0258a30",
+  "v": "brnak",
+  "text": "To je pohřební pochod? Ne? Škoda."
+ },
+ {
+  "key": "brnak-38a71fe6",
+  "v": "brnak",
+  "text": "Trub si, trub. Šak já sa neposunu."
+ },
+ {
+  "key": "tetka-8eabd9cc",
+  "v": "tetka",
   "text": "Jo, jo, vidím tě!"
  },
  {
-  "key": "pedm-a310e29b",
-  "v": "pedm",
-  "text": "<angry> Zatrub si doma, frajere!"
- },
- {
-  "key": "pedf-ee30b5c0",
-  "v": "pedf",
-  "text": "<angry> Zatrub si doma, frajere!"
- },
- {
-  "key": "pedm-b717bd05",
-  "v": "pedm",
+  "key": "tetka-73e63566",
+  "v": "tetka",
   "text": "Mám ucpaný uši, zatrub znova!"
  },
  {
-  "key": "pedf-a6977186",
-  "v": "pedf",
-  "text": "Mám ucpaný uši, zatrub znova!"
- },
- {
-  "key": "pedm-a4632a68",
-  "v": "pedm",
-  "text": "To je pohřební pochod? Ne? Škoda."
- },
- {
-  "key": "pedf-d35418fb",
-  "v": "pedf",
-  "text": "To je pohřební pochod? Ne? Škoda."
- },
- {
-  "key": "pedm-ba3695b0",
-  "v": "pedm",
+  "key": "tetka-4f5f74ab",
+  "v": "tetka",
   "text": "Netrub, spí mi noha!"
  },
  {
-  "key": "pedf-8e1c3c0b",
-  "v": "pedf",
-  "text": "Netrub, spí mi noha!"
+  "key": "tetka-65ab833d",
+  "v": "tetka",
+  "text": "Co troubíš, si slon?!"
  },
  {
-  "key": "pedm-cce97220",
-  "v": "pedm",
-  "text": "Trub si, trub. Stejně tu budu stát."
+  "key": "mlada-1a15a26a",
+  "v": "mlada",
+  "text": "<angry> Zatrub si doma, frajere!"
  },
  {
-  "key": "pedf-0f722c83",
-  "v": "pedf",
-  "text": "Trub si, trub. Stejně tu budu stát."
+  "key": "mlada-91f63991",
+  "v": "mlada",
+  "text": "To je pohřební pochod? Ne? Škoda."
  },
  {
-  "key": "pedm-120cc038",
-  "v": "pedm",
-  "text": "<scream> Střílí se! Silvestr je letos dřív!"
+  "key": "mlada-34869c3b",
+  "v": "mlada",
+  "text": "Trub si, trub. Šak já sa neposunu."
  },
  {
-  "key": "pedf-e11f6cfb",
-  "v": "pedf",
-  "text": "<scream> Střílí se! Silvestr je letos dřív!"
+  "key": "strejc-d2e04a09",
+  "v": "strejc",
+  "text": "<scream> Střílí sa! Silvestr je letos dřív!"
  },
  {
-  "key": "pedm-ca2b7d83",
-  "v": "pedm",
-  "text": "Schovejte se, šílenec!"
+  "key": "strejc-efdefab3",
+  "v": "strejc",
+  "text": "Zavolejte policajty! Nebo radši rovnou pohřebáky!"
  },
  {
-  "key": "pedf-2bd8d720",
-  "v": "pedf",
-  "text": "Schovejte se, šílenec!"
+  "key": "strejc-45f44859",
+  "v": "strejc",
+  "text": "<scream> Do prdele, zrovna mám čistý gatě!"
  },
  {
-  "key": "pedm-dc305110",
-  "v": "pedm",
-  "text": "Zavolejte policii! Nebo radši rovnou pohřebáky!"
+  "key": "brnak-e9570f7a",
+  "v": "brnak",
+  "text": "<scream> Schovejte sa, šílenec!"
  },
  {
-  "key": "pedf-315b09a3",
-  "v": "pedf",
-  "text": "Zavolejte policii! Nebo radši rovnou pohřebáky!"
+  "key": "brnak-02551d42",
+  "v": "brnak",
+  "text": "Já mám enom lístek do tomboly, neberte mi ho!"
  },
  {
-  "key": "pedm-0d7e66b2",
-  "v": "pedm",
-  "text": "Já mám jen lístek do tomboly, neberte mi ho!"
- },
- {
-  "key": "pedf-4cae7e89",
-  "v": "pedf",
-  "text": "Já mám jen lístek do tomboly, neberte mi ho!"
- },
- {
-  "key": "pedm-c528c292",
-  "v": "pedm",
-  "text": "To jsem si neobjednal!"
- },
- {
-  "key": "pedf-e0a1e948",
-  "v": "pedf",
-  "text": "To jsem si neobjednala!"
- },
- {
-  "key": "pedm-f19e616a",
-  "v": "pedm",
+  "key": "brnak-8d503f52",
+  "v": "brnak",
   "text": "Jé, ohňostroj! Teda ne!"
  },
  {
-  "key": "pedf-f235e391",
-  "v": "pedf",
+  "key": "tetka-2c656ae7",
+  "v": "tetka",
+  "text": "<scream> Střílí sa! Silvestr je letos dřív!"
+ },
+ {
+  "key": "tetka-0aef50e5",
+  "v": "tetka",
+  "text": "Zavolejte policajty! Nebo radši rovnou pohřebáky!"
+ },
+ {
+  "key": "tetka-faa0e6f6",
+  "v": "tetka",
+  "text": "<scream> Do prdele, zrovna mám čistou halenku!"
+ },
+ {
+  "key": "mlada-6c807cdf",
+  "v": "mlada",
+  "text": "<scream> Schovejte sa, šílenec!"
+ },
+ {
+  "key": "mlada-557acaf3",
+  "v": "mlada",
+  "text": "Já mám enom lístek do tomboly, neberte mi ho!"
+ },
+ {
+  "key": "mlada-cef0e827",
+  "v": "mlada",
   "text": "Jé, ohňostroj! Teda ne!"
  },
  {
-  "key": "pedm-7639afbe",
-  "v": "pedm",
+  "key": "strejc-d729350f",
+  "v": "strejc",
   "text": "<scream> Au! To nebylo v ceně!"
  },
  {
-  "key": "pedf-b7a8f185",
-  "v": "pedf",
-  "text": "<scream> Au! To nebylo v ceně!"
- },
- {
-  "key": "pedm-9f6f8f1f",
-  "v": "pedm",
-  "text": "Vy mě střílíte? A bez formuláře?!"
- },
- {
-  "key": "pedf-61215154",
-  "v": "pedf",
-  "text": "Vy mě střílíte? A bez formuláře?!"
- },
- {
-  "key": "pedm-290a359b",
-  "v": "pedm",
+  "key": "strejc-61a8fbde",
+  "v": "strejc",
   "text": "Mě nikdo nestřílel od vojny!"
  },
  {
-  "key": "pedf-5ba23b17",
-  "v": "pedf",
+  "key": "brnak-d3c16807",
+  "v": "brnak",
+  "text": "Vy mě střílíte? A bez formuláře?!"
+ },
+ {
+  "key": "brnak-59a4d477",
+  "v": "brnak",
+  "text": "<scream> Kurňa, mám díru v bundě!"
+ },
+ {
+  "key": "tetka-b59fed25",
+  "v": "tetka",
+  "text": "<scream> Au! To nebylo v ceně!"
+ },
+ {
+  "key": "tetka-4ccb41f7",
+  "v": "tetka",
   "text": "Mě nikdo nestřílel od svatby!"
  },
  {
-  "key": "pedm-ac47e5cf",
-  "v": "pedm",
-  "text": "Ještě jednou a řeknu to mamince!"
+  "key": "mlada-14752ae2",
+  "v": "mlada",
+  "text": "Vy mě střílíte? A bez formuláře?!"
  },
  {
-  "key": "pedf-f0ee1d24",
-  "v": "pedf",
-  "text": "Ještě jednou a řeknu to mamince!"
+  "key": "mlada-b86a2bd6",
+  "v": "mlada",
+  "text": "<scream> Kurňa, mám díru v kabátě!"
  },
  {
-  "key": "pedm-91dec324",
-  "v": "pedm",
+  "key": "strejc-51bffd51",
+  "v": "strejc",
   "text": "<surprise> Kaprem?! Zrovna o Vánocích?!"
  },
  {
-  "key": "pedf-970f6877",
-  "v": "pedf",
+  "key": "strejc-2b3d35e8",
+  "v": "strejc",
+  "text": "Dostal sem kapra. Konečně nějakej dárek."
+ },
+ {
+  "key": "brnak-2019208e",
+  "v": "brnak",
+  "text": "Aspoň to nebyla tlačenka!"
+ },
+ {
+  "key": "brnak-9c0b26b9",
+  "v": "brnak",
+  "text": "Kaprem po hubě! To sem eště nezažil."
+ },
+ {
+  "key": "tetka-fb1b36d7",
+  "v": "tetka",
   "text": "<surprise> Kaprem?! Zrovna o Vánocích?!"
  },
  {
-  "key": "pedm-b97bfe06",
-  "v": "pedm",
+  "key": "tetka-db8b6dbf",
+  "v": "tetka",
+  "text": "Dostala sem kapra. Konečně nějakej dárek."
+ },
+ {
+  "key": "mlada-46f62abf",
+  "v": "mlada",
   "text": "Aspoň to nebyla tlačenka!"
  },
  {
-  "key": "pedf-680257ad",
-  "v": "pedf",
-  "text": "Aspoň to nebyla tlačenka!"
+  "key": "mlada-81990769",
+  "v": "mlada",
+  "text": "Kaprem po hubě! To sem eště nezažila."
  },
  {
-  "key": "pedm-d5dfdc7d",
-  "v": "pedm",
-  "text": "Dostal jsem kapra. Konečně nějaký dárek."
+  "key": "strejc-5d7d72e2",
+  "v": "strejc",
+  "text": "Tchyně… dostane… všecko…"
  },
  {
-  "key": "pedf-58168893",
-  "v": "pedf",
-  "text": "Dostala jsem kapra. Konečně nějaký dárek."
- },
- {
-  "key": "pedm-8fe1e232",
-  "v": "pedm",
-  "text": "Tchyně… dostane… všechno…"
- },
- {
-  "key": "pedf-2c3067bf",
-  "v": "pedf",
-  "text": "Snacha… dostane… všechno…"
- },
- {
-  "key": "pedm-c21aed6a",
-  "v": "pedm",
-  "text": "Řekněte… že jsem platil…"
- },
- {
-  "key": "pedf-793bf078",
-  "v": "pedf",
-  "text": "Řekněte… že jsem platila…"
- },
- {
-  "key": "pedm-be5cb9d2",
-  "v": "pedm",
+  "key": "strejc-14e58197",
+  "v": "strejc",
   "text": "Aspoň… nemusím… na poštu…"
  },
  {
-  "key": "pedf-e1f99529",
-  "v": "pedf",
+  "key": "strejc-50031d1f",
+  "v": "strejc",
+  "text": "Kdo teď… nakrmí… mýho kapra…"
+ },
+ {
+  "key": "brnak-a8ac21b0",
+  "v": "brnak",
+  "text": "Řekněte… že sem platil…"
+ },
+ {
+  "key": "brnak-24820260",
+  "v": "brnak",
+  "text": "Zhasněte… elektřina je drahá…"
+ },
+ {
+  "key": "brnak-f02e3ca8",
+  "v": "brnak",
+  "text": "Já sem… eště měl… slevovej kupon…"
+ },
+ {
+  "key": "tetka-6c84d4ba",
+  "v": "tetka",
+  "text": "Snacha… dostane… všecko…"
+ },
+ {
+  "key": "tetka-f960b709",
+  "v": "tetka",
   "text": "Aspoň… nemusím… na poštu…"
  },
  {
-  "key": "pedm-118200c8",
-  "v": "pedm",
-  "text": "Zhasněte… elektřina je drahá…"
- },
- {
-  "key": "pedf-34355e23",
-  "v": "pedf",
-  "text": "Zhasněte… elektřina je drahá…"
- },
- {
-  "key": "pedm-5a86e60e",
-  "v": "pedm",
+  "key": "tetka-ca8cc955",
+  "v": "tetka",
   "text": "Kdo teď… nakrmí… mýho kapra…"
  },
  {
-  "key": "pedf-adc999b5",
-  "v": "pedf",
-  "text": "Kdo teď… nakrmí… mýho kapra…"
+  "key": "mlada-13cf391c",
+  "v": "mlada",
+  "text": "Řekněte… že sem platila…"
  },
  {
-  "key": "pedm-6e68ec08",
-  "v": "pedm",
-  "text": "Já jsem… ještě měl… slevovej kupon…"
+  "key": "mlada-d18e08f1",
+  "v": "mlada",
+  "text": "Zhasněte… elektřina je drahá…"
  },
  {
-  "key": "pedf-54093052",
-  "v": "pedf",
-  "text": "Já jsem… ještě měla… slevovej kupon…"
+  "key": "mlada-18bcf1c4",
+  "v": "mlada",
+  "text": "Já sem… eště měla… slevovej kupon…"
  },
  {
-  "key": "pedm-3a0bba10",
-  "v": "pedm",
+  "key": "strejc-f5bebf29",
+  "v": "strejc",
   "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!"
  },
  {
-  "key": "pedf-5b92f483",
-  "v": "pedf",
+  "key": "strejc-f22ebdaf",
+  "v": "strejc",
+  "text": "Nestřílejte, su enom komparz!"
+ },
+ {
+  "key": "strejc-08f2f28a",
+  "v": "strejc",
+  "text": "Tohle mi v horoskopu nenapsali!"
+ },
+ {
+  "key": "brnak-e9c0eb3c",
+  "v": "brnak",
+  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
+ },
+ {
+  "key": "brnak-dde4f05d",
+  "v": "brnak",
+  "text": "Šak sem eště neochutnal letošní slivovicu!"
+ },
+ {
+  "key": "brnak-ef2e903a",
+  "v": "brnak",
+  "text": "Dobrý, dobrý! Vemte si aj stařenku!"
+ },
+ {
+  "key": "tetka-b47a92e3",
+  "v": "tetka",
   "text": "Proč na mě míříte?! Mám v pátek kolonoskopii!"
  },
  {
-  "key": "pedm-588bc4c4",
-  "v": "pedm",
-  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
+  "key": "tetka-8cc70aad",
+  "v": "tetka",
+  "text": "Nestřílejte, su enom komparz!"
  },
  {
-  "key": "pedf-7cd3627f",
-  "v": "pedf",
-  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
- },
- {
-  "key": "pedm-29ee614f",
-  "v": "pedm",
+  "key": "tetka-15aa30ac",
+  "v": "tetka",
   "text": "Tohle mi v horoskopu nenapsali!"
  },
  {
-  "key": "pedf-b627174c",
-  "v": "pedf",
-  "text": "Tohle mi v horoskopu nenapsali!"
+  "key": "mlada-5c4b5fb5",
+  "v": "mlada",
+  "text": "Neblbněte! Mám doma rozpečenou bábovku!"
  },
  {
-  "key": "pedm-091df0c9",
-  "v": "pedm",
-  "text": "Nestřílejte, jsem jen komparz!"
+  "key": "mlada-4da7eee9",
+  "v": "mlada",
+  "text": "Šak sem eště neochutnala letošní slivovicu!"
  },
  {
-  "key": "pedf-79f8e392",
-  "v": "pedf",
-  "text": "Nestřílejte, jsem jen komparz!"
+  "key": "mlada-f702a97b",
+  "v": "mlada",
+  "text": "Dobrý, dobrý! Vemte si aj stařečka!"
  },
  {
-  "key": "pedm-33fa1ad8",
-  "v": "pedm",
-  "text": "Dobře, dobře! Jsou tam jen účtenky a fotka tchyně!"
+  "key": "strejc-4576c375",
+  "v": "strejc",
+  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka tchyně!"
  },
  {
-  "key": "pedf-326878fa",
-  "v": "pedf",
-  "text": "Dobře, dobře! Jsou tam jen účtenky a fotka vnoučat!"
- },
- {
-  "key": "pedm-58f87706",
-  "v": "pedm",
-  "text": "Vemte si to, stejně je to prázdný!"
- },
- {
-  "key": "pedf-1d841d75",
-  "v": "pedf",
-  "text": "Vemte si to, stejně je to prázdný!"
- },
- {
-  "key": "pedm-e439f0e5",
-  "v": "pedm",
+  "key": "strejc-ec0613e4",
+  "v": "strejc",
   "text": "Tady máte! A pozdravujte exekutora, byl tu dřív."
  },
  {
-  "key": "pedf-e5210fee",
-  "v": "pedf",
+  "key": "brnak-60df0a2e",
+  "v": "brnak",
+  "text": "Vemte si to, stejně je to prázdný!"
+ },
+ {
+  "key": "brnak-b8d87e27",
+  "v": "brnak",
+  "text": "Berte, borče, ale slevový kupony mi nechte!"
+ },
+ {
+  "key": "tetka-e38936fa",
+  "v": "tetka",
+  "text": "Dobře, dobře! Jsou tam enom účtenky a fotka vnoučat!"
+ },
+ {
+  "key": "tetka-31ad4a0e",
+  "v": "tetka",
   "text": "Tady máte! A pozdravujte exekutora, byl tu dřív."
  },
  {
-  "key": "pedm-44731dca",
-  "v": "pedm",
+  "key": "mlada-96768f33",
+  "v": "mlada",
+  "text": "Vemte si to, stejně je to prázdný!"
+ },
+ {
+  "key": "mlada-09a6a03a",
+  "v": "mlada",
+  "text": "Berte, borče, ale slevový kupony mi nechte!"
+ },
+ {
+  "key": "strejc-056c354f",
+  "v": "strejc",
   "text": "<angry> Moje karoserie! Já vystupuju!"
  },
  {
-  "key": "pedf-8cc68169",
-  "v": "pedf",
+  "key": "brnak-628e44b9",
+  "v": "brnak",
+  "text": "Já mám enom povinný ručení!"
+ },
+ {
+  "key": "tetka-57344e09",
+  "v": "tetka",
   "text": "<angry> Moje karoserie! Já vystupuju!"
  },
  {
-  "key": "pedm-f618626f",
-  "v": "pedm",
-  "text": "Já mám jenom povinný ručení!"
+  "key": "mlada-49671c04",
+  "v": "mlada",
+  "text": "Já mám enom povinný ručení!"
  },
  {
-  "key": "pedf-6b9cf4f4",
-  "v": "pedf",
-  "text": "Já mám jenom povinný ručení!"
+  "key": "strejc-c7fffd49",
+  "v": "strejc",
+  "text": "Blbě. Díky za optání, na to sa ptajú enom exekutoři."
  },
  {
-  "key": "pedm-d67c9ce8",
-  "v": "pedm",
-  "text": "Blbě. Díky za optání, to se ptají jen exekutoři."
- },
- {
-  "key": "pedf-6e7f705b",
-  "v": "pedf",
-  "text": "Blbě. Díky za optání, to se ptají jen exekutoři."
- },
- {
-  "key": "pedm-b576e52f",
-  "v": "pedm",
-  "text": "Líp než minulej tejden. To jsem byl na operaci."
- },
- {
-  "key": "pedf-a2f56e5d",
-  "v": "pedf",
-  "text": "Líp než minulej tejden. To jsem byla na operaci."
- },
- {
-  "key": "pedm-706b7ba6",
-  "v": "pedm",
+  "key": "strejc-c0f8a667",
+  "v": "strejc",
   "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic."
  },
  {
-  "key": "pedf-63301035",
-  "v": "pedf",
+  "key": "strejc-05034e22",
+  "v": "strejc",
+  "text": "Stará odjela k matce. Takže krásně."
+ },
+ {
+  "key": "brnak-52e6eab5",
+  "v": "brnak",
+  "text": "Líp než minulej tejden. To sem byl na operaci."
+ },
+ {
+  "key": "brnak-14d60147",
+  "v": "brnak",
+  "text": "Skvěle! Zdražili úplně všecko."
+ },
+ {
+  "key": "brnak-cbcf406e",
+  "v": "brnak",
+  "text": "Stojím, dýchám, neplatím. Ideál."
+ },
+ {
+  "key": "tetka-5b94e17f",
+  "v": "tetka",
+  "text": "Blbě. Díky za optání, na to sa ptajú enom exekutoři."
+ },
+ {
+  "key": "tetka-d1fc85d5",
+  "v": "tetka",
   "text": "Bolí mě koleno, takže bude pršet. Nebo sněžit. Nebo nic."
  },
  {
-  "key": "pedm-1b83c022",
-  "v": "pedm",
-  "text": "Skvěle! Zdražili úplně všechno."
+  "key": "tetka-afb006f5",
+  "v": "tetka",
+  "text": "Starej je na rybách. Takže krásně."
  },
  {
-  "key": "pedf-768407c1",
-  "v": "pedf",
-  "text": "Skvěle! Zdražili úplně všechno."
+  "key": "mlada-2b5fab79",
+  "v": "mlada",
+  "text": "Líp než minulej tejden. To sem byla na operaci."
  },
  {
-  "key": "pedm-04a3c232",
-  "v": "pedm",
-  "text": "Manželka odjela k matce. Takže krásně."
+  "key": "mlada-ac72b666",
+  "v": "mlada",
+  "text": "Skvěle! Zdražili úplně všecko."
  },
  {
-  "key": "pedf-2095f60c",
-  "v": "pedf",
-  "text": "Manžel je na rybách. Takže krásně."
- },
- {
-  "key": "pedm-2ce73556",
-  "v": "pedm",
+  "key": "mlada-007ddf57",
+  "v": "mlada",
   "text": "Stojím, dýchám, neplatím. Ideál."
  },
  {
-  "key": "pedf-734e3f9d",
-  "v": "pedf",
-  "text": "Stojím, dýchám, neplatím. Ideál."
+  "key": "strejc-548a2ec4",
+  "v": "strejc",
+  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca."
  },
  {
-  "key": "pedm-589a11ba",
-  "v": "pedm",
-  "text": "Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce."
+  "key": "strejc-058755a5",
+  "v": "strejc",
+  "text": "Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje."
  },
  {
-  "key": "pedf-c657ee89",
-  "v": "pedf",
-  "text": "Jděte tam, kde svítí ten žlutej kruh. Tam vždycky někdo potřebuje blbce."
+  "key": "brnak-33880b4a",
+  "v": "brnak",
+  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách."
  },
  {
-  "key": "pedm-72f78030",
-  "v": "pedm",
-  "text": "Koukněte na žlutou značku. Platí v koláčích a ve výčitkách."
+  "key": "brnak-4eb6cf55",
+  "v": "brnak",
+  "text": "Hokna? Žlutej kroužek, borče. Ale já sem vás neviděl."
  },
  {
-  "key": "pedf-132783b3",
-  "v": "pedf",
-  "text": "Koukněte na žlutou značku. Platí v koláčích a ve výčitkách."
+  "key": "tetka-4799be86",
+  "v": "tetka",
+  "text": "Běžte tam, kde svítí ten žlutej kruh. Tam furt někdo potřebuje blbca."
  },
  {
-  "key": "pedm-fbd6d3dc",
-  "v": "pedm",
-  "text": "Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje."
+  "key": "tetka-c0d8fa8b",
+  "v": "tetka",
+  "text": "Zkuste žlutou značku. Akorát u soudu sa to pak blbě vysvětluje."
  },
  {
-  "key": "pedf-bb5ea207",
-  "v": "pedf",
-  "text": "Zkuste žlutou značku. Akorát u soudu se to pak blbě vysvětluje."
+  "key": "mlada-57df37af",
+  "v": "mlada",
+  "text": "Koukněte na žlutou značku. Platí sa tam v koláčích a ve výčitkách."
  },
  {
-  "key": "pedm-82abe541",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na východ. A nedívejte se mu do očí."
+  "key": "mlada-8d24584d",
+  "v": "mlada",
+  "text": "Hokna? Žlutej kroužek, borče. Ale já sem vás neviděla."
  },
  {
-  "key": "pedf-6c032a3f",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na východ. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-2108a3cd",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na jihovýchod. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-baac812b",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na jihovýchod. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-d24c9439",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na jih. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-de1a4a27",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na jih. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-5b813d24",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na jihozápad. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-87670df2",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na jihozápad. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-c1a8cd50",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na západ. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-07c2c85e",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na západ. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-6d0dfb40",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na severozápad. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-9651d15e",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na severozápad. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-9679a975",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na sever. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-5520bb53",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na sever. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-41271571",
-  "v": "pedm",
-  "text": "Viděl jsem ho! Běžte na severovýchod. A nedívejte se mu do očí."
- },
- {
-  "key": "pedf-20f7db3f",
-  "v": "pedf",
-  "text": "Viděla jsem ho! Běžte na severovýchod. A nedívejte se mu do očí."
- },
- {
-  "key": "pedm-aee8390c",
-  "v": "pedm",
+  "key": "strejc-4934a249",
+  "v": "strejc",
   "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou."
  },
  {
-  "key": "pedf-622c4547",
-  "v": "pedf",
+  "key": "brnak-7713059f",
+  "v": "brnak",
+  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží."
+ },
+ {
+  "key": "tetka-aac0d6e7",
+  "v": "tetka",
   "text": "V železářství U Reza. Prodává hřebíky a věci, co hřebíky nepotřebujou."
  },
  {
-  "key": "pedm-bb2d58c7",
-  "v": "pedm",
-  "text": "U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží."
+  "key": "mlada-22c065ae",
+  "v": "mlada",
+  "text": "U Reza v železářství. Enom mluvte nahlas, je nahluchlej od zkoušení zboží."
  },
  {
-  "key": "pedf-17b2ecec",
-  "v": "pedf",
-  "text": "U Reza v železářství. Jen mluvte nahlas, je nahluchlej od zkoušení zboží."
- },
- {
-  "key": "pedm-af1465ed",
-  "v": "pedm",
+  "key": "strejc-76837968",
+  "v": "strejc",
   "text": "Tady máte dvacku. <angry> Ale ne na chlast!"
  },
  {
-  "key": "pedf-3496656e",
-  "v": "pedf",
+  "key": "strejc-3ec65450",
+  "v": "strejc",
+  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky."
+ },
+ {
+  "key": "brnak-a49d6f0e",
+  "v": "brnak",
+  "text": "Mám enom tohle. Šetřil sem si na pohřeb."
+ },
+ {
+  "key": "tetka-dcc9a00e",
+  "v": "tetka",
   "text": "Tady máte dvacku. <angry> Ale ne na chlast!"
  },
  {
-  "key": "pedm-b41a0490",
-  "v": "pedm",
-  "text": "Mám jen tohle. Šetřil jsem si na pohřeb."
- },
- {
-  "key": "pedf-232626be",
-  "v": "pedf",
-  "text": "Mám jen tohle. Šetřila jsem si na pohřeb."
- },
- {
-  "key": "pedm-62aecb91",
-  "v": "pedm",
+  "key": "tetka-d40e97da",
+  "v": "tetka",
   "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky."
  },
  {
-  "key": "pedf-663b32ba",
-  "v": "pedf",
-  "text": "Vemte si. Stejně to jsou drobný z kostelní sbírky."
+  "key": "mlada-60cfc606",
+  "v": "mlada",
+  "text": "Mám enom tohle. Šetřila sem si na pohřeb."
  },
  {
-  "key": "pedm-b1767bbc",
-  "v": "pedm",
-  "text": "Drobný mám akorát na záchod. A ten je zavřenej."
+  "key": "strejc-d3686767",
+  "v": "strejc",
+  "text": "Drobný mám akorát na hajzl. A ten je zavřenej."
  },
  {
-  "key": "pedf-ff7fec67",
-  "v": "pedf",
-  "text": "Drobný mám akorát na záchod. A ten je zavřenej."
+  "key": "strejc-8d0e5492",
+  "v": "strejc",
+  "text": "Tož běž do hokny, ogare!"
  },
  {
-  "key": "pedm-80d19782",
-  "v": "pedm",
+  "key": "brnak-1971045a",
+  "v": "brnak",
   "text": "Mladej, vypadáte jako poslanec. Nic."
  },
  {
-  "key": "pedf-1f2c0549",
-  "v": "pedf",
+  "key": "tetka-5787b4f5",
+  "v": "tetka",
+  "text": "Drobný mám akorát na hajzl. A ten je zavřenej."
+ },
+ {
+  "key": "tetka-264d38e0",
+  "v": "tetka",
+  "text": "Tož běž do hokny, ogare!"
+ },
+ {
+  "key": "mlada-e44e3083",
+  "v": "mlada",
   "text": "Mladej, vypadáte jako poslanec. Nic."
  },
  {
-  "key": "pedm-c9f7e6d5",
-  "v": "pedm",
+  "key": "strejc-cd68d0e8",
+  "v": "strejc",
   "text": "<angry> Drobný?! Já ti dám drobný!"
  },
  {
-  "key": "pedf-e0444dbe",
-  "v": "pedf",
+  "key": "brnak-13922650",
+  "v": "brnak",
+  "text": "<angry> Já tě naučím žebrat, ty lenochu!"
+ },
+ {
+  "key": "tetka-420a851e",
+  "v": "tetka",
   "text": "<angry> Drobný?! Já ti dám drobný!"
  },
  {
-  "key": "pedm-145fabf8",
-  "v": "pedm",
+  "key": "mlada-038b01e5",
+  "v": "mlada",
   "text": "<angry> Já tě naučím žebrat, ty lenochu!"
  },
  {
-  "key": "pedf-1bf5995b",
-  "v": "pedf",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!"
- },
- {
-  "key": "pedm-761d6c7b",
-  "v": "pedm",
+  "key": "strejc-737a1e5e",
+  "v": "strejc",
   "text": "To není vtip. To je můj život."
  },
  {
-  "key": "pedf-9ab3f0c0",
-  "v": "pedf",
+  "key": "strejc-fb2737eb",
+  "v": "strejc",
+  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý."
+ },
+ {
+  "key": "strejc-38877062",
+  "v": "strejc",
+  "text": "Za takový vtipy by se měly dávat pokuty."
+ },
+ {
+  "key": "brnak-c20edd4c",
+  "v": "brnak",
+  "text": "Ten sem slyšel už v osmdesátým devátým."
+ },
+ {
+  "key": "brnak-4c941462",
+  "v": "brnak",
+  "text": "<laugh> Tož to musím říct tchyni. Ta to nepřežije."
+ },
+ {
+  "key": "tetka-c33f08a0",
+  "v": "tetka",
   "text": "To není vtip. To je můj život."
  },
  {
-  "key": "pedm-5bc71906",
-  "v": "pedm",
-  "text": "Ten jsem slyšel už v osmdesátým devátým."
- },
- {
-  "key": "pedf-71918c80",
-  "v": "pedf",
-  "text": "Ten jsem slyšela už v osmdesátým devátým."
- },
- {
-  "key": "pedm-02701c22",
-  "v": "pedm",
+  "key": "tetka-19f2eab1",
+  "v": "tetka",
   "text": "<laugh> Dobrý. Teda špatný. Ale dobrý."
  },
  {
-  "key": "pedf-eb3c1391",
-  "v": "pedf",
-  "text": "<laugh> Dobrý. Teda špatný. Ale dobrý."
- },
- {
-  "key": "pedm-0758be8e",
-  "v": "pedm",
-  "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije."
- },
- {
-  "key": "pedf-a2cdefe5",
-  "v": "pedf",
-  "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije."
- },
- {
-  "key": "pedm-b7ee15fb",
-  "v": "pedm",
+  "key": "tetka-f5ce9d78",
+  "v": "tetka",
   "text": "Za takový vtipy by se měly dávat pokuty."
  },
  {
-  "key": "pedf-5c2fcd98",
-  "v": "pedf",
-  "text": "Za takový vtipy by se měly dávat pokuty."
+  "key": "mlada-0c555918",
+  "v": "mlada",
+  "text": "Ten sem slyšela už v osmdesátým devátým."
  },
  {
-  "key": "pedm-f7d331ac",
-  "v": "pedm",
+  "key": "mlada-23cce48b",
+  "v": "mlada",
+  "text": "<laugh> Tož to musím říct tchyni. Ta to nepřežije."
+ },
+ {
+  "key": "strejc-64a18e4d",
+  "v": "strejc",
   "text": "A nemluvte na mě."
  },
  {
-  "key": "pedf-d77ecbe7",
-  "v": "pedf",
-  "text": "A nemluvte na mě."
- },
- {
-  "key": "pedm-3e91845f",
-  "v": "pedm",
-  "text": "Jedeme za tchyní, takže pomalu."
- },
- {
-  "key": "pedf-931abdc4",
-  "v": "pedf",
-  "text": "Jedeme za tchyní, takže pomalu."
- },
- {
-  "key": "pedm-811a897d",
-  "v": "pedm",
+  "key": "strejc-60c0547c",
+  "v": "strejc",
   "text": "A jeďte, jako by vás honili. Mě honěj."
  },
  {
-  "key": "pedf-4d7caa4e",
-  "v": "pedf",
-  "text": "A jeďte, jako by vás honili. Mě honěj."
- },
- {
-  "key": "pedm-3e711042",
-  "v": "pedm",
-  "text": "Kufr mi neotvírejte."
- },
- {
-  "key": "pedf-4edac4d9",
-  "v": "pedf",
-  "text": "Kufr mi neotvírejte."
- },
- {
-  "key": "pedm-0c435c36",
-  "v": "pedm",
+  "key": "strejc-d545a2a3",
+  "v": "strejc",
   "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě."
  },
  {
-  "key": "pedf-8237b97d",
-  "v": "pedf",
-  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě."
+  "key": "brnak-b59a4887",
+  "v": "brnak",
+  "text": "Jedeme za tchyní, takže pomalu."
  },
  {
-  "key": "pedm-c68306cc",
-  "v": "pedm",
+  "key": "brnak-b012fb2a",
+  "v": "brnak",
+  "text": "Kufr mi neotvírejte."
+ },
+ {
+  "key": "brnak-0f80d274",
+  "v": "brnak",
   "text": "Spěchám. Mám za hodinu svatbu a ještě nevím s kým."
  },
  {
-  "key": "pedf-d702e2e1",
-  "v": "pedf",
+  "key": "tetka-f89e9487",
+  "v": "tetka",
+  "text": "A nemluvte na mě."
+ },
+ {
+  "key": "tetka-5d6c966e",
+  "v": "tetka",
+  "text": "A jeďte, jako by vás honili. Mě honěj."
+ },
+ {
+  "key": "tetka-a2184edd",
+  "v": "tetka",
+  "text": "Platím hotově. A kdyby se někdo ptal, neviděl jste mě."
+ },
+ {
+  "key": "mlada-c14c935a",
+  "v": "mlada",
+  "text": "Jedeme za tchyní, takže pomalu."
+ },
+ {
+  "key": "mlada-fb8324c3",
+  "v": "mlada",
+  "text": "Kufr mi neotvírejte."
+ },
+ {
+  "key": "mlada-2aee7423",
+  "v": "mlada",
   "text": "Rodím! <laugh> Ne, dělám si srandu. Ale spěchám."
  },
  {
-  "key": "pedm-a9ca1f5b",
-  "v": "pedm",
+  "key": "strejc-962e79f2",
+  "v": "strejc",
   "text": "Díky! Byl to zážitek. Nevratný."
  },
  {
-  "key": "pedf-c5113df0",
-  "v": "pedf",
-  "text": "Díky! Byl to zážitek. Nevratný."
- },
- {
-  "key": "pedm-9418fad7",
-  "v": "pedm",
-  "text": "Tady máte. Drobný si nechte na psychologa."
- },
- {
-  "key": "pedf-3bc35bdc",
-  "v": "pedf",
-  "text": "Tady máte. Drobný si nechte na psychologa."
- },
- {
-  "key": "pedm-66d0adfb",
-  "v": "pedm",
+  "key": "strejc-1916f956",
+  "v": "strejc",
   "text": "Jezdíte jako moje bývalá. Proto je bývalá."
  },
  {
-  "key": "pedf-d915f19a",
-  "v": "pedf",
-  "text": "Jezdíte jako můj bývalej. Proto je bývalej."
- },
- {
-  "key": "pedm-e232680d",
-  "v": "pedm",
-  "text": "Dík. <sigh> Už nikdy."
- },
- {
-  "key": "pedf-b68320a6",
-  "v": "pedf",
-  "text": "Dík. <sigh> Už nikdy."
- },
- {
-  "key": "pedm-2f1aff07",
-  "v": "pedm",
+  "key": "strejc-76b0136e",
+  "v": "strejc",
   "text": "Krása, hned bych jel znova. Jinam. S někým jiným."
  },
  {
-  "key": "pedf-488a99d9",
-  "v": "pedf",
+  "key": "brnak-3c878dbf",
+  "v": "brnak",
+  "text": "Tady máte. Drobný si nechte na psychologa."
+ },
+ {
+  "key": "brnak-f968b765",
+  "v": "brnak",
+  "text": "Dík. <sigh> Už nikdy."
+ },
+ {
+  "key": "tetka-8c775c50",
+  "v": "tetka",
+  "text": "Díky! Byl to zážitek. Nevratný."
+ },
+ {
+  "key": "tetka-9f0cb33a",
+  "v": "tetka",
+  "text": "Jezdíte jako můj bývalej. Proto je bývalej."
+ },
+ {
+  "key": "tetka-61280b39",
+  "v": "tetka",
   "text": "Krása, hned bych jela znova. Jinam. S někým jiným."
  },
  {
-  "key": "pedm-6391d9b2",
-  "v": "pedm",
-  "text": "Práci? Vy? Vždyť jste už vyřídil celý město."
+  "key": "mlada-9a13e4c6",
+  "v": "mlada",
+  "text": "Tady máte. Drobný si nechte na psychologa."
  },
  {
-  "key": "pedf-75c2e041",
-  "v": "pedf",
-  "text": "Práci? Vy? Vždyť jste už vyřídil celý město."
+  "key": "mlada-b83480d0",
+  "v": "mlada",
+  "text": "Dík. <sigh> Už nikdy."
  },
  {
-  "key": "pedm-699e0676",
-  "v": "pedm",
-  "text": "Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbce."
+  "key": "strejc-5206ef94",
+  "v": "strejc",
+  "text": "Práci? Vy? Šak ste už vyřídil celý město."
  },
  {
-  "key": "pedf-7c2d5739",
-  "v": "pedf",
-  "text": "Trpaslíky? Vy už je máte všechny, nedělejte ze mě blbou."
+  "key": "brnak-36285709",
+  "v": "brnak",
+  "text": "Práci? Vy? Šak ste už vyřídil celý město."
  },
  {
-  "key": "pedm-b9445e8c",
-  "v": "pedm",
+  "key": "tetka-2717c7fa",
+  "v": "tetka",
+  "text": "Práci? Vy? Šak ste už vyřídil celý město."
+ },
+ {
+  "key": "mlada-5da4fbf0",
+  "v": "mlada",
+  "text": "Práci? Vy? Šak ste už vyřídil celý město."
+ },
+ {
+  "key": "strejc-5d889d62",
+  "v": "strejc",
+  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca."
+ },
+ {
+  "key": "brnak-c75cf22f",
+  "v": "brnak",
+  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbca."
+ },
+ {
+  "key": "tetka-215a0630",
+  "v": "tetka",
+  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku."
+ },
+ {
+  "key": "mlada-946fd58a",
+  "v": "mlada",
+  "text": "Trpaslíky? Vy už je máte všecky, nedělejte ze mě blbku."
+ },
+ {
+  "key": "strejc-cc59771e",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-dd7f1953",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na východ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-3c53759d",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-34772b8f",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na východ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-11487192",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-419aa5a7",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-38d56eb1",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-b807277b",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na jihovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-a6e8ef8e",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-44a65d1b",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na jih. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-7ddb0d55",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-d0338f17",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na jih. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-c0a86e83",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-48d0d7c6",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na jihozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-090eefe0",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-317888a2",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na jihozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-750d23b7",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-19cfd5da",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na západ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-f7f9d314",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-0a20a50e",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na západ. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-26d62537",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-4b18fcca",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na severozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-958b0a04",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-c3d2feae",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na severozápad. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-430d5202",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-6578f0df",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na sever. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-d4a1bf59",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-3dc8d563",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na sever. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-e67e749e",
+  "v": "strejc",
+  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "brnak-df51e543",
+  "v": "brnak",
+  "text": "Viděl sem ho! Běžte na severovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "tetka-783f858d",
+  "v": "tetka",
+  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "mlada-82e239ef",
+  "v": "mlada",
+  "text": "Viděla sem ho! Běžte na severovýchod. A nedívejte sa mu do očí."
+ },
+ {
+  "key": "strejc-a99a76b9",
+  "v": "strejc",
   "text": "Na radnici, prosím."
  },
  {
-  "key": "pedf-3457421f",
-  "v": "pedf",
+  "key": "tetka-56db4b7f",
+  "v": "tetka",
   "text": "Na radnici, prosím."
  },
  {
-  "key": "pedm-7aae2eae",
-  "v": "pedm",
+  "key": "brnak-7a3a0266",
+  "v": "brnak",
   "text": "Do hospody U Kance!"
  },
  {
-  "key": "pedf-5d8f72ad",
-  "v": "pedf",
+  "key": "mlada-0b2bbb77",
+  "v": "mlada",
   "text": "Do hospody U Kance!"
  },
  {
-  "key": "pedm-21f77aea",
-  "v": "pedm",
+  "key": "strejc-31d9835f",
+  "v": "strejc",
   "text": "Ke svatýmu Havranovi."
  },
  {
-  "key": "pedf-6841dcd9",
-  "v": "pedf",
+  "key": "tetka-da1dc0f9",
+  "v": "tetka",
   "text": "Ke svatýmu Havranovi."
  },
  {
-  "key": "pedm-6439d071",
-  "v": "pedm",
+  "key": "brnak-e07b3499",
+  "v": "brnak",
   "text": "Na hřbitov. Ne, ještě tam nezůstávám."
  },
  {
-  "key": "pedf-1e874022",
-  "v": "pedf",
+  "key": "mlada-6d357458",
+  "v": "mlada",
   "text": "Na hřbitov. Ne, ještě tam nezůstávám."
  },
  {
-  "key": "pedm-44c5e8fd",
-  "v": "pedm",
+  "key": "strejc-023deab8",
+  "v": "strejc",
   "text": "Do parku."
  },
  {
-  "key": "pedf-985f3afe",
-  "v": "pedf",
+  "key": "tetka-7428965e",
+  "v": "tetka",
   "text": "Do parku."
  },
  {
-  "key": "pedm-af799f83",
-  "v": "pedm",
+  "key": "brnak-79a6b89b",
+  "v": "brnak",
   "text": "Do nemocnice."
  },
  {
-  "key": "pedf-f0e63340",
-  "v": "pedf",
+  "key": "mlada-c2bc904a",
+  "v": "mlada",
   "text": "Do nemocnice."
  },
  {
-  "key": "pedm-7124acde",
-  "v": "pedm",
+  "key": "strejc-9a673937",
+  "v": "strejc",
   "text": "Na obvodní oddělení. Udat souseda."
  },
  {
-  "key": "pedf-8a84842d",
-  "v": "pedf",
+  "key": "tetka-807161cd",
+  "v": "tetka",
   "text": "Na obvodní oddělení. Udat souseda."
  },
  {
-  "key": "pedm-fe5c8bc4",
-  "v": "pedm",
+  "key": "brnak-ddb354ac",
+  "v": "brnak",
   "text": "Do základky. Třídní schůzky. <sigh> Bohužel."
  },
  {
-  "key": "pedf-824b5607",
-  "v": "pedf",
+  "key": "mlada-4fd87029",
+  "v": "mlada",
   "text": "Do základky. Třídní schůzky. <sigh> Bohužel."
  },
  {
-  "key": "pedm-0e8cd56a",
-  "v": "pedm",
+  "key": "strejc-b7e823b7",
+  "v": "strejc",
   "text": "K Rudovi do autoservisu."
  },
  {
-  "key": "pedf-4e577c21",
-  "v": "pedf",
+  "key": "tetka-96c54401",
+  "v": "tetka",
   "text": "K Rudovi do autoservisu."
  },
  {
-  "key": "pedm-916229f3",
-  "v": "pedm",
+  "key": "brnak-f663c36b",
+  "v": "brnak",
   "text": "Do lakovny. Nikomu to neříkejte."
  },
  {
-  "key": "pedf-3ed7c190",
-  "v": "pedf",
+  "key": "mlada-2e3cfff6",
+  "v": "mlada",
   "text": "Do lakovny. Nikomu to neříkejte."
  },
  {
-  "key": "pedm-dc9cc36c",
-  "v": "pedm",
+  "key": "strejc-f52ddf19",
+  "v": "strejc",
   "text": "Ke Kocourkovi. Nesu obálku."
  },
  {
-  "key": "pedf-cdce657f",
-  "v": "pedf",
+  "key": "tetka-f60839df",
+  "v": "tetka",
   "text": "Ke Kocourkovi. Nesu obálku."
  },
  {
-  "key": "pedm-fdf03557",
-  "v": "pedm",
+  "key": "brnak-282955af",
+  "v": "brnak",
   "text": "Do pivovaru! Honem!"
  },
  {
-  "key": "pedf-a0e27c84",
-  "v": "pedf",
+  "key": "mlada-0e9a968e",
+  "v": "mlada",
   "text": "Do pivovaru! Honem!"
  },
  {
-  "key": "pedm-258bcc24",
-  "v": "pedm",
+  "key": "strejc-3605b1ad",
+  "v": "strejc",
   "text": "Na nádraží."
  },
  {
-  "key": "pedf-9efa8337",
-  "v": "pedf",
+  "key": "tetka-358ad797",
+  "v": "tetka",
   "text": "Na nádraží."
  },
  {
-  "key": "pedm-a87974a8",
-  "v": "pedm",
+  "key": "brnak-d95888c0",
+  "v": "brnak",
   "text": "K trafice babky Libuše."
  },
  {
-  "key": "pedf-b546dd0b",
-  "v": "pedf",
+  "key": "mlada-99b5c1bd",
+  "v": "mlada",
   "text": "K trafice babky Libuše."
  },
  {
-  "key": "pedm-5f36bbd8",
-  "v": "pedm",
+  "key": "strejc-753728e9",
+  "v": "strejc",
   "text": "Do večerky."
  },
  {
-  "key": "pedf-2ec919cb",
-  "v": "pedf",
+  "key": "tetka-ad8c89eb",
+  "v": "tetka",
   "text": "Do večerky."
  },
  {
-  "key": "pedm-ecda07ea",
-  "v": "pedm",
+  "key": "brnak-c448fb12",
+  "v": "brnak",
   "text": "K paneláku na sídlišti."
  },
  {
-  "key": "pedf-c733d031",
-  "v": "pedf",
+  "key": "mlada-69750bcf",
+  "v": "mlada",
   "text": "K paneláku na sídlišti."
  },
  {
-  "key": "pedm-6f158419",
-  "v": "pedm",
+  "key": "strejc-d13ede74",
+  "v": "strejc",
   "text": "Do železářství U Reza."
  },
  {
-  "key": "pedf-65a07dba",
-  "v": "pedf",
+  "key": "tetka-1d5c6c1a",
+  "v": "tetka",
   "text": "Do železářství U Reza."
+ },
+ {
+  "key": "bezdak-2c17e15d",
+  "v": "bezdak",
+  "text": "Šéfe! Nemáš chálku? Od rána sem neměl nic. Enom jednu slivovicu, a ta sa nepočítá."
+ },
+ {
+  "key": "bezdak-c9fe1b46",
+  "v": "bezdak",
+  "text": "Borče, nemáš cígo?"
+ },
+ {
+  "key": "bezdak-796c6b15",
+  "v": "bezdak",
+  "text": "Nemáš cíígo? Aspoň vajgla, šéfíku!"
+ },
+ {
+  "key": "bezdak-8a79475a",
+  "v": "bezdak",
+  "text": "Hoď love na chálku, kámo. Aspoň polovička nepude na chlast."
+ },
+ {
+  "key": "bezdak-7271b8ee",
+  "v": "bezdak",
+  "text": "Psst! Nemáš rohlík? Beru aj z pondělka."
+ },
+ {
+  "key": "bezdak-76f882e1",
+  "v": "bezdak",
+  "text": "Nemáš drobný? Šetřím na vilu v Chorvatsku."
+ },
+ {
+  "key": "bezdak-f40cc84e",
+  "v": "bezdak",
+  "text": "No jasně, běž. Určitě máš schůzku s bohatším bezďákem."
+ },
+ {
+  "key": "bezdak-6a64b131",
+  "v": "bezdak",
+  "text": "<angry> Šak já si tě zapamatuju, lakomče!"
+ },
+ {
+  "key": "bezdak-0c96d935",
+  "v": "bezdak",
+  "text": "Dobrý, dobrý. Umřu hlady a budeš to mít na triku."
+ },
+ {
+  "key": "bezdak-2c29915b",
+  "v": "bezdak",
+  "text": "<scream> Au! Si normální? Šak já su už tak dost rozbitej!"
+ },
+ {
+  "key": "bezdak-b0da7b6f",
+  "v": "bezdak",
+  "text": "Jau! To sedlo jak prdel na hrnec! Teď mi dlužíš aspoň guláš."
+ },
+ {
+  "key": "bezdak-9775dbd1",
+  "v": "bezdak",
+  "text": "<angry> Bít bezďáka?! To sa v Brně nedělá! Teda moc."
+ },
+ {
+  "key": "bezdak-d5138d99",
+  "v": "bezdak",
+  "text": "Nestřílej, šéfe! Nemám co ztratit. Akorát tyhle bačkory."
+ },
+ {
+  "key": "bezdak-141fb111",
+  "v": "bezdak",
+  "text": "Tož… konečně sa vyspím…"
+ },
+ {
+  "key": "bezdak-8ceb2414",
+  "v": "bezdak",
+  "text": "Si anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy."
+ },
+ {
+  "key": "bezdak-cc0c3395",
+  "v": "bezdak",
+  "text": "Rohlík? Holej? Tož dík. Aspoň si ho osolím slzama."
+ },
+ {
+  "key": "bezdak-05b7d4f7",
+  "v": "bezdak",
+  "text": "Stovka?! Bude chálka, cígo a možná aj vana!"
+ },
+ {
+  "key": "bezdak-c298913c",
+  "v": "bezdak",
+  "text": "Nemáš? Tož to sme na tom stejně. Sedni si vedle, kámo."
+ },
+ {
+  "key": "bezdak-8a0cf127",
+  "v": "bezdak",
+  "text": "<laugh> Makat? Já su na dovolený od roku devadesát tři!"
+ },
+ {
+  "key": "bezdak-d6a43288",
+  "v": "bezdak",
+  "text": "Šak nemáš ani ty! Pojď, budem žebrat spolu."
+ },
+ {
+  "key": "bezdak-134d57ed",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na východ."
+ },
+ {
+  "key": "bezdak-6f19f379",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jihovýchod."
+ },
+ {
+  "key": "bezdak-70945b15",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jih."
+ },
+ {
+  "key": "bezdak-ff9455ac",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na jihozápad."
+ },
+ {
+  "key": "bezdak-197577f8",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na západ."
+ },
+ {
+  "key": "bezdak-839360f8",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na severozápad."
+ },
+ {
+  "key": "bezdak-ed49d4a1",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na sever."
+ },
+ {
+  "key": "bezdak-ac9be8ed",
+  "v": "bezdak",
+  "text": "A za to ti povím tajemství. Zlatej trpaslík je na severovýchod."
+ },
+ {
+  "key": "bezdak-eaa442d0",
+  "v": "bezdak",
+  "text": "A trpaslíky máš všecky, ty hamoune."
  },
  {
   "key": "tonda-9344ef05",
@@ -1808,6 +2528,31 @@
   "key": "tonda-e15e3a1f",
   "v": "tonda",
   "text": "Kolik je hodin?"
+ },
+ {
+  "key": "tonda-6f12b31f",
+  "v": "tonda",
+  "text": "Tady máš cígo."
+ },
+ {
+  "key": "tonda-59f500ac",
+  "v": "tonda",
+  "text": "Koupím ti rohlík."
+ },
+ {
+  "key": "tonda-e35c08b1",
+  "v": "tonda",
+  "text": "Tady máš stovku."
+ },
+ {
+  "key": "tonda-67481ed7",
+  "v": "tonda",
+  "text": "Dneska nic nemám."
+ },
+ {
+  "key": "tonda-362cbf99",
+  "v": "tonda",
+  "text": "Běž makat!"
  },
  {
   "key": "tonda-e1c66f6b",
@@ -1888,6 +2633,11 @@
   "key": "tonda-9c44bf71",
   "v": "tonda",
   "text": "Šťastný a veselý!"
+ },
+ {
+  "key": "tonda-8c7d3803",
+  "v": "tonda",
+  "text": "Na, ty trubko!"
  },
  {
   "key": "tonda-7fb23c2d",
@@ -2010,9 +2760,9 @@
   "text": "Stůj, nebo budu psát!"
  },
  {
-  "key": "cop-5733bbd4",
+  "key": "cop-bb96c810",
   "v": "cop",
-  "text": "Zastavte, mám hlad a chci domů!"
+  "text": "Zastavte, mám hlad a chcu domů!"
  },
  {
   "key": "cop-138acc48",
@@ -2023,6 +2773,16 @@
   "key": "cop-eef7d3b5",
   "v": "cop",
   "text": "Já mám za deset minut padla!"
+ },
+ {
+  "key": "cop-ec56b90e",
+  "v": "cop",
+  "text": "<angry> Stůj, ty jelito jedno!"
+ },
+ {
+  "key": "cop-79e3f63c",
+  "v": "cop",
+  "text": "Borče, neutíkej, já mám plochý nohy!"
  },
  {
   "key": "cop-fe92f13b",
@@ -2080,9 +2840,9 @@
   "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno."
  },
  {
-  "key": "cop-ac349b20",
+  "key": "cop-547ec9bd",
   "v": "cop",
-  "text": "Bez peněz si pamatuju všechno. Ruce za hlavu!"
+  "text": "Bez peněz si pamatuju všecko. Ruce za hlavu!"
  },
  {
   "key": "cop-0847e154",
@@ -2318,6 +3078,16 @@
   "key": "news-9fd431af",
   "v": "news",
   "text": "Železářství U Reza hlásí: nové zboží. Policie hlásí: nové starosti."
+ },
+ {
+  "key": "news-1d42be68",
+  "v": "news",
+  "text": "Doprava: šalina číslo jedna nejede. Řidič si šel pro párek."
+ },
+ {
+  "key": "news-24b4b8a8",
+  "v": "news",
+  "text": "Od přehrady hlásí: voda je zelená, sumci spokojení."
  },
  {
   "key": "news-239dbd0e",

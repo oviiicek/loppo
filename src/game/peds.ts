@@ -2,8 +2,9 @@
 import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { Walk } from '../world/city.ts';
-import { AIMED, ANGRY, CHAT_F, CHAT_M, COP_DOWN, COP_HIT, COP_SHOUTS, GUNFIRE, HIT, HONKED, LASTWORDS, SCARED, SHOT, CARPED, type Pair } from './dialogue.ts';
+import { AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, GUNFIRE, HIT, HONKED, LASTWORDS, own, PAINTED, PUNCHED, SCARED, SHOT, sideOf, type Pair, type Persona } from './dialogue.ts';
 import type { Game } from './game.ts';
+import { ALARM, CHAT, mouth, REACT, YOU } from './street.ts';
 import type { Vehicle } from './vehicle.ts';
 
 export type Gender = 'm' | 'f';
@@ -13,7 +14,7 @@ export interface Ped {
   x: number;
   z: number;
   a: number;
-  state: 'walk' | 'idle' | 'flee' | 'down' | 'dead' | 'hands' | 'talk' | 'attack';
+  state: 'walk' | 'idle' | 'flee' | 'down' | 'dead' | 'hands' | 'talk' | 'attack' | 'chat' | 'beg';
   walk: Walk | null;
   idx: number;
   dir: 1 | -1;
@@ -47,6 +48,13 @@ export interface Ped {
   /** shooting stance or punch timers */
   aim: number;
   cooldown: number;
+  /** whose voice this is (police officers have their own) */
+  persona: Persona | null;
+  /** who they are standing and talking with, and when they last did */
+  mate: Ped | null;
+  chatted: number;
+  /** the man with no food and no cigarettes: where he sits, when he asks next */
+  bum?: { home: { x: number; z: number }; next: number; waiting: boolean };
 }
 
 const c = (h: number): [number, number, number] => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
@@ -54,8 +62,15 @@ const SHIRTS = [0xd8362c, 0x2f6fd0, 0xf2f0e8, 0x2f9a5a, 0xf0a020, 0x7a2f6a, 0x1f
 const TROUSERS = [0x2b3a55, 0x3a3a40, 0x5a4a38, 0x1d1d22, 0x6a7280, 0x35465f, 0x7a6a50].map(c);
 const HAIR = [0x2a1c12, 0x5a3a1e, 0xb08040, 0xd8d8d8, 0x151515, 0x8a3a1a, 0xe0c070, 0x777777].map(c);
 
-const MEN = ['Pan Vomáčka', 'Strýc Pepa', 'Pan Kadlec', 'Důchodce Ferda', 'Pan Šourek', 'Mirek z přízemí', 'Pan Hrnčíř', 'Kuřák Vašek', 'Pan Zelenka', 'Rybář Luboš', 'Pan Ťukal', 'Soused Bedřich', 'Pan Mrázek', 'Jarda Trubka'];
-const WOMEN = ['Paní Jarmila', 'Paní Hrubešová', 'Tetka Božena', 'Paní Vlasta', 'Dáša z trafiky', 'Paní Kolářová', 'Zdena z paneláku', 'Paní Květa', 'Babča Maruška', 'Paní Pospíšilová', 'Sousedka Hanka', 'Paní Vrbová'];
+const NAMES: Record<Persona, string[]> = {
+  strejc: ['Strýc Pepa', 'Stařeček Ferda', 'Pan Vomáčka', 'Soused Bedřich', 'Pan Kadlec', 'Rybář Luboš', 'Strejc Metoděj', 'Pan Šourek'],
+  brnak: ['Mirek z Bystrce', 'Borec Jarda', 'Kuřák Vašek', 'Pan Ťukal', 'Honza z Líšně', 'Pepík Šalina', 'Radek ze Žabin', 'Jarda Trubka'],
+  tetka: ['Tetka Božena', 'Paní Jarmila', 'Paní Hrubešová', 'Teta Vlasta', 'Babča Maruška', 'Sousedka Hanka', 'Paní Květa', 'Stařenka Anežka'],
+  mlada: ['Dáša z trafiky', 'Verča z Králova Pole', 'Nikol z fakulty', 'Míša z kolejí', 'Terka z Juliánova', 'Zdena z paneláku'],
+};
+const AGES: Record<Persona, [number, number]> = { strejc: [56, 89], brnak: [23, 55], tetka: [47, 89], mlada: [19, 41] };
+const MEN: Persona[] = ['strejc', 'brnak'];
+const WOMEN: Persona[] = ['tetka', 'mlada'];
 const BIOS = [
   'tři exekuce, jeden papoušek', 'sbírá víčka od jogurtů', 'čeká na zelenou od roku 2009', 'alergie na pondělky', 'mistr okresu v mariáši',
   'má kapra ve vaně', 'dluží Frantovi osm piv', 'volá do rádia čtyřikrát denně', 'u moře nikdy nebyl, jen na Lipně', 'plete ponožky celému paneláku',
@@ -63,12 +78,21 @@ const BIOS = [
 ];
 const COPS = ['Strážmistr Bouček', 'Strážník Kulhánek', 'Nadstrážmistr Šebek', 'Strážmistr Vonásek'];
 
+const BUM_SAYS = new Map<(Pair | string)[], string[]>([
+  [HIT, BUM_HURT], [PUNCHED, BUM_HURT], [SHOT, BUM_HURT], [CARPED, BUM_HURT], [ANGRY, BUM_HURT], [PAINTED, BUM_HURT],
+  [AIMED, [BUM_AIMED]], [LASTWORDS, [BUM_LAST]],
+]);
+
 export class Peds {
   list: Ped[] = [];
   private g: Game;
   private timer = 0;
   private chatter = 6;
   private panic = 0;
+  /** where the man with nothing lives, and when a new one may turn up */
+  private spots: { x: number; z: number; back: number }[] = [];
+  /** corners of town where two usually stand and talk */
+  private corners: { x: number; z: number; back: number; ped: Ped | null }[] = [];
   max = 46;
 
   constructor(g: Game) {
@@ -77,22 +101,92 @@ export class Peds {
 
   reset() {
     this.list = [];
+    this.spots = [];
+    this.corners = [];
     this.panic = 0;
   }
 
-  make(x: number, z: number, cop = false, gender: Gender = cop || Math.random() < 0.5 ? 'm' : 'f'): Ped {
+  make(x: number, z: number, cop = false, gender: Gender = cop || Math.random() < 0.5 ? 'm' : 'f', persona?: Persona): Ped {
+    const voice = cop ? null : persona ?? pick(gender === 'm' ? MEN : WOMEN);
     const p: Ped = {
       x, z, a: Math.random() * 6.28, state: 'walk', walk: null, idx: 0, dir: 1, pace: rnd(1.1, 1.9), timer: 0,
       fx: x, fz: z, kx: 0, kz: 0, phase: Math.random() * 6.28, swing: 0, cop, grab: 0, painted: 0, gone: false,
       shirt: cop ? c(0x1c2c5e) : pick(SHIRTS), trousers: cop ? c(0x141a30) : pick(TROUSERS), hair: cop ? c(0x0f1a3c) : pick(HAIR),
-      gender, name: cop ? pick(COPS) : pick(gender === 'm' ? MEN : WOMEN),
-      bio: cop ? 'padla mu za deset minut' : `${Math.floor(rnd(28, 89))} let · ${pick(BIOS)}`,
+      gender, name: voice ? pick(NAMES[voice]) : pick(COPS),
+      bio: voice ? `${Math.floor(rnd(...AGES[voice]))} let · ${pick(BIOS)}` : 'padla mu za deset minut',
       hp: cop ? 110 : 60, maxHp: cop ? 110 : 60, rate: cop ? 1 : rnd(0.95, 1.06), quiet: 0, aim: 0, cooldown: 0,
+      persona: voice, mate: null, chatted: -100,
     };
+    if (voice === 'strejc' || voice === 'tetka') {
+      p.hair = c(pick([0xd8d8d8, 0x9a9a9a, 0xb8b0a0, 0x777777]));
+      p.pace = rnd(0.8, 1.3);
+    }
     // the bios are written for men; a few words need bending
     if (gender === 'f') p.bio = p.bio.replace('nebyl', 'nebyla');
     this.list.push(p);
     return p;
+  }
+
+  /** the man who needs a smoke, outside the pub and at the station */
+  private settle(spot: { x: number; z: number }) {
+    const p = this.make(spot.x, spot.z, false, 'm', 'brnak');
+    p.name = 'Bezďák Kája';
+    p.bio = 'bydlí venku od privatizace · čeká na cígo';
+    p.bum = { home: { x: spot.x, z: spot.z }, next: this.g.time + 4, waiting: false };
+    p.state = 'beg';
+    p.shirt = [0.36, 0.27, 0.17];
+    p.trousers = [0.2, 0.19, 0.17];
+    p.hair = [0.55, 0.52, 0.48];
+    p.rate = 1;
+    p.pace = 1;
+    p.hp = p.maxHp = 80;
+  }
+
+  /** a bit of free pavement by a place */
+  private spotBy(id: string, around: number[][]) {
+    const at = this.g.city.places[id];
+    for (const [dx, dz] of around) {
+      const x = at.x + dx, z = at.z + dz;
+      if (!this.g.city.col.solid(x, z, 0.7)) return { x, z };
+    }
+    return null;
+  }
+
+  /** the two beggars, and the corners where people stand about */
+  private furnish() {
+    if (this.spots.length) return;
+    for (const id of ['hospoda', 'nadrazi']) {
+      const at = this.spotBy(id, [[2.5, 3], [2.5, -3], [-3, 3], [3, 0], [0, 3], [0, -3], [-3, 0], [0, 0]]);
+      if (!at) continue;
+      this.spots.push({ ...at, back: 0 });
+      this.settle(at);
+    }
+    for (const id of ['kostel', 'radnice', 'trafika', 'vecerka', 'skola', 'park']) {
+      const at = this.spotBy(id, [[5, 4], [-5, 4], [5, -4], [-5, -4], [6, 0], [-6, 0], [0, 6], [0, -6]]);
+      if (at) this.corners.push({ ...at, back: 0, ped: null });
+    }
+  }
+
+  private gather(at: { x: number; z: number }): Ped {
+    const p = this.make(at.x, at.z);
+    for (let t = 0; t < 6 && !p.mate; t++) this.pairUp(p);
+    return p;
+  }
+
+  /** fill the empty corners that are near enough to matter and not being looked at */
+  private fillCorners(initial: boolean) {
+    const g = this.g;
+    const pl = g.player;
+    for (const c of this.corners) {
+      if (c.ped && !c.ped.gone && c.ped.state === 'chat') {
+        c.back = g.time + 75;
+        continue;
+      }
+      const d = dist(c.x, c.z, pl.x, pl.z);
+      if (d > 105 || (!initial && (g.time < c.back || d < 20 || g.visible(c.x, c.z, 2)))) continue;
+      c.ped = this.gather(c);
+      c.back = g.time + 75;
+    }
   }
 
   private spawn(initial: boolean) {
@@ -113,7 +207,8 @@ export class Peds {
       p.walk = w;
       p.dir = Math.random() < 0.5 ? 1 : -1;
       p.idx = p.dir === 1 ? (i + 1) % w.pts.length : i;
-      if (Math.random() < 0.08) {
+      if (!beat && Math.random() < 0.13) this.pairUp(p);
+      else if (Math.random() < 0.08) {
         p.state = 'idle';
         p.timer = rnd(4, 14);
       }
@@ -121,7 +216,24 @@ export class Peds {
     }
   }
 
+  /** somebody for p to stop and talk with */
+  private pairUp(p: Ped) {
+    const side = Math.random() * 6.28;
+    const x = p.x + Math.cos(side) * 1.4, z = p.z + Math.sin(side) * 1.4;
+    if (this.g.city.col.solid(x, z, 0.5)) return;
+    const persona = pick([...MEN, ...WOMEN].filter((v) => v !== p.persona));
+    const q = this.make(x, z, false, MEN.includes(persona) ? 'm' : 'f', persona);
+    q.walk = p.walk;
+    q.idx = p.idx;
+    q.dir = p.dir === 1 ? -1 : 1;
+    p.state = q.state = 'chat';
+    p.mate = q;
+    q.mate = p;
+  }
+
   prewarm() {
+    this.furnish();
+    this.fillCorners(true);
     for (let i = 0; i < 260 && this.list.length < this.max; i++) this.spawn(true);
   }
 
@@ -142,7 +254,7 @@ export class Peds {
     p.kz = vz * 0.5;
     p.a = Math.atan2(vz, vx);
     this.g.fx.bits(p.x, 1, p.z, 7, 1, 0.85, 0.2, 3);
-    if (!p.cop && Math.random() < 0.75) this.speak(p, HIT);
+    if (!p.cop && Math.random() < 0.85) this.speak(p, HIT, YOU);
     this.g.stats.knocked++;
   }
 
@@ -168,8 +280,9 @@ export class Peds {
     } else if (!p.cop && p.state !== 'down') {
       this.scare(p, this.g.player.x, this.g.player.z, 6);
     }
-    if (p.cop) this.speak(p, COP_HIT, how !== 'fire');
-    else this.speak(p, how === 'carp' ? CARPED : SHOT, how !== 'fire');
+    const prio = how === 'fire' ? REACT : YOU;
+    if (p.cop) this.speak(p, COP_HIT, prio);
+    else this.speak(p, how === 'carp' ? CARPED : how === 'melee' ? PUNCHED : SHOT, prio);
     return 'hurt';
   }
 
@@ -183,8 +296,8 @@ export class Peds {
     if (vx || vz) p.a = Math.atan2(vz, vx);
     this.g.stats.killed++;
     p.quiet = 0;
-    if (p.cop) this.speak(p, [COP_DOWN], true);
-    else if (Math.random() < 0.65) this.speak(p, LASTWORDS, true);
+    if (p.cop) this.speak(p, [COP_DOWN], YOU);
+    else if (Math.random() < 0.65) this.speak(p, LASTWORDS, YOU);
   }
 
   /** shots and bangs: clear the street */
@@ -198,7 +311,7 @@ export class Peds {
     }
     if (speaker && this.panic <= 0) {
       this.panic = 3.2;
-      this.speak(speaker, GUNFIRE, true);
+      this.speak(speaker, GUNFIRE, ALARM);
     }
   }
 
@@ -208,7 +321,7 @@ export class Peds {
     p.state = 'hands';
     p.timer = 3.5;
     p.quiet = 0;
-    this.speak(p, AIMED, true);
+    this.speak(p, AIMED, YOU);
   }
 
   /** somebody leans on the horn */
@@ -216,17 +329,25 @@ export class Peds {
     const near = this.list.filter((p) => !p.cop && p.state !== 'down' && p.state !== 'dead' && dist(p.x, p.z, x, z) < 14);
     if (!near.length) return;
     const p = pick(near);
-    this.speak(p, HONKED);
+    this.speak(p, HONKED, REACT);
     for (const o of near) if (dist(o.x, o.z, x, z) < 7) this.scare(o, x, z, 1.6);
   }
 
   /** a line out of a list, in the person's own voice */
-  speak(p: Ped, lines: (Pair | string)[], urgent = false) {
-    if (p.quiet > 0 && !urgent) return;
-    const line = pick(lines);
-    const text = typeof line === 'string' ? line : line[p.gender === 'm' ? 0 : 1];
-    p.quiet = 2.4;
-    this.g.bark(p.cop ? 'cop' : p.gender === 'm' ? 'pedm' : 'pedf', text, () => (p.gone ? null : { x: p.x, y: p.state === 'dead' || p.state === 'down' ? 1.2 : 2.6, z: p.z }), { rate: p.rate, urgent });
+  speak(p: Ped, lines: (Pair | string)[], prio: number = REACT) {
+    if (p.quiet > 0 && prio < ALARM) return;
+    if (p.bum) {
+      const instead = BUM_SAYS.get(lines);
+      if (!instead) return;
+      lines = instead;
+    }
+    const persona = p.persona;
+    const pool = persona && typeof lines[0] !== 'string' ? own(lines, persona) : lines;
+    const side = persona ? sideOf(persona) : 0;
+    const words = (l: Pair | string) => (typeof l === 'string' ? l : l[side]);
+    const text = words(this.g.street.fresh(pool, words));
+    const voice = p.cop ? 'cop' : p.bum ? 'bezdak' : persona!;
+    if (this.g.bark(voice, text, mouth(p), { rate: p.rate, prio }) !== false) p.quiet = 2.4;
   }
 
   update(dt: number) {
@@ -236,21 +357,28 @@ export class Peds {
     this.panic -= dt;
     if (this.timer <= 0) {
       this.timer = 0.25;
-      const civil = this.list.reduce((n, p) => n + (p.cop ? 0 : 1), 0);
+      const civil = this.list.reduce((n, p) => n + (p.cop || p.bum ? 0 : 1), 0);
       for (let i = 0; i < Math.min(3, this.max - civil); i++) this.spawn(false);
       this.list = this.list.filter((p) => {
         const d = dist(p.x, p.z, pl.x, pl.z);
-        p.gone = d > 135 || (p.cop && !p.beat && g.wanted.stars === 0 && !g.visible(p.x, p.z, 2)) || (p.state === 'dead' && (p.timer > 12 || (p.timer > 5 && !g.visible(p.x, p.z, 1))));
+        // (the man with nothing stays where he lives, however far away you go)
+        p.gone = (d > 135 && !p.bum) || (p.cop && !p.beat && g.wanted.stars === 0 && !g.visible(p.x, p.z, 2)) || (p.state === 'dead' && (p.timer > 12 || (p.timer > 5 && !g.visible(p.x, p.z, 1))));
         return !p.gone;
       });
+      for (const spot of this.spots) {
+        if (this.list.some((p) => p.bum && p.bum.home.x === spot.x && p.bum.home.z === spot.z)) spot.back = g.time + 90;
+        else if (g.time > spot.back && dist(spot.x, spot.z, pl.x, pl.z) > 60) this.settle(spot);
+      }
+      this.fillCorners(false);
     }
     this.chatter -= dt;
     if (this.chatter <= 0) {
-      this.chatter = rnd(5, 11);
-      const near = this.list.filter((p) => !p.cop && p.state === 'walk' && dist(p.x, p.z, pl.x, pl.z) < 14);
-      if (near.length) {
+      this.chatter = rnd(9, 17);
+      // now and then somebody passing by mutters something to themselves
+      const near = this.list.filter((p) => !p.cop && !p.bum && p.state === 'walk' && dist(p.x, p.z, pl.x, pl.z) < 14);
+      if (near.length && !g.street.chatting) {
         const p = pick(near);
-        this.speak(p, p.gender === 'm' ? CHAT_M : CHAT_F);
+        this.speak(p, SMALL_TALK[p.persona!], CHAT);
       }
     }
 
@@ -282,7 +410,7 @@ export class Peds {
           p.fx = pl.x;
           p.fz = pl.z;
           p.timer = 5;
-          if (!p.cop) this.speak(p, ANGRY);
+          if (!p.cop) this.speak(p, ANGRY, REACT);
         }
       } else if (p.cop && !(p.beat && g.wanted.stars === 0)) {
         this.chase(p, dt);
@@ -297,6 +425,23 @@ export class Peds {
       } else if (p.state === 'idle') {
         p.timer -= dt;
         if (p.timer <= 0) p.state = 'walk';
+      } else if (p.state === 'chat') {
+        const m = p.mate;
+        if (!m || m.gone || m.state !== 'chat') {
+          p.state = 'walk';
+          p.mate = null;
+        } else p.a += angleDiff(p.a, Math.atan2(m.z - p.z, m.x - p.x)) * Math.min(1, 8 * dt);
+      } else if (p.state === 'beg') {
+        // stands about; the street does his talking
+      } else if (p.bum && p.state === 'walk') {
+        // back to his spot
+        const dx = p.bum.home.x - p.x, dz = p.bum.home.z - p.z, d = Math.hypot(dx, dz);
+        if (d < 0.8) p.state = 'beg';
+        else {
+          mx = dx / d;
+          mz = dz / d;
+          sp = p.pace;
+        }
       } else if (p.state === 'talk' || p.state === 'hands') {
         p.timer -= dt;
         p.a += angleDiff(p.a, Math.atan2(pl.z - p.z, pl.x - p.x)) * Math.min(1, 10 * dt);
@@ -356,7 +501,7 @@ export class Peds {
             mx = -uz * side;
             mz = ux * side;
             sp = 6.5;
-            if (p.state !== 'flee' && Math.random() < 0.3) this.speak(p, p.cop ? COP_SHOUTS : SCARED);
+            if (p.state !== 'flee' && Math.random() < 0.3) this.speak(p, p.cop ? COP_SHOUTS : SCARED, REACT);
             p.state = 'flee';
             p.timer = 0.6;
             p.fx = p.x - mx;
@@ -393,7 +538,7 @@ export class Peds {
     }
     if (p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
       p.quiet = 2;
-      g.bark('cop', g.wanted.shout(), () => (p.gone || p.state === 'dead' ? null : { x: p.x, y: 2.6, z: p.z }), { bad: true });
+      g.wanted.holler(g.wanted.shout(), () => (p.gone || p.state === 'dead' ? null : { x: p.x, y: 2.6, z: p.z }));
     }
     const reach = pl.vehicle ? 2.4 : 1.15;
     // from three stars up, or when you are waving a gun about, they shoot

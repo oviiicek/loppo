@@ -20,6 +20,23 @@ voices = '<script type="application/json" id="voices">' + json.dumps(clips, sepa
 script += '\n' + voices
 print('voices', len(clips), 'of', len(lines), 'missing', len(missing))
 
+# the radio songs: a list of what they are, then one block of audio for each, unpacked only when played
+radio = json.loads((root / 'radio/songs.json').read_text())
+songs, blocks = [], []
+for song in radio['songs']:
+    mp3 = root / 'radio/songs' / (song['id'] + '.mp3')
+    report = root / 'radio/report' / (song['id'] + '.json')
+    if not (mp3.exists() and report.exists()):
+        continue
+    made = json.loads(report.read_text())
+    songs.append({'id': song['id'], 'station': song['station'], 'title': song['title'],
+                  'duration': made['duration'], 'lines': made['lines']})
+    blocks.append('<script type="application/octet-stream" id="song-' + song['id'] + '">'
+                  + base64.b64encode(mp3.read_bytes()).decode() + '</script>')
+listing = json.dumps(songs, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+script += '\n<script type="application/json" id="radio">' + listing + '</script>' + ''.join('\n' + b for b in blocks)
+print('songs', len(songs), 'of', len(radio['songs']))
+
 (root / 'dist/kseft.html').write_text(html.replace('<!--HEAD-->\n', '').replace('<!--SCRIPT-->', script))
 
 app = root / 'dist/app'
