@@ -1,0 +1,33 @@
+{
+ "jirka": {
+  "score": 0.802,
+  "cs": 0.684,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.733,
+    "cs": 0.921,
+    "heard": "No to se mnou...  Jak prdele, Henik?"
+   },
+   {
+    "line": 1,
+    "score": 0.936,
+    "cs": 0.97,
+    "heard": "Šéfe, nemáš šálku?  Od rána jsem neměl nic.  Jenom jednu sivovicu, ale ta se nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.851,
+    "cs": 0.841,
+    "heard": "Tondo, Ogare, to jsou se mysleli, že tě závěli."
+   },
+   {
+    "line": 3,
+    "score": 0.689,
+    "cs": 0.005,
+    "heard": "O. Cich. Folel.  To bole jak svěnja."
+   }
+  ],
+  "made": 4
+ }
+}

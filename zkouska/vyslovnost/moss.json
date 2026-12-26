@@ -1,0 +1,95 @@
+{
+ "podle-jirky": {
+  "score": 0.981,
+  "cs": 0.777,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.967,
+    "cs": 0.962,
+    "heard": "No to sedlo, jak prdel na hrnic."
+   },
+   {
+    "line": 1,
+    "score": 0.968,
+    "cs": 0.926,
+    "heard": "Šefe, nemáš chálku? Od rána jsem neměl nic.  Enom jednu slivovicu a ta se nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.989,
+    "cs": 0.672,
+    "heard": "Tondo, Ogare, tož už se myslela, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 1.0,
+    "cs": 0.547,
+    "heard": "Au ty vole to bolelo jak sviňa"
+   }
+  ],
+  "made": 4
+ },
+ "vlastni-a": {
+  "score": 0.877,
+  "cs": 0.845,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.951,
+    "cs": 0.745,
+    "heard": "No to sedlo jak prdele na hrněc."
+   },
+   {
+    "line": 1,
+    "score": 0.947,
+    "cs": 0.841,
+    "heard": "Ne máš chálku? Od rána jsem neměl nic, jenom jednu slivovicu a ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.909,
+    "cs": 0.96,
+    "heard": "Tondo! Ogare!  Tož už se mi stála, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 0.7,
+    "cs": 0.832,
+    "heard": "Au ty vole, to bolilo jak svěňa.  To bolilo jak svěňa."
+   }
+  ],
+  "made": 4
+ },
+ "vlastni-b": {
+  "score": 0.902,
+  "cs": 0.936,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.933,
+    "cs": 0.935,
+    "heard": "No to sedlo jak prděl na hrněc."
+   },
+   {
+    "line": 1,
+    "score": 0.955,
+    "cs": 0.886,
+    "heard": "Čefe?  Nemáš chálku? Od rána jsem neměl nic.  Enom jednu slivovicu a ta se nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.86,
+    "cs": 0.974,
+    "heard": "Pondo, ogre, to už jsem myslel, že tě zavřeli na tož..."
+   },
+   {
+    "line": 3,
+    "score": 0.862,
+    "cs": 0.948,
+    "heard": "Au ty vole to bylo jak svině"
+   }
+  ],
+  "made": 4
+ }
+}

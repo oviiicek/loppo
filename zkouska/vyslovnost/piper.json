@@ -1,0 +1,33 @@
+{
+ "jirka": {
+  "score": 0.951,
+  "cs": 0.815,
+  "lines": [
+   {
+    "line": 0,
+    "score": 0.984,
+    "cs": 0.926,
+    "heard": "No to sedlo jak prddel na hrnec."
+   },
+   {
+    "line": 1,
+    "score": 0.974,
+    "cs": 0.833,
+    "heard": "Šefe, nemáš chálku, od rána jsem neměl nic, jenom jednu slivovicu a ta sa nepočítá."
+   },
+   {
+    "line": 2,
+    "score": 0.944,
+    "cs": 0.928,
+    "heard": "Tondo, obere, tož už jsem myslela, že tě zavřeli."
+   },
+   {
+    "line": 3,
+    "score": 0.9,
+    "cs": 0.572,
+    "heard": "Oh, ty vole, to bolelo jak svina."
+   }
+  ],
+  "made": 4
+ }
+}
