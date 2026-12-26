@@ -1,0 +1,515 @@
+[
+ {
+  "name": "own-01",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.41,
+  "pitch": 0,
+  "seconds": 6.8,
+  "took": 37.3,
+  "controls": null,
+  "seed": 1
+ },
+ {
+  "name": "own-02",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 6.0,
+  "took": 5.6,
+  "controls": null,
+  "seed": 2
+ },
+ {
+  "name": "own-03",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.53,
+  "took": 5.0,
+  "controls": null,
+  "seed": 3
+ },
+ {
+  "name": "own-04",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.47,
+  "took": 5.1,
+  "controls": null,
+  "seed": 4
+ },
+ {
+  "name": "own-05",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 6.33,
+  "took": 5.9,
+  "controls": null,
+  "seed": 5
+ },
+ {
+  "name": "own-06",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.41,
+  "pitch": 0,
+  "seconds": 7.13,
+  "took": 6.7,
+  "controls": null,
+  "seed": 6
+ },
+ {
+  "name": "own-07",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.6,
+  "took": 5.1,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "own-08",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.41,
+  "pitch": 0,
+  "seconds": 6.73,
+  "took": 6.0,
+  "controls": null,
+  "seed": 8
+ },
+ {
+  "name": "own-09",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.41,
+  "pitch": 0,
+  "seconds": 7.0,
+  "took": 6.2,
+  "controls": null,
+  "seed": 9
+ },
+ {
+  "name": "own-10",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.87,
+  "took": 5.3,
+  "controls": null,
+  "seed": 10
+ },
+ {
+  "name": "own-11",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.93,
+  "took": 5.6,
+  "controls": null,
+  "seed": 11
+ },
+ {
+  "name": "own-12",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 6.07,
+  "took": 5.4,
+  "controls": null,
+  "seed": 12
+ },
+ {
+  "name": "own-13",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.87,
+  "took": 5.3,
+  "controls": null,
+  "seed": 13
+ },
+ {
+  "name": "own-14",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Tak jsem šel ráno na náměstí a tam stál Franta.  Povídá, že mu slepice snesla vejce se dvěma žloutkama.  Já na to, že to patří do novin.",
+  "score": 1.0,
+  "mos": 3.79,
+  "pitch": 114,
+  "seconds": 12.33,
+  "took": 10.9,
+  "controls": null,
+  "seed": 14
+ },
+ {
+  "name": "own-15",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "www.hradeckralove.org",
+  "score": 0.164,
+  "mos": 3.41,
+  "pitch": 0,
+  "seconds": 6.87,
+  "took": 6.4,
+  "controls": null,
+  "seed": 15
+ },
+ {
+  "name": "own-16",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.93,
+  "took": 5.6,
+  "controls": null,
+  "seed": 16
+ },
+ {
+  "name": "pre-wolfgang",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku.  Od rána jsem nic neměl, jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.08,
+  "pitch": 128,
+  "seconds": 8.33,
+  "took": 7.2,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-gaspard",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šefe, nemáš chálku?  Od rána jsem nic neměl.  Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 3.96,
+  "pitch": 106,
+  "seconds": 9.73,
+  "took": 8.5,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-lorenzo",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl. Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.25,
+  "pitch": 122,
+  "seconds": 6.33,
+  "took": 5.9,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-rupert",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl. Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.15,
+  "pitch": 115,
+  "seconds": 6.73,
+  "took": 5.9,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-wyatt",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl.  Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 3.6,
+  "pitch": 90,
+  "seconds": 10.6,
+  "took": 9.3,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-cillian",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl. Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 3.84,
+  "pitch": 119,
+  "seconds": 5.93,
+  "took": 5.5,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-arjun",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl, jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.27,
+  "pitch": 136,
+  "seconds": 6.53,
+  "took": 5.8,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-thiago",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl. Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.14,
+  "pitch": 117,
+  "seconds": 6.8,
+  "took": 6.0,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-rodrigo",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šefe, nemáš chálku, od rána jsem nic neměl, jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.26,
+  "pitch": 127,
+  "seconds": 6.0,
+  "took": 5.6,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-liesel",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo jak prdel na hrnec. Ogare, skoč mi do večerky, ať ti ten mozek nesplesnivý.",
+  "score": 0.971,
+  "mos": 3.9,
+  "pitch": 195,
+  "seconds": 7.93,
+  "took": 6.9,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-ginevra",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo jak prdel na hrnec.  Ogare, skoč mi do večerky a čti ten mozek nesplesnivý.",
+  "score": 0.956,
+  "mos": 3.67,
+  "pitch": 188,
+  "seconds": 6.53,
+  "took": 5.8,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-morgana",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo, jak prdel na hrnec.  Okare, skoč mi do večerky, ať ti ten mozek nesplesníví.",
+  "score": 0.971,
+  "mos": 2.75,
+  "pitch": 271,
+  "seconds": 9.33,
+  "took": 8.1,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-imogen",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo jak prdel na hernec. Ogare, skoč mi do večerky, ať ti ten mozek nesplesnivý.",
+  "score": 0.964,
+  "mos": 4.28,
+  "pitch": 172,
+  "seconds": 6.6,
+  "took": 6.2,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-leonor",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tožto sedlo jak prděl na hrnec. Ogare, skoč mi do večerky, ať ti ten mozek nesplsnivý.",
+  "score": 0.963,
+  "mos": 3.82,
+  "pitch": 229,
+  "seconds": 6.93,
+  "took": 6.4,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "pre-ximena",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo jak prděl na hrnec. Ogare, skoč mi do večerky, ať ti ten mozek nesplsnivý.",
+  "score": 0.963,
+  "mos": 3.83,
+  "pitch": 167,
+  "seconds": 5.8,
+  "took": 5.2,
+  "controls": null,
+  "seed": 7
+ },
+ {
+  "name": "var-deda",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku.  Od rána jsem nic neměl.  Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 4.05,
+  "pitch": 142,
+  "seconds": 9.13,
+  "took": 7.9,
+  "controls": {
+   "identity.age": 2,
+   "texture.raspy": 3
+  },
+  "seed": 7
+ },
+ {
+  "name": "var-babka",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo, jak prdel na hrnec. Ogare, skoč mi do večerky, ať ti ten mozek nesplesní víc.",
+  "score": 0.978,
+  "mos": 3.82,
+  "pitch": 165,
+  "seconds": 8.13,
+  "took": 7.5,
+  "controls": {
+   "identity.age": 2
+  },
+  "seed": 7
+ },
+ {
+  "name": "var-bezdak",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chálku. Od rána jsem nic neměl. Jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 3.84,
+  "pitch": 128,
+  "seconds": 7.13,
+  "took": 6.6,
+  "controls": {
+   "texture.husky": 3,
+   "texture.raspy": 2,
+   "identity.age": 1
+  },
+  "seed": 7
+ },
+ {
+  "name": "var-polda",
+  "text": "Stát! Občanku! A tvař se u toho, jako by tě to bavilo, kámo.",
+  "heard": "Štát, občanků a tvář se utohol, jako mi tě to bavilo, kámo!",
+  "score": 0.943,
+  "mos": 1.57,
+  "pitch": 276,
+  "seconds": 6.53,
+  "took": 5.7,
+  "controls": {
+   "emotions.angry": 2,
+   "delivery.loud": 1
+  },
+  "seed": 7
+ },
+ {
+  "name": "var-vesela",
+  "text": "Tož to sedlo jak prdel na hrnec! Ogare, skoč mi do večerky, ať ti ten mozek nezplesniví.",
+  "heard": "Tož to sedlo jak prdel na hrnec. Ogare, skoč mi do večerky, ať ti ten mozek nesplesní ví.",
+  "score": 0.985,
+  "mos": 3.42,
+  "pitch": 262,
+  "seconds": 7.07,
+  "took": 6.2,
+  "controls": {
+   "emotions.happy": 2,
+   "expressive.expressive": 3
+  },
+  "seed": 7
+ },
+ {
+  "name": "own-03-full",
+  "text": "Tak jsem šel ráno na náměstí a tam stál Franta. Povídá, že mu slepice snesla vejce se dvěma žloutkama. Já na to, že to patří do novin.",
+  "heard": "Titulky vytvořil JohnyX.",
+  "score": 0.145,
+  "mos": 3.4,
+  "pitch": 0,
+  "seconds": 5.53,
+  "took": 12.3,
+  "controls": null,
+  "seed": 3
+ },
+ {
+  "name": "own-14-again",
+  "text": "Šéfe, nemáš chálku? Od rána jsem nic neměl. Jenom jednu slivovicu, a ta se nepočítá.",
+  "heard": "Šéfe, nemáš chalku, od rána jsem nic neměl, jenom jednu slivovicu a ta se nepočítá.",
+  "score": 1.0,
+  "mos": 3.27,
+  "pitch": 120,
+  "seconds": 7.33,
+  "took": 6.5,
+  "controls": null,
+  "seed": 11
+ },
+ {
+  "name": "own-14-cop",
+  "text": "Stát! Občanku! A tvař se u toho, jako by tě to bavilo, kámo.",
+  "heard": "Stát, občanku a tvář se u toho, jakoby tě to bavilo, kámo.",
+  "score": 1.0,
+  "mos": 3.98,
+  "pitch": 115,
+  "seconds": 6.6,
+  "took": 6.1,
+  "controls": null,
+  "seed": 11
+ },
+ {
+  "name": "old-pedm-02701c22",
+  "mos": 3.64,
+  "pitch": 125
+ },
+ {
+  "name": "old-pedm-02a0f550",
+  "mos": 3.9,
+  "pitch": 157
+ },
+ {
+  "name": "old-pedm-04a3c232",
+  "mos": 3.86,
+  "pitch": 87
+ },
+ {
+  "name": "old-pedf-03b75116",
+  "mos": 4.09,
+  "pitch": 193
+ },
+ {
+  "name": "old-pedf-042e81eb",
+  "mos": 3.96,
+  "pitch": 213
+ },
+ {
+  "name": "old-pedf-07c2c85e",
+  "mos": 4.25,
+  "pitch": 225
+ }
+]
