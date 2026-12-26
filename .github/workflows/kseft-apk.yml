@@ -1,0 +1,35 @@
+name: KSEFT APK
+on:
+  push:
+    branches: [kseft]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: ./build.sh
+      - run: ./android/build.sh
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kseft-apk
+          path: dist/kseft.apk
+      - name: Put the APK on the releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view kseft >/dev/null 2>&1; then
+            gh release upload kseft dist/kseft.apk --clobber
+          else
+            gh release create kseft dist/kseft.apk --target "$GITHUB_SHA" --title "KŠEFT pro Android" \
+              --notes "Stáhni kseft.apk do mobilu a otevři ho. Android se zeptá, jestli smí instalovat z prohlížeče – povol to."
+          fi

@@ -1,0 +1,238 @@
+/** wanted level and police chases */
+import { angleDiff, clamp, dist } from '../core/math.ts';
+import { pick } from '../core/rng.ts';
+import { COP_SHOUTS } from './lines.ts';
+import type { Game } from './game.ts';
+import { newAi, steerTo } from './traffic.ts';
+import type { Vehicle } from './vehicle.ts';
+
+const LEVELS = [20, 60, 125, 220, 350];
+
+interface Chase { nodes: { x: number; z: number }[]; repath: number; stuck: number; reverse: number; deployed: boolean }
+
+export class Wanted {
+  heat = 0;
+  unseen = 0;
+  private g: Game;
+  private timer = 0;
+  private bustTimer = 0;
+  private chases = new WeakMap<Vehicle, Chase>();
+
+  constructor(g: Game) {
+    this.g = g;
+  }
+
+  get stars(): number {
+    let s = 0;
+    for (const l of LEVELS) if (this.heat >= l) s++;
+    return s;
+  }
+  get evading() {
+    return this.stars > 0 && this.unseen > 2;
+  }
+  get pressure() {
+    return this.bustTimer / 2.2;
+  }
+
+  /** something illegal happened; it only counts if somebody saw it */
+  crime(amount: number, x: number, z: number, witnessed = false) {
+    const g = this.g;
+    const cop = this.cops().some((v) => dist(v.x, v.z, x, z) < 50);
+    const seen = witnessed || cop || g.peds.list.some((p) => p.state !== 'down' && dist(p.x, p.z, x, z) < 30) || g.vehicles.some((v) => v.driver === 'ai' && dist(v.x, v.z, x, z) < 30);
+    if (!seen) return;
+    const before = this.stars;
+    this.heat = Math.min(420, this.heat + amount * (cop ? 1.5 : 1));
+    this.unseen = 0;
+    if (this.stars > before) g.audio.wanted();
+  }
+
+  setStars(n: number) {
+    if (n <= this.stars) return;
+    this.heat = LEVELS[n - 1] + 8;
+    this.unseen = 0;
+    this.g.audio.wanted();
+  }
+
+  clear() {
+    this.heat = 0;
+    this.unseen = 0;
+    this.bustTimer = 0;
+    for (const v of this.cops()) this.standDown(v);
+  }
+
+  private standDown(v: Vehicle) {
+    const roads = this.g.city.roads;
+    v.siren = false;
+    v.driver = 'ai';
+    const n = roads.nodes[roads.nearest(v.x, v.z)];
+    v.ai = newAi('cruise', n.id, n.links[0]);
+    v.ai.path = [{ x: n.x, z: n.z, speed: 9 }];
+    v.keep = false;
+  }
+
+  cops() {
+    return this.g.vehicles.filter((v) => v.driver === 'cop' && !v.wreck);
+  }
+
+  bust() {
+    this.bustTimer = 0;
+    this.g.arrest();
+  }
+
+  /** a patrol car turns up just out of sight, somewhere along a nearby street */
+  private spawn() {
+    const g = this.g;
+    const p = g.player;
+    const roads = g.city.roads;
+    for (let t = 0; t < 40; t++) {
+      const a = pick(roads.nodes), b = roads.nodes[pick(a.links)];
+      const k = Math.random();
+      const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k;
+      const d = dist(x, z, p.x, p.z);
+      if (d < 50 || d > 100 || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
+      if (g.vehicles.some((v) => dist(v.x, v.z, x, z) < 8)) continue;
+      // facing whichever way along the street leads towards the culprit
+      const towards = (b.x - a.x) * (p.x - x) + (b.z - a.z) * (p.z - z) > 0 ? 1 : -1;
+      const v = g.spawnVehicle('policie', x, z, Math.atan2((b.z - a.z) * towards, (b.x - a.x) * towards));
+      v.vx = Math.cos(v.a) * 10;
+      v.vz = Math.sin(v.a) * 10;
+      this.enlist(v);
+      return;
+    }
+  }
+
+  private enlist(v: Vehicle) {
+    v.driver = 'cop';
+    v.siren = true;
+    v.ai = newAi('chase', 0, 0);
+    this.chases.set(v, { nodes: [], repath: 0, stuck: 0, reverse: 0, deployed: false });
+  }
+
+  update(dt: number) {
+    const g = this.g;
+    const p = g.player;
+    const stars = this.stars;
+    if (!stars) {
+      this.heat = Math.max(0, this.heat - 1.2 * dt);
+      this.bustTimer = 0;
+      for (const v of this.cops()) this.standDown(v);
+      return;
+    }
+    const cops = this.cops();
+    let seen = false;
+    for (const v of cops) {
+      const d = dist(v.x, v.z, p.x, p.z);
+      if (d < 26 || (d < 60 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.2))) seen = true;
+    }
+    if (g.peds.list.some((o) => o.cop && o.state !== 'down' && dist(o.x, o.z, p.x, p.z) < 24)) seen = true;
+    this.unseen = seen ? 0 : this.unseen + dt;
+    if (this.unseen > 10 + stars * 3.5) {
+      this.clear();
+      g.message('Setřásl jsi je!', 'good');
+      g.missions.onEscaped();
+      return;
+    }
+
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.timer = 2.2 - stars * 0.22;
+      // patrol cars in traffic join in, others arrive from further away
+      for (const v of g.vehicles) if (v.type === 'policie' && v.driver === 'ai' && !v.wreck && dist(v.x, v.z, p.x, p.z) < 60 && this.cops().length < stars) this.enlist(v);
+      if (this.cops().length < stars && this.unseen < 6) this.spawn();
+      // drop cars that were left hopelessly behind
+      for (const v of cops) if (dist(v.x, v.z, p.x, p.z) > 170 && !g.visible(v.x, v.z, 10)) g.removeVehicle(v);
+    }
+
+    let nearest = Infinity;
+    for (const v of this.cops()) {
+      nearest = Math.min(nearest, v.distanceTo(p.x, p.z));
+      this.drive(v, dt, stars);
+    }
+    if (p.vehicle && p.vehicle.speed < 2 && nearest < 3.6) this.bustTimer += dt;
+    else this.bustTimer = Math.max(0, this.bustTimer - dt * 1.5);
+    if (this.bustTimer > 2.2) this.bust();
+  }
+
+  private drive(v: Vehicle, dt: number, stars: number) {
+    const g = this.g;
+    const p = g.player;
+    let ch = this.chases.get(v);
+    if (!ch) {
+      this.enlist(v);
+      ch = this.chases.get(v)!;
+    }
+    if (v.blind > 0) {
+      v.throttle = 0;
+      v.brake = v.forwardSpeed > 1 ? 0.6 : 0;
+      v.steer = Math.sin(g.time * 3 + v.id);
+      return;
+    }
+    const pv = p.vehicle;
+    const d = dist(v.x, v.z, p.x, p.z);
+    const lead = clamp(d / 35, 0, 0.7);
+    let tx = p.x + (pv ? pv.vx * lead : 0), tz = p.z + (pv ? pv.vz * lead : 0);
+    let speed: number;
+    const direct = d < 55 && g.city.col.clear(v.x, v.z, p.x, p.z, 1.1);
+    const top = v.spec.top * (0.72 + stars * 0.055);
+    if (direct) {
+      ch.nodes = [];
+      ch.repath = 0;
+      if (!pv) {
+        speed = d < 9 ? 0 : Math.min(16, (d - 7) * 0.9 + 3);
+        if (d < 14 && v.speed < 3 && !ch.deployed) {
+          ch.deployed = true;
+          const c = Math.cos(v.a), s = Math.sin(v.a);
+          const cop = g.peds.make(v.x + s * 1.8, v.z - c * 1.8, true);
+          cop.state = 'walk';
+          g.fx.say(pick(COP_SHOUTS), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }), 2, 'bad');
+        }
+      } else {
+        const ps = pv.speed;
+        if (d < 8 && ps < 3) speed = 0;
+        else speed = stars >= 2 ? top : Math.min(top, ps + 4 + Math.max(0, d - 9) * 0.6);
+      }
+    } else {
+      ch.repath -= dt;
+      const roads = g.city.roads;
+      if (ch.repath <= 0 || !ch.nodes.length) {
+        ch.repath = 1.4;
+        const from = roads.nearest(v.x, v.z), to = roads.nearest(p.x, p.z);
+        ch.nodes = roads.path(from, to).map((id) => roads.nodes[id]);
+        // do not turn back to a crossroads we have already passed
+        if (ch.nodes.length > 1) {
+          const a = ch.nodes[0], b = ch.nodes[1];
+          if ((v.x - a.x) * (b.x - a.x) + (v.z - a.z) * (b.z - a.z) > 0) ch.nodes.shift();
+        }
+      }
+      while (ch.nodes.length && dist(v.x, v.z, ch.nodes[0].x, ch.nodes[0].z) < 9) ch.nodes.shift();
+      const wp = ch.nodes[0] ?? { x: p.x, z: p.z };
+      tx = wp.x;
+      tz = wp.z;
+      const turning = Math.abs(angleDiff(v.a, Math.atan2(tz - v.z, tx - v.x)));
+      const near = dist(v.x, v.z, tx, tz);
+      speed = turning > 0.5 ? 9 : near < 22 && ch.nodes.length > 1 ? 13 : top * 0.85;
+    }
+
+    if (ch.reverse > 0) {
+      ch.reverse -= dt;
+      v.throttle = 0;
+      v.brake = 1;
+      v.steer = -Math.sign(angleDiff(v.a, Math.atan2(tz - v.z, tx - v.x)) || 1);
+      return;
+    }
+    steerTo(v, tx, tz, speed);
+    // feel for walls ahead
+    const look = 4 + v.speed * 0.32;
+    const probe = (off: number) => g.city.col.solid(v.x + Math.cos(v.a + off) * look, v.z + Math.sin(v.a + off) * look, 0.9);
+    const L = probe(-0.45), R = probe(0.45);
+    if (L && !R) v.steer = clamp(v.steer + 0.8, -1, 1);
+    else if (R && !L) v.steer = clamp(v.steer - 0.8, -1, 1);
+    if (v.throttle > 0.3 && v.speed < 1.2) {
+      ch.stuck += dt;
+      if (ch.stuck > 1.2) {
+        ch.stuck = 0;
+        ch.reverse = 1.2;
+      }
+    } else ch.stuck = Math.max(0, ch.stuck - dt);
+  }
+}

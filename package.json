@@ -1,0 +1,13 @@
+{
+  "name": "kseft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KŠEFT – Vraní Brod, město, kde se krade slušně",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,458 @@
+const HEAD = `#version 300 es
+precision highp float;
+precision highp int;
+`;
+
+/** one program per variant: STATIC / VEHICLE / PERSON, optionally DEPTH for the shadow pass */
+export const worldVS = (defs: string[]) => HEAD + defs.map((d) => `#define ${d}\n`).join('') + `
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec4 aNormal;
+layout(location=2) in vec2 aUv;
+layout(location=3) in vec4 aColor;
+layout(location=4) in vec4 aInfo;
+#ifndef STATIC
+layout(location=5) in vec4 iPos;
+layout(location=6) in vec4 iA;
+layout(location=7) in vec4 iB;
+layout(location=8) in vec4 iC;
+#endif
+uniform mat4 uViewProj;
+uniform float uTime;
+out vec3 vPos;
+out vec3 vNorm;
+out vec2 vUv;
+out vec3 vCol;
+flat out int vLayer;
+flat out int vMat;
+out vec4 vState;
+
+void main() {
+  vec3 p = aPos;
+  vec3 n = aNormal.xyz;
+  vec3 col = aColor.rgb;
+  int mat = int(aInfo.y + 0.5);
+  vState = vec4(0.0);
+#ifdef STATIC
+  if (mat == 5) {
+    float k = aInfo.w / 255.0;
+    p.x += sin(uTime*1.3 + aPos.x*0.45 + aPos.z*0.31) * 0.22 * k;
+    p.z += cos(uTime*1.1 + aPos.x*0.21 + aPos.z*0.52) * 0.16 * k;
+  }
+#endif
+#ifdef VEHICLE
+  // iPos: x,y,z,angle | iA: paint rgb, damage | iB: lights, brake, beacon, roll
+  p.z += p.y * iB.w;
+  float c = cos(iPos.w), s = sin(iPos.w);
+  p = vec3(iPos.x + c*p.x - s*p.z, iPos.y + p.y, iPos.z + s*p.x + c*p.z);
+  n = vec3(c*n.x - s*n.z, n.y, s*n.x + c*n.z);
+  if (mat == 12) col *= iA.rgb;
+  col *= 1.0 - iA.a * 0.72;
+  vState = iB;
+#endif
+#ifdef PERSON
+  // iPos: x,y,z,angle | iA: shirt rgb, walk phase | iB: trousers rgb, lying | iC: hair rgb, swing
+  int part = int(aInfo.z + 0.5);
+  float sw = sin(iA.a) * iC.a;
+  float ang = 0.0, pivot = 0.0;
+  if (part == 1) { ang = sw; pivot = 0.92; }
+  else if (part == 2) { ang = -sw; pivot = 0.92; }
+  else if (part == 3 || part == 9) { ang = -sw*0.85; pivot = 1.48; }
+  else if (part == 4 || part == 10) { ang = sw*0.85; pivot = 1.48; }
+  if (pivot > 0.0) {
+    float ca = cos(ang), sa = sin(ang);
+    vec2 r = vec2(p.x, p.y - pivot);
+    p.x = r.x*ca - r.y*sa;
+    p.y = pivot + r.x*sa + r.y*ca;
+  }
+  p.y += abs(cos(iA.a)) * 0.05 * min(1.0, iC.a*2.0);
+  if (part == 0 || part == 3 || part == 4) col *= iA.rgb;
+  else if (part == 1 || part == 2) col *= iB.rgb;
+  else if (part == 6) col *= iC.rgb;
+  if (iB.a > 0.5) {
+    p = vec3(p.y - 0.9, 0.18 + max(p.x, -0.15)*0.7, p.z);
+    n = vec3(n.y, n.x, n.z);
+  }
+  float c = cos(iPos.w), s = sin(iPos.w);
+  p = vec3(iPos.x + c*p.x - s*p.z, iPos.y + p.y, iPos.z + s*p.x + c*p.z);
+  n = vec3(c*n.x - s*n.z, n.y, s*n.x + c*n.z);
+#endif
+  vPos = p;
+  vNorm = n;
+  vUv = aUv;
+  vCol = col;
+  vLayer = int(aInfo.x + 0.5);
+  vMat = mat;
+  gl_Position = uViewProj * vec4(p, 1.0);
+}
+`;
+
+export const depthFS = HEAD + `
+out vec4 o;
+void main() { o = vec4(1.0); }
+`;
+
+const LIGHTING = `
+uniform sampler2D uLight;
+uniform highp sampler2DShadow uShadow;
+uniform mat4 uShadowMat;
+uniform float uShadowTexel;
+uniform vec3 uSunDir, uSunCol, uSkyCol, uGroundCol, uFogCol, uCamPos, uTarget;
+uniform vec4 uLightArea;
+uniform vec2 uFog;
+uniform float uNight, uWet, uTime;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.317, 289.173))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f*f*(3.0 - 2.0*f);
+  return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+}
+vec3 lampLight(vec2 xz) { return texture(uLight, (xz - uLightArea.xy) * uLightArea.zw).rgb; }
+float shadowAt(vec3 p) {
+  vec4 sp = uShadowMat * vec4(p, 1.0);
+  vec3 q = sp.xyz * 0.5 + 0.5;
+  if (q.x <= 0.0 || q.x >= 1.0 || q.y <= 0.0 || q.y >= 1.0 || q.z >= 1.0) return 1.0;
+  float t = uShadowTexel;
+  float s = texture(uShadow, vec3(q.xy + vec2(-0.9*t, -0.4*t), q.z))
+          + texture(uShadow, vec3(q.xy + vec2(0.4*t, -0.9*t), q.z))
+          + texture(uShadow, vec3(q.xy + vec2(0.9*t, 0.4*t), q.z))
+          + texture(uShadow, vec3(q.xy + vec2(-0.4*t, 0.9*t), q.z));
+  return s * 0.25;
+}
+`;
+
+export const worldFS = (defs: string[]) => HEAD + `precision highp sampler2DArray;
+` + defs.map((d) => `#define ${d}\n`).join('') + `
+in vec3 vPos;
+in vec3 vNorm;
+in vec2 vUv;
+in vec3 vCol;
+flat in int vLayer;
+flat in int vMat;
+in vec4 vState;
+uniform sampler2DArray uTex;
+uniform sampler2D uSigns;
+uniform vec2 uPlayerScr;
+uniform vec3 uPlayerPos;
+uniform float uCutR, uPlayerDist;
+out vec4 outColor;
+` + LIGHTING + `
+void main() {
+#ifdef STATIC
+  // see through roofs and walls that hide the player. The line of sight runs from the camera's side of the
+  // player, so whatever stands on the far side can never be in the way
+  if (vMat != 15 && vPos.y > 2.4 && (vPos.z - uPlayerPos.z) * sign(uCamPos.z - uPlayerPos.z) > -0.2) {
+    float d = distance(gl_FragCoord.xy, uPlayerScr);
+    if (d < uCutR && distance(vPos, uCamPos) < uPlayerDist - 1.5) {
+      int x = int(gl_FragCoord.x) & 3, y = int(gl_FragCoord.y) & 3;
+      const float dm[16] = float[16](0.03,0.53,0.16,0.66, 0.78,0.28,0.91,0.41, 0.22,0.72,0.09,0.59, 0.97,0.47,0.84,0.34);
+      float keep = 0.16 + 0.84 * smoothstep(uCutR*0.62, uCutR, d);
+      if (dm[y*4 + x] > keep) discard;
+    }
+  }
+#endif
+  vec3 N = normalize(vNorm);
+  vec4 tex;
+  if (vMat == 2) tex = texture(uSigns, vUv);
+  else tex = texture(uTex, vec3(vUv, float(vLayer)));
+  vec3 base = tex.rgb * vCol;
+  float NdL = max(dot(N, uSunDir), 0.0);
+  float sh = NdL > 0.0 ? shadowAt(vPos + N*0.14) : 0.0;
+  vec3 amb = mix(uGroundCol, uSkyCol, N.y*0.5 + 0.5);
+  float ao = N.y > 0.5 ? 1.0 : mix(0.62, 1.0, smoothstep(0.0, 3.2, vPos.y));
+  vec3 lm = lampLight(vPos.xz + N.xz*1.2) * (1.0 - smoothstep(3.0, 11.0, vPos.y));
+  vec3 light = amb*ao + uSunCol*(NdL*sh) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0));
+  vec3 color = base * light;
+  vec3 V = normalize(uCamPos - vPos);
+  vec3 R = reflect(-V, N);
+  vec3 sky = mix(uGroundCol*1.3, uSkyCol*1.7, clamp(R.y*0.8 + 0.3, 0.0, 1.0));
+  float glint = pow(max(dot(R, uSunDir), 0.0), 40.0) * sh;
+
+  if (vMat == 1) {
+    float glass = tex.a;
+    if (glass > 0.01) {
+      vec2 cell = floor(vUv);
+      float h = hash(cell + vec2(float(vLayer)*7.13, 3.7));
+      float lit = step(h, uNight*0.42);
+      vec3 warm = mix(vec3(1.0, 0.68, 0.32), vec3(0.72, 0.84, 1.0), step(0.86, hash(cell*1.73 + 0.5)));
+      color = mix(color, color*0.6 + sky*0.42 + uSunCol*glint*1.4, glass*(1.0 - lit));
+      color = mix(color, warm*(0.95 + 1.1*hash(cell*3.1 + 1.3)), glass*lit*smoothstep(0.05, 0.6, uNight));
+    }
+  } else if (vMat == 2) {
+    color += base * uNight * 1.05;
+  } else if (vMat == 3) {
+    color = base * (0.9 + uNight*3.2);
+  } else if (vMat == 4) {
+    vec2 w = vPos.xz * 0.5;
+    vec3 Nw = normalize(vec3(
+      (cos(w.x*2.1 + uTime*1.3) + cos((w.x + w.y)*3.1 + uTime*1.9))*0.05 + (noise(w*3.0 + uTime*0.6) - 0.5)*0.12,
+      1.0,
+      (cos(w.y*1.7 - uTime*1.1) + cos((w.x - w.y)*2.6 - uTime*1.6))*0.05 + (noise(w*3.0 - uTime*0.5 + 9.0) - 0.5)*0.12));
+    vec3 Rw = reflect(-V, Nw);
+    float fres = 0.25 + 0.6*pow(1.0 - max(dot(V, Nw), 0.0), 3.0);
+    color = mix(color, mix(uGroundCol, uSkyCol*1.8, clamp(Rw.y, 0.0, 1.0)), fres);
+    color += uSunCol * pow(max(dot(Rw, uSunDir), 0.0), 140.0) * 4.0 * sh;
+    color += lampLight(vPos.xz + normalize(vPos.xz - uCamPos.xz)*3.0 + Nw.xz*9.0) * 0.9;
+  } else if (vMat == 6) {
+    // large soft variation so long roads do not look tiled
+    color *= 0.9 + 0.2*noise(vPos.xz*0.11);
+    if (uWet > 0.01 && N.y > 0.9) {
+      float pud = smoothstep(0.52, 0.82, noise(vPos.xz*0.19) * 0.65 + noise(vPos.xz*0.83) * 0.35);
+      float w = uWet * (0.65 + 0.35*pud);
+      color *= 1.0 - 0.24*w;
+      vec2 dir = normalize(vPos.xz - uCamPos.xz);
+      vec3 streak = vec3(0.0);
+      float j = (noise(vPos.xz*3.1) - 0.5) * 0.7;
+      for (int i = 1; i <= 5; i++) {
+        float fi = float(i);
+        streak += lampLight(vPos.xz + dir*(fi*1.15) + vec2(j, -j)) * (1.0 - fi/6.5);
+      }
+      color += streak * (0.11 + 0.17*pud) * w;
+      float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.0);
+      color += uSkyCol * w * (0.07 + pud*(0.12 + fres*0.6));
+      color += uSunCol * pow(max(dot(R, uSunDir), 0.0), 60.0) * w * pud * sh;
+    }
+  } else if (vMat == 7) {
+    color = base * (0.85 + vState.x*4.0);
+  } else if (vMat == 8) {
+    color = base * (0.55 + vState.x*0.9 + vState.y*3.0);
+  } else if (vMat == 9 || vMat == 10) {
+    float f = step(0.5, fract(uTime*2.4 + (vMat == 10 ? 0.5 : 0.0)));
+    color = vState.z > 0.5 ? base * (0.8 + 5.0*f) : base*(light*0.8 + 0.15);
+  } else if (vMat == 11) {
+    color = mix(color, sky, 0.45) + uSunCol*glint*1.5;
+  } else if (vMat == 12) {
+    color += sky*0.09 + uSunCol*glint*0.8 + vec3(pow(max(1.0 - V.y, 0.0), 3.0))*uSkyCol*0.3;
+  } else if (vMat == 13) {
+    color = base * 2.2;
+  } else if (vMat == 14) {
+    color *= (0.84 + 0.32*noise(vPos.xz*0.07)) * (1.0 - 0.18*uWet);
+  }
+  float f = smoothstep(uFog.x, uFog.y, distance(vPos.xz, uTarget.xz));
+  outColor = vec4(mix(color, uFogCol, f), 1.0);
+}
+`;
+
+// ---------- light map: every lamp and headlight splatted into a top-down texture ----------
+export const lightVS = HEAD + `
+layout(location=0) in vec2 aCorner;
+layout(location=1) in vec4 iA; // x, z, radius, kind
+layout(location=2) in vec4 iB; // colour, intensity
+layout(location=3) in vec4 iC; // dir x, dir z, cos of half angle, -
+uniform vec4 uLightArea;
+out vec2 vRel;
+flat out vec4 vB;
+flat out vec4 vC;
+flat out float vKind;
+void main() {
+  vRel = aCorner;
+  vB = iB;
+  vC = iC;
+  vKind = iA.w;
+  vec2 world = iA.xy + aCorner * iA.z;
+  gl_Position = vec4((world - uLightArea.xy) * uLightArea.zw * 2.0 - 1.0, 0.0, 1.0);
+}
+`;
+export const lightFS = HEAD + `
+in vec2 vRel;
+flat in vec4 vB;
+flat in vec4 vC;
+flat in float vKind;
+out vec4 o;
+void main() {
+  float d = length(vRel);
+  if (d >= 1.0) discard;
+  float i = (1.0 - d) * (1.0 - d);
+  if (vKind > 0.5 && vKind < 1.5) {
+    float a = dot(vRel / max(d, 0.001), vC.xy);
+    i = smoothstep(vC.z, mix(vC.z, 1.0, 0.7), a) * (1.0 - d) * smoothstep(0.02, 0.2, d) * 1.6;
+  }
+  o = vec4(vB.rgb * vB.a * i, 1.0);
+}
+`;
+
+// ---------- ground decals: skid marks, paint splats, scorch marks ----------
+export const decalVS = HEAD + `
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec2 aUv;
+layout(location=2) in vec4 aColor;
+layout(location=3) in vec2 aKind;
+uniform mat4 uViewProj;
+out vec3 vPos;
+out vec2 vUv;
+out vec4 vColor;
+flat out vec2 vKind;
+void main() {
+  vPos = aPos;
+  vUv = aUv;
+  vColor = aColor;
+  vKind = aKind;
+  gl_Position = uViewProj * vec4(aPos, 1.0);
+}
+`;
+export const decalFS = HEAD + `
+in vec3 vPos;
+in vec2 vUv;
+in vec4 vColor;
+flat in vec2 vKind;
+out vec4 o;
+` + LIGHTING + `
+void main() {
+  float a = vColor.a;
+  if (vKind.x < 0.5) {
+    a *= smoothstep(1.0, 0.55, abs(vUv.x*2.0 - 1.0));
+  } else {
+    vec2 q = vUv*2.0 - 1.0;
+    float r = length(q);
+    float ang = atan(q.y, q.x);
+    float edge = 0.62 + 0.16*sin(ang*5.0 + vKind.y) + 0.12*sin(ang*9.0 + vKind.y*2.3);
+    float drops = step(0.83, noise(q*6.0 + vKind.y));
+    a *= max(smoothstep(edge + 0.05, edge - 0.05, r), drops * step(r, 1.0));
+  }
+  if (a < 0.01) discard;
+  vec3 light = mix(uGroundCol, uSkyCol, 1.0) + uSunCol * max(uSunDir.y, 0.0) * shadowAt(vPos + vec3(0.0, 0.1, 0.0)) + lampLight(vPos.xz);
+  vec3 color = vColor.rgb * light;
+  float f = smoothstep(uFog.x, uFog.y, distance(vPos.xz, uTarget.xz));
+  o = vec4(mix(color, uFogCol, f) * a, a);
+}
+`;
+
+// ---------- particles (premultiplied alpha, so glow and smoke share one draw call) ----------
+export const partVS = HEAD + `
+layout(location=0) in vec2 aCorner;
+layout(location=1) in vec4 iA; // pos, size
+layout(location=2) in vec4 iB; // colour rgba
+layout(location=3) in vec4 iC; // kind, stretch x, stretch y, stretch z
+uniform mat4 uViewProj;
+uniform vec3 uRight, uUp;
+out vec2 vQ;
+flat out vec4 vB;
+flat out float vKind;
+void main() {
+  vQ = aCorner;
+  vB = iB;
+  vKind = iC.x;
+  vec3 p;
+  if (iC.x > 1.5 && iC.x < 2.5) {
+    p = iA.xyz + uRight * aCorner.x * 0.025 + iC.yzw * aCorner.y * iA.w;
+  } else {
+    p = iA.xyz + (uRight * aCorner.x + uUp * aCorner.y) * iA.w;
+  }
+  gl_Position = uViewProj * vec4(p, 1.0);
+}
+`;
+export const partFS = HEAD + `
+in vec2 vQ;
+flat in vec4 vB;
+flat in float vKind;
+uniform vec3 uAmbient;
+out vec4 o;
+void main() {
+  float r = length(vQ);
+  float a = vB.a;
+  if (vKind < 0.5) {          // smoke, dust, spray: lit by the sky
+    a *= smoothstep(1.0, 0.25, r);
+    o = vec4(vB.rgb * uAmbient * a, a);
+  } else if (vKind < 1.5) {   // glow: fire, sparks, muzzle flash
+    a *= smoothstep(1.0, 0.0, r);
+    o = vec4(vB.rgb * a, 0.0);
+  } else if (vKind < 2.5) {   // rain streak
+    a *= smoothstep(1.0, 0.0, abs(vQ.x)) * smoothstep(1.0, 0.4, abs(vQ.y));
+    o = vec4(vB.rgb * uAmbient * a, a * 0.6);
+  } else {                    // solid bit: confetti, debris, coins
+    if (r > 0.85) discard;
+    o = vec4(vB.rgb * max(uAmbient, vec3(0.6)) * a, a);
+  }
+}
+`;
+
+// ---------- mission markers: glowing ring and beam ----------
+export const markerVS = HEAD + `
+layout(location=0) in vec3 aPos;
+layout(location=1) in float aFade;
+uniform mat4 uViewProj;
+uniform vec4 uMarker; // x, z, radius, height
+uniform float uTime;
+out float vFade;
+out float vAng;
+void main() {
+  float pulse = 1.0 + 0.07*sin(uTime*4.0);
+  vec3 p = vec3(uMarker.x + aPos.x*uMarker.z*pulse, 0.12 + aPos.y*uMarker.w, uMarker.y + aPos.z*uMarker.z*pulse);
+  vFade = aFade;
+  vAng = atan(aPos.z, aPos.x);
+  gl_Position = uViewProj * vec4(p, 1.0);
+}
+`;
+export const markerFS = HEAD + `
+in float vFade;
+in float vAng;
+uniform vec3 uColor;
+uniform float uTime;
+out vec4 o;
+void main() {
+  float dash = 0.65 + 0.35*step(0.0, sin(vAng*8.0 + uTime*5.0));
+  o = vec4(uColor * vFade * dash, 0.0);
+}
+`;
+
+// ---------- post processing ----------
+export const fsVS = HEAD + `
+out vec2 vUv;
+void main() {
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  vUv = p;
+  gl_Position = vec4(p*2.0 - 1.0, 0.0, 1.0);
+}
+`;
+export const brightFS = HEAD + `
+in vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uTexel;
+uniform float uThreshold;
+out vec4 o;
+void main() {
+  vec3 c = vec3(0.0);
+  c += texture(uSrc, vUv + uTexel*vec2(-1,-1)).rgb;
+  c += texture(uSrc, vUv + uTexel*vec2( 1,-1)).rgb;
+  c += texture(uSrc, vUv + uTexel*vec2(-1, 1)).rgb;
+  c += texture(uSrc, vUv + uTexel*vec2( 1, 1)).rgb;
+  c *= 0.25;
+  float l = max(c.r, max(c.g, c.b));
+  o = vec4(c * max(0.0, l - uThreshold) / max(l, 0.001), 1.0);
+}
+`;
+export const blurFS = HEAD + `
+in vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uDir;
+out vec4 o;
+void main() {
+  vec3 c = texture(uSrc, vUv).rgb * 0.227;
+  c += (texture(uSrc, vUv + uDir*1.385).rgb + texture(uSrc, vUv - uDir*1.385).rgb) * 0.316;
+  c += (texture(uSrc, vUv + uDir*3.231).rgb + texture(uSrc, vUv - uDir*3.231).rgb) * 0.070;
+  o = vec4(c, 1.0);
+}
+`;
+export const composeFS = HEAD + `
+in vec2 vUv;
+uniform sampler2D uScene, uBloomA, uBloomB;
+uniform vec3 uTint;
+uniform float uBloom, uSat, uContrast, uDamage, uGray;
+out vec4 o;
+void main() {
+  vec3 c = texture(uScene, vUv).rgb;
+  c += (texture(uBloomA, vUv).rgb * 0.75 + texture(uBloomB, vUv).rgb * 0.85) * uBloom;
+  // soft shoulder instead of hard clipping
+  vec3 hi = max(c - 0.72, 0.0);
+  c = min(c, 0.72) + 0.28 * (1.0 - exp(-hi / 0.28));
+  c *= uTint;
+  float l = dot(c, vec3(0.299, 0.587, 0.114));
+  c = mix(vec3(l), c, uSat * (1.0 - uGray));
+  c = (c - 0.45) * uContrast + 0.45;
+  vec2 q = vUv - 0.5;
+  float v = dot(q, q);
+  c *= 1.0 - v*0.55;
+  c = mix(c, vec3(0.55, 0.02, 0.02), uDamage * smoothstep(0.08, 0.5, v));
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}
+`;

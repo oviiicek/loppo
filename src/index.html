@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15131a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>KŠEFT</title>
+<meta name="claude:search" content="KŠEFT is a top-down 3D driving and crime-comedy game in Czech, set in the small town of Vraní Brod and made for phones. Walk, borrow cars, take eight story jobs full of dark humor, dodge the police and hunt golden garden gnomes. It plays like old top-down city crime games.">
+<!--HEAD-->
+<style>
+  :root { --ink: #15131a; --cream: #fff4d6; --gold: #ffd23a; --red: #e63d2e; --green: #43ff7a; --panel: rgba(16, 14, 22, 0.72);
+    --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); touch-action: none; overscroll-behavior: none; }
+  body { font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif; color: var(--cream);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  [hidden] { display: none !important; }
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .layer { position: fixed; inset: 0; pointer-events: none; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+  /* ---- top left ---- */
+  #stats { position: absolute; left: calc(12px + var(--l)); top: calc(8px + var(--t)); display: flex; flex-direction: column; gap: 4px; text-shadow: 0 2px 0 #000, 0 0 6px #000; }
+  #money { font-size: 24px; font-weight: 900; color: #b6ff8a; letter-spacing: 0.5px; }
+  #hp { width: 128px; height: 9px; border: 2px solid #000; border-radius: 6px; background: rgba(0,0,0,0.55); overflow: hidden; }
+  #hpbar { height: 100%; width: 100%; background: linear-gradient(#ff7a6a, var(--red)); transition: width 0.15s; }
+  #hpbar.low { animation: blink 0.5s steps(2) infinite; }
+  #stars { display: flex; gap: 1px; font-style: normal; font-size: 22px; line-height: 1; }
+  #stars i { font-style: normal; color: rgba(255,255,255,0.22); }
+  #stars i.lit { color: var(--gold); }
+  #stars.evading i.lit { animation: blink 0.45s steps(2) infinite; }
+  #clock { font-size: 14px; font-weight: 700; opacity: 0.85; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  /* ---- top right ---- */
+  #radar { position: absolute; right: calc(10px + var(--r)); top: calc(8px + var(--t)); width: 112px; height: 112px; border-radius: 50%; border: 3px solid #0d0c10; box-shadow: 0 3px 10px rgba(0,0,0,0.5); }
+  #pause { position: absolute; right: calc(132px + var(--r)); top: calc(8px + var(--t)); width: 40px; height: 40px; border-radius: 50%; background: var(--panel); border: 2px solid rgba(255,255,255,0.35); font-weight: 900; font-size: 14px; pointer-events: auto; }
+
+  /* ---- objective ---- */
+  #top { position: absolute; left: 50%; transform: translateX(-50%); top: calc(8px + var(--t)); width: min(440px, calc(100vw - 390px)); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+  #objective { background: var(--panel); border-radius: 10px; padding: 5px 12px; font-size: 15px; font-weight: 700; line-height: 1.25; border-bottom: 3px solid var(--green); }
+  #obj-dist { color: var(--green); margin-left: 8px; white-space: nowrap; }
+  #objective.offer { border-bottom-color: var(--gold); }
+  #objective.offer #obj-dist { color: var(--gold); }
+  #status { font-size: 16px; font-weight: 900; text-shadow: 0 2px 0 #000, 0 0 6px #000; color: var(--gold); white-space: pre; }
+  #status.hurry { color: #ff5a4a; animation: blink 0.6s steps(2) infinite; }
+  #ticker { font-size: 13px; line-height: 1.3; background: rgba(120, 20, 20, 0.82); border-radius: 8px; padding: 4px 10px; animation: drop 0.3s ease-out; }
+  @keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
+
+  #toasts { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12px + var(--b)); width: clamp(240px, calc(100vw - 500px), 460px); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .toast { background: var(--panel); border-radius: 9px; padding: 6px 13px; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.3; animation: pop 0.22s ease-out; border-left: 4px solid #9ab; }
+  .toast.good { border-left-color: var(--green); }
+  .toast.bad { border-left-color: var(--red); }
+  @keyframes pop { from { transform: scale(0.8); opacity: 0; } }
+
+  #banner { position: absolute; left: 0; right: 0; top: 20%; text-align: center; padding: 8px 16px; background: linear-gradient(90deg, transparent, rgba(10,8,14,0.82) 20%, rgba(10,8,14,0.82) 80%, transparent); animation: pop 0.3s ease-out; }
+  #banner-title { font-size: clamp(26px, 7vmin, 48px); font-weight: 900; letter-spacing: 1px; color: var(--gold); text-shadow: 0 3px 0 #000; line-height: 1.05; }
+  #banner.good #banner-title { color: var(--green); }
+  #banner.bad #banner-title { color: #ff5a4a; }
+  #banner-sub { font-size: clamp(14px, 3.6vmin, 20px); font-weight: 700; margin-top: 3px; }
+
+  #over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: rgba(12, 8, 12, 0.6); animation: fade 0.8s ease-out; }
+  @keyframes fade { from { opacity: 0; } }
+  #over-title { font-size: clamp(30px, 9vmin, 64px); font-weight: 900; text-shadow: 0 4px 0 #000; color: #ff5a4a; line-height: 1.05; }
+  #over.police #over-title { color: #6aa0ff; }
+  #over-line { margin-top: 10px; font-size: clamp(15px, 4vmin, 21px); max-width: 560px; font-weight: 700; }
+
+  #arrow { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+  #arrow::before { content: ''; position: absolute; left: -10px; top: -12px; border-style: solid; border-width: 12px 0 12px 22px; border-color: transparent transparent transparent var(--green); filter: drop-shadow(0 0 3px #000); }
+
+  #arrow.offer::before { border-left-color: var(--gold); }
+  #bubbles { position: absolute; inset: 0; overflow: hidden; }
+  .bubble { position: absolute; left: 0; top: 0; max-width: 210px; width: max-content; background: #fffdf5; color: #1b1820; border: 2px solid #1b1820; border-radius: 11px; padding: 3px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.22; text-align: center; }
+  .bubble.money, .bubble.bad { background: none; border: 0; color: #b6ff8a; font-size: 19px; font-weight: 900; text-shadow: 0 2px 0 #000, 0 0 5px #000; }
+  .bubble.bad { color: #ff7a66; }
+
+  #dialog { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12px + var(--b)); width: min(620px, 94vw); background: rgba(18, 15, 24, 0.94); border: 2px solid var(--gold); border-radius: 14px; padding: 10px 16px 22px; pointer-events: auto; cursor: pointer; }
+  #dialog.me { border-color: #7ab8ff; }
+  #who { font-size: 14px; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; }
+  #dialog.me #who { color: #7ab8ff; }
+  #line { font-size: 17px; line-height: 1.35; margin-top: 3px; min-height: 46px; }
+  #more { position: absolute; right: 12px; bottom: 5px; font-size: 11px; opacity: 0.6; }
+
+  /* ---- controls ---- */
+  #controls { position: fixed; inset: 0; pointer-events: auto; }
+  #controls.quiet { display: none; }
+  .btn { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(18, 16, 26, 0.5); border: 2.5px solid rgba(255, 244, 214, 0.55); font-weight: 900; font-size: 13px; letter-spacing: 0.4px; touch-action: none; }
+  .btn.on { background: rgba(255, 210, 58, 0.55); border-color: #fff; transform: scale(0.95); }
+  .btn.dim { opacity: 0.35; }
+  .btn svg { width: 46%; height: 46%; fill: currentColor; pointer-events: none; }
+  .btn span { pointer-events: none; }
+  #btn-left { left: calc(14px + var(--l)); bottom: calc(22px + var(--b)); width: 82px; height: 82px; }
+  #btn-right { left: calc(108px + var(--l)); bottom: calc(22px + var(--b)); width: 82px; height: 82px; }
+  #btn-gas { right: calc(14px + var(--r)); bottom: calc(18px + var(--b)); width: 90px; height: 90px; border-color: rgba(120, 255, 150, 0.75); font-size: 17px; }
+  #btn-brake { right: calc(112px + var(--r)); bottom: calc(16px + var(--b)); width: 74px; height: 74px; border-color: rgba(255, 120, 100, 0.75); }
+  #btn-hand { right: calc(120px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; font-size: 11px; }
+  #btn-shoot { right: calc(20px + var(--r)); bottom: calc(116px + var(--b)); width: 62px; height: 62px; }
+  #btn-enter { right: calc(22px + var(--r)); bottom: calc(186px + var(--b)); width: 58px; height: 58px; font-size: 12px; }
+  #btn-horn { right: calc(90px + var(--r)); bottom: calc(166px + var(--b)); width: 52px; height: 52px; font-size: 10px; }
+  #btn-radio { right: calc(150px + var(--r)); bottom: calc(150px + var(--b)); width: 48px; height: 48px; font-size: 10px; }
+  #controls[data-mode="foot"] :is(#btn-left, #btn-right, #btn-gas, #btn-brake, #btn-hand, #btn-horn, #btn-radio) { display: none; }
+  #controls[data-mode="foot"] #btn-enter { right: calc(18px + var(--r)); bottom: calc(22px + var(--b)); width: 92px; height: 92px; font-size: 13px; border-color: var(--gold); }
+  #controls[data-mode="foot"] #btn-shoot { right: calc(122px + var(--r)); bottom: calc(20px + var(--b)); width: 72px; height: 72px; }
+  #stick { position: absolute; display: none; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; border: 2.5px solid rgba(255, 244, 214, 0.45); background: rgba(18, 16, 26, 0.3); pointer-events: none; }
+  #knob { position: absolute; left: 34px; top: 34px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 244, 214, 0.75); }
+  #stickhint { position: absolute; left: calc(30px + var(--l)); bottom: calc(30px + var(--b)); width: 110px; height: 110px; border-radius: 50%; border: 2px dashed rgba(255, 244, 214, 0.35); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; opacity: 0.7; pointer-events: none; }
+  #controls[data-mode="car"] #stickhint { display: none; }
+
+  /* ---- menus ---- */
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; touch-action: pan-y; text-align: center; padding: calc(14px + var(--t)) 16px calc(14px + var(--b)); gap: 9px; }
+  #loading { background: var(--ink); z-index: 5; }
+  #menu { background: radial-gradient(ellipse at center, rgba(12,9,18,0.1) 0%, rgba(12,9,18,0.7) 100%); text-shadow: 0 2px 4px #000; }
+  #menu .big { text-shadow: none; }
+  #pausemenu { background: rgba(12, 9, 18, 0.9); z-index: 4; }
+  h1 { font-size: clamp(62px, 19vmin, 140px); line-height: 0.92; font-weight: 900; font-style: italic; color: var(--gold); letter-spacing: 2px;
+    text-shadow: 3px 3px 0 var(--red), 6px 6px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; transform: rotate(-3deg); }
+  h2 { font-size: 26px; font-weight: 900; color: var(--gold); }
+  .tag { font-size: clamp(15px, 4vmin, 20px); font-weight: 700; margin-bottom: 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .big { min-width: 190px; padding: 11px 22px; border-radius: 12px; background: var(--gold); color: #1b1408; font-weight: 900; font-size: 20px; border: 2px solid #000; box-shadow: 0 4px 0 #000; }
+  .big:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  .big.alt { background: var(--cream); }
+  .small { padding: 8px 14px; border-radius: 10px; background: var(--panel); border: 2px solid rgba(255,244,214,0.4); font-weight: 700; font-size: 14px; }
+  .hint { font-size: 13px; opacity: 0.8; max-width: 520px; line-height: 1.4; }
+  #tip { font-size: 15px; font-weight: 700; max-width: 440px; }
+  .spin { width: 42px; height: 42px; border-radius: 50%; border: 5px solid rgba(255,210,58,0.25); border-top-color: var(--gold); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #bigmap { width: min(440px, 86vw, 62vh); aspect-ratio: 1; border-radius: 12px; border: 3px solid #000; flex: none; }
+  #stats-list { font-size: 14px; line-height: 1.5; columns: 2; column-gap: 22px; text-align: left; }
+  #pausemenu .cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+  #pausemenu .side { display: flex; flex-direction: column; gap: 9px; align-items: center; max-width: 380px; }
+
+  @media (orientation: portrait) {
+    #top { top: calc(132px + var(--t)); width: 94vw; }
+    #banner { top: 24%; }
+    #toasts { top: 34%; bottom: auto; width: 92vw; }
+    #btn-radio { right: calc(14px + var(--r)); bottom: calc(256px + var(--b)); }
+    #btn-horn { right: calc(92px + var(--r)); bottom: calc(176px + var(--b)); }
+  }
+  @media (orientation: portrait) and (max-width: 420px) {
+    #btn-left { width: 74px; height: 74px; left: calc(10px + var(--l)); }
+    #btn-right { width: 74px; height: 74px; left: calc(90px + var(--l)); }
+    #btn-gas { width: 82px; height: 82px; right: calc(10px + var(--r)); }
+    #btn-brake { width: 66px; height: 66px; right: calc(98px + var(--r)); }
+    #btn-hand { right: calc(106px + var(--r)); bottom: calc(100px + var(--b)); width: 52px; height: 52px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="controls" data-mode="foot" hidden>
+  <div id="stickhint">CHŮZE</div>
+  <div id="stick"><div id="knob"></div></div>
+  <div class="btn" data-btn="left" id="btn-left"><svg viewBox="0 0 24 24"><path d="M15.5 3 6 12l9.5 9z"/></svg></div>
+  <div class="btn" data-btn="right" id="btn-right"><svg viewBox="0 0 24 24"><path d="M8.5 3 18 12l-9.5 9z"/></svg></div>
+  <div class="btn" data-btn="gas" id="btn-gas"><span>PLYN</span></div>
+  <div class="btn" data-btn="brake" id="btn-brake"><span>BRZDA</span></div>
+  <div class="btn" data-btn="hand" id="btn-hand"><span>RUČKA</span></div>
+  <div class="btn" data-btn="shoot" id="btn-shoot"><span>BARVA</span></div>
+  <div class="btn" data-btn="enter" id="btn-enter"><span id="enterLabel">NASTOUPIT</span></div>
+  <div class="btn" data-btn="horn" id="btn-horn"><span id="hornLabel">KLAKSON</span></div>
+  <div class="btn" data-btn="radio" id="btn-radio"><span>RÁDIO</span></div>
+</div>
+
+<div id="hud" class="layer" hidden>
+  <div id="bubbles"></div>
+  <div id="arrow"></div>
+  <div id="stats">
+    <div id="money">0 Kč</div>
+    <div id="hp"><div id="hpbar"></div></div>
+    <div id="stars" hidden><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    <div id="clock">17:00</div>
+  </div>
+  <canvas id="radar"></canvas>
+  <button id="pause" aria-label="Pauza">❚❚</button>
+  <div id="top">
+    <div id="objective" hidden><span id="obj-text"></span><span id="obj-dist"></span></div>
+    <div id="status" hidden></div>
+    <div id="ticker" hidden>📻 <span id="ticker-text"></span></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="banner" hidden><div id="banner-title"></div><div id="banner-sub"></div></div>
+  <div id="over" hidden><div id="over-title"></div><div id="over-line"></div></div>
+  <div id="dialog" hidden><div id="who"></div><p id="line"></p><span id="more">klepni ▸</span></div>
+</div>
+
+<div id="menu" class="screen" hidden>
+  <h1>KŠEFT</h1>
+  <div class="tag">Vraní Brod · město, kde se krade slušně</div>
+  <div class="row">
+    <button class="big" id="continue" hidden>POKRAČOVAT</button>
+    <button class="big" id="new">NOVÁ HRA</button>
+  </div>
+  <div class="row">
+    <button class="small" data-quality></button>
+    <button class="small" data-sound></button>
+  </div>
+  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, v autě šipky zatáčí a vpravo je plyn a brzda. Žlutá značka je práce, zelená je cíl.</div>
+</div>
+
+<div id="pausemenu" class="screen" hidden>
+  <h2>PAUZA</h2>
+  <div class="cols">
+    <canvas id="bigmap"></canvas>
+    <div class="side">
+      <button class="big" id="resume">ZPĚT DO HRY</button>
+      <div class="row">
+        <button class="small" data-quality></button>
+        <button class="small" data-sound></button>
+        <button class="small" id="unstuck">Jsem zaseklý</button>
+        <button class="small" id="quit">Hlavní menu</button>
+      </div>
+      <div id="stats-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="screen">
+  <div class="spin"></div>
+  <h2>Stavím Vraní Brod…</h2>
+  <div id="tip"></div>
+</div>
+<!--SCRIPT-->
+</body>
+</html>

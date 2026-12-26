@@ -1,0 +1,433 @@
+/** all sound is synthesised: engine, effects and three radio stations */
+
+export const STATIONS = ['Dechovka Brod', 'Sídliště FM', 'Noční jízda', 'Rádio vypnuto'];
+export const STATION_LINES = [
+  'Posloucháte nejlepší dechovku v okrese. A jedinou.',
+  'V bytě 14 mají novou pračku. Všichni to slyšíme.',
+  'Jsou tři ráno. Běžte spát. Já taky nemůžu.',
+  'Ticho. Konečně.',
+];
+
+export interface EngineState {
+  /** null when on foot */
+  speed: number | null;
+  throttle: number;
+  heavy: boolean;
+  slide: number;
+  /** distance to the closest siren, Infinity if none */
+  siren: number;
+}
+
+const freq = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
+const _ = -1; // hold
+
+/* polka, original tune: four eighth notes per bar */
+const POLKA_MELODY = [
+  69, 72, 77, 72, 81, _, 77, 72, 70, 72, 76, 79, 79, 77, 76, _,
+  67, 70, 72, 76, 79, _, 76, 72, 77, 76, 77, 79, 81, _, 0, 0,
+  74, 74, 77, 74, 82, _, 81, 79, 81, 77, 72, 69, 72, _, _, 0,
+  76, 79, 82, 79, 76, 72, 67, 70, 69, 72, 77, 81, 77, _, 77, 0,
+];
+const POLKA_CHORDS = 'FFCC CCFF BBFF CCFF'.replace(/ /g, '');
+const CHORD: Record<string, { notes: number[]; bass: [number, number] }> = {
+  F: { notes: [57, 60, 65], bass: [41, 36] },
+  C: { notes: [58, 60, 64], bass: [36, 43] },
+  B: { notes: [58, 62, 65], bass: [34, 41] },
+};
+
+export class Audio {
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private sfx!: GainNode;
+  private music!: GainNode;
+  private noiseBuf!: AudioBuffer;
+  private engine!: { a: OscillatorNode; b: OscillatorNode; gain: GainNode; filter: BiquadFilterNode };
+  private skid!: GainNode;
+  private sirenG!: GainNode;
+  private sirenO!: OscillatorNode;
+  private rumble!: GainNode;
+  private rumbleTarget = 0;
+  private nextNote = 0;
+  private step = 0;
+  private last: Record<string, number> = {};
+  station = 0;
+  muted = false;
+  private radioAudible = false;
+  /** the menu is up: no town noises */
+  quiet = false;
+
+  /** must be called from a tap */
+  start() {
+    if (this.ctx) {
+      void this.ctx.resume();
+      return;
+    }
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    const ctx = (this.ctx = new AC());
+    this.master = ctx.createGain();
+    this.master.gain.value = this.muted ? 0 : 0.9;
+    const comp = ctx.createDynamicsCompressor();
+    this.master.connect(comp).connect(ctx.destination);
+    this.sfx = ctx.createGain();
+    this.sfx.connect(this.master);
+    this.music = ctx.createGain();
+    this.music.gain.value = 0;
+    this.music.connect(this.master);
+    this.noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = this.noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    // engine
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 500;
+    const a = ctx.createOscillator();
+    a.type = 'sawtooth';
+    const b = ctx.createOscillator();
+    b.type = 'square';
+    a.connect(filter);
+    b.connect(filter);
+    filter.connect(gain).connect(this.sfx);
+    a.start();
+    b.start();
+    this.engine = { a, b, gain, filter };
+
+    // tyre squeal and train rumble from looping noise
+    const loop = (type: BiquadFilterType, f: number, q: number) => {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      src.loop = true;
+      const flt = ctx.createBiquadFilter();
+      flt.type = type;
+      flt.frequency.value = f;
+      flt.Q.value = q;
+      const g = ctx.createGain();
+      g.gain.value = 0;
+      src.connect(flt).connect(g).connect(this.sfx);
+      src.start();
+      return g;
+    };
+    this.skid = loop('bandpass', 1100, 3);
+    this.rumble = loop('lowpass', 140, 0.7);
+
+    // siren
+    this.sirenO = ctx.createOscillator();
+    this.sirenO.type = 'triangle';
+    this.sirenO.frequency.value = 850;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.75;
+    const depth = ctx.createGain();
+    depth.gain.value = 280;
+    lfo.connect(depth).connect(this.sirenO.frequency);
+    this.sirenG = ctx.createGain();
+    this.sirenG.gain.value = 0;
+    this.sirenO.connect(this.sirenG).connect(this.sfx);
+    this.sirenO.start();
+    lfo.start();
+    this.nextNote = ctx.currentTime + 0.1;
+  }
+
+  setMuted(m: boolean) {
+    this.muted = m;
+    if (this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05);
+  }
+
+  silence() {
+    this.quiet = true;
+    this.rumbleTarget = 0;
+    this.update({ speed: null, throttle: 0, heavy: false, slide: 0, siren: Infinity });
+  }
+
+  suspend() {
+    void this.ctx?.suspend();
+  }
+  resume() {
+    void this.ctx?.resume();
+  }
+
+  cycleStation() {
+    this.station = (this.station + 1) % STATIONS.length;
+    this.step = 0;
+    if (this.ctx) this.nextNote = this.ctx.currentTime + 0.25;
+    this.noise(0.25, 2400, 'bandpass', 0.18, 0);
+    return STATIONS[this.station];
+  }
+
+  update(s: EngineState) {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const set = (p: AudioParam, v: number, k = 0.05) => p.setTargetAtTime(v, t, k);
+    if (s.speed !== null) {
+      const v = Math.abs(s.speed);
+      const gear = Math.min(4, Math.floor(v / 8.5));
+      const frac = gear === 4 ? Math.min(1, (v - 34) / 16) : (v % 8.5) / 8.5;
+      const rpm = v < 0.5 ? 0.16 : 0.3 + frac * 0.6 + gear * 0.04;
+      const base = (s.heavy ? 28 : 40) + rpm * (s.heavy ? 70 : 105);
+      set(this.engine.a.frequency, base);
+      set(this.engine.b.frequency, base * 0.502);
+      set(this.engine.filter.frequency, 240 + rpm * 700 + s.throttle * 420);
+      set(this.engine.gain.gain, 0.035 + s.throttle * 0.04 + rpm * 0.018, 0.08);
+    } else set(this.engine.gain.gain, 0, 0.1);
+    set(this.skid.gain, s.speed !== null && s.slide > 3.2 ? Math.min(0.13, (s.slide - 3.2) * 0.02) : 0, 0.04);
+    set(this.sirenG.gain, s.siren < 90 ? 0.055 * (1 - s.siren / 90) : 0, 0.15);
+    set(this.rumble.gain, this.rumbleTarget, 0.2);
+    this.rumbleTarget *= 0.9;
+
+    const audible = s.speed !== null && this.station < 3;
+    if (audible !== this.radioAudible) {
+      this.radioAudible = audible;
+      set(this.music.gain, audible ? 0.55 : 0, 0.15);
+      if (audible) this.nextNote = t + 0.1;
+    }
+    if (audible) this.schedule();
+  }
+
+  // ---------- radio ----------
+  private tone(at: number, midi: number, dur: number, type: OscillatorType, vol: number, out: AudioNode = this.music, attack = 0.008, cutoff = 0, vibrato = 0) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.value = freq(midi);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + attack);
+    g.gain.setTargetAtTime(0.0001, at + dur * 0.7, dur * 0.18);
+    let node: AudioNode = o;
+    if (cutoff) {
+      const f = ctx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = cutoff;
+      o.connect(f);
+      node = f;
+    }
+    if (vibrato) {
+      const l = ctx.createOscillator();
+      l.frequency.value = 5.5;
+      const d = ctx.createGain();
+      d.gain.value = vibrato;
+      l.connect(d).connect(o.frequency);
+      l.start(at);
+      l.stop(at + dur + 0.1);
+    }
+    node.connect(g).connect(out);
+    o.start(at);
+    o.stop(at + dur + 0.15);
+  }
+
+  private hit(at: number, dur: number, f: number, type: BiquadFilterType, vol: number, out: AudioNode = this.music) {
+    const ctx = this.ctx!;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    const flt = ctx.createBiquadFilter();
+    flt.type = type;
+    flt.frequency.value = f;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(vol, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    src.connect(flt).connect(g).connect(out);
+    src.start(at, Math.random() * 0.5);
+    src.stop(at + dur + 0.02);
+  }
+
+  private kick(at: number, vol: number, out: AudioNode = this.music) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.frequency.setValueAtTime(140, at);
+    o.frequency.exponentialRampToValueAtTime(40, at + 0.14);
+    g.gain.setValueAtTime(vol, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
+    o.connect(g).connect(out);
+    o.start(at);
+    o.stop(at + 0.22);
+  }
+
+  private schedule() {
+    const ctx = this.ctx!;
+    if (this.nextNote < ctx.currentTime) this.nextNote = ctx.currentTime + 0.05;
+    while (this.nextNote < ctx.currentTime + 0.25) {
+      const at = this.nextNote;
+      const i = this.step++;
+      if (this.station === 0) {
+        const eighth = 60 / 118 / 2;
+        const n = i % POLKA_MELODY.length;
+        const chord = CHORD[POLKA_CHORDS[Math.floor(n / 4)]];
+        if (n % 2 === 0) {
+          this.tone(at, chord.bass[(n % 4) / 2], eighth * 1.3, 'triangle', 0.32, this.music, 0.015);
+          this.kick(at, 0.16);
+        } else {
+          for (const note of chord.notes) this.tone(at, note, eighth * 0.55, 'sawtooth', 0.04, this.music, 0.012, 1700);
+          this.hit(at, 0.05, 3000, 'highpass', 0.07);
+        }
+        const m = POLKA_MELODY[n];
+        if (m > 0) {
+          let len = 1;
+          while (POLKA_MELODY[n + len] === _) len++;
+          this.tone(at, m, eighth * len * 0.95, 'square', 0.055, this.music, 0.02, 2600, 5);
+        }
+        this.nextNote += eighth;
+      } else if (this.station === 1) {
+        const six = 60 / 84 / 4;
+        const n = i % 16, bar = Math.floor(i / 16) % 4;
+        const roots = [45, 41, 38, 40];
+        const chords = [[57, 60, 64, 67], [53, 57, 60, 64], [50, 53, 57, 60], [52, 56, 59, 62]];
+        if (n === 0 || n === 7 || n === 10) this.kick(at, 0.42);
+        if (n === 4 || n === 12) this.hit(at, 0.16, 1700, 'bandpass', 0.32);
+        if (n % 2 === 0) this.hit(at + (n % 4 === 2 ? six * 0.25 : 0), 0.035, 7000, 'highpass', 0.09);
+        if (n === 0 || n === 6 || n === 10 || n === 13) this.tone(at, roots[bar] + (n === 13 ? 7 : 0), six * 2.2, 'sine', 0.34, this.music, 0.02);
+        if (n === 0 || n === 9) for (const note of chords[bar]) this.tone(at, note, six * 6, 'triangle', 0.05, this.music, 0.06, 1500, 2);
+        const lead = [76, 0, 0, 74, 0, 72, 0, 0, 69, 0, 0, 0, 72, 0, 0, 0];
+        if (bar % 2 === 1 && lead[n]) this.tone(at, lead[n], six * 3, 'sine', 0.08, this.music, 0.03, 0, 4);
+        this.nextNote += six;
+      } else {
+        const six = 60 / 108 / 4;
+        const n = i % 16, bar = Math.floor(i / 16) % 4;
+        const roots = [33, 29, 36, 31];
+        const arps = [[69, 72, 76, 81], [65, 69, 72, 77], [67, 72, 76, 79], [67, 71, 74, 79]];
+        if (n % 4 === 0) this.kick(at, 0.4);
+        if (n === 4 || n === 12) this.hit(at, 0.2, 1500, 'bandpass', 0.3);
+        if (n % 4 === 2) this.hit(at, 0.05, 8000, 'highpass', 0.1);
+        if (n % 2 === 0) this.tone(at, roots[bar] + (n % 4 === 2 ? 12 : 0), six * 1.6, 'sawtooth', 0.13, this.music, 0.005, 520);
+        this.tone(at, arps[bar][[0, 1, 2, 3, 2, 1][i % 6]], six * 0.9, 'square', 0.022, this.music, 0.005, 2400);
+        if (n === 0) for (const note of arps[bar].slice(0, 3)) this.tone(at, note - 12, six * 15, 'sawtooth', 0.022, this.music, 0.4, 900);
+        this.nextNote += six;
+      }
+    }
+  }
+
+  // ---------- effects ----------
+  /** true when the sound may play again */
+  private gate(key: string, gap: number) {
+    if (!this.ctx || this.muted || this.quiet) return false;
+    const t = this.ctx.currentTime;
+    if (t - (this.last[key] ?? -9) < gap) return false;
+    this.last[key] = t;
+    return true;
+  }
+
+  private noise(dur: number, f: number, type: BiquadFilterType, vol: number, delay = 0) {
+    if (!this.ctx) return;
+    this.hit(this.ctx.currentTime + delay, dur, f, type, vol, this.sfx);
+  }
+
+  private blip(midi: number, dur: number, type: OscillatorType, vol: number, delay = 0, cutoff = 0) {
+    if (!this.ctx) return;
+    this.tone(this.ctx.currentTime + delay, midi, dur, type, vol, this.sfx, 0.006, cutoff);
+  }
+
+  crash(impact: number, dist = 0) {
+    if (dist > 70 || !this.gate('crash', 0.09)) return;
+    const v = Math.min(0.55, impact * 0.028) * (1 - dist / 80);
+    this.noise(0.12 + impact * 0.012, 900, 'lowpass', v);
+    this.noise(0.08, 3200, 'bandpass', v * 0.4);
+  }
+  thud() {
+    if (!this.gate('thud', 0.08)) return;
+    this.kick(this.ctx!.currentTime, 0.5, this.sfx);
+    this.noise(0.1, 500, 'lowpass', 0.25);
+  }
+  door() {
+    if (!this.gate('door', 0.15)) return;
+    this.noise(0.07, 600, 'lowpass', 0.4);
+    this.noise(0.04, 2200, 'bandpass', 0.15, 0.09);
+  }
+  horn(heavy = false) {
+    if (!this.gate('horn', 0.3)) return;
+    const base = heavy ? 50 : 65;
+    this.blip(base, 0.38, 'square', 0.09, 0, 1800);
+    this.blip(base + 4, 0.38, 'square', 0.08, 0, 1800);
+  }
+  /** the player's own horn plays a tiny tune */
+  fanfare(heavy = false) {
+    if (!this.gate('horn', 0.9)) return;
+    const base = heavy ? 55 : 67;
+    [0, 0, 7, 5, 4, 0].forEach((n, i) => this.blip(base + n, i === 5 ? 0.3 : 0.12, 'square', 0.075, i * 0.11, 2200));
+  }
+  shoot() {
+    if (!this.gate('shoot', 0.1)) return;
+    this.noise(0.07, 1300, 'bandpass', 0.32);
+    this.kick(this.ctx!.currentTime, 0.2, this.sfx);
+  }
+  splat(dist = 0) {
+    if (dist > 45 || !this.gate('splat', 0.05)) return;
+    this.noise(0.09, 700, 'lowpass', 0.35 * (1 - dist / 50));
+  }
+  pickup() {
+    if (!this.gate('pickup', 0.1)) return;
+    [76, 83, 88].forEach((n, i) => this.blip(n, 0.14, 'triangle', 0.16, i * 0.07));
+  }
+  coin() {
+    if (!this.gate('coin', 0.1)) return;
+    this.blip(88, 0.08, 'square', 0.07);
+    this.blip(93, 0.22, 'square', 0.07, 0.07);
+  }
+  success() {
+    if (!this.gate('success', 1)) return;
+    [65, 69, 72, 77, 72, 77].forEach((n, i) => this.blip(n, i === 5 ? 0.6 : 0.16, 'square', 0.085, i * 0.14, 2400));
+    [41, 36, 41].forEach((n, i) => this.blip(n, 0.3, 'triangle', 0.25, i * 0.28));
+  }
+  fail() {
+    if (!this.gate('fail', 1)) return;
+    [58, 57, 56, 55].forEach((n, i) => this.blip(n, i === 3 ? 0.8 : 0.28, 'sawtooth', 0.09, i * 0.3, 900));
+  }
+  wanted() {
+    if (!this.gate('wanted', 0.6)) return;
+    this.blip(70, 0.14, 'sawtooth', 0.09, 0, 1600);
+    this.blip(76, 0.3, 'sawtooth', 0.09, 0.14, 1600);
+  }
+  alarm() {
+    if (!this.gate('alarm', 3)) return;
+    for (let i = 0; i < 8; i++) this.blip(i % 2 ? 84 : 79, 0.11, 'square', 0.05, i * 0.13, 2600);
+  }
+  bell(dist: number) {
+    if (dist > 70 || !this.gate('bell', 0.8)) return;
+    const v = 0.14 * (1 - dist / 80);
+    for (const d of [0, 0.22]) {
+      this.blip(84, 0.5, 'sine', v, d);
+      this.blip(96, 0.3, 'sine', v * 0.4, d);
+    }
+  }
+  crossing() {
+    if (!this.gate('crossing', 0.45)) return;
+    this.blip(89, 0.22, 'sine', 0.09);
+  }
+  train(dist: number) {
+    this.rumbleTarget = Math.max(this.rumbleTarget, 0.5 * Math.max(0, 1 - dist / 60));
+  }
+  hurt() {
+    if (!this.gate('hurt', 0.25)) return;
+    this.blip(48, 0.12, 'sawtooth', 0.14, 0, 700);
+  }
+  explosion(dist: number) {
+    if (dist > 120 || !this.gate('explosion', 0.2)) return;
+    const v = 1 - dist / 140;
+    this.noise(1.1, 420, 'lowpass', 0.9 * v);
+    this.noise(0.3, 2000, 'bandpass', 0.3 * v);
+    this.kick(this.ctx!.currentTime, 0.8 * v, this.sfx);
+  }
+  count(go: boolean) {
+    this.blip(go ? 84 : 72, go ? 0.5 : 0.18, 'square', 0.1, 0, 2400);
+  }
+  /** a slide whistle, for things that fall off */
+  fall() {
+    if (!this.ctx || !this.gate('fall', 0.5)) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.frequency.setValueAtTime(1300, t);
+    o.frequency.exponentialRampToValueAtTime(180, t + 0.7);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    o.connect(g).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 0.8);
+  }
+  talk() {
+    if (!this.gate('talk', 0.05)) return;
+    this.blip(62 + Math.floor(Math.random() * 7), 0.05, 'square', 0.035, 0, 1300);
+  }
+}
