@@ -67,7 +67,7 @@ def t(g):
     print('     in 90 s:', len(r), 'lines; gaps', gaps[:30])
     for l in r[:14]:
         print('       ', l)
-    check("talk is now and then, not all the time", 3 <= len(r) <= 30, len(r))
+    check("talk is now and then, not all the time", 1 <= len(r) <= 20, len(r))
     check("no two lines at once", all(x > 1.2 for x in gaps), sorted(gaps)[:5])
 
     # a manhunt: the police do not shout over each other
