@@ -3,9 +3,10 @@ import { dist } from '../core/math.ts';
 import { pick } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import {
-  ASK, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_POOR, COP_TIME, GIVE, GNOMEDIR, GUNS, HOW, JOKES, L, LAUGH, ME, NOGNOME, NOWORK,
-  own, RAGE, REFUSE, ROBBED, sideOf, WORK, type AskId, type Pair,
+  ASK, ASK_ALT, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_POOR, COP_TIME, GIVE, GNOMEDIR, GUNS, HOW, JOKES, L, LAUGH, ME, NOGNOME, NOWORK,
+  part, RAGE, REFUSE, ROBBED, sideOf, WORK, type AskId, type Pair,
 } from './dialogue.ts';
+import { voiceOf } from './peds.ts';
 import type { Game, Spoken } from './game.ts';
 import type { Ped } from './peds.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -163,9 +164,10 @@ export class Focus {
     pl.a = o.a + Math.PI;
 
     const persona = o.persona ?? 'brnak';
-    const voice = o.cop ? 'cop' : o.bum ? 'bezdak' : persona;
+    const voice = voiceOf(o);
+    o.spoke = true;
     const reply = (text: string): Spoken => ({ who: o.name, text, voice, rate: o.rate });
-    const pair = (list: Pair[]) => pick(own(list, persona))[sideOf(persona)];
+    const pair = (list: Pair[]) => pick(part(list, persona, o.actor))[sideOf(persona)];
     const one = (p: Pair) => p[sideOf(persona)];
     /** which of the eight directions the nearest gnome still hiding lies in */
     const gnomeWay = () => {
@@ -191,7 +193,7 @@ export class Focus {
       g.fx.money(pl.x, pl.z, amount);
       g.audio.coin();
     };
-    const me: Spoken[] = L(ME, ASK[id]);
+    const me: Spoken[] = L(ME, g.street.fresh([ASK[id], ...ASK_ALT[id]]));
     let lines: Spoken[];
     let after: (() => void) | undefined;
 
@@ -210,12 +212,12 @@ export class Focus {
       case 'bumCigo':
       case 'bumNo':
       case 'bumWork':
-        lines = [reply(BUM_REPLY[id])];
+        lines = [reply(g.street.fresh(BUM_REPLY[id]))];
         break;
       case 'bumRohlik':
         if (pl.money < 5) lines = [reply(BUM_POOR)];
         else {
-          lines = [reply(BUM_REPLY.bumRohlik)];
+          lines = [reply(g.street.fresh(BUM_REPLY.bumRohlik))];
           after = () => cash(-5);
         }
         break;
@@ -224,7 +226,7 @@ export class Focus {
         else {
           // a generous sir gets a secret for it
           const hint = gnomeWay();
-          lines = [reply(BUM_REPLY.bumStovka), reply(hint ? BUM_GNOME[hint.way] : BUM_NOGNOME)];
+          lines = [reply(g.street.fresh(BUM_REPLY.bumStovka)), reply(hint ? BUM_GNOME[hint.way] : BUM_NOGNOME)];
           after = () => {
             cash(-100);
             if (hint) g.setWaypoint(hint.at, 'Trpaslík (prý)');

@@ -2,7 +2,8 @@
 import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
-import { COP_CARP, COP_GUN, COP_SHOUTS, NARR } from './dialogue.ts';
+import { COP_CARP, COP_GUN, COP_SHOUTS, NARR, type VoiceId } from './dialogue.ts';
+import { voiceOf } from './peds.ts';
 import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi, steerTo } from './traffic.ts';
@@ -88,10 +89,10 @@ export class Wanted {
   private shoutAgain = 0;
 
   /** one officer at a time, and not all the time */
-  holler(text: string, follow: () => { x: number; y: number; z: number } | null, megaphone = false) {
+  holler(text: string, follow: () => { x: number; y: number; z: number } | null, megaphone = false, voice: VoiceId = pick<VoiceId>(['cop', 'cop2'])) {
     const g = this.g;
     if (g.time < this.shoutAgain) return;
-    if (g.bark('cop', text, follow, { bad: true, prio: ALARM, fx: megaphone ? 'mega' : 'street' }) !== false) this.shoutAgain = g.time + rnd(6, 10);
+    if (g.bark(voice, text, follow, { bad: true, prio: ALARM, fx: megaphone ? 'mega' : 'street' }) !== false) this.shoutAgain = g.time + rnd(6, 10);
   }
 
   bust() {
@@ -205,7 +206,7 @@ export class Wanted {
           const c = Math.cos(v.a), s = Math.sin(v.a);
           const cop = g.peds.make(v.x + s * 1.8, v.z - c * 1.8, true);
           cop.state = 'walk';
-          this.holler(this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }));
+          this.holler(this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }), false, voiceOf(cop));
         }
       } else {
         const ps = pv.speed;

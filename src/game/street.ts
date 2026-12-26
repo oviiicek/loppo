@@ -5,9 +5,9 @@
 import type { Speech } from '../audio/voice.ts';
 import { angleDiff, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
-import { BUM_BYE, BUM_CALL, TALKS } from './dialogue.ts';
+import { ACTORS, BUM_BYE, BUM_CALL, TALKS } from './dialogue.ts';
 import type { Game } from './game.ts';
-import type { Ped } from './peds.ts';
+import { voiceOf, type Ped } from './peds.ts';
 
 /** what may cut off what: idle talk, a reaction, police and gunfire, what is done to somebody */
 export const CHAT = 0;
@@ -121,11 +121,12 @@ export class Street {
     if (m.i >= m.lines.length) return this.part(m);
     const who = m.i % 2 ? m.b : m.a;
     const line = m.lines[m.i];
-    const said = g.bark(who.persona!, line, mouth(who), { rate: who.rate, flowing: m.i > 0 });
+    const said = g.bark(voiceOf(who), line, mouth(who), { rate: who.rate, flowing: m.i > 0 });
     if (said === false) {
       m.wait = 0.8;
       return;
     }
+    who.spoke = true;
     m.speech = said === true ? null : said;
     m.until = g.time + sayTime(line);
     m.i++;
@@ -147,15 +148,19 @@ export class Street {
   }
 
   private start(a: Ped, b: Ped): boolean {
-    const fits = TALKS.map((t, n) => ({ t, n })).filter(
-      ({ t }) => (t.who[0] === a.persona && t.who[1] === b.persona) || (t.who[0] === b.persona && t.who[1] === a.persona),
-    );
+    // the n-th conversation is recorded by one actor on each side: somebody already heard keeps their voice
+    const voiced = (p: Ped, n: number) => !p.spoke || p.actor === n % ACTORS;
+    const fits = TALKS.map((t, n) => ({ t, n })).filter(({ t, n }) => {
+      const [x, y] = t.who[0] === a.persona ? [a, b] : [b, a];
+      return t.who[0] === x.persona && t.who[1] === y.persona && voiced(x, n) && voiced(y, n);
+    });
     if (!fits.length) return false;
     // whatever was heard lately waits its turn
     const fresh = fits.filter((f) => !this.heard.includes(f.n));
     const { t, n } = pick(fresh.length ? fresh : fits);
     this.heard = [n, ...this.heard.filter((h) => h !== n)].slice(0, 6);
     if (t.who[0] !== a.persona) [a, b] = [b, a];
+    a.actor = b.actor = n % ACTORS;
     a.state = b.state = 'chat';
     a.mate = b;
     b.mate = a;

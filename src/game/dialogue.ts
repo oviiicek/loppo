@@ -9,7 +9,7 @@ export type Persona = 'strejc' | 'brnak' | 'tetka' | 'mlada';
 
 export type VoiceId =
   | 'tonda' | 'babka' | 'franta' | 'ruda' | 'boss' | 'shop' | 'priest' | 'reza'
-  | 'cop' | 'bezdak' | 'narr' | 'news' | 'dj' | 'gnome' | Persona;
+  | 'cop' | 'cop2' | 'bezdak' | 'narr' | 'news' | 'dj' | 'gnome' | Persona | `${Persona}${2 | 3}`;
 
 const MEN: Persona[] = ['strejc', 'brnak'];
 const WOMEN: Persona[] = ['tetka', 'mlada'];
@@ -22,8 +22,23 @@ export function own<T>(list: T[], p: Persona): T[] {
   return list.length < 2 ? list : list.filter((_, i) => i % 2 === halfOf(p));
 }
 
+/** so that neighbours do not sound like twins, three actors share each persona and its lines */
+export const ACTORS = 3;
+export const actorOf = (p: Persona, n: number): VoiceId => (n % ACTORS ? `${p}${((n % ACTORS) + 1) as 2 | 3}` : p);
+/** the lines of a list that the n-th actor says (never none) */
+export function share<T>(list: T[], n: number): T[] {
+  const some = list.filter((_, i) => i % ACTORS === n % ACTORS);
+  return some.length ? some : [list[n % list.length]];
+}
+export const part = <T>(list: T[], p: Persona, n: number) => share(own(list, p), n);
+
+/** how a line is to be acted; a stage direction in the text such as <sad> wins over the list it is in */
+export type Mood =
+  | 'talk' | 'chat' | 'happy' | 'sad' | 'angry' | 'upset' | 'fear' | 'panic' | 'pain' | 'dying'
+  | 'shout' | 'surprise' | 'announce' | 'read' | 'dry' | 'beg';
+
 /** one thing somebody says */
-export interface Say { v: VoiceId; t: string }
+export interface Say { v: VoiceId; t: string; m: Mood }
 
 /** a line that differs for a man and a woman */
 export type Pair = [male: string, female: string];
@@ -51,38 +66,38 @@ export const L = (who: string, ...texts: string[]): Line[] => texts.map((text) =
 // ---------------------------------------------------------------- story
 
 export const SCRIPT = {
-  nakup1: L(BABKA, 'Tondo! Ogare! Tož už sem myslela, že tě zavřeli. <sigh> Zase.', 'Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.', 'Skoč mi do večerky pro nákup a hoď mi ho dom. Tady máš seznam.'),
+  nakup1: L(BABKA, '<happy> Tondo! Ogare! Tož už sem myslela, že tě zavřeli. <sigh> Zase.', '<sad> Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.', 'Skoč mi do večerky pro nákup a hoď mi ho dom. Tady máš seznam.'),
   nakup2: L(ME, 'Rohlíky, mlíko, bylinná… a smuteční věnec?'),
   nakup3: L(BABKA, 'Ten je pro mě. Chci si ho vyzkoušet, dokud mě to baví.', 'Auto si klidně vezmi. Jen ho vrať, kde’s ho vzal. Nebo aspoň kousek vedle.'),
   nakup4: L(SHOPMAN, 'Pro babičku Libuši? Rohlíky jsou od středy, mlíko od pondělí a věnec z druhé ruky.'),
-  nakup5: L(ME, 'Z druhé ruky?'),
+  nakup5: L(ME, '<surprise> Z druhé ruky?'),
   nakup6: L(SHOPMAN, 'Klid. <laugh> Ten první už ho nepotřebuje.'),
   nakup7: L(BABKA, 'Hodnej kluk. Tady máš pětikilo. Koláč nedostaneš, ten je na pohřeb.'),
   nakup8: L(ME, 'Na čí?'),
   nakup9: L(BABKA, 'To se uvidí. Franta v hospodě U Kance někoho shání, běž za ním.'),
 
-  pivo1: L(FRANTA, 'Tondo, katastrofa. Došlo pivo. Štamgasti začínajú mluvit o politice.', 'Pepa už řekl slovo rozpočet. Nemáme moc času.'),
+  pivo1: L(FRANTA, '<fear> Tondo, katastrofa! Došlo pivo. Štamgasti začínajú mluvit o politice.', 'Pepa už řekl slovo rozpočet. Nemáme moc času.'),
   pivo2: L(ME, 'A kde to pivo je?'),
   pivo3: L(FRANTA, 'U pivovaru stojí zelená dodávka plná sudů. Šofér spí, klíčky v zapalování.', 'Jeď s citem. Když ty sudy rozbiješ, budem spolu pít vodu do smrti. Tvý.'),
   pivo4: L(FRANTA, '<laugh> Zlatej ogar! Šak sa zas nalejvá! Pepo, o rozpočtu už ani slovo.', 'Jo, a babka tě sháněla. Prej rodinná tragédie. Tvářila se spokojeně.'),
 
-  pohreb1: L(BABKA, '<sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.'),
-  pohreb2: L(ME, 'To je mi líto.'),
+  pohreb1: L(BABKA, '<sad> <sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.'),
+  pohreb2: L(ME, '<sad> To je mi líto.'),
   pohreb3: L(BABKA, 'Mně taky. Dlužil mi tři stovky.', 'Pohřebák je v servisu, tak jsme ho přivázali na střechu Kuny. Odvez ho na hřbitov za pivovarem.', 'Jen jemně. Popruhy jsou z výprodeje a Lojza má na prstě můj prsten.'),
-  pohreb4: L(ME, 'Vy jste mu ho dala?'),
+  pohreb4: L(ME, '<surprise> Vy jste mu ho dala?'),
   pohreb5: L(BABKA, 'Ne. Vzal si ho. Proto s ním jedeš ty, a ne cizí lidi.'),
   pohreb6: L(PRIEST, 'Drazí pozůstalí… a Tondo.', 'Lojza byl člověk, který… který byl. Amen.'),
   pohrebOk: L(BABKA, 'Krásně jsi ho dovezl. Takhle v klidu nejel ani zaživa.'),
   pohrebPar: L(BABKA, 'Vypadl jen párkrát. To on z hospody padal častějc.'),
-  pohrebHodne: L(BABKA, 'Vypadl tolikrát, že jsem to přestala počítat. Aspoň se naposledy pořádně proběhl.'),
+  pohrebHodne: L(BABKA, '<upset> Vypadl tolikrát, že jsem to přestala počítat. Aspoň se naposledy pořádně proběhl.'),
   pohreb7: L(BABKA, 'Prsten mám zpátky. Tady máš za odvoz.'),
 
   rys1: L(RUDA, 'Starosta si koupil žlutýho Rysa. Za obecní, samozřejmě.', 'Stojí před radnicí. Přivez mi ho, dostane nový lak a nový rodný list.'),
-  rys2: L(ME, 'To je krádež.'),
+  rys2: L(ME, '<surprise> To je krádež.'),
   rys3: L(RUDA, 'To je přerozdělování. Starosta to dělá od rána do večera a ještě za to bere plat.', 'Jen mi sem nepřitáhni policajty. Posledně chtěli kafe a dva dny neodešli.'),
   rys4: L(RUDA, 'Paráda. Přestříkám ho na mysliveckou zeleň a starosta ho nepozná ani v zrcátku.', 'Čtyři tisíce. A Franta zase brečí kvůli frajírkům s tuningem, stav se.'),
 
-  barva1: L(FRANTA, 'Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem.', 'Jeden má výfuk tak velkej, že v něm bydlí kuna. Ta živá.', 'Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět.'),
+  barva1: L(FRANTA, '<angry> Pět frajírků v našlapanejch károch mi každou noc túruje pod oknem.', 'Jeden má výfuk tak velkej, že v něm bydlí kuna. Ta živá.', 'Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět.'),
   barva2: L(ME, 'Nebude to mít dohru?'),
   barva3: L(FRANTA, 'Dohru má všechno. Tahle bude aspoň barevná. Každýho dvakrát. A ber barvičku, ne brokovnici.'),
   barva4: L(FRANTA, '<laugh> Teď svítěj i bez neonů! Tři tisíce a pivo na účet podniku.', 'Pan Kocourek se po tobě ptal. Bacha, ten nosí kravatu i v sauně.'),
@@ -90,20 +105,20 @@ export const SCRIPT = {
   clona1: L(BOSS, 'Pane Tondo. Posaďte se. Ne, stůjte, mám novou sedačku.', 'Nejsem žádný korupčník. Jen pomáhám penězům najít domov.', 'Dnes potřebuji, aby policie hledala někoho jiného. Konkrétně vás.', 'Získejte tři hvězdy, minutu jim utíkejte a pak zmizte.'),
   clona2: L(ME, 'A když mě chytnou?'),
   clona3: L(BOSS, 'Pak se neznáme. Ani já vás, ani vy mě, ani vaše maminka vás.'),
-  clona4: L(BOSS, 'Výtečně. Zatímco honili vás, přestěhoval jsem účetnictví. Do kamen.', 'Pět tisíc. Na faktuře bude „poradenské služby“. Jako u všeho.'),
+  clona4: L(BOSS, '<happy> Výtečně. Zatímco honili vás, přestěhoval jsem účetnictví. Do kamen.', 'Pět tisíc. Na faktuře bude „poradenské služby“. Jako u všeho.'),
 
   zavod1: L(RUDA, 'Dneska v noci se jede Brodský okruh. Startovný platím já, ty vyhraješ.', 'Auto ti půjčím. Když rozbiješ auto, zaplatíš ho. Když sebe, platí pojišťovna.'),
   zavod2: L(ME, 'A brzdy fungujou?'),
   zavod3: L(RUDA, 'Brzdy jsou pro lidi, co si nevěřej.'),
-  zavod4: L(RUDA, 'No vidíš! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje.', 'Kocourek má prej životní kšeft. Já bych mu nevěřil ani dobrý den.'),
+  zavod4: L(RUDA, '<happy> No vidíš! Šest tisíc je tvejch. A to auto si klidně nech, stejně není moje.', 'Kocourek má prej životní kšeft. Já bych mu nevěřil ani dobrý den.'),
 
   kseft1: L(BOSS, 'Na radnici stojí zlatý havran. Patří městu. Takže tak trochu i nám.', 'Vezměte dodávku, naložte sochu a dopravte ji na nádraží. Ve vagónu sedm čekají na „zahradní nábytek“.'),
   kseft2: L(ME, 'A policie?'),
   kseft3: L(BOSS, 'Ta bude. Hodně. Zmobilizovali i strážmistra v důchodu.'),
-  kseft4: L(BOSS, 'Nádhera! Mimochodem, ten havran je sádrový a jen natřený bronzem.'),
+  kseft4: L(BOSS, '<happy> Nádhera! Mimochodem, ten havran je sádrový a jen natřený bronzem.'),
   kseft5: L(ME, '<surprise> Cože?!'),
   kseft6: L(BOSS, 'Klid. Pojištěný je jako zlatý. Vítejte ve firmě, partnere. Padesát tisíc, doklad nečekejte.'),
-  kseft7: L(BABKA, 'Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo.'),
+  kseft7: L(BABKA, '<happy> Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, hvězdo.'),
 };
 
 // ---------------------------------------------------------------- people in the street
@@ -324,6 +339,25 @@ export const ASK = {
 } as const;
 export type AskId = keyof typeof ASK;
 
+/** other ways Tonda puts the same question (the button keeps the plain one) */
+export const ASK_ALT: Record<AskId, string[]> = {
+  how: ['Tak co, jak to de?', 'Čus, eště dýcháte?'],
+  work: ['Nemáte nějakou hoknu? Beru aj nelegální.', 'Nevíte o kšeftu? Babka mě živí enom koláčama.'],
+  gnome: ['Neběžel tady zlatej trpaslík?', 'Hledám trpaslíka. Dlužím mu vysvětlení.'],
+  gun: ['Kde tu prodávaj věci, co bolej?', 'Nevíte, kde seženu něco na zajíce? Na velký zajíce.'],
+  money: ['Nemáte pětku? Na důchod.', 'Půjčíte kilo? Vrátím po smrti.'],
+  joke: ['Dáte si vtip? Je zadara.', 'Mám fór. Smát se nemusíte, ale bylo by to hezký.'],
+  rob: ['Navalte peněženku. <breath> Jestli můžete.', 'Tohle je přepadení. Teda takový menší.'],
+  copHello: ['Dobrý den, šéfe zákona.', 'Pane strážníku, vy dneska vypadáte unaveně.'],
+  copDeal: ['A kdybych měl obálku?', 'Nechcete to vyřešit po sousedsku?'],
+  copTime: ['Nevíte, kolik je? Prodal jsem hodinky.'],
+  bumCigo: ['Na, zapal si.'],
+  bumRohlik: ['Dám ti rohlík. Čerstvej, od středy.'],
+  bumStovka: ['Tady máš kilo. A neutrácej to za jídlo.'],
+  bumNo: ['Sorry, su na tom stejně.'],
+  bumWork: ['A co takhle práce, hm?'],
+};
+
 export const HOW: Pair[] = [
   ['Blbě. Díky za optání, na to sa ptajú enom exekutoři.', 'Blbě. Díky za optání, na to sa ptajú enom exekutoři.'],
   ['Líp než minulej tejden. To sem byl na operaci.', 'Líp než minulej tejden. To sem byla na operaci.'],
@@ -389,6 +423,10 @@ export const BUM_CALL = [
   'Hoď love na chálku, kámo. Aspoň polovička nepude na chlast.',
   'Psst! Nemáš rohlík? Beru aj z pondělka.',
   'Nemáš drobný? Šetřím na vilu v Chorvatsku.',
+  'Šéfíku, kup mi pivo. Budu ti za to držet palce.',
+  'Ej, ty! Vypadáš bohatě. Teda bohatějc než já.',
+  'Pane doktore! Nemáš drobný na nový játra?',
+  'Dej kilo, ať mám na Silvestra. Nebo aspoň na pondělí.',
 ];
 export const BUM_BYE = [
   'No jasně, běž. Určitě máš schůzku s bohatším bezďákem.',
@@ -402,12 +440,12 @@ export const BUM_HURT = [
 ];
 export const BUM_AIMED = 'Nestřílej, šéfe! Nemám co ztratit. Akorát tyhle bačkory.';
 export const BUM_LAST = 'Tož… konečně sa vyspím…';
-export const BUM_REPLY: Record<'bumCigo' | 'bumRohlik' | 'bumStovka' | 'bumNo' | 'bumWork', string> = {
-  bumCigo: 'Si anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy.',
-  bumRohlik: 'Rohlík? Holej? Tož dík. Aspoň si ho osolím slzama.',
-  bumStovka: 'Stovka?! Bude chálka, cígo a možná aj vana!',
-  bumNo: 'Nemáš? Tož to sme na tom stejně. Sedni si vedle, kámo.',
-  bumWork: '<laugh> Makat? Já su na dovolený od roku devadesát tři!',
+export const BUM_REPLY: Record<'bumCigo' | 'bumRohlik' | 'bumStovka' | 'bumNo' | 'bumWork', string[]> = {
+  bumCigo: ['<happy> Si anděl! Až budu bohatej, koupím ti celej karton. Takže nikdy.', '<happy> Cígo! Tož tohle je lepší než Vánoce.'],
+  bumRohlik: ['<sad> Rohlík? Holej? Tož dík. Aspoň si ho osolím slzama.', '<happy> Rohlík! Schovám si ho na horší časy. Teda na odpoledne.'],
+  bumStovka: ['<happy> Stovka?! Bude chálka, cígo a možná aj vana!', '<happy> Kilo! Chlape, ty si ze zlata jak ten trpaslík!'],
+  bumNo: ['<sad> Nemáš? Tož to sme na tom stejně. Sedni si vedle, kámo.', '<upset> Nic? Ani vajgla? Ty si chudší než já!'],
+  bumWork: ['<laugh> Makat? Já su na dovolený od roku devadesát tři!', '<angry> Makat?! Já si tady aspoň sedím poctivě!'],
 };
 export const BUM_POOR = 'Šak nemáš ani ty! Pojď, budem žebrat spolu.';
 export const BUM_GNOME = DIRS.map((d) => `A za to ti povím tajemství. Zlatej trpaslík je ${d}.`);
@@ -423,12 +461,18 @@ export const COP_SHOUTS = [
   'Já mám za deset minut padla!',
   '<angry> Stůj, ty jelito jedno!',
   'Borče, neutíkej, já mám plochý nohy!',
+  'Stát! Mám nový boty a nechce se mi běhat!',
+  'Zastav, nebo to řeknu tvojí mamce!',
+  '<angry> Stůj, hajzle, nebo ti napíšu pokutu aj za dýchání!',
+  'Policie! Polož to! Ať je to cokoliv!',
 ];
 export const COP_GUN = [
   '<angry> Odhoďte tu rachejtli!',
   '<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!',
   'Zbraň na zem! A opatrně, ať neupadne!',
   'Ruce nahoru! Obě, neošiďte to!',
+  'Mám pistol a nebojím se ji začít hledat!',
+  '<angry> Ruce vzhůru, nebo střílím! Teda zkusím to!',
 ];
 export const COP_CARP = '<angry> Kapra na zem! Pomalu!';
 export const COP_HIT = ['<scream> Strážník v ohrožení! Pošlete posily a svačinu!', 'Au! Tohle mi nezaplatí!'];
@@ -502,6 +546,12 @@ export const NEWS_IDLE = [
   'Železářství U Reza hlásí: nové zboží. Policie hlásí: nové starosti.',
   'Doprava: šalina číslo jedna nejede. Řidič si šel pro párek.',
   'Od přehrady hlásí: voda je zelená, sumci spokojení.',
+  'Nehoda: traktor srazil lavičku. Lavička je v umělém spánku.',
+  'Upozornění: po Brodě chodí muž s lopatou. Nejde o údržbu silnic.',
+  'Farnost hledá nového kostelníka. Starý našel mešní víno.',
+  'Úřad práce hlásí rekord: jeden člověk si opravdu přišel pro práci.',
+  'Nejstarší občanka prozradila recept na dlouhověkost: nemít co ztratit.',
+  'Z potoka vylovili lednici. Byla plná. Nikdo se k ní nehlásí.',
 ];
 export const NEWS_STARS = [
   'Policie hledá muže v bundě. Našli tři, ani jeden to není.',
@@ -541,15 +591,18 @@ export const PICKUP: Record<string, string> = {
   molotov: 'Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.',
   rocket: 'Silvestrovská rachejtle. Návod byl čínsky, tak to bude překvapení.',
 };
-export const BARKS = ['Tumáš!', 'Za babku!', 'Promiň! <laugh> Teda ne!', 'To máš za ten účet!', 'Šťastný a veselý!', 'Na, ty trubko!'];
+export const BARKS = [
+  'Tumáš!', 'Za babku!', 'Promiň! <laugh> Teda ne!', 'To máš za ten účet!', 'Šťastný a veselý!', 'Na, ty trubko!',
+  'Máš to aj s mašlí!', 'Pozdravuj Ježíška!', 'Tohle je za strejdu Lojzu!', 'Neber si to osobně!', 'Tohle bude bolet! Teda tebe.', 'Veselý Vánoce, šmejde!',
+];
 
 export const CAR_QUIPS: Record<string, string[]> = {
-  kuna: ['Jede to. Většinou.', 'Kufr voní po babičce.', 'Klimatizace: okénko.'],
-  jezevec: ['Najeto šest set tisíc, na tachometru devadesát.', 'Poctivý diesel. Smrdí upřímně.'],
-  rys: ['Na leasing. Dvě splátky po termínu.', 'Spotřeba: ano.', 'Sedačky po někom, kdo moc spěchal.'],
+  kuna: ['Jede to. Většinou.', 'Kufr voní po babičce.', 'Klimatizace: okénko.', 'Rádio chytá enom duchy.'],
+  jezevec: ['Najeto šest set tisíc, na tachometru devadesát.', 'Poctivý diesel. Smrdí upřímně.', 'Pod sedačkou něco žije.'],
+  rys: ['Na leasing. Dvě splátky po termínu.', 'Spotřeba: ano.', 'Sedačky po někom, kdo moc spěchal.', 'Voní to po kokosu a podvodech.'],
   mravenec: ['Instalatéři Zeman a synovec. Synovec je asi pořád vzadu.', 'Vzadu něco cinká. Snad trubky.'],
   bizon: ['Brzdy jsou objednaný. Dorazí na jaře.', 'Couvat zásadně naslepo.'],
-  taxi: ['Taxametr počítá i city.', 'Voňavý stromeček z roku devadesát čtyři.'],
+  taxi: ['Taxametr počítá i city.', 'Voňavý stromeček z roku devadesát čtyři.', 'Zadní sedačka zažila hrozný věci.'],
   policie: ['Na sedačce nedojedený párek. Důkazní materiál.', 'Majáky fungujou, motor občas.'],
   sanitka: ['Spotřeba: dvanáct litrů a jeden pacient.', 'Siréna zdarma, lehátko za příplatek.'],
   hasici: ['Hadice děravá, ale siréna parádní.'],
@@ -618,52 +671,104 @@ export const REZA_HELLO = [
   'Hřebíky, šrouby, raketomety. Co to bude?',
   'Vítejte. Slevu dávám jenom rodině. Rodinu nemám.',
   'Dobrej. Reklamace neberu, zvlášť ne od mrtvejch.',
+  'Mám všecko. Co nemám, to ti udělám z trubky.',
+  'Zavři, táhne. A policajti taky.',
+  'Nový zboží! Trochu použitý, ale enom jednou.',
 ];
 export const REZA_SOLD = [
   'Výborná volba. Účtenku nevystavuju, tiskárna je na zabíjačce.',
   'A kdyby se někdo ptal, koupil jste to u konkurence.',
   'Na to je záruka dva roky. Nebo dvacet sekund.',
+  'Hlavně to nezkoušej tady. Posledně mi ulítla výloha.',
+  'Dík. Kdyby to nefungovalo, tak to po něm hoď.',
 ];
 export const REZA_POOR = 'Bez peněz ani hřebík.';
 
 // ---------------------------------------------------------------- everything, for the voice generator
 
+const TAG_MOODS: [string, Mood][] = [
+  ['<scream>', 'panic'], ['<angry>', 'angry'], ['<sad>', 'sad'], ['<fear>', 'fear'], ['<upset>', 'upset'],
+  ['<happy>', 'happy'], ['<laugh>', 'happy'], ['<surprise>', 'surprise'],
+];
+const moodOf = (t: string, list: Mood): Mood => {
+  // a scream in a line that hurts is still pain
+  if (list === 'pain' || list === 'dying' || list === 'fear') return list;
+  return TAG_MOODS.find(([tag]) => t.includes(tag))?.[1] ?? list;
+};
+
 /** every (voice, text) pair the game can say */
 export function allSays(): Say[] {
   const out: Say[] = [];
-  const add = (v: VoiceId, ...ts: string[]) => {
-    for (const t of ts) out.push({ v, t });
+  const add = (v: VoiceId, m: Mood, ...ts: string[]) => {
+    for (const t of ts) out.push({ v, t, m: moodOf(t, m) });
   };
-  // a list of pairs: each voice of a sex records its own half (see own())
-  const pairs = (list: Pair[]) => {
-    for (const p of [...MEN, ...WOMEN]) for (const pair of own(list, p)) add(p, pair[sideOf(p)]);
+  const each = (fn: (p: Persona, n: number) => void) => {
+    for (const p of [...MEN, ...WOMEN]) for (let n = 0; n < ACTORS; n++) fn(p, n);
   };
-  for (const lines of Object.values(SCRIPT)) for (const l of lines) add(l.voice, l.text);
-  for (const p of [...MEN, ...WOMEN]) add(p, ...CHAT[p]);
-  for (const t of TALKS) t.lines.forEach((line, i) => add(t.who[i % 2], line));
-  for (const list of [SCARED, HIT, PUNCHED, ANGRY, CARJACK, PAINTED, HONKED, GUNFIRE, SHOT, CARPED, LASTWORDS, AIMED, ROBBED, BAIL, HOW, WORK, GUNS, GIVE, REFUSE, RAGE, LAUGH, HELLO, BYE]) pairs(list);
-  // these are asked for by name, so both voices need all of them
-  for (const pair of [NOWORK, NOGNOME, ...GNOMEDIR]) for (const p of [...MEN, ...WOMEN]) add(p, pair[sideOf(p)]);
+  // a list of pairs: each actor records their own share of it
+  const pairs = (m: Mood, ...lists: Pair[][]) => {
+    for (const list of lists) each((p, n) => {
+      for (const pair of part(list, p, n)) add(actorOf(p, n), m, pair[sideOf(p)]);
+    });
+  };
+  for (const lines of Object.values(SCRIPT)) for (const l of lines) add(l.voice, 'talk', l.text);
+  each((p, n) => add(actorOf(p, n), 'chat', ...share(CHAT[p], n)));
+  // a conversation is recorded by one actor on each side (see street.ts)
+  TALKS.forEach((t, k) => t.lines.forEach((line, i) => add(actorOf(t.who[i % 2], k), 'chat', line)));
+  pairs('fear', SCARED, AIMED, ROBBED);
+  pairs('pain', HIT, PUNCHED, SHOT);
+  pairs('angry', ANGRY, CARJACK, HONKED, BAIL, RAGE);
+  pairs('upset', PAINTED, REFUSE);
+  pairs('panic', GUNFIRE);
+  pairs('surprise', CARPED);
+  pairs('dying', LASTWORDS);
+  pairs('chat', HOW, WORK, GUNS, GIVE, HELLO, BYE);
+  pairs('happy', LAUGH);
+  // these are asked for by name, so every actor needs all of them
+  each((p, n) => {
+    for (const pair of [NOWORK, NOGNOME, ...GNOMEDIR]) add(actorOf(p, n), 'chat', pair[sideOf(p)]);
+  });
   // a passenger is cast to suit the destination (see fareVoice)
   Object.values(TO).forEach((t, i) => {
-    add(MEN[i % 2], t);
-    add(WOMEN[i % 2], t);
+    add(actorOf(MEN[i % 2], fareActor(i)), 'chat', t);
+    add(actorOf(WOMEN[i % 2], fareActor(i)), 'chat', t);
   });
-  add('bezdak', ...BUM_CALL, ...BUM_BYE, ...BUM_HURT, BUM_AIMED, BUM_LAST, ...Object.values(BUM_REPLY), BUM_POOR, ...BUM_GNOME, BUM_NOGNOME);
-  add('tonda', ...Object.values(ASK), ...JOKES, ...Object.values(PICKUP), ...BARKS, ...Object.values(CAR_QUIPS).flat());
-  add('cop', ...COP_SHOUTS, ...COP_GUN, COP_CARP, ...COP_HIT, COP_DOWN, ...COP_HELLO, COP_DEAL, COP_POOR, COP_CLEAN, COP_TIME);
-  add('narr', ...Object.values(NARR), ...Object.values(TITLES), ...BUSTED, ...WASTED);
-  add('news', ...NEWS_IDLE, ...NEWS_STARS, NEWS_SHOOTING, NEWS_RAIN, ...Object.values(NEWS_AFTER));
-  add('dj', ...STATION_LINES);
-  add('gnome', ...GNOMES);
-  add('reza', ...REZA_HELLO, ...REZA_SOLD, REZA_POOR);
+  add('bezdak', 'beg', ...BUM_CALL);
+  add('bezdak', 'upset', ...BUM_BYE);
+  add('bezdak', 'pain', ...BUM_HURT);
+  add('bezdak', 'fear', BUM_AIMED);
+  add('bezdak', 'dying', BUM_LAST);
+  add('bezdak', 'chat', ...Object.values(BUM_REPLY).flat(), BUM_POOR, ...BUM_GNOME, BUM_NOGNOME);
+  add('tonda', 'chat', ...Object.entries(ASK).filter(([k]) => k !== 'rob').map(([, t]) => t));
+  add('tonda', 'chat', ...Object.entries(ASK_ALT).filter(([k]) => k !== 'rob').flatMap(([, ts]) => ts));
+  add('tonda', 'angry', ASK.rob, ...ASK_ALT.rob);
+  add('tonda', 'happy', ...JOKES);
+  add('tonda', 'talk', ...Object.values(PICKUP));
+  add('tonda', 'shout', ...BARKS);
+  add('tonda', 'dry', ...Object.values(CAR_QUIPS).flat());
+  for (const v of ['cop', 'cop2'] as const) {
+    add(v, 'shout', ...COP_SHOUTS, ...COP_GUN, COP_CARP);
+    add(v, 'pain', ...COP_HIT);
+    add(v, 'dying', COP_DOWN);
+    add(v, 'dry', ...COP_HELLO, COP_DEAL, COP_TIME);
+    add(v, 'angry', COP_POOR);
+    add(v, 'chat', COP_CLEAN);
+  }
+  add('narr', 'announce', ...Object.values(NARR), ...Object.values(TITLES));
+  add('narr', 'dry', ...BUSTED, ...WASTED);
+  add('news', 'read', ...NEWS_IDLE, ...NEWS_STARS, NEWS_SHOOTING, NEWS_RAIN, ...Object.values(NEWS_AFTER));
+  add('dj', 'announce', ...STATION_LINES);
+  add('gnome', 'chat', ...GNOMES);
+  add('reza', 'talk', ...REZA_HELLO, ...REZA_SOLD);
+  add('reza', 'upset', REZA_POOR);
   return out;
 }
 
-/** which passenger's voice has the destination recorded */
-export function fareVoice(place: string, female: boolean): Persona {
-  const i = Object.keys(TO).indexOf(place);
-  return (female ? WOMEN : MEN)[Math.max(0, i) % 2];
+/** which passenger has the i-th destination recorded */
+const fareActor = (i: number) => Math.floor(i / 2) % ACTORS;
+export function fareVoice(place: string, female: boolean): { persona: Persona; actor: number } {
+  const i = Math.max(0, Object.keys(TO).indexOf(place));
+  return { persona: (female ? WOMEN : MEN)[i % 2], actor: fareActor(i) };
 }
 
 /** the file name of a clip */

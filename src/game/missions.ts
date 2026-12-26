@@ -4,7 +4,7 @@ import { pick, rnd } from '../core/rng.ts';
 import type { Marker } from '../gfx/renderer.ts';
 import { Coffin } from './coffin.ts';
 import type { Game } from './game.ts';
-import { BYE, clean, fareVoice, GNOMES, HELLO, NARR, NEWS_AFTER, own, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line, type Persona } from './dialogue.ts';
+import { actorOf, BYE, clean, fareVoice, GNOMES, HELLO, NARR, NEWS_AFTER, part, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line, type Persona } from './dialogue.ts';
 import type { Ped } from './peds.ts';
 import { sayTime, YOU } from './street.ts';
 import { newAi, steerTo } from './traffic.ts';
@@ -361,7 +361,7 @@ export const STORY: Mission[] = [
 
 // ---------------------------------------------------------------------------
 
-interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { id: string; name: string }; time: number; gender: 'm' | 'f'; voice: Persona }
+interface Fare { state: 'pickup' | 'drive'; ped: Ped | null; from: Target; to: Target & { id: string; name: string }; time: number; gender: 'm' | 'f'; voice: Persona; actor: number }
 
 export class Missions {
   g: Game;
@@ -606,11 +606,14 @@ export class Missions {
       const to = pick(places);
       // the passenger's voice is one that has this destination recorded
       const woman = Math.random() < 0.5;
-      const ped = g.peds.make(from.x, from.z, false, woman ? 'f' : 'm', fareVoice(to.id, woman));
+      const cast = fareVoice(to.id, woman);
+      const ped = g.peds.make(from.x, from.z, false, woman ? 'f' : 'm', cast.persona);
+      ped.actor = cast.actor;
+      ped.spoke = true;
       ped.state = 'idle';
       ped.timer = 999;
       ped.busy = true;
-      this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender, voice: ped.persona! };
+      this.fare = { state: 'pickup', ped, from, to, time: 0, gender: ped.gender, voice: ped.persona!, actor: ped.actor };
       g.message('Dispečink: máš zákazníka!', 'info');
       g.narrate(NARR.fare);
       return;
@@ -636,10 +639,11 @@ export class Missions {
         g.audio.door();
         const side = f.gender === 'm' ? 0 : 1;
         const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
-        const hello = pick(own(HELLO, f.voice))[side];
+        const hello = pick(part(HELLO, f.voice, f.actor))[side];
+        const actor = actorOf(f.voice, f.actor);
         g.message(`„${clean(where)} ${clean(hello)}“`, 'info');
-        const first = g.voices.say(f.voice, where, { ch: 'street', urgent: true });
-        g.voices.say(f.voice, hello, { ch: 'street', urgent: true, after: first });
+        const first = g.voices.say(actor, where, { ch: 'street', urgent: true });
+        g.voices.say(actor, hello, { ch: 'street', urgent: true, after: first });
         g.street.take(YOU, first, sayTime(where) + sayTime(hello));
       }
       return;
@@ -657,6 +661,8 @@ export class Missions {
       g.audio.coin();
       g.save();
       const out = g.peds.make(v.x + rnd(-2, 2), v.z + 2.2, false, f.gender, f.voice);
+      out.actor = f.actor;
+      out.spoke = true;
       out.state = 'walk';
       g.peds.speak(out, BYE, YOU);
       this.fare = null;

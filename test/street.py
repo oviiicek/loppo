@@ -51,7 +51,7 @@ def t(g):
       const a = G.peds.make(240, 244, false, 'm', 'strejc'), b = G.peds.make(241.4, 244, false, 'f', 'tetka');
       a.state = b.state = 'chat'; a.mate = b; b.mate = a; a.walk = b.walk = G.city.walks[0];
       window.A = a; window.BB = b; LOG.length = 0; const states = []; for (let i = 0; i < 1500; i++) { T.tick(1); if (i === 60) states.push(a.state, b.state); }
-      states.push(a.state, b.state); return [states, LOG.filter((l) => l.v === 'strejc' || l.v === 'tetka').map((l) => [+l.t.toFixed(1), l.v, l.text])]; }""")
+      states.push(a.state, b.state); return [states, LOG.filter((l) => l.v.startsWith('strejc') || l.v.startsWith('tetka')).map((l) => [+l.t.toFixed(1), l.v, l.text])]; }""")
     states, lines = r
     check("two people stop for a word", states[:2] == ['chat', 'chat'] and len(lines) >= 3, lines[:6])
     talk = [l for i, l in enumerate(lines) if i == 0 or l[0] - lines[i - 1][0] < 6.5]
@@ -83,7 +83,7 @@ def t(g):
     r = g.ev("""() => { const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.health = 100; G.peds.list = []; p.place(236, 244); G.snapCamera(); T.clean(); G.street.reset();
       const q = G.peds.make(237.4, 244, false, 'm', 'brnak'); q.state = 'idle'; q.timer = 60; G.street.take(0, null, 5);
       LOG.length = 0; G.peds.damage(q, 5, 1, 0, 'melee'); return LOG.map((l) => [l.v, l.text]); }""")
-    check("a punch is answered at once", r and r[0][0] == 'brnak', r)
+    check("a punch is answered at once", r and r[0][0].startswith('brnak'), r)
 
     errs = [e for e in g.errors if e.startswith('PAGEERROR') or 'Uncaught' in e]
     check("no page errors", not errs, errs[:3])

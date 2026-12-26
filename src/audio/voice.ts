@@ -29,7 +29,7 @@ export interface Speech {
   then(fn: () => void): void;
 }
 
-const BITRATE = 5000; // bytes per second of the clips (40 kbit/s)
+const BITRATE = 4000; // bytes per second of the clips (32 kbit/s)
 
 export class Voices {
   enabled = true;

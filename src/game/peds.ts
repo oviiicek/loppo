@@ -2,7 +2,7 @@
 import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { Walk } from '../world/city.ts';
-import { AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, GUNFIRE, HIT, HONKED, LASTWORDS, own, PAINTED, PUNCHED, SCARED, SHOT, sideOf, type Pair, type Persona } from './dialogue.ts';
+import { ACTORS, actorOf, AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, GUNFIRE, HIT, HONKED, LASTWORDS, PAINTED, part, PUNCHED, SCARED, share, SHOT, sideOf, type Pair, type Persona, type VoiceId } from './dialogue.ts';
 import type { Game } from './game.ts';
 import { ALARM, CHAT, mouth, REACT, YOU } from './street.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -50,6 +50,9 @@ export interface Ped {
   cooldown: number;
   /** whose voice this is (police officers have their own) */
   persona: Persona | null;
+  /** which of the actors sharing that voice, and whether anybody has heard them yet */
+  actor: number;
+  spoke: boolean;
   /** who they are standing and talking with, and when they last did */
   mate: Ped | null;
   chatted: number;
@@ -85,6 +88,9 @@ const BUM_SAYS = new Map<(Pair | string)[], string[]>([
   [AIMED, [BUM_AIMED]], [LASTWORDS, [BUM_LAST]],
 ]);
 
+/** the recorded voice of somebody in the street */
+export const voiceOf = (p: Ped): VoiceId => (p.cop ? (p.actor % 2 ? 'cop2' : 'cop') : p.bum ? 'bezdak' : actorOf(p.persona!, p.actor));
+
 export class Peds {
   list: Ped[] = [];
   private g: Game;
@@ -117,7 +123,7 @@ export class Peds {
       gender, name: voice ? pick(NAMES[voice]) : pick(COPS),
       bio: voice ? `${Math.floor(rnd(...AGES[voice]))} let · ${pick(BIOS)}` : 'padla mu za deset minut',
       hp: cop ? 110 : 60, maxHp: cop ? 110 : 60, rate: cop ? 1 : rnd(0.95, 1.06), quiet: 0, aim: 0, cooldown: 0,
-      persona: voice, mate: null, chatted: -100,
+      persona: voice, actor: this.nextActor(voice ?? 'cop'), spoke: false, mate: null, chatted: -100,
     };
     if (voice === 'strejc' || voice === 'tetka') {
       p.hair = c(pick([0xd8d8d8, 0x9a9a9a, 0xb8b0a0, 0x777777]));
@@ -127,6 +133,12 @@ export class Peds {
     if (gender === 'f') p.bio = p.bio.replace('nebyl', 'nebyla');
     this.list.push(p);
     return p;
+  }
+
+  /** the actors take turns, so two of a kind side by side rarely share a voice */
+  private turns: Record<string, number> = {};
+  private nextActor(kind: string) {
+    return (this.turns[kind] = ((this.turns[kind] ?? Math.floor(Math.random() * ACTORS)) + 1) % ACTORS);
   }
 
   /** the man who needs a smoke, outside the pub and at the station */
@@ -350,12 +362,15 @@ export class Peds {
       lines = instead;
     }
     const persona = p.persona;
-    const pool = persona && typeof lines[0] !== 'string' ? own(lines, persona) : lines;
+    // (the man with nothing has lines of his own, everybody else says their share of a list)
+    const pool = !persona || p.bum ? lines : typeof lines[0] === 'string' ? share(lines, p.actor) : part(lines, persona, p.actor);
     const side = persona ? sideOf(persona) : 0;
     const words = (l: Pair | string) => (typeof l === 'string' ? l : l[side]);
     const text = words(this.g.street.fresh(pool, words));
-    const voice = p.cop ? 'cop' : p.bum ? 'bezdak' : persona!;
-    if (this.g.bark(voice, text, mouth(p), { rate: p.rate, prio }) !== false) p.quiet = 2.4;
+    if (this.g.bark(voiceOf(p), text, mouth(p), { rate: p.rate, prio }) !== false) {
+      p.quiet = 2.4;
+      p.spoke = true;
+    }
   }
 
   update(dt: number) {
