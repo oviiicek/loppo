@@ -121,6 +121,13 @@ MOODS = {
 }
 # moods where a take that sounds worked up beats a calm one
 HEATED = {'happy', 'angry', 'fear', 'panic', 'pain', 'shout', 'surprise'}
+# a sentence after a blow easily comes out as plain talk: it is tried several ways and the most moving one wins
+HURT = [
+    {'emotions.sad': 3, 'mood.arousal': 1, 'delivery.loud': 1, 'expressive.expressive': 3},
+    {'emotions.angry': 1.5, 'mood.arousal': 1.5, 'delivery.loud': 1, 'expressive.expressive': 3},
+    {'emotions.distressed': 3, 'mood.arousal': 1, 'delivery.loud': 0.7, 'expressive.expressive': 2},
+    {'emotions.sad': 2, 'emotions.angry': 1, 'mood.arousal': 1.5, 'delivery.loud': 1},
+]
 # a cry of its own goes in front of what hurts
 CRIES = {
     'pain': ('Áááu!', {'emotions.pained': 4, 'mood.arousal': 3, 'delivery.loud': 2}),
@@ -560,10 +567,12 @@ class Studio:
             need = 0.92
             doses = doses + doses
         usual = self.usual[part]
+        hurt = mood == 'pain'
+        ways = [(c, 1) for c in HURT] + [(c, 0.7) for c in HURT] if hurt else [(controls, d) for d in doses]
         best = None
-        for n, dose in enumerate(doses):
+        for n, (way, dose) in enumerate(ways):
             try:
-                wav = self.take(part, text, seed + n * 101, {k: v * dose for k, v in controls.items()},
+                wav = self.take(part, text, seed + n * 101, {k: v * dose for k, v in way.items()},
                                 expect * (2.6 if mood == 'dying' else 1.9) + 1.5)
             except RuntimeError as e:
                 print(line['key'], 'failed:', e, flush=True)
@@ -590,12 +599,22 @@ class Studio:
             squeal = max(0, ratio - (1.9 if heated else 1.5))
             rank = r['score'] + 0.15 * (min(r['mos'], 4.0) - 3) - (0.4 if drones else 0) - (1 if r['score'] < 0.6 else 0)
             rank -= 0.8 * squeal + (0.4 if stuck else 0)
-            if heated:
+            # how much feeling there is: a voice that moves, goes up and pushes
+            feeling = 0.5 * np.clip(m['spread'] / 9, 0, 1) + 0.3 * np.clip((ratio - 1) / 0.45, 0, 1) \
+                + 0.2 * np.clip((m['level'] + 14) / 5, 0, 1)
+            if hurt:
+                rank += 0.9 * feeling - (0.5 if r['score'] < 0.8 else 0)
+            elif heated:
                 rank += 0.45 * heat
             if best is None or rank > best[0]:
                 best = (rank, wav, {**r, 'seconds': round(seconds, 2), 'take': n, 'dose': dose,
-                                    'heat': round(float(heat), 2), 'ratio': round(float(ratio), 2)})
-            if r['score'] >= need and not drones and not stuck and not squeal and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
+                                    'heat': round(float(heat), 2), 'ratio': round(float(ratio), 2),
+                                    'spread': m['spread'], 'feeling': round(float(feeling), 2)})
+            good = r['score'] >= need and not drones and not stuck and not squeal
+            if hurt:
+                if good and n >= 3 and best[2]['feeling'] >= 0.7:
+                    break
+            elif good and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
                 break
         if best is None:
             return None
