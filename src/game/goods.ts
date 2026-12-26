@@ -99,7 +99,7 @@ export class Goods {
     const g = this.g;
     g.shop = true;
     g.focus.clear();
-    g.voices.say('reza', pick(REZA_HELLO), { ch: 'talk' });
+    g.voices.say('reza', g.street.next(REZA_HELLO), { ch: 'talk' });
   }
 
   close() {
@@ -126,7 +126,7 @@ export class Goods {
         g.audio.reload();
       }
       g.audio.coin();
-      said = pick(REZA_SOLD);
+      said = g.street.next(REZA_SOLD);
     }
     g.voices.say('reza', said, { ch: 'talk' });
     return said;

@@ -333,7 +333,7 @@ export class Arms {
       this.since = Math.min(this.since, 3);
       if (this.barkWait <= 0 && Math.random() < 0.3) {
         this.barkWait = 7;
-        g.tonda(pick(BARKS));
+        g.tonda(g.street.fresh(BARKS));
       }
     } else g.audio.swing();
   }

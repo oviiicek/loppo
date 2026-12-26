@@ -61,6 +61,13 @@ export class Street {
     return pick(older.slice(0, Math.max(1, list.length >> 1)));
   }
 
+  /** what a main character says next: none of a list again before the others have had a turn */
+  next<T>(list: T[], text: (item: T) => string = String): T {
+    const item = this.fresh(list, text);
+    this.note(text(item));
+    return item;
+  }
+
   /** this has just been said */
   note(text: string) {
     this.recent.set(text, this.g.time);

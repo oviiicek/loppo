@@ -388,7 +388,7 @@ export class Game {
 
   carEntered(v: Vehicle) {
     const quips = CAR_QUIPS[v.type];
-    const quip = quips ? pick(quips) : '';
+    const quip = quips ? this.street.next(quips) : '';
     this.message(quip ? `${v.spec.name} · ${clean(quip)}` : v.spec.name, 'info');
     if (quip && this.time - this.quipAt > 18 && Math.random() < 0.75 && this.street.may(REACT)) {
       this.quipAt = this.time;
@@ -630,7 +630,7 @@ export class Game {
     if (this.over) return;
     if (kind === 'police') this.stats.busted++;
     else this.stats.wasted++;
-    const line = pick(kind === 'police' ? BUSTED : WASTED);
+    const line = this.street.next(kind === 'police' ? BUSTED : WASTED);
     this.over = { kind, t: 4.2 + line.length * 0.03, line };
     this.shop = false;
     this.focus.clear();
@@ -901,7 +901,7 @@ export class Game {
 
   private updateNews(dt: number) {
     const stars = this.wanted.stars;
-    if (stars >= 3 && this.starsWere < 3) this.news(pick(NEWS_STARS), 2);
+    if (stars >= 3 && this.starsWere < 3) this.news(this.street.next(NEWS_STARS), 2);
     this.starsWere = stars;
     for (const n of this.newsQueue) n.delay -= dt;
     this.newsTimer -= dt;
@@ -914,7 +914,7 @@ export class Game {
     } else if (this.newsTimer <= 0 && !this.audio.radio.busy) {
       // idle chatter waits for the song to finish
       this.newsTimer = rnd(45, 75);
-      if (this.player.vehicle && this.audio.station < 3) this.broadcast(pick(NEWS_IDLE));
+      if (this.player.vehicle && this.audio.station < 3) this.broadcast(this.street.next(NEWS_IDLE));
     }
   }
 

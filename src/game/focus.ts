@@ -254,7 +254,7 @@ export class Focus {
         break;
       }
       case 'joke':
-        me.push(...L(ME, pick(JOKES)));
+        me.push(...L(ME, g.street.next(JOKES)));
         lines = [reply(pair(LAUGH))];
         break;
       case 'rob':
