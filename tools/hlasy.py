@@ -127,6 +127,8 @@ CRIES = {
     'scream': ('Ááááá!', {'emotions.scared': 10, 'mood.arousal': 3, 'delivery.loud': 1}),
 }
 SAY_AS = [('<laugh>', 'Haha!'), ('<sigh>', '…'), ('<breath>', '…')]
+# lines to be recorded again from scratch
+AGAIN = set(json.loads((VOICE / 'again.json').read_text())) if (VOICE / 'again.json').exists() else set()
 
 
 # ------------------------------------------------------------ the words and the sound
@@ -245,6 +247,29 @@ def only_words(wav: np.ndarray, want: str, heard: list) -> np.ndarray:
     if like(heard[-1][0], want[-len(heard[-1][0]):]):
         end = min(len(wav), int((heard[-1][2] + 0.3) * RATE))
     return wav[start:end] if end - start > 0.25 * RATE else wav
+
+
+def held(wav: np.ndarray) -> float:
+    """the longest stretch of one unchanging tone, in seconds: a voice that got stuck"""
+    x = resample(wav, 16000)
+    n, hop = 640, 160
+    loud = np.sqrt(np.mean(x ** 2)) * 0.3 if len(x) else 1
+    best, run = 0, []
+    for i in range(0, len(x) - n, hop):
+        part = x[i:i + n] - x[i:i + n].mean()
+        tone = 0
+        if np.sqrt(np.mean(part ** 2)) > loud:
+            r = np.correlate(part, part, 'full')[n - 1:]
+            lo, hi = 16000 // 600, 16000 // 60
+            k = lo + int(np.argmax(r[lo:hi]))
+            if r[k] > 0.5 * r[0]:
+                tone = 12 * np.log2(16000 / k)
+        if tone and run and abs(tone - np.mean(run[-10:])) < 0.7:
+            run.append(tone)
+        else:
+            run = [tone] if tone else []
+        best = max(best, len(run))
+    return best * hop / 16000
 
 
 def trim_and_level(wav: np.ndarray, loudness: float = 1.0) -> np.ndarray:
@@ -528,9 +553,15 @@ class Studio:
         expect = len(want) / 12 + 0.6
         heated = mood in HEATED
         need = 0.85 if len(want) >= 12 else 0.7
+        doses = (1, 1, 0.75, 0.75, 0.5, 0.25) if heated else (1, 1, 0.5, 0)
+        # lines that came out badly get new seeds, more takes and a higher bar
+        if line['key'] in AGAIN:
+            seed += 7919
+            need = 0.92
+            doses = doses + doses
         usual = self.usual[part]
         best = None
-        for n, dose in enumerate((1, 1, 0.75, 0.75, 0.5, 0.25) if heated else (1, 1, 0.5, 0)):
+        for n, dose in enumerate(doses):
             try:
                 wav = self.take(part, text, seed + n * 101, {k: v * dose for k, v in controls.items()},
                                 expect * (2.6 if mood == 'dying' else 1.9) + 1.5)
@@ -539,8 +570,17 @@ class Studio:
                 continue
             wav = loud_part(wav)
             r = self.judge(want, wav)
-            wav = squeeze(only_words(wav, want, r.pop('words')), 0.7 if mood == 'dying' else 0.35)
+            pause = 0.7 if mood == 'dying' else 0.35
+            cut = squeeze(only_words(wav, want, r.pop('words')), pause)
+            if len(wav) - len(cut) > 0.15 * RATE:
+                again = self.ear(want, cut)
+                if again['score'] < r['score'] - 0.05:
+                    cut = squeeze(wav, pause)  # the cut took words with it
+                else:
+                    r.update(score=again['score'], heard=again['heard'])
+            wav = cut
             m = measure(wav)
+            stuck = mood != 'dying' and held(wav) > 0.65
             seconds = len(wav) / RATE
             # a take that drones on has usually repeated itself
             drones = seconds > expect * 2.2 + 1.0
@@ -549,13 +589,13 @@ class Studio:
             heat = 0.6 * np.clip((ratio - 1) / 0.45, 0, 1) + 0.4 * np.clip((m['level'] + 14) / 5, 0, 1)
             squeal = max(0, ratio - (1.9 if heated else 1.5))
             rank = r['score'] + 0.15 * (min(r['mos'], 4.0) - 3) - (0.4 if drones else 0) - (1 if r['score'] < 0.6 else 0)
-            rank -= 0.8 * squeal
+            rank -= 0.8 * squeal + (0.4 if stuck else 0)
             if heated:
                 rank += 0.45 * heat
             if best is None or rank > best[0]:
                 best = (rank, wav, {**r, 'seconds': round(seconds, 2), 'take': n, 'dose': dose,
                                     'heat': round(float(heat), 2), 'ratio': round(float(ratio), 2)})
-            if r['score'] >= need and not drones and not squeal and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
+            if r['score'] >= need and not drones and not stuck and not squeal and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
                 break
         if best is None:
             return None

@@ -773,21 +773,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "boss-40ae2a31",
-  "v": "boss",
-  "mood": "talk",
-  "text": "Pět tisíc. Na faktuře bude „poradenské služby“. Jako u všeho.",
-  "heard": "5 tisíc. Na faktuže bude poradenské služby. Jako u všeho.",
-  "score": 0.979,
-  "mos": 4.26,
-  "seconds": 5.07,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.1,
-  "ratio": 1.07,
-  "engine": "zonos3-ref"
- },
- {
   "key": "ruda-7f0826bd",
   "v": "ruda",
   "mood": "talk",
@@ -814,21 +799,6 @@
   "dose": 1,
   "heat": 0.07,
   "ratio": 1.05,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-7573fa77",
-  "v": "tonda",
-  "mood": "talk",
-  "text": "A brzdy fungujou?",
-  "heard": "A břesty fungujou?",
-  "score": 0.828,
-  "mos": 4.11,
-  "seconds": 1.8,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.0,
-  "ratio": 1.0,
   "engine": "zonos3-ref"
  },
  {
@@ -945,21 +915,6 @@
   "dose": 1,
   "heat": 0.5,
   "ratio": 1.38,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-acd00f60",
-  "v": "tonda",
-  "mood": "surprise",
-  "text": "<surprise> Cože?!",
-  "heard": "Sože.",
-  "score": 0.75,
-  "mos": 4.13,
-  "seconds": 0.7,
-  "take": 2,
-  "dose": 0.75,
-  "heat": 0.6,
-  "ratio": 1.64,
   "engine": "zonos3-ref"
  },
  {
@@ -1538,20 +1493,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "brnak-b55758c6",
-  "v": "brnak",
-  "mood": "chat",
-  "text": "Do hokny, strejdo.",
-  "heard": "Do hokný strajdo.",
-  "score": 0.929,
-  "mos": 3.91,
-  "seconds": 1.9,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.0,
-  "engine": "zonos3-ref"
- },
- {
   "key": "strejc-86168305",
   "v": "strejc",
   "mood": "chat",
@@ -1592,36 +1533,6 @@
   "take": 0,
   "dose": 1,
   "heat": 0.0,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tetka2-c977d383",
-  "v": "tetka2",
-  "mood": "chat",
-  "text": "Leží.",
-  "heard": "Láží.",
-  "score": 0.75,
-  "mos": 3.36,
-  "seconds": 0.51,
-  "take": 2,
-  "dose": 0.5,
-  "heat": 0.0,
-  "ratio": 0.98,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "strejc2-a6181626",
-  "v": "strejc2",
-  "mood": "chat",
-  "text": "Nemocnej?",
-  "heard": "ve moknej.",
-  "score": 0.75,
-  "mos": 3.44,
-  "seconds": 0.75,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.21,
-  "ratio": 1.15,
   "engine": "zonos3-ref"
  },
  {
@@ -1822,21 +1733,6 @@
   "take": 0,
   "dose": 1,
   "heat": 0.27,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada3-5d87299c",
-  "v": "mlada3",
-  "mood": "chat",
-  "text": "Patnáct tisíc.",
-  "heard": "potnáct desíc.",
-  "score": 0.75,
-  "mos": 3.13,
-  "seconds": 1.35,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.16,
-  "ratio": 1.12,
   "engine": "zonos3-ref"
  },
  {
@@ -2346,21 +2242,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "tetka-b636b636",
-  "v": "tetka",
-  "mood": "fear",
-  "text": "<scream> Ježíšmarjá!",
-  "heard": "Ježiš Maria!",
-  "score": 0.9,
-  "mos": 2.42,
-  "seconds": 1.1,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.6,
-  "ratio": 1.46,
-  "engine": "zonos3-ref"
- },
- {
   "key": "tetka-6bbccc70",
   "v": "tetka",
   "mood": "fear",
@@ -2403,21 +2284,6 @@
   "dose": 1,
   "heat": 0.6,
   "ratio": 1.72,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada-301a9a2c",
-  "v": "mlada",
-  "mood": "fear",
-  "text": "Bacha, mám novej kyčel!",
-  "heard": "Bača, mám novejky čau!",
-  "score": 0.857,
-  "mos": 3.89,
-  "seconds": 1.87,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.52,
-  "ratio": 1.39,
   "engine": "zonos3-ref"
  },
  {
@@ -2853,21 +2719,6 @@
   "dose": 0.75,
   "heat": 0.48,
   "ratio": 1.36,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "strejc2-efeef467",
-  "v": "strejc2",
-  "mood": "pain",
-  "text": "Viděl sem tunel. Na konci byla trafika.",
-  "heard": "Viděl jsem tunel. Na konci byla trafika.",
-  "score": 0.984,
-  "mos": 4.04,
-  "seconds": 3.44,
-  "take": 2,
-  "dose": 0.75,
-  "heat": 0.5,
-  "ratio": 1.37,
   "engine": "zonos3-ref"
  },
  {
@@ -3816,21 +3667,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "brnak2-77218a9b",
-  "v": "brnak2",
-  "mood": "angry",
-  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!",
-  "heard": "Tu auto umřelo už v roce 2009, chodně štěstí.",
-  "score": 0.759,
-  "mos": 3.6,
-  "seconds": 4.3,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.6,
-  "ratio": 1.82,
-  "engine": "zonos3-ref"
- },
- {
   "key": "brnak3-980a9049",
   "v": "brnak3",
   "mood": "angry",
@@ -3900,21 +3736,6 @@
   "mos": 3.61,
   "seconds": 2.7,
   "take": 1,
-  "dose": 1,
-  "heat": 0.46,
-  "ratio": 1.35,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada2-36409642",
-  "v": "mlada2",
-  "mood": "angry",
-  "text": "To auto umřelo už v roce dva tisíce devět, hodně štěstí!",
-  "heard": "Tu auto umřelo už v roce 2009, hodně štěstí.",
-  "score": 0.744,
-  "mos": 4.02,
-  "seconds": 4.73,
-  "take": 0,
   "dose": 1,
   "heat": 0.46,
   "ratio": 1.35,
@@ -4938,21 +4759,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "tetka-2c656ae7",
-  "v": "tetka",
-  "mood": "panic",
-  "text": "<scream> Střílí sa! Silvestr je letos dřív!",
-  "heard": "Stílí se.  Sylvester je letos drív.",
-  "score": 0.889,
-  "mos": 2.67,
-  "seconds": 2.9,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.6,
-  "ratio": 1.66,
-  "engine": "zonos3-ref"
- },
- {
   "key": "tetka2-cd95bed7",
   "v": "tetka2",
   "mood": "panic",
@@ -4980,21 +4786,6 @@
   "dose": 1,
   "heat": 0.6,
   "ratio": 1.76,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada-6c807cdf",
-  "v": "mlada",
-  "mood": "panic",
-  "text": "<scream> Schovejte sa, šílenec!",
-  "heard": "Škovejte se, šíleněc.",
-  "score": 0.857,
-  "mos": 4.25,
-  "seconds": 2.13,
-  "take": 3,
-  "dose": 0.75,
-  "heat": 0.5,
-  "ratio": 1.37,
   "engine": "zonos3-ref"
  },
  {
@@ -5369,21 +5160,6 @@
   "dose": 1,
   "heat": 0.0,
   "ratio": 0.93,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada3-d99a2577",
-  "v": "mlada3",
-  "mood": "dying",
-  "text": "Já sem… eště měla… slevovej kupon…",
-  "heard": "Já jsem ještě měla slevové kůl...",
-  "score": 0.863,
-  "mos": 4.14,
-  "seconds": 5.79,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.0,
-  "ratio": 1.0,
   "engine": "zonos3-ref"
  },
  {
@@ -6569,21 +6345,6 @@
   "dose": 1,
   "heat": 0.6,
   "ratio": 1.56,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "mlada-0c555918",
-  "v": "mlada",
-  "mood": "happy",
-  "text": "Ten sem slyšela už v osmdesátým devátým.",
-  "heard": "ten jsem slyšela už v 89.",
-  "score": 0.615,
-  "mos": 3.68,
-  "seconds": 3.02,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.33,
-  "ratio": 1.25,
   "engine": "zonos3-ref"
  },
  {
@@ -8405,20 +8166,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "brnak-7a3a0266",
-  "v": "brnak",
-  "mood": "chat",
-  "text": "Do hospody U Kance!",
-  "heard": "Do hospody jú kánce.",
-  "score": 0.968,
-  "mos": 4.21,
-  "seconds": 1.42,
-  "take": 2,
-  "dose": 0.5,
-  "heat": 0.11,
-  "engine": "zonos3-ref"
- },
- {
   "key": "mlada-0b2bbb77",
   "v": "mlada",
   "mood": "chat",
@@ -9490,20 +9237,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "tonda-17744858",
-  "v": "tonda",
-  "mood": "chat",
-  "text": "Chcete slyšet vtip?",
-  "heard": "Chce te slišet v tě...",
-  "score": 0.839,
-  "mos": 3.39,
-  "seconds": 1.74,
-  "take": 3,
-  "dose": 0,
-  "heat": 0.0,
-  "engine": "zonos3-ref"
- },
- {
   "key": "tonda-39e36b2c",
   "v": "tonda",
   "mood": "chat",
@@ -9601,20 +9334,6 @@
   "dose": 1,
   "heat": 0.0,
   "ratio": 0.85,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-362cbf99",
-  "v": "tonda",
-  "mood": "chat",
-  "text": "Běž makat!",
-  "heard": "Beš Makat!",
-  "score": 0.875,
-  "mos": 3.91,
-  "seconds": 0.94,
-  "take": 2,
-  "dose": 0.5,
-  "heat": 0.02,
   "engine": "zonos3-ref"
  },
  {
@@ -9940,21 +9659,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "tonda-2c2d08cb",
-  "v": "tonda",
-  "mood": "angry",
-  "text": "Peněženku. Hned. <breath> Prosím.",
-  "heard": "Peněženku.  Hnet.",
-  "score": 0.75,
-  "mos": 3.68,
-  "seconds": 1.79,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.0,
-  "ratio": 0.99,
-  "engine": "zonos3-ref"
- },
- {
   "key": "tonda-f2071698",
   "v": "tonda",
   "mood": "angry",
@@ -10119,21 +9823,6 @@
   "engine": "zonos3-ref"
  },
  {
-  "key": "tonda-14a16f38",
-  "v": "tonda",
-  "mood": "talk",
-  "text": "Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.",
-  "heard": "Domácí slivovice, 70 procent.  Škoda je pít.",
-  "score": 0.827,
-  "mos": 4.08,
-  "seconds": 4.92,
-  "take": 3,
-  "dose": 0,
-  "heat": 0.0,
-  "ratio": 0.88,
-  "engine": "zonos3-ref"
- },
- {
   "key": "tonda-de521e98",
   "v": "tonda",
   "mood": "talk",
@@ -10236,21 +9925,6 @@
   "dose": 1,
   "heat": 0.6,
   "ratio": 1.76,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-b957b9d6",
-  "v": "tonda",
-  "mood": "shout",
-  "text": "Máš to aj s mašlí!",
-  "heard": "Máš to až zmáš lý?",
-  "score": 0.769,
-  "mos": 3.96,
-  "seconds": 1.35,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.6,
-  "ratio": 1.49,
   "engine": "zonos3-ref"
  },
  {
@@ -10385,21 +10059,6 @@
   "dose": 1,
   "heat": 0.0,
   "ratio": 0.95,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-e7e9b2be",
-  "v": "tonda",
-  "mood": "dry",
-  "text": "Najeto šest set tisíc, na tachometru devadesát.",
-  "heard": "Naděto 60 tisíc na tachometru 90.",
-  "score": 0.667,
-  "mos": 3.94,
-  "seconds": 4.5,
-  "take": 3,
-  "dose": 0,
-  "heat": 0.0,
-  "ratio": 0.86,
   "engine": "zonos3-ref"
  },
  {
@@ -10562,21 +10221,6 @@
   "dose": 1,
   "heat": 0.08,
   "ratio": 1.06,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "tonda-e49f5931",
-  "v": "tonda",
-  "mood": "dry",
-  "text": "Voňavý stromeček z roku devadesát čtyři.",
-  "heard": "Voňavý stromeček z roku 94",
-  "score": 0.714,
-  "mos": 3.94,
-  "seconds": 4.28,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.0,
-  "ratio": 1.0,
   "engine": "zonos3-ref"
  },
  {
@@ -10992,21 +10636,6 @@
   "dose": 1,
   "heat": 0.6,
   "ratio": 1.55,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "cop-8a9799a3",
-  "v": "cop",
-  "mood": "pain",
-  "text": "Au! Tohle mi nezaplatí!",
-  "heard": "Oh, tohle mi nezaplatí.",
-  "score": 0.889,
-  "mos": 3.67,
-  "seconds": 2.2,
-  "take": 1,
-  "dose": 1,
-  "heat": 0.53,
-  "ratio": 1.4,
   "engine": "zonos3-ref"
  },
  {
@@ -11594,20 +11223,6 @@
   "take": 0,
   "dose": 1,
   "heat": 0.03,
-  "engine": "zonos3-ref"
- },
- {
-  "key": "narr-403bb938",
-  "v": "narr",
-  "mood": "announce",
-  "text": "Tři!",
-  "heard": "Tři.",
-  "score": 1.0,
-  "mos": 3.58,
-  "seconds": 0.38,
-  "take": 0,
-  "dose": 1,
-  "heat": 0.09,
   "engine": "zonos3-ref"
  },
  {
