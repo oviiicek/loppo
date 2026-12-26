@@ -1,5 +1,14 @@
 [
  {
+  "key": "babka-84c350c6",
+  "voice": "F5",
+  "text": "Tondo! No konečně. Už jsem myslela, že tě zavřeli. <sigh> Zase.",
+  "heard": "Tondo, no konečně. Už jsem myslela, že tě zavřeli zase.",
+  "score": 1.0,
+  "seconds": 6.22,
+  "take": 0
+ },
+ {
   "key": "babka-76492e32",
   "voice": "F5",
   "text": "Nohy mě neposlouchaj, hlava mě neposlouchá a děda mě neposlouchal už zaživa.",
@@ -141,6 +150,15 @@
   "heard": "Jo, a babka tě shánila. Prej rodiná tragédie. Tvářila se spokojeně.",
   "score": 0.972,
   "seconds": 5.07,
+  "take": 0
+ },
+ {
+  "key": "babka-949a28bd",
+  "voice": "F5",
+  "text": "<sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.",
+  "heard": "Tondo mám smutnou správu.  Strejda Loiza umřel.",
+  "score": 0.947,
+  "seconds": 4.05,
   "take": 0
  },
  {
@@ -330,15 +348,6 @@
   "heard": "Jeden má výfuk tak velký, že v něm bydlí kuna, ta živá.",
   "score": 0.964,
   "seconds": 3.91,
-  "take": 0
- },
- {
-  "key": "franta-bb62d340",
-  "voice": "M2",
-  "text": "Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět.",
-  "heard": "Tady máš značkovať s firemního tým buildingu.  Obarví je. Všechno je.",
-  "score": 0.891,
-  "seconds": 4.9,
   "take": 0
  },
  {
@@ -603,6 +612,15 @@
   "take": 0
  },
  {
+  "key": "pedm-1973e212",
+  "voice": "M4",
+  "text": "Dvořáková umřela. <sigh> A zrovna mi dlužila stovku.",
+  "heard": "dvořáková umřela a zrovnámy dlužila stovku.",
+  "score": 0.973,
+  "seconds": 3.69,
+  "take": 0
+ },
+ {
   "key": "pedm-5ad283b7",
   "voice": "M4",
   "text": "Na Vánoce jsem nedělal nic. Tradičně.",
@@ -627,6 +645,15 @@
   "heard": "Dědeček má nový zuby, pokom to neřekl.",
   "score": 1.0,
   "seconds": 2.87,
+  "take": 0
+ },
+ {
+  "key": "pedm-c2027f51",
+  "voice": "M5",
+  "text": "Tchyně přežila i povodně. <sigh> Bohužel.",
+  "heard": "tkine přežila i povodně Bohužel.",
+  "score": 0.909,
+  "seconds": 2.85,
   "take": 0
  },
  {
@@ -765,12 +792,21 @@
   "take": 0
  },
  {
-  "key": "pedm-763d8979",
+  "key": "pedm-2f065f9d",
   "voice": "M1",
-  "text": "Bacha, mám novej kyčel!",
-  "heard": "Bacha, mám nové kytřel.",
-  "score": 0.889,
-  "seconds": 1.4,
+  "text": "<scream> Ježíšmarjá!",
+  "heard": "Ježiš Marja.",
+  "score": 1.0,
+  "seconds": 0.84,
+  "take": 0
+ },
+ {
+  "key": "pedf-03b75116",
+  "voice": "F2",
+  "text": "<scream> Ježíšmarjá!",
+  "heard": "Ježíš Marjá.",
+  "score": 1.0,
+  "seconds": 0.87,
   "take": 0
  },
  {
@@ -1071,6 +1107,24 @@
   "take": 0
  },
  {
+  "key": "pedm-075e29c1",
+  "voice": "M4",
+  "text": "<angry> Já si tě pamatuju! Teda do večera.",
+  "heard": "Já si tě pamatuju, teda do večera.",
+  "score": 1.0,
+  "seconds": 2.51,
+  "take": 0
+ },
+ {
+  "key": "pedf-7e2f398a",
+  "voice": "F4",
+  "text": "<angry> Já si tě pamatuju! Teda do večera.",
+  "heard": "Já si tě pamatuju. Teda do večera.",
+  "score": 1.0,
+  "seconds": 2.36,
+  "take": 0
+ },
+ {
   "key": "pedm-67b7f284",
   "voice": "M1",
   "text": "Za tohle ti dám na internetu jednu hvězdičku!",
@@ -1134,12 +1188,21 @@
   "take": 0
  },
  {
-  "key": "pedf-c7978bf7",
-  "voice": "F4",
-  "text": "Moje auto! Teda leasingovky…",
-  "heard": "Moje auto, teď ale jí syngovky.",
-  "score": 0.894,
-  "seconds": 2.25,
+  "key": "pedm-3b0d9a28",
+  "voice": "M5",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
+  "heard": "Zloděj, vrať mi aspoň deku z kufru.",
+  "score": 1.0,
+  "seconds": 2.94,
+  "take": 0
+ },
+ {
+  "key": "pedf-9314f38b",
+  "voice": "F1",
+  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
+  "heard": "Zloděj. Vrať mi a spojď dekus kufru.",
+  "score": 0.909,
+  "seconds": 2.82,
   "take": 0
  },
  {
@@ -1341,22 +1404,13 @@
   "take": 0
  },
  {
-  "key": "pedm-b717bd05",
-  "voice": "M5",
-  "text": "Mám ucpaný uši, zatrub znova!",
-  "heard": "Mám úcpani už za trup znova.",
-  "score": 0.844,
-  "seconds": 1.91,
-  "take": 0
- },
- {
-  "key": "pedf-a6977186",
+  "key": "pedf-ee30b5c0",
   "voice": "F2",
-  "text": "Mám ucpaný uši, zatrub znova!",
-  "heard": "Mám udspaný už je zatrub znova.",
-  "score": 0.833,
-  "seconds": 1.84,
-  "take": 1
+  "text": "<angry> Zatrub si doma, frajere!",
+  "heard": "Za trup si doma frajere.",
+  "score": 0.947,
+  "seconds": 1.17,
+  "take": 0
  },
  {
   "key": "pedm-a4632a68",
@@ -1395,21 +1449,21 @@
   "take": 0
  },
  {
-  "key": "pedm-cce97220",
-  "voice": "M5",
-  "text": "Trub si, trub. Stejně tu budu stát.",
-  "heard": "Trup si trup. Stejně to budu stát.",
-  "score": 0.885,
-  "seconds": 2.58,
+  "key": "pedm-120cc038",
+  "voice": "M4",
+  "text": "<scream> Střílí se! Silvestr je letos dřív!",
+  "heard": "Střílí se Sylvesterie Letos Drív.",
+  "score": 0.909,
+  "seconds": 2.47,
   "take": 0
  },
  {
-  "key": "pedf-0f722c83",
-  "voice": "F2",
-  "text": "Trub si, trub. Stejně tu budu stát.",
-  "heard": "Trup si trup. Stejně to budu stát.",
-  "score": 0.885,
-  "seconds": 2.21,
+  "key": "pedf-e11f6cfb",
+  "voice": "F4",
+  "text": "<scream> Střílí se! Silvestr je letos dřív!",
+  "heard": "Střílí se. Silvestroje letost drív.",
+  "score": 0.964,
+  "seconds": 2.29,
   "take": 0
  },
  {
@@ -1503,6 +1557,24 @@
   "take": 0
  },
  {
+  "key": "pedm-7639afbe",
+  "voice": "M5",
+  "text": "<scream> Au! To nebylo v ceně!",
+  "heard": "Au, to nebylo v ceně.",
+  "score": 1.0,
+  "seconds": 1.52,
+  "take": 0
+ },
+ {
+  "key": "pedf-b7a8f185",
+  "voice": "F1",
+  "text": "<scream> Au! To nebylo v ceně!",
+  "heard": "Au, to nebylo v ceně.",
+  "score": 1.0,
+  "seconds": 1.43,
+  "take": 0
+ },
+ {
   "key": "pedm-9f6f8f1f",
   "voice": "M4",
   "text": "Vy mě střílíte? A bez formuláře?!",
@@ -1557,6 +1629,24 @@
   "take": 0
  },
  {
+  "key": "pedm-91dec324",
+  "voice": "M1",
+  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
+  "heard": "Kaprem, zrovna o vánocích.",
+  "score": 1.0,
+  "seconds": 2.21,
+  "take": 0
+ },
+ {
+  "key": "pedf-970f6877",
+  "voice": "F2",
+  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
+  "heard": "Kaprem zrovnáová nocích.",
+  "score": 1.0,
+  "seconds": 1.98,
+  "take": 0
+ },
+ {
   "key": "pedm-b97bfe06",
   "voice": "M5",
   "text": "Aspoň to nebyla tlačenka!",
@@ -1590,15 +1680,6 @@
   "heard": "Dostala sem kapra. Konečně nějaký dárek?",
   "score": 0.985,
   "seconds": 2.58,
-  "take": 0
- },
- {
-  "key": "pedm-8fe1e232",
-  "voice": "M4",
-  "text": "Tchyně… dostane… všechno…",
-  "heard": "Tkině dostané všechno.",
-  "score": 0.872,
-  "seconds": 2.13,
   "take": 0
  },
  {
@@ -1824,6 +1905,24 @@
   "heard": "Tady máte a pozdravujte exekutora, byl tu drív.",
   "score": 1.0,
   "seconds": 3.97,
+  "take": 0
+ },
+ {
+  "key": "pedm-44731dca",
+  "voice": "M4",
+  "text": "<angry> Moje karoserie! Já vystupuju!",
+  "heard": "Moje karoserie. Já vystupuju.",
+  "score": 1.0,
+  "seconds": 2.24,
+  "take": 0
+ },
+ {
+  "key": "pedf-8cc68169",
+  "voice": "F4",
+  "text": "<angry> Moje karoserie! Já vystupuju!",
+  "heard": "Moje karoserie, já vystupuju.",
+  "score": 1.0,
+  "seconds": 1.97,
   "take": 0
  },
  {
@@ -2187,6 +2286,24 @@
   "take": 0
  },
  {
+  "key": "pedm-af1465ed",
+  "voice": "M5",
+  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
+  "heard": "Tady máte dvacku, ale ne nachlast.",
+  "score": 1.0,
+  "seconds": 2.13,
+  "take": 0
+ },
+ {
+  "key": "pedf-3496656e",
+  "voice": "F1",
+  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
+  "heard": "Tady máte dvacku, ale nenachlast.",
+  "score": 1.0,
+  "seconds": 2.13,
+  "take": 0
+ },
+ {
   "key": "pedm-b41a0490",
   "voice": "M1",
   "text": "Mám jen tohle. Šetřil jsem si na pohřeb.",
@@ -2256,6 +2373,42 @@
   "heard": "Mladej vypadáte jako poslanec, nic.",
   "score": 1.0,
   "seconds": 2.48,
+  "take": 0
+ },
+ {
+  "key": "pedm-c9f7e6d5",
+  "voice": "M1",
+  "text": "<angry> Drobný?! Já ti dám drobný!",
+  "heard": "Drobný. Já ti dám drobný.",
+  "score": 1.0,
+  "seconds": 1.71,
+  "take": 0
+ },
+ {
+  "key": "pedf-e0444dbe",
+  "voice": "F2",
+  "text": "<angry> Drobný?! Já ti dám drobný!",
+  "heard": "Drobný. Já ti dám drobný.",
+  "score": 1.0,
+  "seconds": 1.53,
+  "take": 0
+ },
+ {
+  "key": "pedm-145fabf8",
+  "voice": "M4",
+  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "heard": "Já tě naučím, že brá ty lenochu.",
+  "score": 0.98,
+  "seconds": 1.85,
+  "take": 0
+ },
+ {
+  "key": "pedf-1bf5995b",
+  "voice": "F4",
+  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
+  "heard": "Já tě naučím, že brát ty lenochu.",
+  "score": 1.0,
+  "seconds": 1.77,
   "take": 0
  },
  {
@@ -2331,24 +2484,6 @@
   "take": 0
  },
  {
-  "key": "pedm-3e91845f",
-  "voice": "M1",
-  "text": "Jedeme za tchyní, takže pomalu.",
-  "heard": "Jedeme zatkiní, takže pomalu.",
-  "score": 0.898,
-  "seconds": 1.78,
-  "take": 0
- },
- {
-  "key": "pedf-931abdc4",
-  "voice": "F4",
-  "text": "Jedeme za tchyní, takže pomalu.",
-  "heard": "Jedeme zatkiní, takže pomalo.",
-  "score": 0.857,
-  "seconds": 1.66,
-  "take": 0
- },
- {
   "key": "pedm-811a897d",
   "voice": "M4",
   "text": "A jeďte, jako by vás honili. Mě honěj.",
@@ -2364,24 +2499,6 @@
   "heard": "a jeďte, jako by vás honili. Něhoněj.",
   "score": 0.964,
   "seconds": 2.54,
-  "take": 0
- },
- {
-  "key": "pedm-3e711042",
-  "voice": "M5",
-  "text": "Kufr mi neotvírejte.",
-  "heard": "kufer mene otvírajte.",
-  "score": 0.857,
-  "seconds": 1.33,
-  "take": 0
- },
- {
-  "key": "pedf-4edac4d9",
-  "voice": "F2",
-  "text": "Kufr mi neotvírejte.",
-  "heard": "Kůfrme neotvírajte.",
-  "score": 0.882,
-  "seconds": 1.09,
   "take": 0
  },
  {
@@ -2463,6 +2580,24 @@
   "heard": "Jezdíte jako můj bývalej, proto je bývalej.",
   "score": 1.0,
   "seconds": 3.01,
+  "take": 0
+ },
+ {
+  "key": "pedm-e232680d",
+  "voice": "M4",
+  "text": "Dík. <sigh> Už nikdy.",
+  "heard": "Dík už někdy.",
+  "score": 0.9,
+  "seconds": 1.4,
+  "take": 0
+ },
+ {
+  "key": "pedf-b68320a6",
+  "voice": "F1",
+  "text": "Dík. <sigh> Už nikdy.",
+  "heard": "Dík už někdy.",
+  "score": 0.9,
+  "seconds": 1.39,
   "take": 0
  },
  {
@@ -2643,6 +2778,24 @@
   "heard": "na obvodní oddělení udat sousedá.",
   "score": 1.0,
   "seconds": 2.22,
+  "take": 0
+ },
+ {
+  "key": "pedm-fe5c8bc4",
+  "voice": "M5",
+  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
+  "heard": "Do základky. Třídní schůzky. Bohužel.",
+  "score": 1.0,
+  "seconds": 3.39,
+  "take": 0
+ },
+ {
+  "key": "pedf-824b5607",
+  "voice": "F2",
+  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
+  "heard": "Do základky. Třídní schůzky, Bohužel.",
+  "score": 1.0,
+  "seconds": 3.25,
   "take": 0
  },
  {
@@ -2862,6 +3015,15 @@
   "take": 0
  },
  {
+  "key": "tonda-2c2d08cb",
+  "voice": "M1",
+  "text": "Peněženku. Hned. <breath> Prosím.",
+  "heard": "Peněženku. Hned prosím.",
+  "score": 1.0,
+  "seconds": 2.17,
+  "take": 0
+ },
+ {
   "key": "tonda-39e36b2c",
   "voice": "M1",
   "text": "Dobrý den, pane strážníku.",
@@ -2968,6 +3130,15 @@
   "score": 0.96,
   "seconds": 3.26,
   "take": 0
+ },
+ {
+  "key": "tonda-14a16f38",
+  "voice": "M1",
+  "text": "Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.",
+  "heard": "Domácí slivovice 70%.  Škoda ji pít.",
+  "score": 0.735,
+  "seconds": 4.34,
+  "take": 1
  },
  {
   "key": "tonda-de521e98",
@@ -3213,15 +3384,6 @@
   "take": 0
  },
  {
-  "key": "cop-5733bbd4",
-  "voice": "M2",
-  "text": "Zastavte, mám hlad a chci domů!",
-  "heard": "Zastavte mám hrát akci domů.",
-  "score": 0.851,
-  "seconds": 1.59,
-  "take": 0
- },
- {
   "key": "cop-138acc48",
   "voice": "M2",
   "text": "Doklady! Nebo aspoň klobásu!",
@@ -3240,6 +3402,15 @@
   "take": 0
  },
  {
+  "key": "cop-3d273a5b",
+  "voice": "M2",
+  "text": "<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!",
+  "heard": "Stujte nebo budu střílet a tentokrát se trefím.",
+  "score": 1.0,
+  "seconds": 3.19,
+  "take": 0
+ },
+ {
   "key": "cop-3e3b1bb0",
   "voice": "M2",
   "text": "Zbraň na zem! A opatrně, ať neupadne!",
@@ -3255,6 +3426,24 @@
   "heard": "Ruce nahoru. Obě, neošíte to.",
   "score": 0.978,
   "seconds": 2.36,
+  "take": 0
+ },
+ {
+  "key": "cop-f7e3e4da",
+  "voice": "M2",
+  "text": "<angry> Kapra na zem! Pomalu!",
+  "heard": "Kapra na zem. Pomalu!",
+  "score": 1.0,
+  "seconds": 1.33,
+  "take": 0
+ },
+ {
+  "key": "cop-4401a45a",
+  "voice": "M2",
+  "text": "<scream> Strážník v ohrožení! Pošlete posily a svačinu!",
+  "heard": "Strážník v ohrožení. Pošlete posily a svačinu.",
+  "score": 1.0,
+  "seconds": 3.39,
   "take": 0
  },
  {
@@ -3429,6 +3618,15 @@
   "take": 0
  },
  {
+  "key": "narr-7d26b09d",
+  "voice": "M2",
+  "text": "<scream> Hoří! Vyskoč!",
+  "heard": "Hoří, vyskoč.",
+  "score": 1.0,
+  "seconds": 1.17,
+  "take": 0
+ },
+ {
   "key": "narr-d9d70de2",
   "voice": "M2",
   "text": "Celé město je na nohou!",
@@ -3462,15 +3660,6 @@
   "heard": "poslední jízda Strejdi Lojzi.",
   "score": 0.92,
   "seconds": 1.81,
-  "take": 0
- },
- {
-  "key": "narr-cd0bd08c",
-  "voice": "M2",
-  "text": "Starostův Rys",
-  "heard": "Starostu Fris",
-  "score": 0.833,
-  "seconds": 1.03,
   "take": 0
  },
  {
@@ -3879,12 +4068,30 @@
   "take": 0
  },
  {
+  "key": "dj-2fa1bde7",
+  "voice": "M1",
+  "text": "Ticho. <breath> Konečně.",
+  "heard": "Ticho. Konečně.",
+  "score": 1.0,
+  "seconds": 1.49,
+  "take": 0
+ },
+ {
   "key": "gnome-0bf36b25",
   "voice": "M4",
   "text": "Díky! Ta zahrádka bylo peklo.",
   "heard": "Díky, ta zahrádka bylo peklo.",
   "score": 1.0,
   "seconds": 2.43,
+  "take": 0
+ },
+ {
+  "key": "gnome-346a1974",
+  "voice": "M4",
+  "text": "<sigh> Nikomu neříkej, že jsem tu pil.",
+  "heard": "Nikomu neříkej, že jsem tupil.",
+  "score": 1.0,
+  "seconds": 1.94,
   "take": 0
  },
  {
@@ -4041,409 +4248,247 @@
   "take": 0
  },
  {
-  "key": "babka-84c350c6",
-  "voice": "F5",
-  "text": "Tondo! No konečně. Už jsem myslela, že tě zavřeli. <sigh> Zase.",
-  "heard": "Tondo, no konečně. Už jsem myslela, že tě zavřeli zase.",
-  "score": 1.0,
-  "seconds": 6.22,
-  "take": 0
- },
- {
   "key": "shop-3f262d56",
   "voice": "M4",
   "text": "Klid. <laugh> Ten první už ho nepotřebuje.",
-  "heard": "Klit. Čachá. Ten první už ho nepotřebuje.",
-  "score": 0.954,
-  "seconds": 3.38,
+  "heard": "Clid. Ha ha. Ten první už ho nepotřebuje.",
+  "score": 0.968,
+  "seconds": 3.15,
   "take": 0
  },
  {
   "key": "franta-67073711",
   "voice": "M2",
   "text": "<laugh> Zlatej kluk! Nalejvá se! Pepo, o rozpočtu už ani slovo.",
-  "heard": "Šachá, zlatej kluk, nalejvá se, pepo o rozpočtu už ani slovo.",
-  "score": 0.968,
-  "seconds": 6.35,
+  "heard": "Ha ha! Zlatej kluk. Nalejvá se. Pepo. O rozpočtu už ani slovo.",
+  "score": 1.0,
+  "seconds": 6.37,
   "take": 0
  },
  {
-  "key": "babka-949a28bd",
-  "voice": "F5",
-  "text": "<sigh> Tondo, mám smutnou zprávu. Strejda Lojza umřel.",
-  "heard": "Tondo mám smutnou správu.  Strejda Loiza umřel.",
-  "score": 0.947,
-  "seconds": 4.05,
-  "take": 0
+  "key": "franta-bb62d340",
+  "voice": "M2",
+  "text": "Tady máš značkovač z firemního teambuildingu. Obarvi je. Všech pět.",
+  "heard": "Tady máš značkovač s firmního team buildingu.  Obarví je. Všech pět.",
+  "score": 0.972,
+  "seconds": 5.64,
+  "take": 3
  },
  {
   "key": "franta-9204d353",
   "voice": "M2",
   "text": "<laugh> Teď svítěj i bez neonů! Tři tisíce a pivo na účet podniku.",
-  "heard": "Šachá, teď svítěj i bez neonů, 3000 a pivo naučet podniku.",
-  "score": 0.833,
-  "seconds": 6.77,
-  "take": 1
+  "heard": "Ha ha, teď svýtěj i bez neonů, tři tisíce a pivo naučet podniku.",
+  "score": 0.98,
+  "seconds": 6.64,
+  "take": 3
  },
  {
   "key": "tonda-acd00f60",
   "voice": "M1",
   "text": "<surprise> Cože?!",
-  "heard": "Což je?",
-  "score": 0.889,
-  "seconds": 0.51,
-  "take": 0
- },
- {
-  "key": "pedm-1973e212",
-  "voice": "M4",
-  "text": "Dvořáková umřela. <sigh> A zrovna mi dlužila stovku.",
-  "heard": "dvořáková umřela a zrovnámy dlužila stovku.",
-  "score": 0.973,
-  "seconds": 3.69,
-  "take": 0
- },
- {
-  "key": "pedm-c2027f51",
-  "voice": "M5",
-  "text": "Tchyně přežila i povodně. <sigh> Bohužel.",
-  "heard": "tkine přežila i povodně Bohužel.",
-  "score": 0.909,
-  "seconds": 2.85,
+  "heard": "Cože?",
+  "score": 1.0,
+  "seconds": 0.54,
   "take": 0
  },
  {
   "key": "pedf-79d4e657",
   "voice": "F1",
   "text": "Slyšela jsem, že Kocourek je poctivej. <laugh> Ne, vymyslela jsem si to.",
-  "heard": "Slyšela jsem, že koco řek je podstivej.  Šachá, ne, vymyslela jsem si to.",
-  "score": 0.937,
-  "seconds": 5.92,
+  "heard": "Slyšela jsem, že koco řek je podstivej.  Ha ha, ne, vymyslela jsem si to.",
+  "score": 0.963,
+  "seconds": 5.57,
   "take": 0
  },
  {
-  "key": "pedm-2f065f9d",
-  "voice": "M1",
-  "text": "<scream> Ježíšmarjá!",
-  "heard": "Ježiš Marja.",
-  "score": 1.0,
-  "seconds": 0.84,
-  "take": 0
- },
- {
-  "key": "pedf-03b75116",
-  "voice": "F2",
-  "text": "<scream> Ježíšmarjá!",
-  "heard": "Ježíš Marjá.",
-  "score": 1.0,
-  "seconds": 0.87,
-  "take": 0
- },
- {
-  "key": "pedm-075e29c1",
+  "key": "pedm-763d8979",
   "voice": "M4",
-  "text": "<angry> Já si tě pamatuju! Teda do večera.",
-  "heard": "Já si tě pamatuju, teda do večera.",
-  "score": 1.0,
-  "seconds": 2.51,
-  "take": 0
+  "text": "Bacha, mám novej kyčel!",
+  "heard": "Bacha, mám nové kytěl.",
+  "score": 0.914,
+  "seconds": 1.42,
+  "take": 1
  },
  {
-  "key": "pedf-7e2f398a",
-  "voice": "F4",
-  "text": "<angry> Já si tě pamatuju! Teda do večera.",
-  "heard": "Já si tě pamatuju. Teda do večera.",
-  "score": 1.0,
-  "seconds": 2.36,
-  "take": 0
- },
- {
-  "key": "pedm-3b0d9a28",
-  "voice": "M5",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
-  "heard": "Zloděj, vrať mi aspoň deku z kufru.",
-  "score": 1.0,
-  "seconds": 2.94,
-  "take": 0
- },
- {
-  "key": "pedf-9314f38b",
-  "voice": "F1",
-  "text": "<angry> Zloděj! Vrať mi aspoň deku z kufru!",
-  "heard": "Zloděj. Vrať mi a spojď dekus kufru.",
-  "score": 0.909,
-  "seconds": 2.82,
+  "key": "pedf-c7978bf7",
+  "voice": "F2",
+  "text": "Moje auto! Teda leasingovky…",
+  "heard": "Moje auto. Teda Lee Singovky.",
+  "score": 0.957,
+  "seconds": 2.35,
   "take": 0
  },
  {
   "key": "pedm-a310e29b",
-  "voice": "M1",
-  "text": "<angry> Zatrub si doma, frajere!",
-  "heard": "Za trup si doma Frejere.",
-  "score": 0.895,
-  "seconds": 1.49,
-  "take": 0
- },
- {
-  "key": "pedf-ee30b5c0",
-  "voice": "F2",
-  "text": "<angry> Zatrub si doma, frajere!",
-  "heard": "Za trup si doma frajere.",
-  "score": 0.947,
-  "seconds": 1.17,
-  "take": 0
- },
- {
-  "key": "pedm-120cc038",
-  "voice": "M4",
-  "text": "<scream> Střílí se! Silvestr je letos dřív!",
-  "heard": "Střílí se Sylvesterie Letos Drív.",
-  "score": 0.909,
-  "seconds": 2.47,
-  "take": 0
- },
- {
-  "key": "pedf-e11f6cfb",
-  "voice": "F4",
-  "text": "<scream> Střílí se! Silvestr je letos dřív!",
-  "heard": "Střílí se. Silvestroje letost drív.",
-  "score": 0.964,
-  "seconds": 2.29,
-  "take": 0
- },
- {
-  "key": "pedm-7639afbe",
   "voice": "M5",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "heard": "Au, to nebylo v ceně.",
+  "text": "<angry> Zatrub si doma, frajere!",
+  "heard": "Zatrub si doma frajere.",
   "score": 1.0,
-  "seconds": 1.52,
+  "seconds": 1.38,
   "take": 0
  },
  {
-  "key": "pedf-b7a8f185",
-  "voice": "F1",
-  "text": "<scream> Au! To nebylo v ceně!",
-  "heard": "Au, to nebylo v ceně.",
-  "score": 1.0,
-  "seconds": 1.43,
-  "take": 0
- },
- {
-  "key": "pedm-91dec324",
+  "key": "pedm-b717bd05",
   "voice": "M1",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
-  "heard": "Kaprem, zrovna o vánocích.",
-  "score": 1.0,
-  "seconds": 2.21,
-  "take": 0
+  "text": "Mám ucpaný uši, zatrub znova!",
+  "heard": "Mám Ucpani Uši, zatrub znova.",
+  "score": 0.957,
+  "seconds": 2.08,
+  "take": 3
  },
  {
-  "key": "pedf-970f6877",
-  "voice": "F2",
-  "text": "<surprise> Kaprem?! Zrovna o Vánocích?!",
-  "heard": "Kaprem zrovnáová nocích.",
-  "score": 1.0,
-  "seconds": 1.98,
-  "take": 0
- },
- {
-  "key": "pedm-44731dca",
-  "voice": "M4",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "heard": "Moje karoserie. Já vystupuju.",
-  "score": 1.0,
-  "seconds": 2.24,
-  "take": 0
- },
- {
-  "key": "pedf-8cc68169",
+  "key": "pedf-a6977186",
   "voice": "F4",
-  "text": "<angry> Moje karoserie! Já vystupuju!",
-  "heard": "Moje karoserie, já vystupuju.",
-  "score": 1.0,
-  "seconds": 1.97,
+  "text": "Mám ucpaný uši, zatrub znova!",
+  "heard": "Mám ucpani uži, zatrub znova.",
+  "score": 0.913,
+  "seconds": 1.96,
+  "take": 5
+ },
+ {
+  "key": "pedm-cce97220",
+  "voice": "M4",
+  "text": "Trub si, trub. Stejně tu budu stát.",
+  "heard": "Trup si, trup, stejně tu budu stát.",
+  "score": 0.923,
+  "seconds": 2.68,
+  "take": 1
+ },
+ {
+  "key": "pedf-0f722c83",
+  "voice": "F1",
+  "text": "Trub si, trub. Stejně tu budu stát.",
+  "heard": "Trup si trup. Stejně tu budu stát.",
+  "score": 0.923,
+  "seconds": 2.44,
   "take": 0
  },
  {
-  "key": "pedm-af1465ed",
+  "key": "pedm-8fe1e232",
   "voice": "M5",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
-  "heard": "Tady máte dvacku, ale ne nachlast.",
-  "score": 1.0,
-  "seconds": 2.13,
-  "take": 0
- },
- {
-  "key": "pedf-3496656e",
-  "voice": "F1",
-  "text": "Tady máte dvacku. <angry> Ale ne na chlast!",
-  "heard": "Tady máte dvacku, ale nenachlast.",
-  "score": 1.0,
-  "seconds": 2.13,
-  "take": 0
- },
- {
-  "key": "pedm-c9f7e6d5",
-  "voice": "M1",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "heard": "Drobný. Já ti dám drobný.",
-  "score": 1.0,
-  "seconds": 1.71,
-  "take": 0
- },
- {
-  "key": "pedf-e0444dbe",
-  "voice": "F2",
-  "text": "<angry> Drobný?! Já ti dám drobný!",
-  "heard": "Drobný. Já ti dám drobný.",
-  "score": 1.0,
-  "seconds": 1.53,
-  "take": 0
- },
- {
-  "key": "pedm-145fabf8",
-  "voice": "M4",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
-  "heard": "Já tě naučím, že brá ty lenochu.",
-  "score": 0.98,
-  "seconds": 1.85,
-  "take": 0
- },
- {
-  "key": "pedf-1bf5995b",
-  "voice": "F4",
-  "text": "<angry> Já tě naučím žebrat, ty lenochu!",
-  "heard": "Já tě naučím, že brát ty lenochu.",
-  "score": 1.0,
-  "seconds": 1.77,
+  "text": "Tchyně… dostane… všechno…",
+  "heard": "tkyně dostané všechno.",
+  "score": 0.923,
+  "seconds": 2.26,
   "take": 0
  },
  {
   "key": "pedm-02701c22",
-  "voice": "M5",
+  "voice": "M1",
   "text": "<laugh> Dobrý. Teda špatný. Ale dobrý.",
-  "heard": "Čachá, dobrý, teda špatný, ale dobrý.",
-  "score": 0.982,
-  "seconds": 3.26,
+  "heard": "Haha, dobrý. Teda špatný, ale dobrý.",
+  "score": 1.0,
+  "seconds": 3.0,
   "take": 0
  },
  {
   "key": "pedf-eb3c1391",
-  "voice": "F1",
+  "voice": "F2",
   "text": "<laugh> Dobrý. Teda špatný. Ale dobrý.",
-  "heard": "Čachá, dobrý. Teda špatný, ale dobrý.",
-  "score": 0.982,
-  "seconds": 3.25,
+  "heard": "Ha ha, dobrý, teda špatný, ale dobrý.",
+  "score": 1.0,
+  "seconds": 2.57,
   "take": 0
  },
  {
   "key": "pedm-0758be8e",
-  "voice": "M1",
+  "voice": "M4",
   "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije.",
-  "heard": "Šachá. Tak to musím říct kyni. Tato nepřežije.",
-  "score": 0.907,
-  "seconds": 4.27,
-  "take": 0
+  "heard": "Ha ha, tak to musím říct hyni, ta to nepřežije.",
+  "score": 0.972,
+  "seconds": 4.0,
+  "take": 1
  },
  {
   "key": "pedf-a2cdefe5",
-  "voice": "F2",
+  "voice": "F4",
   "text": "<laugh> Tak to musím říct tchyni. Ta to nepřežije.",
-  "heard": "Šachá, tak to musím říct kyni, tato nepřežije.",
-  "score": 0.907,
-  "seconds": 3.97,
+  "heard": "Ha ha, tak to musím říct hyni, tato nepřežije.",
+  "score": 0.972,
+  "seconds": 3.22,
+  "take": 6
+ },
+ {
+  "key": "pedm-3e91845f",
+  "voice": "M5",
+  "text": "Jedeme za tchyní, takže pomalu.",
+  "heard": "Jedeme zatkní, takže pomalu.",
+  "score": 0.917,
+  "seconds": 2.06,
+  "take": 3
+ },
+ {
+  "key": "pedf-931abdc4",
+  "voice": "F1",
+  "text": "Jedeme za tchyní, takže pomalu.",
+  "heard": "Jedeme zatkiní, takže pomalu.",
+  "score": 0.898,
+  "seconds": 1.8,
+  "take": 0
+ },
+ {
+  "key": "pedm-3e711042",
+  "voice": "M1",
+  "text": "Kufr mi neotvírejte.",
+  "heard": "kůfr mi neotvírajte.",
+  "score": 0.941,
+  "seconds": 1.2,
+  "take": 2
+ },
+ {
+  "key": "pedf-4edac4d9",
+  "voice": "F2",
+  "text": "Kufr mi neotvírejte.",
+  "heard": "kůfrmi neotvírajte.",
+  "score": 0.941,
+  "seconds": 1.07,
   "take": 0
  },
  {
   "key": "pedf-d702e2e1",
   "voice": "F4",
   "text": "Rodím! <laugh> Ne, dělám si srandu. Ale spěchám.",
-  "heard": "Rodím, šachá, ne, dělám si srandu, ale spěchám.",
-  "score": 0.958,
-  "seconds": 4.08,
-  "take": 0
- },
- {
-  "key": "pedm-e232680d",
-  "voice": "M4",
-  "text": "Dík. <sigh> Už nikdy.",
-  "heard": "Dík už někdy.",
-  "score": 0.9,
-  "seconds": 1.4,
-  "take": 0
- },
- {
-  "key": "pedf-b68320a6",
-  "voice": "F1",
-  "text": "Dík. <sigh> Už nikdy.",
-  "heard": "Dík už někdy.",
-  "score": 0.9,
-  "seconds": 1.39,
-  "take": 0
- },
- {
-  "key": "pedm-fe5c8bc4",
-  "voice": "M5",
-  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
-  "heard": "Do základky. Třídní schůzky. Bohužel.",
+  "heard": "Rodím, haha, ne dělám si srandu, ale spěchám.",
   "score": 1.0,
-  "seconds": 3.39,
+  "seconds": 3.97,
   "take": 0
- },
- {
-  "key": "pedf-824b5607",
-  "voice": "F2",
-  "text": "Do základky. Třídní schůzky. <sigh> Bohužel.",
-  "heard": "Do základky. Třídní schůzky, Bohužel.",
-  "score": 1.0,
-  "seconds": 3.25,
-  "take": 0
- },
- {
-  "key": "tonda-2c2d08cb",
-  "voice": "M1",
-  "text": "Peněženku. Hned. <breath> Prosím.",
-  "heard": "Peněženku. Hned prosím.",
-  "score": 1.0,
-  "seconds": 2.17,
-  "take": 0
- },
- {
-  "key": "tonda-14a16f38",
-  "voice": "M1",
-  "text": "Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.",
-  "heard": "Domácí slivovice 70%.  Škoda ji pít.",
-  "score": 0.735,
-  "seconds": 4.34,
-  "take": 1
  },
  {
   "key": "tonda-4f4adab1",
   "voice": "M1",
   "text": "Promiň! <laugh> Teda ne!",
-  "heard": "Promiň. Čachá. Teda ne.",
-  "score": 0.971,
-  "seconds": 2.08,
+  "heard": "Promiň, haha, teda ne.",
+  "score": 1.0,
+  "seconds": 1.7,
   "take": 0
  },
  {
   "key": "tonda-0cbbf941",
   "voice": "M1",
   "text": "Poctivý diesel. Smrdí upřímně.",
-  "heard": "Podstivý dízel. Smrdí upřímně.",
-  "score": 0.88,
-  "seconds": 2.0,
-  "take": 1
+  "heard": "Podstivý diesel smrdí upřímně.",
+  "score": 0.941,
+  "seconds": 1.88,
+  "take": 6
  },
  {
   "key": "cop-af719a4e",
   "voice": "M2",
   "text": "<angry> Stát, policie!",
-  "heard": "s policie.",
-  "score": 0.842,
-  "seconds": 0.75,
+  "heard": "Stát policie.",
+  "score": 1.0,
+  "seconds": 0.95,
   "take": 0
+ },
+ {
+  "key": "cop-5733bbd4",
+  "voice": "M2",
+  "text": "Zastavte, mám hlad a chci domů!",
+  "heard": "Zastavte mám hlád a chci domů.",
+  "score": 1.0,
+  "seconds": 1.49,
+  "take": 2
  },
  {
   "key": "cop-fe92f13b",
@@ -4455,66 +4500,21 @@
   "take": 0
  },
  {
-  "key": "cop-3d273a5b",
+  "key": "narr-cd0bd08c",
   "voice": "M2",
-  "text": "<angry> Stůjte, nebo budu střílet! A tentokrát se trefím!",
-  "heard": "Stujte nebo budu střílet a tentokrát se trefím.",
-  "score": 1.0,
-  "seconds": 3.19,
-  "take": 0
- },
- {
-  "key": "cop-f7e3e4da",
-  "voice": "M2",
-  "text": "<angry> Kapra na zem! Pomalu!",
-  "heard": "Kapra na zem. Pomalu!",
-  "score": 1.0,
-  "seconds": 1.33,
-  "take": 0
- },
- {
-  "key": "cop-4401a45a",
-  "voice": "M2",
-  "text": "<scream> Strážník v ohrožení! Pošlete posily a svačinu!",
-  "heard": "Strážník v ohrožení. Pošlete posily a svačinu.",
-  "score": 1.0,
-  "seconds": 3.39,
-  "take": 0
- },
- {
-  "key": "narr-7d26b09d",
-  "voice": "M2",
-  "text": "<scream> Hoří! Vyskoč!",
-  "heard": "Hoří, vyskoč.",
-  "score": 1.0,
-  "seconds": 1.17,
-  "take": 0
+  "text": "Starostův Rys",
+  "heard": "starostu frys.",
+  "score": 0.917,
+  "seconds": 1.12,
+  "take": 1
  },
  {
   "key": "narr-c531177e",
   "voice": "M2",
   "text": "Kouřová clona",
-  "heard": "kouřovat slona.",
-  "score": 0.88,
-  "seconds": 1.07,
-  "take": 1
- },
- {
-  "key": "dj-2fa1bde7",
-  "voice": "M1",
-  "text": "Ticho. <breath> Konečně.",
-  "heard": "Ticho. Konečně.",
-  "score": 1.0,
-  "seconds": 1.49,
-  "take": 0
- },
- {
-  "key": "gnome-346a1974",
-  "voice": "M4",
-  "text": "<sigh> Nikomu neříkej, že jsem tu pil.",
-  "heard": "Nikomu neříkej, že jsem tupil.",
-  "score": 1.0,
-  "seconds": 1.94,
-  "take": 0
+  "heard": "kouřová klona",
+  "score": 0.917,
+  "seconds": 0.9,
+  "take": 6
  }
 ]
