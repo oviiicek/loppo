@@ -99,22 +99,22 @@ PARTS = {
 # what the finished clip gets on top: (pitch factor, extra ffmpeg filter)
 SHAPE = {'gnome': (1.38, None)}
 
-# how each mood is acted: (controls, loudness). Found by ear-free trial: much more than this and the
-# model wails without words.
+# how each mood is acted: (controls, loudness). Found by trial: much more than this and the voice
+# squeals an octave or two up, or wails without words.
 MOODS = {
     'talk': ({'expressive.expressive': 2}, 1.0),
     'chat': ({'delivery.conversational': 1.5, 'expressive.expressive': 2}, 1.0),
-    'happy': ({'emotions.happy': 2.5, 'expressive.expressive': 3}, 1.05),
+    'happy': ({'emotions.happy': 1.5, 'expressive.expressive': 2}, 1.05),
     'sad': ({'emotions.sad': 4}, 0.9),
-    'angry': ({'emotions.angry': 2, 'mood.arousal': 1, 'delivery.loud': 0.7}, 1.2),
-    'upset': ({'emotions.angry': 1, 'emotions.disappointed': 2}, 1.05),
-    'fear': ({'emotions.scared': 6, 'mood.arousal': 1}, 1.1),
-    'panic': ({'emotions.scared': 7, 'mood.arousal': 1.5, 'delivery.loud': 1}, 1.3),
-    'pain': ({'emotions.angry': 1, 'emotions.pained': 1, 'mood.arousal': 2, 'delivery.loud': 1}, 1.25),
+    'angry': ({'emotions.angry': 1, 'mood.arousal': 0.8, 'delivery.loud': 0.6}, 1.2),
+    'upset': ({'emotions.angry': 0.7, 'emotions.disappointed': 2}, 1.05),
+    'fear': ({'emotions.scared': 4, 'mood.arousal': 0.5}, 1.1),
+    'panic': ({'emotions.scared': 4.5, 'mood.arousal': 0.8, 'delivery.loud': 0.8}, 1.3),
+    'pain': ({'emotions.angry': 0.6, 'mood.arousal': 1, 'delivery.loud': 0.8}, 1.25),
     'dying': ({'emotions.sad': 3, 'delivery.whisper': 0.8, 'delivery.tempo': -1, 'mood.arousal': -3}, 0.7),
-    'shout': ({'emotions.angry': 2, 'mood.arousal': 1.5, 'delivery.loud': 1.5}, 1.3),
-    'surprise': ({'emotions.surprised': 3, 'mood.arousal': 1}, 1.1),
-    'announce': ({'emotions.happy': 1, 'delivery.loud': 1, 'expressive.expressive': 3}, 1.1),
+    'shout': ({'emotions.angry': 0.9, 'mood.arousal': 0.8, 'delivery.loud': 1.2}, 1.3),
+    'surprise': ({'emotions.surprised': 1.5, 'mood.arousal': 0.5}, 1.1),
+    'announce': ({'emotions.happy': 0.8, 'delivery.loud': 0.8, 'expressive.expressive': 2}, 1.1),
     'read': ({'delivery.conversational': -2}, 1.0),
     'dry': ({'delivery.conversational': 1}, 1.0),
     'beg': ({'emotions.sad': 2, 'delivery.conversational': 1.5}, 0.95),
@@ -212,6 +212,41 @@ def loud_part(wav: np.ndarray, tail: float = 0.12) -> np.ndarray:
     return wav[max(0, loud[0] - int(0.04 * RATE)):min(len(wav), loud[-1] + int(tail * RATE))]
 
 
+def squeeze(wav: np.ndarray, keep: float = 0.35) -> np.ndarray:
+    """pauses the model drags out, cut down to size"""
+    n, limit = int(0.02 * RATE), int(keep / 0.02)
+    frames = len(wav) // n
+    if frames < 3:
+        return wav
+    rms = np.sqrt(np.mean(wav[:frames * n].reshape(frames, n) ** 2, axis=1))
+    quiet = rms < max(0.006, rms.max() * 0.035)
+    out, i = [], 0
+    while i < frames:
+        j = i
+        while j < frames and quiet[j] == quiet[i]:
+            j += 1
+        if quiet[i] and j - i > limit:
+            out += [wav[i * n:(i + limit // 2) * n], wav[(j - (limit - limit // 2)) * n:j * n]]
+        else:
+            out.append(wav[i * n:j * n])
+        i = j
+    return np.concatenate(out + [wav[frames * n:]])
+
+
+def only_words(wav: np.ndarray, want: str, heard: list) -> np.ndarray:
+    """without the tones and babble before the first word and after the last one"""
+    heard = [h for h in heard if h[0]]
+    if not heard:
+        return wav
+    like = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= 0.5
+    start, end = 0, len(wav)
+    if like(heard[0][0], want[:len(heard[0][0])]):
+        start = max(0, int((heard[0][1] - 0.15) * RATE))
+    if like(heard[-1][0], want[-len(heard[-1][0]):]):
+        end = min(len(wav), int((heard[-1][2] + 0.3) * RATE))
+    return wav[start:end] if end - start > 0.25 * RATE else wav
+
+
 def trim_and_level(wav: np.ndarray, loudness: float = 1.0) -> np.ndarray:
     """cut the silence off both ends and bring the line to the loudness its mood asks for"""
     wav = loud_part(wav)
@@ -253,7 +288,7 @@ class Ear:
         score = difflib.SequenceMatcher(None, want, plain(heard), autojunk=False).ratio()
         found = {'heard': heard, 'score': round(score, 3)}
         if words_too:
-            found['words'] = [(plain(w.word), w.end) for s in segs for w in s.words or []]
+            found['words'] = [(plain(w.word), w.start, w.end) for s in segs for w in s.words or []]
         return found
 
     def czech(self, wav: np.ndarray) -> float:
@@ -284,7 +319,7 @@ def auditions(shard: int, of: int, out: Path):
         wav = read(path)
         r = ear(plain(AUDITION), wav, words_too=True)
         # what the model babbles after the last word is cut off
-        ends = [end for word, end in r.pop('words') if word == 'picnu']
+        ends = [end for word, _, end in r.pop('words') if word == 'picnu']
         if ends:
             wav = wav[:int((ends[-1] + 0.25) * RATE)]
             write_wav(path, wav)
@@ -393,7 +428,7 @@ def references(shard: int, of: int, folder: Path, out: Path):
                     print(part, 'failed:', e, flush=True)
                     continue
                 r = ear(plain(AUDITION), take, words_too=True)
-                ends = [end for word, end in r.pop('words') if word == 'picnu']
+                ends = [end for word, _, end in r.pop('words') if word == 'picnu']
                 if ends:
                     take = take[:int((ends[-1] + 0.25) * RATE)]
                 rank = r['score'] + 0.3 * ear.czech(take)
@@ -456,7 +491,7 @@ class Studio:
                         controls={k: round(v, 2) for k, v in controls.items() if v}, max_tokens=int(seconds * 15))
 
     def judge(self, want: str, wav: np.ndarray) -> dict:
-        r = self.ear(want, wav)
+        r = self.ear(want, wav, words_too=True)
         with self.torch.no_grad():
             r['mos'] = round(float(self.mos(self.torch.from_numpy(resample(wav, 16000))[None], 16000)), 2)
         return r
@@ -477,7 +512,7 @@ class Studio:
                 best = (rank, wav)
         if best is None:
             return None
-        wav = best[1][:int(1.0 * RATE)].copy()
+        wav = best[1][:int(0.8 * RATE)].copy()
         fade = min(int(0.18 * RATE), len(wav))
         wav[len(wav) - fade:] *= np.linspace(1, 0, fade)
         return wav
@@ -495,26 +530,32 @@ class Studio:
         need = 0.85 if len(want) >= 12 else 0.7
         usual = self.usual[part]
         best = None
-        for n, dose in enumerate((1, 1, 0.75, 0.75, 0.45, 0) if heated else (1, 1, 0.5, 0)):
+        for n, dose in enumerate((1, 1, 0.75, 0.75, 0.5, 0.25) if heated else (1, 1, 0.5, 0)):
             try:
                 wav = self.take(part, text, seed + n * 101, {k: v * dose for k, v in controls.items()},
                                 expect * (2.6 if mood == 'dying' else 1.9) + 1.5)
             except RuntimeError as e:
                 print(line['key'], 'failed:', e, flush=True)
                 continue
-            r = self.judge(want, loud_part(wav))
+            wav = loud_part(wav)
+            r = self.judge(want, wav)
+            wav = squeeze(only_words(wav, want, r.pop('words')), 0.7 if mood == 'dying' else 0.35)
             m = measure(wav)
-            seconds = len(loud_part(wav)) / RATE
+            seconds = len(wav) / RATE
             # a take that drones on has usually repeated itself
             drones = seconds > expect * 2.2 + 1.0
-            # how worked up it sounds: higher and louder than the voice usually is
-            heat = 0.6 * np.clip((max(m['f0'], 1) / usual - 1) / 0.8, 0, 1) + 0.4 * np.clip((m['level'] + 14) / 5, 0, 1)
+            # how worked up it sounds: higher and louder than the voice usually is, but no squealing
+            ratio = m['f0'] / usual if m['f0'] else 1
+            heat = 0.6 * np.clip((ratio - 1) / 0.45, 0, 1) + 0.4 * np.clip((m['level'] + 14) / 5, 0, 1)
+            squeal = max(0, ratio - (1.9 if heated else 1.5))
             rank = r['score'] + 0.15 * (min(r['mos'], 4.0) - 3) - (0.4 if drones else 0) - (1 if r['score'] < 0.6 else 0)
+            rank -= 0.8 * squeal
             if heated:
                 rank += 0.45 * heat
             if best is None or rank > best[0]:
-                best = (rank, wav, {**r, 'seconds': round(seconds, 2), 'take': n, 'dose': dose, 'heat': round(float(heat), 2)})
-            if r['score'] >= need and not drones and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
+                best = (rank, wav, {**r, 'seconds': round(seconds, 2), 'take': n, 'dose': dose,
+                                    'heat': round(float(heat), 2), 'ratio': round(float(ratio), 2)})
+            if r['score'] >= need and not drones and not squeal and (heat >= 0.45 if heated else r['mos'] >= 3.0 or mood == 'dying'):
                 break
         if best is None:
             return None
@@ -523,7 +564,7 @@ class Studio:
         if kind:
             cry = self.cry(part, kind, seed)
             if cry is not None:
-                wav = np.concatenate([trim_and_level(cry, loudness * 1.05), np.zeros(int(0.05 * RATE), np.float32), wav])
+                wav = np.concatenate([trim_and_level(cry, loudness * 1.05), np.zeros(int(0.04 * RATE), np.float32), wav])
         return wav, r
 
 
