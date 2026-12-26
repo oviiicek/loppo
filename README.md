@@ -50,9 +50,9 @@ python3 test/radio.py   # rádio v autě a seznam písniček
 
 ## Dabing
 
-Všechny repliky jsou v `src/game/dialogue.ts`. Po jejich změně spusť `node tools/lines.ts` a pošli `voice/lines.json` do větve: GitHub Actions namluví, co chybí (`tools/hlasy.py`), zkontroluje to rozpoznávačem řeči a nahrávky uloží do `voice/clips`. Kdo má jaký hlas, je v `voice/cast.json` (smaž postavu, ať se obsadí znovu).
+Všechny repliky jsou v `src/game/dialogue.ts`, u každé je nálada (bolest, strach, naštvání…). Po jejich změně spusť `node tools/lines.ts` a pošli `voice/lines.json` do větve: GitHub Actions namluví, co chybí (`tools/hlasy.py`), zkontroluje to rozpoznávačem řeči a nahrávky uloží do `voice/clips`. Kdo má jaký hlas, je v `voice/cast.json` a `voice/refs` (smaž `voice/refs/<postava>.npy`, ať se obsadí znovu).
 
-Hlasy jsou **syntetické**, vytvořené modelem [ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) (Zyphra, licence Apache 2.0) z jeho hotových hlasů (některé namíchané ze dvou). Žádný skutečný člověk tyhle repliky nenamluvil a nikoho známého nenapodobují.
+Hlasy jsou **syntetické**. Každá postava má předlohu z hotových hlasů modelu [XTTS-v2](https://huggingface.co/coqui/XTTS-v2) (u některých postaršenou nebo zhrubenou) a repliky podle ní mluví [ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) (Zyphra, licence Apache 2.0). Nikdo tyhle repliky nenamluvil a nikoho známého nenapodobují. Pozor: XTTS-v2 má licenci [CPML](https://coqui.ai/cpml), takže **hlasy se nesmí použít komerčně** (hru zdarma ano, prodávat ne).
 
 ## Rádio
 
