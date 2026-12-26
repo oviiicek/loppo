@@ -145,6 +145,7 @@ class Ears:
         self.asr = WhisperModel('large-v3', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
 
     def words(self, wav_path):
+        import numpy as np
         import soundfile as sf
         audio, rate = sf.read(wav_path, dtype='float32', always_2d=True)
         x = self.torch.from_numpy(audio.T.copy())[None]
@@ -155,7 +156,11 @@ class Ears:
         voice = (parts[self.split.sources.index('vocals')] * std + mean).numpy().T
         voice_path = str(wav_path) + '.voice.wav'
         sf.write(voice_path, voice, rate)
-        segments, _ = self.asr.transcribe(voice_path, language='cs', beam_size=5, word_timestamps=True,
+        # hand the recogniser samples, not a file: its own file reader breaks on newer PyAV
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_path, '-ar', '16000', '-ac', '1', '-f', 'f32le',
+                              'pipe:1'], capture_output=True, check=True).stdout
+        samples = np.frombuffer(raw, dtype=np.float32).copy()
+        segments, _ = self.asr.transcribe(samples, language='cs', beam_size=5, word_timestamps=True,
                                           condition_on_previous_text=False, hallucination_silence_threshold=2)
         return [(w.start, w.end, w.word) for s in segments for w in s.words]
 
@@ -210,7 +215,11 @@ def sing(song_id):
             'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=1.0,areverse,'
             'loudnorm=I=-15:TP=-1.5:LRA=12', '-ar', '44100', '-ac', '2', clean)
         t = time.time()
-        heard = ears.words(clean)
+        try:
+            heard = ears.words(clean)
+        except Exception as e:  # half an hour of singing is not thrown away because the checker broke
+            print(f'take {i}: the checker failed: {e!r}', flush=True)
+            heard = []
         score, spans = align(lines, heard)
         print(f'take {i}: {score:.2f} of the words heard ({time.time() - t:.0f} s)', flush=True)
         print('   heard:', ' '.join(w.strip() for _, _, w in heard), flush=True)
