@@ -247,8 +247,9 @@ export class Game {
     missions.done.delete(id);
     const at = missions.next ? this.city.places[missions.next.giver] : PLOT;
     if (!missions.next) player.money = 30000;
-    this.spawnVehicle('jezevec', at.x + 6, at.z + 9, 0);
-    player.place(at.x + 3, at.z + 8);
+    // a few steps away, on something other than a road
+    const step = [[7, 0], [-7, 0], [0, 7], [0, -7]].find(([dx, dz]) => !this.city.col.solid(at.x + dx, at.z + dz, 0.6) && this.surface(at.x + dx, at.z + dz) !== Surf.Road) ?? [0, 0];
+    player.place(at.x + step[0], at.z + step[1]);
     this.snapCamera();
     this.traffic.prewarm();
     this.peds.prewarm();

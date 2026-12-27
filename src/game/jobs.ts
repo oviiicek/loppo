@@ -621,7 +621,7 @@ export function* dayOut(m: Missions): Script {
       grace -= m.dt;
       return;
     }
-    if (acc > 11) strain += (Math.min(acc, 330) - 11) * m.dt * 0.075;
+    if (acc > 10) strain += (Math.min(acc, 300) - 10) * m.dt * 0.1;
     else strain = Math.max(0, strain - m.dt * 0.17);
     if (strain > 0.5 && g.time > said) {
       said = g.time + rnd(5, 9);
