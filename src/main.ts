@@ -11,6 +11,7 @@ import { Input } from './ui/input.ts';
 import { Jukebox } from './ui/jukebox.ts';
 import { TownMap } from './ui/map.ts';
 import { Panels } from './ui/panels.ts';
+import { watchUpdates } from './ui/updates.ts';
 import { pick } from './core/rng.ts';
 import { buildCity } from './world/city.ts';
 
@@ -341,6 +342,8 @@ boot().catch((e) => {
   const msg = String(e?.message ?? e);
   $('loading').hidden = false;
   $('loading').querySelector('.spin')?.remove();
+  $('loading').append($('update'));
   $('loading').querySelector('h2')!.textContent = msg.includes('WebGL2') ? 'Tenhle prohlížeč neumí WebGL2.' : 'Něco se rozbilo.';
   $('tip').textContent = msg.includes('WebGL2') ? 'Zkus to v Chromu nebo v novějším Safari.' : msg;
 });
+watchUpdates();

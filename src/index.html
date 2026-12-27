@@ -219,6 +219,20 @@
   .small { padding: 8px 14px; border-radius: 10px; background: var(--panel); border: 2px solid rgba(255,244,214,0.4); font-weight: 700; font-size: 14px; }
   .hint { font-size: 13px; opacity: 0.8; max-width: 520px; line-height: 1.4; }
   .hint.credit { font-size: 11px; opacity: 0.6; }
+  /* a newer version of the Android app (src/ui/updates.ts) */
+  #update { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  #update .small { min-height: 44px; font-weight: 900; }
+  #update-go, #update-go[hidden] + #update-web { border-color: var(--green); }
+  #update-go { background: linear-gradient(90deg, rgba(67,255,122,0.4) var(--done, 0%), transparent var(--done, 0%)), var(--panel); }
+  /* while it lights up its buttons take no taps yet */
+  #update.fresh { animation: update-in 1.2s linear; }
+  @keyframes update-in { from { opacity: 0; } }
+  #update-say { opacity: 1; overflow-wrap: anywhere; }
+  /* only the news may be cut short, never what the player is to do */
+  #update[data-state="ready"] #update-say { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  /* the last words before the app closes */
+  #update[data-state="installing"] .row { display: none; }
+  #menu #update[data-state="installing"] #update-say { font-size: 17px; font-weight: 900; color: var(--gold); text-align: center; }
   #tip { font-size: 15px; font-weight: 700; max-width: 440px; }
   .spin { width: 42px; height: 42px; border-radius: 50%; border: 5px solid rgba(255,210,58,0.25); border-top-color: var(--gold); animation: spin 0.9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -253,6 +267,14 @@
     #shop-list { width: min(760px, 96vw); grid-template-columns: repeat(3, 1fr); gap: 6px; }
     #shop .ware { min-height: 50px; padding: 5px 8px; gap: 7px; }
     #shop .big { padding: 7px 22px; font-size: 17px; }
+    #menu { gap: 6px; padding-top: calc(6px + var(--t)); padding-bottom: calc(6px + var(--b)); }
+    #menu h1 { font-size: clamp(50px, 16vmin, 74px); }
+    #menu .tag { margin-bottom: 0; }
+    #menu .big { padding: 9px 22px; }
+    #menu .hint { max-width: 760px; line-height: 1.3; }
+    #update { flex-direction: row; gap: 12px; }
+    #update .row { flex: none; }
+    #menu #update-say { max-width: 380px; text-align: left; }
   }
   /* a short upright phone: the same nine things, packed tighter */
   @media (orientation: portrait) and (max-height: 760px) {
@@ -355,6 +377,13 @@
     <button class="big" id="continue" hidden>POKRAČOVAT</button>
     <button class="big" id="new">NOVÁ HRA</button>
   </div>
+  <div id="update" hidden>
+    <div class="row">
+      <button class="small" id="update-go"></button>
+      <button class="small" id="update-web">STÁHNOUT V PROHLÍŽEČI</button>
+    </div>
+    <div class="hint" id="update-say"></div>
+  </div>
   <div class="row">
     <button class="small" data-quality></button>
     <button class="small" data-sound></button>
@@ -362,7 +391,7 @@
     <button class="small" data-songs hidden>📻 Písničky</button>
   </div>
   <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, pravým držíš BĚH, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš a tlačítkem po něm vypálíš (nebo ho přetáhneš kaprem). Když k němu dojdeš, objeví se INTERAKCE. Zbraně měníš nahoře. Policajtům uteč za roh; po kebabu je můžeš i zprdnout. Žlutá značka je práce, zelená je cíl.</div>
-  <div class="hint credit">Hlasy jsou syntetické (ZONOS3-Mini od Zyphry, licence Apache 2.0) a písničky v rádiu nazpívala umělá inteligence (ACE-Step 1.5), žádný skutečný člověk se za nimi neskrývá. Rádio je fakt sprosté (18+).</div>
+  <div class="hint credit">Hlasy jsou syntetické (ZONOS3-Mini od Zyphry, licence Apache 2.0) a písničky v rádiu nazpívala umělá inteligence (ACE-Step 1.5), žádný skutečný člověk se za nimi neskrývá. Rádio je fakt sprosté (18+).<span id="version"></span></div>
 </div>
 
 <div id="pausemenu" class="screen" hidden>

@@ -1,10 +1,13 @@
 package cz.kseft.app;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.ValueCallback;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -17,6 +20,8 @@ public class MainActivity extends Activity {
           + "if(k.state==='play')k.pause();else k.resume();return 'ok'})()";
 
   private WebView web;
+  /** null when it could not be had; the game plays without it */
+  private Updates updates;
 
   @Override
   protected void onCreate(Bundle saved) {
@@ -42,8 +47,27 @@ public class MainActivity extends Activity {
             return true;
           }
         });
-    web.setWebViewClient(new WebViewClient());
+    web.setWebViewClient(
+        new WebViewClient() {
+          @Override
+          public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            if ("file".equals(url.getScheme())) return false;
+            try {
+              startActivity(new Intent(Intent.ACTION_VIEW, url));
+            } catch (Throwable e) {
+              // no browser, no internet page
+            }
+            return true;
+          }
+        });
     setContentView(web);
+    try {
+      updates = new Updates(this);
+      web.addJavascriptInterface(updates.page, "kseftApp");
+    } catch (Throwable e) {
+      updates = null;
+    }
     web.loadUrl("file:///android_asset/index.html");
   }
 
@@ -63,6 +87,7 @@ public class MainActivity extends Activity {
   protected void onPause() {
     web.evaluateJavascript("window.kseft&&window.kseft.pause()", null);
     web.onPause();
+    if (updates != null) updates.pause();
     super.onPause();
   }
 
@@ -71,6 +96,7 @@ public class MainActivity extends Activity {
     super.onResume();
     web.onResume();
     immersive();
+    if (updates != null) updates.resume();
   }
 
   @Override
@@ -81,6 +107,7 @@ public class MainActivity extends Activity {
 
   @Override
   protected void onDestroy() {
+    if (updates != null) updates.destroy();
     web.destroy();
     super.onDestroy();
   }

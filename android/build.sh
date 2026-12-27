@@ -17,7 +17,7 @@ cp -r ../dist/voice "$OUT/assets/voice"
 "$BT/aapt2" compile --dir res -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" --manifest AndroidManifest.xml -A "$OUT/assets" \
   --min-sdk-version 24 --target-sdk-version 34 --version-code "$CODE" --version-name "1.0.$CODE" "$OUT/res.zip"
-javac -encoding utf-8 -nowarn -source 8 -target 8 -classpath "$JAR" -d "$OUT/classes" java/cz/kseft/app/MainActivity.java
+javac -encoding utf-8 -nowarn -source 8 -target 8 -classpath "$JAR" -d "$OUT/classes" java/cz/kseft/app/*.java
 "$BT/d8" --release --min-api 24 --lib "$JAR" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 (cd "$OUT/dex" && zip -q ../unsigned.apk classes.dex)
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
