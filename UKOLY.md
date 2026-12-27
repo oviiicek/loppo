@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2026-12-27 03:43: směna dělá bubliny přes sebe (Fronta 1) a k tomu test rádia, ať nečeká přesně šest písniček.
 
 ## Fronta
 
