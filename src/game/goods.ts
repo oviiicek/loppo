@@ -116,7 +116,8 @@ export class Goods {
   private kebab(s: Pickup) {
     const g = this.g;
     const pl = g.player;
-    if (g.gas.charges >= MAX_GAS) return;
+    // walking past costs nothing while there is still wind in him and he is in one piece
+    if (g.gas.charges >= MAX_GAS || (g.gas.charges > 0 && pl.health >= 60)) return;
     const price = this.treated ? KEBAB_PRICE : 0;
     if (pl.money < price) {
       s.wait = 8;

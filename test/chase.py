@@ -34,8 +34,11 @@ def t(g):
     g.ev("() => { kseft.game.player.place(236, 310, 0); T.tick(60 * 12); }")
     st = g.ev("() => { const p = kseft.game.player; return [p.winded, p.running, p.stamina]; }")
     check("after a dozen seconds he is out of it", st[0] and not st[1], st)
-    g.pg.keyboard.up('Shift')
     g.pg.keyboard.up('d')
+    g.ev("() => { const p = kseft.game.player; p.place(236, 310, 0); p.stamina = 1; p.winded = false; T.tick(30); }")
+    st = g.ev("() => [kseft.game.player.speed, kseft.game.player.running]")
+    check("the button alone runs him on", st[0] > 8 and st[1], st)
+    g.pg.keyboard.up('Shift')
     st = g.ev("() => { T.tick(60 * 6); const p = kseft.game.player; return [p.winded, p.stamina]; }")
     check("a rest puts it back", not st[0] and st[1] == 1, st)
 
@@ -61,7 +64,11 @@ def t(g):
     check("the first one is free and fills him up", st[0] == 3 and st[1] == 500 and st[2] >= 80, st)
     g.ev("() => { const s = kseft.game.goods.list.find((s) => s.id === 'kebab'); s.wait = 0; T.tick(3); }")
     st = g.ev("() => [kseft.game.gas.charges, kseft.game.player.money]")
-    check("the next costs eighty", st == [6, 420], st)
+    check("no second helping while he has some left", st == [3, 500], st)
+    g.ev("() => { kseft.game.gas.charges = 0; T.tick(3); }")
+    st = g.ev("() => [kseft.game.gas.charges, kseft.game.player.money]")
+    check("the next costs eighty", st == [3, 420], st)
+    g.ev("() => { kseft.game.gas.charges = 6; }")
 
     # ---- and what comes after ----
     g.ev("""() => { const G = kseft.game, p = G.player; T.empty(); p.place(236, 310, 0); G.snapCamera(); G.wanted.setStars(2);
