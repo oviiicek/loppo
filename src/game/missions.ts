@@ -1,4 +1,5 @@
 /** story missions, the taxi side job and the golden gnomes */
+import type { PlaceId } from '../ui/places.ts';
 import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { Marker } from '../gfx/renderer.ts';
@@ -36,29 +37,29 @@ const GREEN: [number, number, number] = [0.25, 1, 0.45];
 
 function* groceries(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.nakup1, SCRIPT.nakup2, SCRIPT.nakup3);
+  yield* m.say('trafika', SCRIPT.nakup1, SCRIPT.nakup2, SCRIPT.nakup3);
   g.message('Zelená záře ukazuje cíl. U auta zmáčkni NASTOUPIT.', 'info');
   yield* m.reach(g.city.places.vecerka, 3.6, 'Dojdi (nebo dojeď) do večerky', { stop: true });
-  yield* m.say(SCRIPT.nakup4, SCRIPT.nakup5, SCRIPT.nakup6);
+  yield* m.say('vecerka', SCRIPT.nakup4, SCRIPT.nakup5, SCRIPT.nakup6);
   yield* m.reach(g.city.places.panelak, 4.5, 'Odvez nákup k babčinu paneláku', { stop: true });
-  yield* m.say(SCRIPT.nakup7, SCRIPT.nakup8, SCRIPT.nakup9);
+  yield* m.say('kitchen', SCRIPT.nakup7, SCRIPT.nakup8, SCRIPT.nakup9);
 }
 
 function* beer(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.pivo1, SCRIPT.pivo2, SCRIPT.pivo3);
+  yield* m.say('pub', SCRIPT.pivo1, SCRIPT.pivo2, SCRIPT.pivo3);
   const van = m.car('mravenec', 262, 60, Math.PI, [0.16, 0.5, 0.26]);
   yield* m.getIn(van, 'Nasedni do pivovarské dodávky');
   m.timer = 80;
   m.check(() => (van.health < 50 ? 'Sudy popraskaly a kanály v Brodě jsou šťastný.' : null));
   m.status = () => `Sudy: ${Math.max(0, Math.round((van.health - 50) * 2))} % celých`;
   yield* m.reach(g.city.places.hospoda, 6.5, 'Zavez pivo ke Kanci', { vehicle: van, stop: true });
-  yield* m.say(SCRIPT.pivo4);
+  yield* m.say('pub', SCRIPT.pivo4);
 }
 
 function* funeral(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.pohreb1, SCRIPT.pohreb2, SCRIPT.pohreb3, SCRIPT.pohreb4, SCRIPT.pohreb5);
+  yield* m.say('trafika', SCRIPT.pohreb1, SCRIPT.pohreb2, SCRIPT.pohreb3, SCRIPT.pohreb4, SCRIPT.pohreb5);
   const kuna = m.car('kuna', 236, 312.4, 0, [0.12, 0.12, 0.14]);
   const coffin = (g.coffin = new Coffin(kuna));
   yield* m.getIn(kuna, 'Nasedni do smuteční Kuny před trafikou');
@@ -89,12 +90,12 @@ function* funeral(m: Missions): Script {
   m.take(kuna);
   g.coffin = null;
   const falls = coffin.falls;
-  yield* m.say(SCRIPT.pohreb6, falls === 0 ? SCRIPT.pohrebOk : falls < 3 ? SCRIPT.pohrebPar : SCRIPT.pohrebHodne, SCRIPT.pohreb7);
+  yield* m.say('graveyard', SCRIPT.pohreb6, falls === 0 ? SCRIPT.pohrebOk : falls < 3 ? SCRIPT.pohrebPar : SCRIPT.pohrebHodne, SCRIPT.pohreb7);
 }
 
 function* yellowLynx(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.rys1, SCRIPT.rys2, SCRIPT.rys3);
+  yield* m.say('garage', SCRIPT.rys1, SCRIPT.rys2, SCRIPT.rys3);
   const rys = m.car('rys', 379, 357, 0, [0.97, 0.78, 0.08]);
   rys.tag = 'starosta';
   yield* m.getIn(rys, 'Vezmi starostův žlutý Rys před radnicí');
@@ -117,12 +118,12 @@ function* yellowLynx(m: Missions): Script {
     yield;
   }
   m.take(rys);
-  yield* m.say(SCRIPT.rys4);
+  yield* m.say('garage', SCRIPT.rys4);
 }
 
 function* paintRevenge(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.barva1, SCRIPT.barva2, SCRIPT.barva3);
+  yield* m.say('pub', SCRIPT.barva1, SCRIPT.barva2, SCRIPT.barva3);
   g.arms.select('paint');
   g.message('Drž BARVA (nebo klepni na auto). Každýho dvakrát.', 'info');
   const neon: [number, number, number][] = [[0.2, 1, 0.3], [1, 0.2, 0.75], [0.1, 0.85, 1], [1, 0.5, 0.05], [0.65, 0.25, 1]];
@@ -160,12 +161,12 @@ function* paintRevenge(m: Missions): Script {
     m.objective = `Obarvi tuningáře (2 zásahy): ${hit.size}/${cars.length}`;
     yield;
   }
-  yield* m.say(SCRIPT.barva4);
+  yield* m.say('pub', SCRIPT.barva4);
 }
 
 function* smokescreen(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.clona1, SCRIPT.clona2, SCRIPT.clona3);
+  yield* m.say('office', SCRIPT.clona1, SCRIPT.clona2, SCRIPT.clona3);
   m.target = null;
   while (g.wanted.stars < 3) {
     m.objective = 'Naštvi policii na 3 hvězdy';
@@ -184,7 +185,7 @@ function* smokescreen(m: Missions): Script {
     m.target = g.city.places.lakovna;
     yield;
   }
-  yield* m.say(SCRIPT.clona4);
+  yield* m.say('office', SCRIPT.clona4);
 }
 
 /** race route as [column, row] of crossroads */
@@ -192,7 +193,7 @@ const RACE: [number, number][] = [[4, 5], [4, 3], [2, 3], [2, 1], [4, 1], [4, 2]
 
 function* nightRace(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.zavod1, SCRIPT.zavod2, SCRIPT.zavod3);
+  yield* m.say('garage', SCRIPT.zavod1, SCRIPT.zavod2, SCRIPT.zavod3);
   g.clock = 22.2 * 60;
   g.wanted.clear();
   const pts = RACE.map(([i, j]) => {
@@ -295,12 +296,12 @@ function* nightRace(m: Missions): Script {
     yield;
   }
   for (const r of rivals) g.player.release(r.car);
-  yield* m.say(SCRIPT.zavod4);
+  yield* m.say('garage', SCRIPT.zavod4);
 }
 
 function* bigJob(m: Missions): Script {
   const g = m.g;
-  yield* m.say(SCRIPT.kseft1, SCRIPT.kseft2, SCRIPT.kseft3);
+  yield* m.say('office', SCRIPT.kseft1, SCRIPT.kseft2, SCRIPT.kseft3);
   const van = m.car('mravenec', 752, 646, Math.PI, [0.92, 0.92, 0.9]);
   m.check(() => (van.wreck ? 'Dodávka shořela i se sochou.' : null));
   yield* m.getIn(van, 'Nasedni do Kocourkovy dodávky');
@@ -345,7 +346,8 @@ function* bigJob(m: Missions): Script {
   }
   g.wanted.clear();
   m.take(van);
-  yield* m.say(SCRIPT.kseft4, SCRIPT.kseft5, SCRIPT.kseft6, SCRIPT.kseft7);
+  yield* m.say('station', SCRIPT.kseft4, SCRIPT.kseft5, SCRIPT.kseft6);
+  yield* m.say('kitchen', SCRIPT.kseft7);
 }
 
 export const STORY: Mission[] = [
@@ -393,8 +395,8 @@ export class Missions {
   }
 
   // ---------- helpers for the scripts ----------
-  *say(...parts: Line[][]): Script {
-    this.g.talk(parts.flat());
+  *say(scene: PlaceId, ...parts: Line[][]): Script {
+    this.g.talk(parts.flat(), undefined, scene);
     while (this.g.dialog) yield;
   }
 

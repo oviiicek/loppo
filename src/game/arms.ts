@@ -257,7 +257,7 @@ export class Arms {
       g.shootPaint(ox + cos * off, oz + sin * off, aim, v);
     } else if (def.kind === 'gun') this.volley(id, def, ox, oz, mx, mz, aim, v);
     else if (def.kind === 'lob') {
-      const lock = g.focus.point();
+      const lock = g.focus.dead ? null : g.focus.point();
       const d = clamp(lock ? dist(ox, oz, lock.x, lock.z) : 12, 3, def.range);
       const tx = ox + cos * d, tz = oz + sin * d;
       const t = 0.45 + d * 0.022;
@@ -280,7 +280,7 @@ export class Arms {
   private aim(ox: number, oz: number, v: Vehicle | null, def: WeaponDef): number {
     const g = this.g;
     const heading = v ? v.a : g.player.a;
-    const lock = g.focus.point();
+    const lock = g.focus.dead ? null : g.focus.point();
     const speed = def.kind === 'paint' ? 46 : def.kind === 'rocket' ? 30 : def.kind === 'gun' ? 400 : 20;
     if (lock) {
       const lead = dist(ox, oz, lock.x, lock.z) / speed;

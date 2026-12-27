@@ -85,6 +85,29 @@
   #dialog.me #who { color: #7ab8ff; }
   #line { font-size: 17px; line-height: 1.35; margin-top: 3px; min-height: 46px; }
   #more { position: absolute; right: 12px; bottom: 5px; font-size: 11px; opacity: 0.6; }
+  /* ---- story pictures: the place, the head of whoever talks, the words ---- */
+  #scene { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; cursor: pointer; background: #0d0a12; animation: s-in 0.25s ease-out; touch-action: none; }
+  @keyframes s-in { from { opacity: 0; } }
+  #s-bg { position: absolute; left: 50%; top: 50%; image-rendering: pixelated; transform: translate(-50%, -50%) scale(1.05); }
+  #s-band { position: absolute; left: -30%; width: 160%; background: linear-gradient(90deg, var(--a, #d81f78) 50%, var(--b, #ff6ab0) 50%) 0 0 / 56px 100%; transform: rotate(-5deg) skewX(-24deg); border-top: 3px solid #fbf6ec; border-bottom: 3px solid #fbf6ec; box-shadow: 0 7px 0 rgba(0,0,0,0.42); animation: s-band 1.2s linear infinite, s-hue 2.6s ease-in-out infinite alternate; }
+  @keyframes s-band { to { background-position: 56px 0; } }
+  @keyframes s-hue { from { filter: hue-rotate(-14deg); } to { filter: hue-rotate(20deg) brightness(1.1); } }
+  #s-face { position: absolute; image-rendering: pixelated; transform-origin: 50% 100%; filter: drop-shadow(6px 6px 0 rgba(0,0,0,0.45)); }
+  body.staged #dialog { background: rgba(12, 8, 16, 0.96); border: 3px solid #fbf6ec; border-radius: 6px; box-shadow: 6px 6px 0 rgba(0,0,0,0.45); }
+  body.staged #line { min-height: 70px; text-shadow: 2px 2px 0 #000; }
+  body.staged #who { font-size: 15px; letter-spacing: 1.6px; }
+  body.staged #dialog[data-who="tonda"] #who { color: #62c8ff; }
+  body.staged #dialog[data-who="babka"] #who { color: #ff7ab8; }
+  body.staged #dialog[data-who="franta"] #who { color: #ffa83a; }
+  body.staged #dialog[data-who="ruda"] #who { color: #4ae8b0; }
+  body.staged #dialog[data-who="boss"] #who { color: #c87aff; }
+  body.staged #dialog[data-who="shop"] #who { color: #a8e04a; }
+  body.staged #dialog[data-who="priest"] #who { color: #a898ff; }
+  body.staged #banner { top: calc(58px + var(--t)); }
+  body.staged :is(#stats, #radar, #arrow) { visibility: hidden; }
+  @media (orientation: landscape) {
+    body.staged #dialog { width: min(620px, calc(100vw - 2 * var(--head, 140px) - 28px - var(--l) - var(--r))); }
+  }
 
   /* ---- controls ---- */
   #controls { position: fixed; inset: 0; pointer-events: auto; }
@@ -265,6 +288,7 @@
     <div id="clock">17:00</div>
   </div>
   <canvas id="radar"></canvas>
+  <div id="scene" hidden><canvas id="s-bg"></canvas><div id="s-band"></div><canvas id="s-face" width="56" height="60"></canvas></div>
   <button id="pause" aria-label="Pauza">❚❚</button>
   <div id="top">
     <div id="objective" hidden><span id="obj-text"></span><span id="obj-dist"></span></div>

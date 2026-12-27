@@ -259,7 +259,8 @@ async function boot() {
       else game.attract(STEP);
       acc -= STEP;
     }
-    renderer.render(game.frame());
+    // a story picture covers the whole screen, so the town behind it can rest
+    if (!(state === 'play' && hud.covered)) renderer.render(game.frame());
     if (state === 'play') {
       hud.update(dt);
       panels.update();

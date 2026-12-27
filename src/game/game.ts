@@ -11,6 +11,7 @@ import { inVillage, RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
 import { Fx } from './fx.ts';
 import { Arms, handAt, SLOTS } from './arms.ts';
+import type { PlaceId } from '../ui/places.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
 import { Goods } from './goods.ts';
@@ -97,7 +98,7 @@ export class Game {
   private rain = false;
   private weatherTimer = 100;
 
-  dialog: { lines: Spoken[]; i: number; done?: () => void } | null = null;
+  dialog: { lines: Spoken[]; i: number; done?: () => void; scene?: PlaceId } | null = null;
   narration: ReturnType<Voices['say']> = null;
   toasts: Toast[] = [];
   banner: Banner | null = null;
@@ -332,9 +333,10 @@ export class Game {
     if (text) this.newsQueue.push({ text, delay });
   }
 
-  talk(lines: Spoken[], done?: () => void) {
+  /** scene: the picture to talk in front of; street talk has none */
+  talk(lines: Spoken[], done?: () => void, scene?: PlaceId) {
     this.focus.talker = null;
-    this.dialog = lines.length ? { lines, i: 0, done } : null;
+    this.dialog = lines.length ? { lines, i: 0, done, scene } : null;
     if (!this.dialog) done?.();
   }
 

@@ -2,8 +2,10 @@
 import type { Speech } from '../audio/voice.ts';
 import { clean, ME } from '../game/dialogue.ts';
 import type { Game } from '../game/game.ts';
+import type { Who } from './cast.ts';
 import type { Input } from './input.ts';
 import type { TownMap } from './map.ts';
+import { Stage } from './stage.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -21,6 +23,8 @@ export class Hud {
   private lineKey = '';
   private said: Speech | null = null;
   private lingered = 0;
+  private stage = new Stage();
+  private chatter = 0;
 
   constructor(g: Game, input: Input, map: TownMap) {
     this.g = g;
@@ -28,10 +32,17 @@ export class Hud {
     this.map = map;
     this.radar.width = this.radar.height = 220;
     this.radarCtx = this.radar.getContext('2d')!;
-    $('dialog').addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.tapDialog();
-    });
+    // with a picture behind the words, a tap anywhere moves them on
+    for (const id of ['dialog', 'scene'])
+      $(id).addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        this.tapDialog();
+      });
+  }
+
+  /** the town is hidden behind a story picture */
+  get covered() {
+    return this.stage.covering;
   }
 
   /** first tap finishes the line, the next one moves on */
@@ -61,6 +72,7 @@ export class Hud {
     this.bubbles.clear();
     this.lineKey = '';
     this.toastKey = '-';
+    this.stage.show(null);
   }
 
   update(dt: number) {
@@ -191,6 +203,7 @@ export class Hud {
   private dialogue(dt: number) {
     const d = this.g.dialog;
     this.show('dialog', !!d);
+    this.stage.show(d?.scene ?? null);
     if (!d) {
       this.lineKey = '';
       return;
@@ -207,7 +220,14 @@ export class Hud {
       this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'street', after: waiting ? this.g.narration : undefined });
       $('who').textContent = line.who;
       $('dialog').classList.toggle('me', line.who === ME);
+      $('dialog').dataset.who = line.voice;
       this.set('line', '');
+    }
+    if (d.scene) {
+      // the mouth follows the voice; without one it flaps while the words are typed
+      this.chatter += dt;
+      const level = this.said ? this.said.level() : this.typed < text.length ? 0.15 + 0.6 * Math.abs(Math.sin(this.chatter * 11)) : 0;
+      this.stage.update(dt, line.voice as Who, level, $('dialog'));
     }
     if (this.said && waiting) return;
     if (this.typed < text.length) {

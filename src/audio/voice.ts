@@ -27,9 +27,29 @@ export interface Speech {
   readonly duration: number;
   stop(): void;
   then(fn: () => void): void;
+  /** how loud it is right now, 0..1: for a mouth to move to */
+  level(): number;
 }
 
 const BITRATE = 4000; // bytes per second of the clips (32 kbit/s)
+const SLICE = 0.03;
+
+/** how loud a clip is, every 30 ms, against its own peak */
+function envelope(buf: AudioBuffer): Float32Array {
+  const d = buf.getChannelData(0);
+  const step = Math.max(1, Math.round(buf.sampleRate * SLICE));
+  const env = new Float32Array(Math.ceil(d.length / step));
+  let top = 1e-4;
+  for (let i = 0; i < env.length; i++) {
+    const from = i * step, to = Math.min(d.length, from + step);
+    let sum = 0;
+    for (let j = from; j < to; j++) sum += d[j] * d[j];
+    env[i] = Math.sqrt(sum / Math.max(1, to - from));
+    top = Math.max(top, env[i]);
+  }
+  for (let i = 0; i < env.length; i++) env[i] = Math.min(1, env[i] / (top * 0.7));
+  return env;
+}
 
 export class Voices {
   enabled = true;
@@ -99,6 +119,7 @@ export class Voices {
     } else if (!o.after) for (const s of same) s.stop();
 
     let source: AudioBufferSourceNode | null = null;
+    let buffer: AudioBuffer | null = null, env: Float32Array | null = null, startedAt = 0;
     const waiting: (() => void)[] = [];
     const finish = () => {
       if (speech.done) return;
@@ -121,6 +142,11 @@ export class Voices {
       then: (fn) => {
         if (speech.done) fn();
         else waiting.push(fn);
+      },
+      level: () => {
+        if (speech.done || !buffer) return 0;
+        env ??= envelope(buffer);
+        return env[Math.floor(((ctx.currentTime - startedAt) * (o.rate ?? 1)) / SLICE)] ?? 0;
       },
     };
     this.live.set(speech, ch);
@@ -152,6 +178,8 @@ export class Voices {
         node.connect(this.input(o.fx ?? 'none'));
         source.onended = finish;
         source.start();
+        buffer = buf;
+        startedAt = ctx.currentTime;
       });
     };
     if (o.after) o.after.then(start);

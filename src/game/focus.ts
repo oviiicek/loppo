@@ -26,6 +26,7 @@ export class Focus {
   /** who the open list of questions is about */
   talker: Ped | null = null;
   private aimed = false;
+  private diedAt = 0;
   private g: Game;
 
   constructor(g: Game) {
@@ -40,11 +41,17 @@ export class Focus {
     return !!this.talker;
   }
 
+  /** the target has just died: its mark stays for a moment, black, but nothing aims at it */
+  get dead() {
+    return this.ped?.state === 'dead';
+  }
+
   /** let go of the target */
   clear() {
     this.ped = null;
     this.vehicle = null;
     this.aimed = false;
+    this.diedAt = 0;
   }
 
   reset() {
@@ -125,7 +132,8 @@ export class Focus {
     this.near = this.closest();
     if (!this.active) return;
     const p = this.ped, v = this.vehicle;
-    const lost = g.over || (p && (p.gone || p.state === 'dead' || dist(p.x, p.z, pl.x, pl.z) > 44)) ||
+    if (this.dead) this.diedAt ||= g.time;
+    const lost = g.over || (p && (p.gone || (this.diedAt && g.time - this.diedAt > 0.9) || dist(p.x, p.z, pl.x, pl.z) > 44)) ||
       (v && (v.dead || v.wreck || v === pl.vehicle || dist(v.x, v.z, pl.x, pl.z) > 46));
     if (lost) return this.clear();
     const def = WEAPONS[g.arms.active];
@@ -158,7 +166,7 @@ export class Focus {
   /** with something blunt in hand and the button down, the hero walks up by himself */
   approach(): { x: number; z: number } | null {
     const g = this.g;
-    if (!this.active || !g.input.shoot || g.player.vehicle || WEAPONS[g.arms.current].kind !== 'melee') return null;
+    if (!this.active || this.dead || !g.input.shoot || g.player.vehicle || WEAPONS[g.arms.current].kind !== 'melee') return null;
     if (this.gap() <= WEAPONS[g.arms.current].range - 0.5) return null;
     const t = this.point()!;
     const dx = t.x - g.player.x, dz = t.z - g.player.z, d = Math.hypot(dx, dz) || 1;
