@@ -1,8 +1,8 @@
 /** the hero: walking, getting in and out of cars */
 import { angleDiff, clamp } from '../core/math.ts';
 import { Surf } from '../world/layout.ts';
-import { CARJACK } from './dialogue.ts';
-import { YOU } from './street.ts';
+import { CARJACK, TIRED, VEST_GONE } from './dialogue.ts';
+import { ALARM, YOU } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -20,6 +20,12 @@ export class Player {
   swing = 0;
   down = 0;
   sinceHurt = 99;
+  /** what is left of the vest, 0..100 */
+  armor = 0;
+  /** breath for running, 0..1 */
+  stamina = 1;
+  winded = false;
+  running = false;
   private g: Game;
 
   constructor(g: Game) {
@@ -39,6 +45,7 @@ export class Player {
     this.health = 100;
     this.down = 0;
     this.sinceHurt = 99;
+    this.running = false;
   }
 
   update(dt: number) {
@@ -47,7 +54,9 @@ export class Player {
     this.sinceHurt += dt;
     if (this.sinceHurt > 7 && this.health > 0 && this.health < 100) this.health = Math.min(100, this.health + 3 * dt);
     const v = this.vehicle;
+    if (v || this.down > 0) this.running = false;
     if (v) {
+      this.breathe(dt, false);
       v.throttle = input.gas;
       v.brake = input.brake;
       v.steer = input.steer;
@@ -78,10 +87,12 @@ export class Player {
     }
     const m = Math.hypot(mx, mz);
     let speed = 0;
+    this.running = input.run && !this.winded && m > 0.12;
+    this.breathe(dt, m > 0.12);
     if (m > 0.12) {
       mx /= m;
       mz /= m;
-      speed = m > 0.62 ? 6.3 : 2.8;
+      speed = this.running ? 9.4 : m > 0.62 ? 6.3 : 2.8;
       this.a += angleDiff(this.a, Math.atan2(mz, mx)) * Math.min(1, 14 * dt);
     } else mx = mz = 0;
     const k = Math.min(1, 12 * dt);
@@ -97,7 +108,22 @@ export class Player {
       this.z = oz;
     }
     this.phase += sp * dt * 3.2;
+    if (this.running && Math.random() < dt * 14) g.fx.dust(this.x - this.vx * 0.08, this.z - this.vz * 0.08, 0.6, 0.55, 0.48);
     this.swing += ((sp > 0.3 ? clamp(0.2 + sp * 0.11, 0, 0.95) : 0) - this.swing) * Math.min(1, 12 * dt);
+  }
+
+  private breathe(dt: number, moving: boolean) {
+    if (this.running) {
+      this.stamina -= dt / 11;
+      if (this.stamina > 0) return;
+      this.stamina = 0;
+      this.winded = true;
+      this.running = false;
+      this.g.tonda(this.g.street.fresh(TIRED));
+    } else {
+      this.stamina = Math.min(1, this.stamina + dt / (moving ? 9 : 5));
+      if (this.stamina > 0.3) this.winded = false;
+    }
   }
 
   surfaceAt(x: number, z: number): Surf {
@@ -130,9 +156,19 @@ export class Player {
     }
   }
 
-  hurt(amount: number, vx = 0, vz = 0) {
+  /** `soak` is the part of it a vest takes */
+  hurt(amount: number, vx = 0, vz = 0, soak = 0.65) {
     const g = this.g;
     if (g.over || g.attracting || amount <= 0) return;
+    if (this.armor > 0) {
+      const taken = Math.min(this.armor, amount * soak);
+      this.armor -= taken;
+      amount -= taken;
+      if (this.armor < 1) {
+        this.armor = 0;
+        g.tonda(VEST_GONE, ALARM);
+      }
+    }
     this.health -= amount;
     this.sinceHurt = 0;
     g.damageFlash = Math.min(1, g.damageFlash + amount / 40);

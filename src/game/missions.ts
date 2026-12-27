@@ -604,7 +604,8 @@ export class Missions {
       });
       if (!pts.length) return;
       const from = pick(pts);
-      const places = Object.values(g.city.places).filter((q) => dist(q.x, q.z, from.x, from.z) > 160);
+      // (only places a passenger has a line about)
+      const places = Object.values(g.city.places).filter((q) => q.id in TO && dist(q.x, q.z, from.x, from.z) > 160);
       const to = pick(places);
       // the passenger's voice is one that has this destination recorded
       const woman = Math.random() < 0.5;

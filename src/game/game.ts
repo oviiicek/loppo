@@ -14,7 +14,8 @@ import { Arms, handAt, SLOTS } from './arms.ts';
 import type { PlaceId } from '../ui/places.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
-import { Goods } from './goods.ts';
+import { Gas } from './gas.ts';
+import { Goods, type PickupId } from './goods.ts';
 import { Missions } from './missions.ts';
 import { Peds } from './peds.ts';
 import { Player } from './player.ts';
@@ -24,7 +25,7 @@ import { ALARM, CHAT, REACT, sayTime, Street, YOU } from './street.ts';
 import { Traffic } from './traffic.ts';
 import { collideCars, Vehicle, type CarType } from './vehicle.ts';
 
-export type Press = 'enter' | 'horn' | 'radio' | 'weapon' | 'talk' | `slot${number}`;
+export type Press = 'enter' | 'horn' | 'radio' | 'weapon' | 'talk' | 'fart' | `slot${number}`;
 
 export interface Controls {
   steer: number;
@@ -34,6 +35,8 @@ export interface Controls {
   moveX: number;
   moveZ: number;
   shoot: boolean;
+  /** the legs as hard as they go */
+  run: boolean;
   /** one-off presses, emptied every step */
   pressed: Set<Press>;
 }
@@ -44,7 +47,7 @@ export interface Instances {
   woman: Instanced;
   /** in a hand, and lying about town */
   held: Record<WeaponId, Instanced | null>;
-  loose: Record<WeaponId, Instanced | null>;
+  loose: Record<PickupId, Instanced | null>;
   gnome: Instanced;
   statue: Instanced;
   coffin: Instanced;
@@ -58,6 +61,8 @@ interface Shot { x: number; z: number; vx: number; vz: number; life: number; own
 
 const PAINT: [number, number, number][] = [[1, 0.18, 0.55], [0.2, 0.95, 0.3], [0.15, 0.6, 1], [1, 0.78, 0.08], [0.72, 0.28, 1]];
 const SAVE_KEY = 'kseft.save';
+/** the colour a thing glows in, where it is not a weapon */
+const LOOT_GLOW: Partial<Record<PickupId, [number, number, number]>> = { vest: [0.25, 0.6, 1], kebab: [0.55, 0.95, 0.2] };
 
 export class Game {
   /** whether the hero is in the village, once known */
@@ -80,6 +85,7 @@ export class Game {
   readonly arms: Arms;
   readonly focus: Focus;
   readonly goods: Goods;
+  readonly gas: Gas;
   /** the ironmonger's counter is open and the town waits */
   shop = false;
   /** somewhere a passer-by pointed to */
@@ -141,6 +147,7 @@ export class Game {
     this.arms = new Arms(this);
     this.focus = new Focus(this);
     this.goods = new Goods(this);
+    this.gas = new Gas(this);
   }
 
   // ---------- life cycle ----------
@@ -181,6 +188,10 @@ export class Game {
     this.focus.reset();
     this.village = null;
     this.goods.reset();
+    this.gas.reset();
+    this.player.armor = 0;
+    this.player.stamina = 1;
+    this.player.winded = false;
     this.voices.stop();
     this.shop = false;
     this.waypoint = null;
@@ -207,6 +218,7 @@ export class Game {
         for (const i of s.gnomes ?? []) this.missions.gnomes.add(Number(i));
         Object.assign(this.stats, s.stats ?? {});
         this.arms.load(s.arms);
+        this.player.armor = clamp(Number(s.armor) || 0, 0, 100);
         at = { x: 368, z: 366 };
       } catch {
         /* a broken save just starts over */
@@ -284,7 +296,7 @@ export class Game {
 
   save() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save() }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save(), armor: Math.round(this.player.armor) }));
     } catch {
       /* private mode: play without saving */
     }
@@ -657,6 +669,8 @@ export class Game {
     }
     if (this.missions.active) this.missions.fail(kind === 'police' ? 'Sebrali tě.' : 'Skončil jsi v nemocnici.');
     this.wanted.clear();
+    this.player.armor = 0;
+    this.gas.reset();
     if (kind === 'police' && this.arms.confiscate()) this.message('Zbraně ti sebrali. I kapra.', 'bad');
     this.peds.list = this.peds.list.filter((p) => !p.cop);
     for (const c of [...this.vehicles]) if (c.type === 'policie' && c.parkSpot < 0 && dist(c.x, c.z, this.player.x, this.player.z) < 60) this.removeVehicle(c);
@@ -703,6 +717,7 @@ export class Game {
       input.gas = input.brake = input.steer = 0;
       input.moveX = input.moveZ = 0;
       input.shoot = false;
+      input.run = false;
       input.pressed.clear();
       if (this.over.t <= 0) this.respawn();
     }
@@ -710,6 +725,7 @@ export class Game {
     if (input.pressed.has('horn') && p.vehicle) this.honk(p.vehicle);
     if (input.pressed.has('radio') && p.vehicle) this.tune();
     if (input.pressed.has('talk') && !this.over) this.focus.openTalk();
+    if (input.pressed.has('fart') && !this.over) this.gas.release();
     if (input.pressed.has('weapon') && !this.over) this.arms.cycle();
     for (let i = 0; i < SLOTS.length; i++) if (input.pressed.has(`slot${i}`) && !this.over) this.arms.pickSlot(i);
     input.pressed.clear();
@@ -728,6 +744,7 @@ export class Game {
     this.arms.update(dt);
     this.updateShots(dt);
     this.goods.update(dt);
+    this.gas.update(dt);
     if (this.waypoint && ((this.waypoint.t -= dt) <= 0 || dist(p.x, p.z, this.waypoint.x, this.waypoint.z) < 3)) this.waypoint = null;
     this.coffin?.update(dt, this);
     this.lakovna();
@@ -972,7 +989,7 @@ export class Game {
     this.camX = damp(this.camX, tx, 5, dt);
     this.camZ = damp(this.camZ, tz, 5, dt);
     if (dist(this.camX, this.camZ, p.x, p.z) > 26) this.snapCamera();
-    const want = v ? 30 + Math.min(20, v.speed * 0.6) : 24;
+    const want = v ? 30 + Math.min(20, v.speed * 0.6) : p.running ? 28 : 24;
     this.span = damp(this.span, want, 1.6, dt);
   }
 
@@ -1018,7 +1035,7 @@ export class Game {
     parts.clear();
     for (const m of Object.values(this.inst.vehicles)) m.n = 0;
     this.inst.person.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
-    for (const set of [this.inst.held, this.inst.loose]) for (const id of HELD) if (set[id]) set[id]!.n = 0;
+    for (const set of [this.inst.held, this.inst.loose]) for (const it of Object.values(set)) if (it) it.n = 0;
 
     const put = (it: Instanced, ...f: number[]) => {
       if ((it.n + 1) * 16 > it.data.length) return;
@@ -1082,7 +1099,8 @@ export class Game {
     if (!v && !this.attracting) {
       const downed = p.down > 0 || !!this.over;
       const pose = downed ? 1 : this.arms.pose();
-      put(this.inst.person, p.x, 0, p.z, p.a, 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, pose, 0.3, 0.18, 0.08, p.swing);
+      // (two over the top in the red tells the shader he has the vest on)
+      put(this.inst.person, p.x, 0, p.z, p.a, p.armor > 0 ? 2.86 : 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, pose, 0.3, 0.18, 0.08, p.swing);
       if (!downed && this.arms.current !== 'fists') hold(this.arms.current, p.x, p.z, p.a, pose);
       if (night > 0.2) point(p.x, p.z, 5.5, [0.8, 0.85, 1], 0.4 * night);
     }
@@ -1096,7 +1114,7 @@ export class Game {
         if (s.wait > 0 || !near(s.x, s.z)) continue;
         const it = this.inst.loose[s.id];
         if (it) put(it, s.x, 1.05 + Math.sin(this.time * 2.6 + s.x) * 0.16, s.z, this.time * 1.7 + s.z, 1, 1, 1, 0, -1, 0, 0, 0);
-        point(s.x, s.z, 3.6, [1, 0.62, 0.2], 0.55 + 0.25 * Math.sin(this.time * 4 + s.x));
+        point(s.x, s.z, 3.6, LOOT_GLOW[s.id] ?? [1, 0.62, 0.2], 0.55 + 0.25 * Math.sin(this.time * 4 + s.x));
       }
     const gold: [number, number, number] = [1, 0.74, 0.16];
     this.city.gnomes.forEach((g, i) => {
@@ -1130,7 +1148,7 @@ export class Game {
     if (!this.attracting) this.missions.markers(markers);
     if (!v && !this.over && !this.attracting) markers.push({ x: p.x, z: p.z, r: 0.85, h: 0.04, color: [0.5, 0.55, 0.6] });
     if (!this.attracting) {
-      for (const s of this.goods.list) if (s.wait <= 0 && near(s.x, s.z)) markers.push({ x: s.x, z: s.z, r: 0.9, h: 0.25, color: [1, 0.55, 0.12] });
+      for (const s of this.goods.list) if (s.wait <= 0 && near(s.x, s.z)) markers.push({ x: s.x, z: s.z, r: 0.9, h: 0.25, color: LOOT_GLOW[s.id] ?? [1, 0.55, 0.12] });
       const shop = this.city.places.zbrane;
       if (near(shop.x, shop.z)) markers.push({ x: shop.x, z: shop.z, r: 1.5, h: 0.5, color: [1, 0.55, 0.12] });
       if (this.waypoint) markers.push({ x: this.waypoint.x, z: this.waypoint.z, r: 2.2, h: 1.6, color: [0.25, 0.7, 1] });

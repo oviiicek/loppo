@@ -4,12 +4,15 @@ import { pick } from '../core/rng.ts';
 import type { WeaponId } from '../entities/weapons.ts';
 import { Surf } from '../world/layout.ts';
 import { WEAPONS } from './arms.ts';
-import { PICKUP, REZA_HELLO, REZA_POOR, REZA_SOLD } from './dialogue.ts';
+import { KEBAB_EAT, KEBAB_POOR, PICKUP, REZA_HELLO, REZA_POOR, REZA_SOLD } from './dialogue.ts';
+import { MAX_GAS } from './gas.ts';
 import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
 
-export interface Pickup { id: WeaponId; x: number; z: number; wait: number }
-export interface Ware { id: WeaponId | 'health'; name: string; note: string; price: number }
+export type PickupId = WeaponId | 'vest' | 'kebab';
+export interface Pickup { id: PickupId; x: number; z: number; wait: number }
+export interface Ware { id: WeaponId | 'health' | 'vest'; name: string; note: string; price: number }
+export const KEBAB_PRICE = 80;
 
 export const WARES: Ware[] = [
   { id: 'carp', name: 'Vánoční kapr', note: 'čerstvý, ještě se mrská', price: WEAPONS.carp.price },
@@ -19,11 +22,12 @@ export const WARES: Ware[] = [
   { id: 'shotgun', name: 'Dvojka (14 ran)', note: 'na zajíce a sousedy', price: WEAPONS.shotgun.price },
   { id: 'smg', name: 'Samopal (90 ran)', note: 'zánovní, bez papírů', price: WEAPONS.smg.price },
   { id: 'rocket', name: 'Rachejtle (3×)', note: 'silvestr přijde dřív', price: WEAPONS.rocket.price },
+  { id: 'vest', name: 'Neprůstřelná vesta', note: 'slepená izolepou, ale drží', price: 1500 },
   { id: 'health', name: 'Babčina mastička', note: 'vyléčí všechno kromě dluhů', price: 500 },
 ];
 
 /** where things lie, as offsets from known places */
-const SPOTS: [WeaponId, string, number, number][] = [
+const SPOTS: [PickupId, string, number, number][] = [
   ['pistol', 'trafika', -9, 1.8],
   ['carp', 'vecerka', 5, 2.5],
   ['shovel', 'hrbitov', -4, 5],
@@ -34,12 +38,15 @@ const SPOTS: [WeaponId, string, number, number][] = [
   ['rocket', 'lakovna', -7, 4],
   ['pistol', 'policie', 8, 5],
   ['carp', 'kostel', -8, 3],
+  ['vest', 'policie', -8, 4],
 ];
 
 export class Goods {
   list: Pickup[] = [];
   /** must walk away before the counter opens again */
   private ready = true;
+  /** the first kebab is on the house */
+  private treated = false;
   private g: Game;
 
   constructor(g: Game) {
@@ -48,6 +55,8 @@ export class Goods {
       const at = g.city.places[place];
       if (at) this.list.push({ id, ...this.freeSpot(at.x + dx, at.z + dz), wait: 0 });
     }
+    // every kebab shop in town serves over the pavement
+    for (const at of Object.values(g.city.places)) if (at.id.startsWith('kebab')) this.list.push({ id: 'kebab', ...this.freeSpot(at.x, at.z), wait: 0 });
   }
 
   private freeSpot(x: number, z: number): { x: number; z: number } {
@@ -63,6 +72,7 @@ export class Goods {
   reset() {
     for (const p of this.list) p.wait = 0;
     this.ready = true;
+    this.treated = false;
   }
 
   update(dt: number) {
@@ -75,6 +85,14 @@ export class Goods {
         continue;
       }
       if (!onFoot || dist(pl.x, pl.z, s.x, s.z) > 1.25) continue;
+      if (s.id === 'kebab') {
+        this.kebab(s);
+        continue;
+      }
+      if (s.id === 'vest') {
+        this.vest(s);
+        continue;
+      }
       const def = WEAPONS[s.id];
       if (!def.ammo && g.arms.has(s.id)) continue;
       const fresh = !g.arms.has(s.id);
@@ -93,6 +111,42 @@ export class Goods {
       this.ready = false;
       this.open();
     }
+  }
+
+  private kebab(s: Pickup) {
+    const g = this.g;
+    const pl = g.player;
+    if (g.gas.charges >= MAX_GAS) return;
+    const price = this.treated ? KEBAB_PRICE : 0;
+    if (pl.money < price) {
+      s.wait = 8;
+      g.message(`Kebab stojí ${price} Kč`, 'info');
+      g.tonda(KEBAB_POOR, ALARM);
+      return;
+    }
+    pl.money -= price;
+    this.treated = true;
+    g.gas.eat();
+    pl.health = Math.min(100, pl.health + 30);
+    s.wait = 40;
+    g.audio.coin();
+    g.audio.heal();
+    g.message(`${price ? `Kebab −${price} Kč` : 'První kebab zdarma'} · tlačítko PRD`, 'good');
+    g.tonda(g.street.fresh(KEBAB_EAT), ALARM);
+    g.save();
+  }
+
+  private vest(s: Pickup) {
+    const g = this.g;
+    if (g.player.armor >= 100) return;
+    g.player.armor = 100;
+    s.wait = 90;
+    g.audio.reload();
+    g.message('Neprůstřelná vesta', 'good');
+    g.tonda(PICKUP.vest, ALARM);
+    // it is the constables' own, and they are fond of it
+    g.wanted.crime(30, s.x, s.z);
+    g.save();
   }
 
   open() {
@@ -116,11 +170,15 @@ export class Goods {
       said = REZA_POOR;
       g.audio.empty();
     } else if (ware.id === 'health' && pl.health >= 100) return 'Vždyť vám nic není.';
+    else if (ware.id === 'vest' && pl.armor >= 100) return 'Dvě vesty na sebe nenavlečete.';
     else {
       pl.money -= ware.price;
       if (ware.id === 'health') {
         pl.health = 100;
         g.audio.heal();
+      } else if (ware.id === 'vest') {
+        pl.armor = 100;
+        g.audio.reload();
       } else {
         g.arms.give(ware.id);
         g.audio.reload();

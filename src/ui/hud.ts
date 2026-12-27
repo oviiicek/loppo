@@ -83,6 +83,16 @@ export class Hud {
       el.style.width = `${v}%`;
       el.classList.toggle('low', Number(v) < 30);
     });
+    this.set('vestbar', String(Math.ceil(p.armor)), (el, v) => {
+      el.style.width = `${v}%`;
+      $('vest').hidden = v === '0';
+    });
+    this.set('breathbar', `${Math.round(p.stamina * 100)}${p.winded ? 'w' : ''}`, (el) => {
+      el.style.width = `${Math.round(p.stamina * 100)}%`;
+      $('breath').hidden = p.stamina > 0.999;
+      $('breath').classList.toggle('out', p.winded);
+      $('btn-run').classList.toggle('dim', p.winded);
+    });
     const stars = g.wanted.stars;
     this.set('stars', `${stars}${g.wanted.evading ? 'e' : ''}`, (el) => {
       el.querySelectorAll('i').forEach((s, i) => s.classList.toggle('lit', i < stars));
@@ -100,7 +110,13 @@ export class Hud {
     this.set('enterLabel', car ? 'VEN' : 'NASTOUPIT');
     this.set('enterReady', car || near ? '1' : '', () => $('btn-enter').classList.toggle('dim', !car && !near));
     const siren = car && (car.type === 'policie' || car.type === 'sanitka' || car.type === 'hasici');
-    this.set('hornLabel', siren ? 'MAJÁK' : 'KLAKSON');
+    this.set('hornLabel', siren ? 'MAJÁK' : 'KLAKSON', (el, v) => {
+      el.textContent = v;
+      $('btn-horn').classList.toggle('siren', !!siren);
+    });
+    this.set('enterOut', car ? '1' : '', () => $('btn-enter').classList.toggle('out', !!car));
+    this.show('btn-fart', g.gas.charges > 0);
+    this.set('fartCount', String(g.gas.charges));
 
     // objective, distance, timer
     const ms = g.missions;

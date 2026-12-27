@@ -13,6 +13,7 @@ export class Input implements Controls {
   moveX = 0;
   moveZ = 0;
   shoot = false;
+  run = false;
   pressed = new Set<Press>();
   inCar = false;
   onPause: () => void = () => {};
@@ -44,6 +45,7 @@ export class Input implements Controls {
       if (k === 'KeyR') this.pressed.add('radio');
       if (k === 'KeyQ') this.pressed.add('weapon');
       if (k === 'KeyT') this.pressed.add('talk');
+      if (k === 'KeyG') this.pressed.add('fart');
       const digit = /^Digit([1-7])$/.exec(k);
       if (digit) this.pressed.add(`slot${Number(digit[1]) - 1}`);
       if (k === 'Escape' || k === 'KeyP') this.onPause();
@@ -67,7 +69,7 @@ export class Input implements Controls {
     // the first thumb on the left walks; any other finger there is free to tap people
     const stick = !btn && !this.inCar && e.clientX < innerWidth * 0.55 && ![...this.pointers.values()].some((p) => p.stick);
     this.pointers.set(e.pointerId, { btn, stick, x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY, sx: e.clientX, sy: e.clientY, at: e.timeStamp, wandered: false });
-    if (btn === 'enter' || btn === 'horn' || btn === 'radio' || btn === 'talk') this.pressed.add(btn);
+    if (btn === 'enter' || btn === 'horn' || btn === 'radio' || btn === 'talk' || btn === 'fart') this.pressed.add(btn);
   }
 
   private move(e: PointerEvent) {
@@ -88,7 +90,7 @@ export class Input implements Controls {
     }
     const next = this.buttonAt(p.x, p.y)?.dataset.btn ?? null;
     // thumbs may slide between the driving buttons
-    const slides = ['left', 'right', 'gas', 'brake', 'hand', 'shoot'];
+    const slides = ['left', 'right', 'gas', 'brake', 'hand', 'shoot', 'run'];
     if (next && slides.includes(next)) p.btn = next;
     else if (!next && p.btn && !slides.includes(p.btn)) p.btn = null;
   }
@@ -129,6 +131,7 @@ export class Input implements Controls {
     this.gas = this.inCar && (held.has('gas') || up) ? 1 : 0;
     this.brake = this.inCar && (held.has('brake') || downKey) ? 1 : 0;
     this.handbrake = this.inCar && (held.has('hand') || k('Space'));
+    this.run = !this.inCar && (held.has('run') || k('ShiftLeft', 'ShiftRight'));
     this.shoot = held.has('shoot') || k('KeyX', 'ControlLeft', 'ControlRight', 'KeyJ') || (!this.inCar && k('Space'));
     if (this.inCar) this.moveX = this.moveZ = 0;
     else {

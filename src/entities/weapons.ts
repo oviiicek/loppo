@@ -79,6 +79,28 @@ export function addWeapon(m: MeshBuilder, id: WeaponId, ox: number, oy: number, 
   }
 }
 
+/** things that lie about but are never held: a kebab and a vest */
+export function buildLoot(id: 'vest' | 'kebab', s: number): ArrayBuffer {
+  const m = new MeshBuilder();
+  const box = (x: number, y: number, z: number, sx: number, sy: number, sz: number, col: number) => m.box(x * s, y * s, z * s, sx * s, sy * s, sz * s, 0, c(col), true);
+  const ball = (x: number, y: number, z: number, rx: number, ry: number, rz: number, col: number) => m.ball(x * s, y * s, z * s, rx * s, ry * s, rz * s, c(col), 8, 6);
+  if (id === 'vest') {
+    box(0, -0.04, 0, 0.2, 0.42, 0.5, 0x1f2c48);
+    for (const z of [-0.17, 0.17]) box(0, 0.25, z, 0.2, 0.17, 0.14, 0x1f2c48);
+    for (const z of [-0.12, 0.12]) box(0.11, -0.13, z, 0.04, 0.13, 0.17, 0x34466e);
+    box(0.11, 0.09, 0, 0.03, 0.07, 0.34, 0xd9dde6);
+  } else {
+    // a kebab in its paper, standing up
+    m.cylinder(0, 0, -0.3 * s, 0.08 * s, 0.07 * s, 0.17 * s, 9, c(0xf1ece0));
+    m.cylinder(0, 0, 0.06 * s, 0.22 * s, 0.17 * s, 0.19 * s, 9, c(0xd9a55a));
+    ball(0.02, 0.27, -0.07, 0.11, 0.08, 0.1, 0x8a4a22);
+    ball(-0.04, 0.3, 0.06, 0.11, 0.07, 0.1, 0x6fb03a);
+    ball(0.07, 0.28, 0.07, 0.07, 0.07, 0.07, 0xd23a2a);
+    ball(-0.06, 0.29, -0.04, 0.07, 0.06, 0.07, 0xf4f0e0);
+  }
+  return m.data();
+}
+
 export function buildWeapon(id: WeaponId, scale: number): ArrayBuffer {
   const m = new MeshBuilder();
   addWeapon(m, id, 0, 0, 0, scale);

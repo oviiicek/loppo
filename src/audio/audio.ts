@@ -441,6 +441,40 @@ export class Audio {
     if (!this.gate('hurt', 0.25)) return;
     this.blip(48, 0.12, 'sawtooth', 0.14, 0, 700);
   }
+  /** long, wet and unmistakable */
+  fart() {
+    if (!this.gate('fart', 0.5)) return;
+    const ctx = this.ctx!;
+    const t = ctx.currentTime;
+    const dur = 0.75 + Math.random() * 0.4;
+    const o = ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(90 + Math.random() * 30, t);
+    o.frequency.exponentialRampToValueAtTime(46 + Math.random() * 14, t + dur);
+    // the flutter of it
+    const lfo = ctx.createOscillator();
+    lfo.type = 'square';
+    lfo.frequency.setValueAtTime(24 + Math.random() * 10, t);
+    lfo.frequency.linearRampToValueAtTime(12 + Math.random() * 7, t + dur);
+    const bend = ctx.createGain();
+    bend.gain.value = 26;
+    lfo.connect(bend).connect(o.frequency);
+    const low = ctx.createBiquadFilter();
+    low.type = 'lowpass';
+    low.frequency.value = 620;
+    low.Q.value = 5;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+    g.gain.setValueAtTime(0.5, t + dur * 0.65);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(low).connect(g).connect(this.sfx);
+    o.start(t);
+    lfo.start(t);
+    o.stop(t + dur + 0.05);
+    lfo.stop(t + dur + 0.05);
+    this.noise(dur * 0.7, 340, 'lowpass', 0.22);
+  }
   explosion(dist: number) {
     if (dist > 120 || !this.gate('explosion', 0.2)) return;
     const v = 1 - dist / 140;

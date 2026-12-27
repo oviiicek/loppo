@@ -87,6 +87,7 @@ export class Wanted {
   }
 
   private shoutAgain = 0;
+  private hinted = false;
 
   /** one officer at a time, and not all the time */
   holler(text: string, follow: () => { x: number; y: number; z: number } | null, megaphone = false, voice: VoiceId = pick<VoiceId>(['cop', 'cop2'])) {
@@ -140,14 +141,25 @@ export class Wanted {
       return;
     }
     const cops = this.cops();
+    // a man on foot can slip round a corner; a car is heard a street away
+    const afoot = !p.vehicle;
+    if (afoot && !this.hinted && !g.dialog) {
+      this.hinted = true;
+      g.message('Drž BĚH a zmiz jim z očí!', 'info');
+    }
     let seen = false;
     for (const v of cops) {
+      if (v.blind > 0) continue;
       const d = dist(v.x, v.z, p.x, p.z);
-      if (d < 26 || (d < 60 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.2))) seen = true;
+      if (d < (afoot ? 14 : 26) || (d < 60 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.2))) seen = true;
     }
-    if (g.peds.list.some((o) => o.cop && o.state !== 'down' && dist(o.x, o.z, p.x, p.z) < 24)) seen = true;
+    const spots = (o: { x: number; z: number }) => {
+      const d = dist(o.x, o.z, p.x, p.z);
+      return d < 24 && (!afoot || d < 10 || g.city.col.clear(o.x, o.z, p.x, p.z, 0.15));
+    };
+    if (g.peds.list.some((o) => o.cop && o.state !== 'down' && o.state !== 'dead' && spots(o))) seen = true;
     this.unseen = seen ? 0 : this.unseen + dt;
-    if (this.unseen > 10 + stars * 3.5) {
+    if (this.unseen > (afoot ? 7 + stars * 2.5 : 10 + stars * 3.5)) {
       this.clear();
       g.message('Setřásl jsi je!', 'good');
       g.narrate(NARR.escaped);

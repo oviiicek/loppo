@@ -13,12 +13,14 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 | | Mobil | Počítač |
 |---|---|---|
 | Chůze | páčka vlevo | WASD / šipky |
+| Běh | drž BĚH | Shift |
+| Prd (po kebabu) | PRD | G |
 | Řízení | šipky vlevo, plyn a brzda vpravo | WASD / šipky |
 | Ruční brzda | tlačítko | mezerník |
 | Nastoupit / vystoupit | tlačítko | E |
 | Útok / střelba | tlačítko | X |
 | Zaměřit člověka | klepni na něj | klik |
-| Vybrat zbraň | ikona nad tlačítkem | Q |
+| Vybrat zbraň | lišta nahoře | 1–7, Q |
 | Klakson / rádio | tlačítka | H / R |
 
 ## Co ve hře je
@@ -28,11 +30,14 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 - policie s hvězdičkami (od tří hvězd střílí), lakovna, špitál, služebna
 - zbraně: pěsti, vánoční kapr, lopata po hrobníkovi, barvička, dědova pistole, samopal, myslivecká dvojka, slivovice a silvestrovská rachejtle
 - Železářství U Reza (na mapě „Zbraně“) prodává, něco se taky válí po městě
+- neprůstřelná vesta (u Reza, nebo ji „vypůjčit“ strážníkům před služebnou)
+- kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
+- když tě honí policie, běž a zmiz jim z očí za roh
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
 - lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku
 - český dabing postav, vypravěče a rádia (dá se vypnout v menu)
 - 9 druhů aut, tramvaj, vlak, chodci s názorem
-- rádio v autě s vlastními sprostými písničkami (18+), titulky a zprávami o tobě
+- tři rádia v autě po šesti vlastních sprostých písničkách (18+), titulky a zprávami o tobě
 - 12 zlatých trpaslíků
 - postup se ukládá sám
 
@@ -40,7 +45,7 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 
 ```sh
 npm install
-./build.sh          # dist/kseft.html (jeden soubor) a dist/app/ (instalovatelný web)
+./build.sh          # dist/kseft.html s písničkami v dist/radio/ a dist/app/ (instalovatelný web)
 ./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky

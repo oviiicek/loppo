@@ -8,7 +8,7 @@ import { WARES } from '../game/goods.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
-const ICONS: Record<WeaponId | 'health', string> = {
+const ICONS: Record<WeaponId | 'health' | 'vest', string> = {
   fists: 'M6 11V6.5a1.5 1.5 0 0 1 3 0V10h.6V5a1.5 1.5 0 0 1 3 0v5h.6V6a1.5 1.5 0 0 1 3 0v4h.6V8a1.5 1.5 0 0 1 3 0v6c0 4.400-3.100 8-7.500 8S5.600 19.500 4.500 16L3.400 12.400c-.3-1.300 1.100-2.200 2.100-1.300z',
   carp: 'M1.5 12C4.500 7 8 5.500 11.500 5.500c4.200 0 6.700 3.200 7.800 4.500L23 6.500v11L19.300 14c-1.100 1.300-3.600 4.500-7.800 4.500-3.500 0-7-1.500-10-6.500zM7 9.200a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z',
   shovel: 'M15.500 1.500l7 7-1.600 1.600-2-2-6 6c1.100 1.700.9 4-.6 5.5L8 24 0 16l4.400-4.300c1.500-1.500 3.800-1.700 5.5-.6l6-6-2-2z',
@@ -19,8 +19,9 @@ const ICONS: Record<WeaponId | 'health', string> = {
   molotov: 'M10 9h4v2.500l2 2V23H8v-9.500l2-2zM12.500 0c3 2.5 3 5 1.500 7.500h-4C8.500 5.5 9.500 4 11 3c0 1.500.5 2 1.500 2 0-2-.5-3-0-5z',
   rocket: 'M14 3c4-1.500 6.500-1.500 7.500-.500s1 3.500-.500 7.500l-6 6.500-2.500-.500-3 3.500-.500-4-3-1.500-4-.500 3.500-3L5 12zm2 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 16l3 3-6 3z',
   health: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+  vest: 'M6 2h3.500c.3 2 1.200 3 2.500 3s2.200-1 2.500-3H18v5l2.500 2.500V22H3.500V9.500L6 7zM6.500 13v3.500h4V13zM13.500 13v3.500h4V13z',
 };
-const icon = (id: WeaponId | 'health') => `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${ICONS[id]}"/></svg>`;
+const icon = (id: WeaponId | 'health' | 'vest') => `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${ICONS[id]}"/></svg>`;
 
 /** acts on the first touch of any finger, also while another one holds the stick */
 const press = (el: HTMLElement, fn: () => void) =>
@@ -98,7 +99,10 @@ export class Panels {
     if (busy) return;
     const car = !!g.player.vehicle;
     if (this.changed('mode', car ? 'car' : 'foot')) $('panels').dataset.mode = car ? 'car' : 'foot';
-    if (this.changed('verb', g.arms.active)) $('shootLabel').textContent = WEAPONS[g.arms.active].verb;
+    if (this.changed('verb', g.arms.active)) {
+      $('shootLabel').textContent = WEAPONS[g.arms.active].verb;
+      $('shootIcon').setAttribute('d', ICONS[g.arms.active]);
+    }
     this.weapons(car);
     this.talk(g.focus.talker);
   }

@@ -81,7 +81,12 @@ void main() {
     p.y = pivot + r.x*sa + r.y*ca;
   }
   p.y += abs(cos(iA.a)) * 0.05 * min(1.0, iC.a*2.0);
-  if (part == 0 || part == 3 || part == 4) col *= iA.rgb;
+  // a shirt more than two red means a vest over it: the chest goes navy, the sleeves stay
+  vec3 shirt = iA.rgb;
+  bool vest = shirt.r > 1.5;
+  if (vest) shirt.r -= 2.0;
+  if (part == 0 && vest) col *= vec3(0.08, 0.11, 0.2);
+  else if (part == 0 || part == 3 || part == 4) col *= shirt;
   else if (part == 1 || part == 2) col *= iB.rgb;
   else if (part == 6) col *= iC.rgb;
   if (iB.a > 0.5) {

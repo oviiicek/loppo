@@ -1,6 +1,8 @@
 """the car radio and the song list: songs start, change, pause, resume and show their words"""
-import time
+import pathlib, time
 from h import run
+
+SUNG = len(list((pathlib.Path(__file__).resolve().parent.parent / 'radio/songs').glob('*.mp3')))
 
 SETUP = """() => {
   const k = window.kseft, G = k.game, p = G.player;
@@ -26,14 +28,14 @@ def t(g):
         time.sleep(seconds)
 
     songs = g.ev("() => kseft.audio.radio.songs.map((s) => [s.id, s.station, s.title, s.duration, s.lines.length])")
-    check("all songs are in the page", len(songs) == 6, songs)
+    check("every sung song is listed", len(songs) == SUNG, [len(songs), SUNG])
 
     g.ev("() => { const G = kseft.game, p = G.player; G.peds.reset(); p.place(236, 244); const v = G.spawnVehicle('kuna', 236, 246, 0); G.enterNow(v); G.snapCamera(); kseft.audio.station = 0; G.dialog = null; }")
     g.ev("() => T.tick(30)")
     real(1.5)
     g.ev("() => T.tick(5)")
     st = g.ev("() => { const r = kseft.audio.radio; return [r.busy, kseft.audio.context.state, r.caption()]; }")
-    check("getting in a car starts the station's first song", st[0], st)
+    check("getting in a car starts a song of the station", st[0], st)
     real(2.5)
     g.ev("() => { T.tick(2); for (let i = 0; i < 3; i++) kseft.hud.update(0.1); }")
     lyric = g.ev("() => [!document.getElementById('lyric').hidden, document.getElementById('lyric-text').textContent]")
