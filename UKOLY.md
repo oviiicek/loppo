@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2026-12-27 20:45: směna měří, co hru na slabším mobilu brzdí, a zrychluje dvě největší věci (Fronta 1).
 
 ## Fronta
 
