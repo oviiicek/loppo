@@ -3,14 +3,14 @@ name: KŠEFT rádio
 # sings the radio songs that are new or changed (ACE-Step 1.5 on the runner's CPU) and commits them
 on:
   push:
-    branches: [kseft, kseft-radio]
+    branches: [kseft-radio2]
     paths: ['radio/songs.json', 'tools/radio.py', '.github/workflows/kseft-radio.yml']
 
 permissions:
   contents: read
 
 concurrency:
-  group: kseft-radio
+  group: kseft-radio2
 
 env:
   ACE_CPP: dea01b490beb0a58dfd6d4b8d37bfb8392236176
