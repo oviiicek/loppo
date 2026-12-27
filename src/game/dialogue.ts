@@ -132,7 +132,7 @@ export const SCRIPT = {
 
   prase1: L(KROUPA, '<fear> Ogare, katastrofa! Zdrhlo mi prase. Dva metráky, slyší na jméno Exekutor.', 'Sousedi už brúsijú nože. Kdo ho chytne první, ten má zabijačku. A já enom oči pro pláč.'),
   prase2: L(ME, 'A jak se chytá dvoumetrákový prase, do prdele?'),
-  prase3: L(KROUPA, 'Traktorem. Drž sa u něho, až sa uhoní. Potom si vyleze na střechu samo, je línej po mně.', 'A na sousedy trúb jak blázen, klaksonu sa bojíja. Idi, kurňa, idi!'),
+  prase3: L(KROUPA, 'Traktorem. Drž sa u něho, až sa uhoní. Potom si vyleze na střechu sám, je línej po mně.', 'A na sousedy trúb jak blázen, klaksonu sa bojíja. Idi, kurňa, idi!'),
   praseDoma1: L(KROUPA, '<happy> Exekutor! Ty můj chlapečku tlustej! Šak sem sa už bál, že tě sežerú bez hořčice.', 'Tady máš tři tisíce. A v sobotu přijdi, bude zabijačka.'),
   praseDoma2: L(ME, '<surprise> Počkej. Jaká zabijačka?'),
   praseDoma3: L(KROUPA, 'No šak jeho. Já sem neřekl, že ho chcu zachránit. Já sem řekl, že ho chcu první.'),
@@ -988,7 +988,7 @@ export const TRIP_BACK = ['No konečně. Tramvaj jezdí častějc.', 'Eště jed
 
 /** the neighbours after the pig: on its heels, chased off, too late */
 export const HUNT = ['<angry> Stoj, ty jitrnico na nohách!', '<happy> Ovar! Už cítím ovar!', 'Já ho viděl první! Mám nůž aj hořčicu!'];
-export const HUNT_OFF = ['<fear> Utíkajte, je to magor!', '<scream> Kurňa, on nebrzdí!', '<fear> Já su vegetarián! Vod teďka!'];
+export const HUNT_OFF = ['<fear> Utíkajte, je to magor!', '<scream> Kurňa, on nebrzdí!', '<fear> Já su vegetarián! Od včilka!'];
 export const HUNT_LOST = ['<angry> Zloději prasat! A já už měl nabróšeno!', '<sad> Tož zasej budú enom brambory.', '<upset> Zavolám na tebe myslivce, ty cype!'];
 
 /** somebody gets in the way of a fire engine full of beer */
