@@ -31,6 +31,7 @@ Definice jsou v `.claude/agents/`, fronta práce a deník směn v `UKOLY.md`.
 ```sh
 ./build.sh                 # typy a dist/kseft.html, asi 2 s
 python3 test/story.py      # robot projde celý příběh
+python3 test/jobs.py       # prase, stodola, samolepky, zájezd a hrob, včetně druhých konců
 python3 test/arms.py       # zbraně, obchod, zaměřování, rozhovory
 python3 test/street.py     # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py      # rádio, asi půl minuty
