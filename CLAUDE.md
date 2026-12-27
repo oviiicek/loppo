@@ -38,6 +38,7 @@ python3 test/chase.py      # útěk před policií, vesta, kebab, kdo může za 
 python3 test/silvestr.py   # 31. 12. a 1. 1.: ohňostroj, hlášky, půlnoc
 python3 test/voice.py      # dabing: balíky vedle stránky, pozdní i chybějící hlas
 python3 test/kresleni.py   # kreslí se jen to, co je vidět; strop na vrcholy a volání
+python3 test/update.py     # nabídka nové verze v menu appky
 python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze hry
 ```
 
@@ -66,6 +67,7 @@ python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze h
 - Směna agentů vydává do `kseft` sama, když projde sestavení a testy. V běžném chatu vydávej, až když si o to majitel řekne.
 - Ostatní větve `kseft-*` patří jiným chatům: koukat ano, vydávat ne. Výjimka je `kseft-agenti`, kam si směny odkládají nedodělanou práci.
 - Před pushem vždycky pull s rebase, nikdy force push. Konflikt ve `voice/lines.json` vyřeší nové `node tools/lines.ts`.
+- Nadpis posledního commitu v pushi ukazuje appka hráčům v menu jako „Nového: …“ (začátek `KŠEFT: ` a `směna hotová, ` se odřízne), tak ho piš pro ně.
 - Jedna věc = jeden commit, ať jde vrátit přes `git revert`. Zpráva česky a z pohledu hráče: `KŠEFT: policajti už nestřílí skrz zeď`.
 
 ## Styl
