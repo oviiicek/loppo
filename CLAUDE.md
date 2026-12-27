@@ -34,11 +34,14 @@ python3 test/story.py      # robot projde celý příběh
 python3 test/arms.py       # zbraně, obchod, zaměřování, rozhovory
 python3 test/street.py     # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py      # rádio, asi půl minuty
+python3 test/chase.py      # útěk před policií, vesta, kebab, kdo může za výbuch
+python3 test/silvestr.py   # 31. 12. a 1. 1.: ohňostroj, hlášky, půlnoc
 python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze hry
 ```
 
 - Testy hrají `dist/kseft.html`, takže před nimi vždycky `./build.sh`.
 - Čti výpis, ne návratový kód: některé testy skončí nulou, i když napíšou `FAIL`.
+- Testy mají datum připíchnuté na 15. 12. 2026. Jiný den: `run(t, date='2026-12-31')`.
 - `GPU stall due to ReadPixels` a `404 (File not found)` jsou neškodné.
 - Fotky padají do `/tmp/shots`. Po změně vzhledu se na ně podívej, zelený test nestačí.
 
