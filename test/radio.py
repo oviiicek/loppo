@@ -87,11 +87,14 @@ def t(g):
     real(3.5)
     st = g.ev("() => [kseft.audio.radio.playing && [kseft.audio.radio.playing.song.id, +kseft.audio.radio.playing.t.toFixed(1)], document.querySelectorAll('#song-lyrics p').length, document.querySelector('#song-lyrics p.now')?.textContent ?? null]")
     check("a song plays from the list", st[0] and st[0][1] > 1 and st[1] > 4, st)
-    # let the game's own loop run again
+    # let the game's own loop run again (some songs play a good while before anybody sings)
     g.pg.evaluate("() => { window.__hold = false; for (const cb of window.__queue.splice(0)) requestAnimationFrame(cb); }")
-    real(1.0)
+    for _ in range(60):
+        real(0.5)
+        st = g.ev("() => document.querySelector('#song-lyrics p.now')?.textContent ?? null")
+        if st:
+            break
     g.shot("r2-songs", draw=False)
-    st = g.ev("() => document.querySelector('#song-lyrics p.now')?.textContent ?? null")
     check("the sung line is marked", st, st)
     g.pg.evaluate("window.__hold = true")
     g.pg.tap("#songs-close")
