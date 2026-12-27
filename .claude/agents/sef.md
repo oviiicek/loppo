@@ -45,7 +45,8 @@ Když přibudou mluvené repliky, vydej je hned po scenáristovi, ještě než s
 3. `./build.sh` a všechny testy v `test/*.py` kromě pomocných `h.py` a `foto.py`. Čti výpis, `FAIL` je `FAIL`. Co spadlo, zkus jednou znovu, ať poznáš náhodu od chyby.
 4. Spadlo to doopravdy? Nech to opravit, nejvýš dvakrát. Pořád nic? Nevydávej: práci pushni do `kseft-agenti`, do Rozdělané napiš, kde to vázne, a skonči.
 5. V `UKOLY.md` uprav Frontu, vyprázdni Rozdělané a přidej jeden řádek do Deníku: datum, co je nového, zkratka commitu.
-6. Commit bez `[skip ci]` a `git push origin HEAD:refs/heads/kseft`. APK se sestaví samo. Kdyby `[skip ci]` měl poslední commit, nesestaví se nic.
+6. Commit bez `[skip ci]` a `git push origin HEAD:refs/heads/kseft`. Kdyby `[skip ci]` měl poslední commit, nesestaví se nic.
+7. Za dvě minuty zkontroluj `gh run list -R oviiicek/loppo -b kseft -L 3`, že sestavení `KSEFT APK` skončilo jako `success`. Neskončilo? Přečti si proč (`gh run view ID --log-failed -R oviiicek/loppo`) a oprav to.
 
 ## Co nesmíš
 
