@@ -1458,6 +1458,7 @@ export function buildCity(christmas: boolean): City {
   place('trafika', 'Trafika babky Libuše', shopDoors.TRAFIKA.x, shopDoors.TRAFIKA.z);
   place('vecerka', 'Večerka', shopDoors['VEČERKA'].x, shopDoors['VEČERKA'].z);
   place('panelak', 'Babčin panelák', 458, 120);
+  place('koza', 'Hospoda U Kozy', 477.5, 28.8);
 
   // ---------- sidewalk loops for walkers ----------
   for (let j = 1; j <= 5; j++)

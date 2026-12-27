@@ -62,9 +62,10 @@ export const BOSS = 'Pan Kocourek';
 export const SHOPMAN = 'Prodavač';
 export const PRIEST = 'Farář';
 export const REZA = 'Železář Reza';
+export const KROUPA = 'Strejc Kroupa';
 
 const VOICE_OF: Record<string, VoiceId> = {
-  [ME]: 'tonda', [BABKA]: 'babka', [FRANTA]: 'franta', [RUDA]: 'ruda', [BOSS]: 'boss', [SHOPMAN]: 'shop', [PRIEST]: 'priest', [REZA]: 'reza',
+  [ME]: 'tonda', [BABKA]: 'babka', [FRANTA]: 'franta', [RUDA]: 'ruda', [BOSS]: 'boss', [SHOPMAN]: 'shop', [PRIEST]: 'priest', [REZA]: 'reza', [KROUPA]: 'strejc',
 };
 
 /** subtitles never show the delivery tags the voice uses */
@@ -128,6 +129,49 @@ export const SCRIPT = {
   kseft5: L(ME, '<surprise> Cože?! To si ze mě děláte prdel!'),
   kseft6: L(BOSS, 'Klid. Pojištěný je jako zlatý. Vítejte ve firmě, partnere. Padesát tisíc, doklad nečekejte.'),
   kseft7: L(BABKA, '<happy> Tondo! Viděla jsem tě v televizi. Konečně jsi někdo. Zítra mi přivezeš uhlí, ty hvězdo posraná.'),
+
+  prase1: L(KROUPA, '<fear> Ogare, katastrofa! Zdrhlo mi prase. Dva metráky, slyší na jméno Exekutor.', 'Sousedi už brúsijú nože. Kdo ho chytne první, ten má zabijačku. A já enom oči pro pláč.'),
+  prase2: L(ME, 'A jak se chytá dvoumetrákový prase, do prdele?'),
+  prase3: L(KROUPA, 'Traktorem. Drž sa u něho, až sa uhoní. Potom si vyleze na střechu samo, je línej po mně.', 'A na sousedy trúb jak blázen, klaksonu sa bojíja. Idi, kurňa, idi!'),
+  praseDoma1: L(KROUPA, '<happy> Exekutor! Ty můj chlapečku tlustej! Šak sem sa už bál, že tě sežerú bez hořčice.', 'Tady máš tři tisíce. A v sobotu přijdi, bude zabijačka.'),
+  praseDoma2: L(ME, '<surprise> Počkej. Jaká zabijačka?'),
+  praseDoma3: L(KROUPA, 'No šak jeho. Já sem neřekl, že ho chcu zachránit. Já sem řekl, že ho chcu první.'),
+  praseVana1: L(ME, 'Babi, potřebuju u tebe na chvíli někoho schovat. Má dva metráky a je dost nervózní.'),
+  praseVana2: L(BABKA, '<surprise> Prase? Do vany? Tam už mám kapra, ty trubko!', '<sigh> No dobře. Aspoň bude s kým mluvit. Děda taky jenom chrochtal a nikdo se nedivil.', 'Kapra si vem, ten musí pryč. A tady máš patnáct stovek na brambory, ať máme co žrat. Teda já a on.'),
+
+  bal1: L(FRANTA, '<fear> Tondo, do prdele! Hasiči mají bál a v Prdelicích hoří stodola. Velitel už potřetí bleje do tomboly.', 'Nikdo z nich netrefí na hajzl, natož k požáru. Auto stojí venku. To jediný je dneska střízlivý.'),
+  bal2: L(ME, 'Já ale nejsem hasič.'),
+  bal3: L(FRANTA, 'Umíš zapnout maják? Tak seš hasič.', 'Akorát maj prázdnou cisternu, udělali si z ní kluziště. Stav se u pivovaru a načepuj, co poteče.'),
+  bal4: L(BOSS, 'Pane Tondo, slyším, že jedete hasit mou stodolu. Nespěchejte. Bezpečnost především.', 'Je pojištěná na půl milionu. Když ji uhasíte, máte můj dík. Když lehne popelem, máte šest tisíc.'),
+  bal5: L(ME, 'A co je v ní?'),
+  bal6: L(BOSS, 'Seno. Nářadí. A od včerejška účetnictví.'),
+  balUhasil1: L(KROUPA, '<surprise> Tys to uhasil pivem? <sad> Ogare, to je hřích. <happy> Ale krásnej.', 'Celá dědina tam leží a líže trámy. Tady máš dva a půl tisíca a slivovicu na cestu.'),
+  balUhasil2: L(ME, 'A Kocourkovo účetnictví?'),
+  balUhasil3: L(KROUPA, '<laugh> Suchý jak troud. V neděli sa čte v kostele místo kázání. Farář už dvakrát omdlel.'),
+  balShorela1: L(BOSS, '<sad> Strašná tragédie, pane Tondo. Takhle vypadají slzy za půl milionu.', 'Účetnictví netrpělo. Hořelo rychle.', '<happy> Šest tisíc, přesně jak jsme si neřekli.'),
+  balShorela2: L(ME, 'A co hasiči?'),
+  balShorela3: L(BOSS, 'Dostali medaili. Za to, že nepřekáželi.'),
+
+  exekutor1: L(BABKA, '<upset> Tondo, byl tu exekutor! Polepil mi telku, gauč, křečka i mě!', 'Mám samolepku na zádech a nedosáhnu na ni. Teď sem majetek státu, do prdele.'),
+  exekutor2: L(ME, 'Za co, babi?'),
+  exekutor3: L(BABKA, 'Za rádio. Poplatek z roku devadesát čtyři. A to rádio už tehdy nehrálo.', 'Teď straší u nás na sídlišti. Vem mu auto, samolepky vozí v kufru. A polep s nima starostu, ten má majetku, že neví, co je čí.'),
+  exekutor4: L(BABKA, '<laugh> Přijel a odvez všecko! Rysa, kašnu, radnici i starostu.', 'Prej seděl v dodávce mezi skříní a lednicí a chtěl právníka. Toho odvezli taky.'),
+  exekutor5: L(ME, 'A tvoje telka?'),
+  exekutor6: L(BABKA, 'Tu tady nechal. Prej je tak stará, že by musel připlatit.', 'Tady máš čtyři a půl tisíce, našly se v gauči. A sundej mi tu samolepku, kouše.'),
+
+  zajezd1: L(BOSS, 'Pane Tondo, mám srdce ze zlata. Pozval jsem naše seniory na výlet. Zcela zdarma.', 'Zaplatí až na místě. Hrnec za devět tisíc, poklička zvlášť. Dveře se zamykají zvenčí.', 'Autobus bohužel nedorazil. Řidič si přečetl smlouvu.'),
+  zajezd2: L(ME, 'A v čem je mám jako vozit?'),
+  zajezd3: L(BOSS, 'V náklaďáku. Dovnitř se nevejdou, tam jsou hrnce. Takže na střeše. Senioři milují výhled.', 'Platím od kusu. Od živého kusu, pane Tondo. Minule jsme si nerozuměli.'),
+  zajezd4: L(BABKA, '<happy> Co čumíš, ogare? Celou cestu ti sedím na střeše a ani nepozdravíš!'),
+  zajezdVse: L(BABKA, 'Dojely sme všecky. Vlasta brečela štěstím a Jarmila se počůrala. To byl výlet!'),
+  zajezdPar: L(BABKA, 'Pár jich vypadlo v zatáčkách. Nevadí, dojdou pěšky. Doktor jim stejně předepsal pohyb.'),
+  zajezdMalo: L(BABKA, '<upset> Půlka jich leží po příkopech, ty hovado! Ještě že sem se držela Vlasty. A Vlasta komína.'),
+  zajezd5: L(ME, 'A co ty hrnce? Prodal vám něco?'),
+  zajezd6: L(BABKA, 'Kocourek? Zamkl dveře, jak měl v plánu. Akorát že klíč sme měly my.', '<laugh> Koupil od nás dvacet svetrů. Po devíti tisících. Rukávy zvlášť.', 'Tady máš za odvoz. A hrnec. Ten je zadarmo, poctivě ukradenej.'),
+
+  hrob1: L(PRIEST, 'Á, Tondo. Koukáš na hrob s výhledem? Klidná lokalita, tichý sousedi, žádný domovní schůze.', 'Dvacet pět tisíc a je tvůj na věčnost. Výpovědní lhůta není.'),
+  hrob2: L(ME, 'A šlo by tam bydlet už teď?'),
+  hrob3: L(PRIEST, 'Proč ne. Půlka farnosti taky žije jenom na papíře.', 'Hlavně v noci nechrápej. Posledně mi kvůli tomu utekla celá pohřební kapela.'),
 };
 
 // ---------------------------------------------------------------- people in the street
@@ -725,6 +769,10 @@ export const TITLES: Record<string, string> = {
   clona: 'Kouřová clona',
   zavod: 'Brodský okruh',
   kseft: 'Velký kšeft',
+  prase: 'Prase zdrhlo',
+  bal: 'Hasičský bál',
+  exekutor: 'Ťuk, ťuk',
+  zajezd: 'Zájezd s hrncema',
 };
 
 export const BUSTED = [
@@ -787,6 +835,12 @@ export const NEWS_AFTER: Record<string, string> = {
   clona: 'Neznámý muž hodinu trápil policii. Policie: Byl to plánovaný výcvik.',
   zavod: 'Noční závod? Policie nic neviděla, měla noční směnu.',
   kseft: 'Z radnice zmizela zlatá socha. Starosta tvrdí, že byla sádrová. Pojišťovna tvrdí opak.',
+  prase: 'Ztracené prase z Dolních Prdelic se našlo. V sobotu bude mít rozlučku. S hořčicí.',
+  praseVana: 'Nájemníci paneláku si stěžují na chrochtání ve stoupačkách. Babička Libuše tvrdí, že je to pračka.',
+  bal: 'Stodola v Prdelicích byla uhašena pivem. Hasiči pláčou, že u toho nebyli.',
+  balShorela: 'Stodola pana Kocourka lehla popelem. Pojišťovna drží smutek, pan Kocourek účtenku.',
+  exekutor: 'Exekuce na radnici: zabaveno auto, kašna i starosta. V dražbě za něj nikdo nedal ani stovku.',
+  zajezd: 'Předváděcí akce v Prdelicích skončila. Pořadatel přišel o hrnce, kalhoty a víru v seniory.',
 };
 
 export const STATION_LINES = [
@@ -879,6 +933,7 @@ export const TO: Record<string, string> = {
   vecerka: 'Do večerky. Došel mi rum.',
   panelak: 'K paneláku na sídlišti. Kde smrdí výtah.',
   zbrane: 'Do železářství U Reza. Pro hřebíky. <laugh> Jasně, pro hřebíky.',
+  koza: 'Do Prdelic, ke Kozovi. Prej tam ještě umí čepovat.',
 };
 
 export const HELLO: Reaction = {
@@ -922,6 +977,43 @@ export const REZA_SOLD = [
   'Dík. Kdyby to nefungovalo, tak to po něm hoď.',
 ];
 export const REZA_POOR = 'Bez peněz ani hřebík, somráku.';
+
+// ---------------------------------------------------------------- the side jobs
+
+/** pensioners on the roof of a lorry: waiting for it, holding on, letting go, climbing back up */
+export const TRIP_WAIT = ['Tož kde je ten autobus? Mám řízky a žízeň.', 'Prej hrnce zadarmo! Taková blbost. Jedu!', 'Já jedu enom kvůli chlebíčkom. A kvůli šoférovi.'];
+export const TRIP_HOLD = ['<scream> Brzdi, kurňa! Vlasta visí za trenky!', '<scream> Pomalu, ogare! Mám novej kyčel!', '<scream> Ježišmarjá, už vidím dědu! A mračí sa!'];
+export const TRIP_FALL = ['<scream> Vlasto, já letím!', '<angry> Vrať sa pro mě, ty hovado!', '<scream> Au! Řízky! Zachraňte řízky!'];
+export const TRIP_BACK = ['No konečně. Tramvaj jezdí častějc.', 'Eště jednou a jedu stopem.', '<laugh> To bylo lepší než na púti! Eště!'];
+
+/** the neighbours after the pig: on its heels, chased off, too late */
+export const HUNT = ['<angry> Stoj, ty jitrnico na nohách!', '<happy> Ovar! Už cítím ovar!', 'Já ho viděl první! Mám nůž aj hořčicu!'];
+export const HUNT_OFF = ['<fear> Utíkajte, je to magor!', '<scream> Kurňa, on nebrzdí!', '<fear> Já su vegetarián! Vod teďka!'];
+export const HUNT_LOST = ['<angry> Zloději prasat! A já už měl nabróšeno!', '<sad> Tož zasej budú enom brambory.', '<upset> Zavolám na tebe myslivce, ty cype!'];
+
+/** somebody gets in the way of a fire engine full of beer */
+export const BEERED: Reaction = {
+  town: [p('Pivo z nebe! Já věděl, že Bůh je Čech!', 'Pivo z nebe! Já věděla, že Bůh je Čech!'), p('Ty vole, prší desítka!'), p('Mámo, přines kýbl!')],
+  village: [p('Pivo! Zadarmo! Vzbuďte dědu!'), p('Otvírajte huby, prší!'), p('Kurňa, a já mám deštník!')],
+};
+
+export const BAILIFF = '<angry> To je krádež! Tady kradu já!';
+export const MAYOR = ['<angry> Co mi to lepíte na záda?! Já jsem veřejnej majetek!', '<upset> Mně nemůžete nic zabavit! Všechno je psaný na manželku!'];
+/** Tonda, one sticker after another */
+export const STUCK = {
+  rys: 'Rys zabavenej. Leasing pláče.',
+  radnice: 'Radnice zabavená. Úřední hodiny zůstávaj žádný.',
+  kasna: 'Kašna zabavená. I s holubama.',
+  slib: 'Volební slib zabavenej. Stejně byl prázdnej.',
+  sluzebna: 'Služebna zabavená. Nikdo si nevšiml, maj oběd.',
+  starosta: 'Starosta zabavenej. Odhadní cena stovka.',
+};
+
+/** the plot with a view */
+export const GRAVE_POOR = 'Na věčnost se nepůjčuje, synu. Přijď, až budeš mít dvacet pět tisíc.';
+export const GRAVE_SOLD = 'Vítej doma, synu. Klíč je pod věncem.';
+export const GRAVE_UP = ['Vyspanej jak mrtvola.', 'Dobrý ráno, sousedi. <sigh> Zase nikdo.', 'Tady je klid. Jenom ty červi furt něco chtěj.'];
+export const COP_LOST = '<surprise> Kde je? Ten se snad propadl do země!';
 
 // ---------------------------------------------------------------- everything, for the voice generator
 
@@ -997,6 +1089,23 @@ export function allSays(): Say[] {
   add('gnome', 'chat', ...GNOMES);
   add('reza', 'talk', ...REZA_HELLO, ...REZA_SOLD);
   add('reza', 'upset', REZA_POOR);
+  // the side jobs: only one sort of people says these
+  const some = (who: Persona, m: Mood, lines: string[]) => {
+    for (let n = 0; n < ACTORS; n++) add(actorOf(who, n), m, ...share(lines, n));
+  };
+  some('tetka', 'chat', TRIP_WAIT);
+  some('tetka', 'fear', TRIP_HOLD);
+  some('tetka', 'panic', TRIP_FALL);
+  some('tetka', 'chat', TRIP_BACK);
+  some('strejc', 'shout', HUNT);
+  some('strejc', 'fear', HUNT_OFF);
+  some('strejc', 'angry', HUNT_LOST);
+  react('happy', BEERED);
+  add('brnak2', 'angry', BAILIFF);
+  add('brnak3', 'upset', ...MAYOR);
+  add('tonda', 'dry', ...Object.values(STUCK), ...GRAVE_UP);
+  add('priest', 'talk', GRAVE_POOR, GRAVE_SOLD);
+  add('cop', 'surprise', COP_LOST);
   return out;
 }
 

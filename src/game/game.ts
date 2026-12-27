@@ -2,6 +2,7 @@
 import { Audio } from '../audio/audio.ts';
 import { Voices, type Speech, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
+import { PROPS, type Prop, type PropId } from '../entities/props.ts';
 import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
 import { clamp, damp, dist, lerp, smoothstep, TAU } from '../core/math.ts';
@@ -13,9 +14,10 @@ import { Fx } from './fx.ts';
 import { Arms, handAt, SLOTS } from './arms.ts';
 import type { PlaceId } from '../ui/places.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
+import { Extras, PLOT } from './extras.ts';
 import { Focus } from './focus.ts';
 import { Goods } from './goods.ts';
-import { Missions } from './missions.ts';
+import { Missions, STORY } from './missions.ts';
 import { Peds } from './peds.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
@@ -48,6 +50,7 @@ export interface Instances {
   gnome: Instanced;
   statue: Instanced;
   coffin: Instanced;
+  props: Record<PropId, Instanced>;
 }
 
 export interface Toast { text: string; kind: 'good' | 'bad' | 'info'; t: number }
@@ -80,16 +83,21 @@ export class Game {
   readonly arms: Arms;
   readonly focus: Focus;
   readonly goods: Goods;
+  readonly extras: Extras;
   /** the ironmonger's counter is open and the town waits */
   shop = false;
   /** somewhere a passer-by pointed to */
   waypoint: { x: number; z: number; label: string; t: number } | null = null;
   private shotNews = -999;
   private quipAt = -999;
+  /** when the hero last leaned on the horn */
+  honkedAt = -999;
   coffin: Coffin | null = null;
 
   /** true while the town is only the backdrop of the main menu */
   attracting = false;
+  /** a trial of a single job: leave the save alone */
+  private unsaved = false;
   private attractTime = 0;
   time = 0;
   /** minutes after midnight */
@@ -141,6 +149,7 @@ export class Game {
     this.arms = new Arms(this);
     this.focus = new Focus(this);
     this.goods = new Goods(this);
+    this.extras = new Extras(this);
   }
 
   // ---------- life cycle ----------
@@ -181,19 +190,22 @@ export class Game {
     this.focus.reset();
     this.village = null;
     this.goods.reset();
+    this.extras.reset();
     this.voices.stop();
     this.shop = false;
     this.waypoint = null;
-    this.shotNews = this.quipAt = -999;
+    this.shotNews = this.quipAt = this.honkedAt = -999;
   }
 
-  begin(continueSaved: boolean) {
+  begin(continueSaved: boolean, trial?: string) {
     this.reset();
+    this.unsaved = !!trial;
     this.attracting = false;
     this.audio.quiet = false;
     this.audio.radio.rewind();
     this.missions.done.clear();
     this.missions.gnomes.clear();
+    this.missions.flags.clear();
     this.player.money = 0;
     this.clock = 17 * 60 + 5;
     this.wet = 0;
@@ -205,6 +217,7 @@ export class Game {
         this.player.money = Number(s.money) || 0;
         for (const id of s.done ?? []) this.missions.done.add(String(id));
         for (const i of s.gnomes ?? []) this.missions.gnomes.add(Number(i));
+        for (const f of s.flags ?? []) this.missions.flags.add(String(f));
         Object.assign(this.stats, s.stats ?? {});
         this.arms.load(s.arms);
         at = { x: 368, z: 366 };
@@ -224,6 +237,23 @@ export class Game {
     this.missions.arm();
     const next = this.missions.next;
     this.message(next ? `${next.who} tě čeká – dojdi ke žluté značce.` : 'Vraní Brod je tvůj. Dělej si, co chceš.', 'info');
+    if (trial) this.tryOut(trial);
+  }
+
+  /** drop the hero next to one job, as if everything else were done; nothing of this is saved */
+  private tryOut(id: string) {
+    const { missions, player } = this;
+    for (const m of STORY) missions.done.add(m.id);
+    missions.done.delete(id);
+    const at = missions.next ? this.city.places[missions.next.giver] : PLOT;
+    if (!missions.next) player.money = 30000;
+    this.spawnVehicle('jezevec', at.x + 6, at.z + 9, 0);
+    player.place(at.x + 3, at.z + 8);
+    this.snapCamera();
+    this.traffic.prewarm();
+    this.peds.prewarm();
+    this.toasts = [];
+    this.message(missions.next ? `${missions.next.who} tě čeká – dojdi ke žluté značce.` : 'Hrob je na prodej u fialové značky. Tady máš na něj 30 000 Kč.', 'info');
   }
 
   /** the town going about its business behind the main menu */
@@ -283,8 +313,9 @@ export class Game {
   }
 
   save() {
+    if (this.unsaved) return;
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save() }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], flags: [...this.missions.flags], stats: this.stats, arms: this.arms.save() }));
     } catch {
       /* private mode: play without saving */
     }
@@ -380,6 +411,12 @@ export class Game {
 
   narrate(text: string, after?: ReturnType<Voices['say']>) {
     return (this.narration = this.voices.say('narr', text, { ch: 'narr', after }));
+  }
+
+  /** a certain song next in the car, if the radio has it */
+  tuneTo(song: string) {
+    const station = this.audio.radio.cue(song);
+    if (station !== null) this.audio.station = station;
   }
 
   setWaypoint(at: { x: number; z: number }, label: string) {
@@ -706,6 +743,11 @@ export class Game {
       input.pressed.clear();
       if (this.over.t <= 0) this.respawn();
     }
+    if (this.extras.hidden > 0) {
+      input.moveX = input.moveZ = 0;
+      input.shoot = false;
+      input.pressed.clear();
+    }
     if (input.pressed.has('enter')) p.toggleCar();
     if (input.pressed.has('horn') && p.vehicle) this.honk(p.vehicle);
     if (input.pressed.has('radio') && p.vehicle) this.tune();
@@ -713,7 +755,11 @@ export class Game {
     if (input.pressed.has('weapon') && !this.over) this.arms.cycle();
     for (let i = 0; i < SLOTS.length; i++) if (input.pressed.has(`slot${i}`) && !this.over) this.arms.pickSlot(i);
     input.pressed.clear();
-    if (input.shoot) this.arms.fire();
+    const trigger = this.missions.trigger;
+    if (input.shoot) {
+      if (trigger && p.vehicle === trigger.car) trigger.pull();
+      else this.arms.fire();
+    }
     this.focus.update();
 
     p.update(dt);
@@ -732,6 +778,8 @@ export class Game {
     this.coffin?.update(dt, this);
     this.lakovna();
     if (!this.over) this.missions.update(dt);
+    this.extras.update(dt);
+    this.extras.smoulder(dt);
     this.stats.km += (p.speed * dt) / 1000;
     this.emitters(dt);
     this.fx.update(dt);
@@ -762,6 +810,7 @@ export class Game {
       v.siren = !v.siren;
       return;
     }
+    this.honkedAt = this.time;
     this.audio.fanfare(v.spec.len > 6);
     this.peds.honked(v.x, v.z);
   }
@@ -1019,6 +1068,7 @@ export class Game {
     for (const m of Object.values(this.inst.vehicles)) m.n = 0;
     this.inst.person.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
     for (const set of [this.inst.held, this.inst.loose]) for (const id of HELD) if (set[id]) set[id]!.n = 0;
+    for (const id of PROPS) this.inst.props[id].n = 0;
 
     const put = (it: Instanced, ...f: number[]) => {
       if ((it.n + 1) * 16 > it.data.length) return;
@@ -1079,7 +1129,12 @@ export class Game {
       // the man with nothing to eat is never without a bottle
       if (o.bum && pose === 0) hold('molotov', o.x, o.z, o.a, pose);
     }
-    if (!v && !this.attracting) {
+    for (const o of this.missions.actors)
+      if (near(o.x, o.z)) put(o.female ? this.inst.woman : this.inst.person, o.x, o.y, o.z, o.a, o.shirt[0], o.shirt[1], o.shirt[2], o.phase, o.trousers[0], o.trousers[1], o.trousers[2], o.pose, o.hair[0], o.hair[1], o.hair[2], o.swing);
+    const things: Prop[] = [...this.missions.props];
+    this.extras.props(things);
+    for (const o of things) if (near(o.x, o.z, reach + 14)) put(this.inst.props[o.id], o.x, o.y, o.z, o.a, 1, 1, 1, 0, 0, 0, 0, o.roll ?? 0);
+    if (!v && !this.attracting && this.extras.hidden <= 0) {
       const downed = p.down > 0 || !!this.over;
       const pose = downed ? 1 : this.arms.pose();
       put(this.inst.person, p.x, 0, p.z, p.a, 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, pose, 0.3, 0.18, 0.08, p.swing);
@@ -1127,8 +1182,11 @@ export class Game {
 
     const markers = this.markerList;
     markers.length = 0;
-    if (!this.attracting) this.missions.markers(markers);
-    if (!v && !this.over && !this.attracting) markers.push({ x: p.x, z: p.z, r: 0.85, h: 0.04, color: [0.5, 0.55, 0.6] });
+    if (!this.attracting) {
+      this.missions.markers(markers);
+      this.extras.markers(markers);
+    }
+    if (!v && !this.over && !this.attracting && this.extras.hidden <= 0) markers.push({ x: p.x, z: p.z, r: 0.85, h: 0.04, color: [0.5, 0.55, 0.6] });
     if (!this.attracting) {
       for (const s of this.goods.list) if (s.wait <= 0 && near(s.x, s.z)) markers.push({ x: s.x, z: s.z, r: 0.9, h: 0.25, color: [1, 0.55, 0.12] });
       const shop = this.city.places.zbrane;

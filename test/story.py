@@ -1,7 +1,8 @@
-"""plays all eight story jobs in the built game and fails on anything unfinished or any page error"""
+"""plays every story job in the built game and fails on anything unfinished or any page error"""
 import pathlib, sys
 from h import run
 
+JOBS = 12
 bot = (pathlib.Path(__file__).parent / 'bot.js').read_text()
 failed = []
 
@@ -14,7 +15,7 @@ def t(g):
         print(line)
     done = g.ev("window.kseft.game.missions.done.size")
     broken = [e for e in g.errors if e.startswith("PAGEERROR")]
-    if done != 8 or broken:
+    if done != JOBS or broken:
         failed.append((done, broken[:3]))
 
 run(t)

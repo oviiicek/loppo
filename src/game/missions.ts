@@ -2,36 +2,21 @@
 import type { PlaceId } from '../ui/places.ts';
 import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
+import type { Prop, PropId } from '../entities/props.ts';
 import type { Marker } from '../gfx/renderer.ts';
 import { Coffin } from './coffin.ts';
 import type { Game } from './game.ts';
-import { actorOf, BYE, clean, fareVoice, GNOMES, HELLO, NARR, NEWS_AFTER, part, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, RUDA, type Line, type Persona } from './dialogue.ts';
+import { actorOf, BYE, clean, fareVoice, GNOMES, HELLO, NARR, NEWS_AFTER, part, SCRIPT, TITLES, TO, BABKA, BOSS, FRANTA, KROUPA, RUDA, type Line, type Persona } from './dialogue.ts';
+import { Fail, type Actor, type Mission, type Script, type Target, type Trigger } from './jobkit.ts';
+import { barnFire, dayOut, pigHunt, stickers } from './jobs.ts';
 import type { Ped } from './peds.ts';
 import { sayTime, YOU } from './street.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
-export interface Target { x: number; z: number }
-type Script = Generator<void, void, void>;
-
-interface Mission {
-  id: string;
-  giver: string;
-  who: string;
-  title: string;
-  reward: number;
-  run: (m: Missions) => Script;
-}
-
-class Fail {
-  why: string;
-  constructor(why: string) {
-    this.why = why;
-  }
-}
-
 const YELLOW: [number, number, number] = [1, 0.78, 0.1];
 const GREEN: [number, number, number] = [0.25, 1, 0.45];
+const BLUE: [number, number, number] = [0.25, 0.7, 1];
 
 // ---------------------------------------------------------------------------
 
@@ -354,9 +339,13 @@ export const STORY: Mission[] = [
   { id: 'nakup', giver: 'trafika', who: BABKA, title: 'Nákup pro babku', reward: 500, run: groceries },
   { id: 'pivo', giver: 'hospoda', who: FRANTA, title: 'Pivo musí dotéct', reward: 1500, run: beer },
   { id: 'pohreb', giver: 'trafika', who: BABKA, title: 'Poslední jízda strejdy Lojzy', reward: 2000, run: funeral },
+  { id: 'prase', giver: 'koza', who: KROUPA, title: 'Prase zdrhlo', reward: 3000, run: pigHunt },
   { id: 'rys', giver: 'ruda', who: RUDA, title: 'Starostův Rys', reward: 4000, run: yellowLynx },
   { id: 'barva', giver: 'hospoda', who: FRANTA, title: 'Barevná odveta', reward: 3000, run: paintRevenge },
   { id: 'clona', giver: 'kocourek', who: BOSS, title: 'Kouřová clona', reward: 5000, run: smokescreen },
+  { id: 'bal', giver: 'hospoda', who: FRANTA, title: 'Hasičský bál', reward: 2500, run: barnFire },
+  { id: 'exekutor', giver: 'trafika', who: BABKA, title: 'Ťuk, ťuk', reward: 4500, run: stickers },
+  { id: 'zajezd', giver: 'kocourek', who: BOSS, title: 'Zájezd s hrncema', reward: 4800, run: dayOut },
   { id: 'zavod', giver: 'ruda', who: RUDA, title: 'Brodský okruh', reward: 6000, run: nightRace },
   { id: 'kseft', giver: 'kocourek', who: BOSS, title: 'Velký kšeft', reward: 50000, run: bigJob },
 ];
@@ -378,6 +367,18 @@ export class Missions {
   status: (() => string) | null = null;
   /** overrides the reward when the job went badly */
   payout: number | null = null;
+  /** which piece of news follows, if not the usual one */
+  outcome: string | null = null;
+  /** a second place that would do as well */
+  other: Target | null = null;
+  /** things and people that exist only for the job */
+  props: Prop[] = [];
+  actors: Actor[] = [];
+  trigger: Trigger | null = null;
+  /** people of the street called in for the job; they are let go when it ends */
+  private guests: Ped[] = [];
+  /** what the town remembers: how a job ended, what was bought */
+  flags = new Set<string>();
   dt = 0;
   private gen: Script | null = null;
   private checks: (() => string | null)[] = [];
@@ -407,6 +408,33 @@ export class Missions {
     v.keep = true;
     this.cars.push(v);
     return v;
+  }
+
+  prop(id: PropId, x: number, y: number, z: number, a = 0): Prop {
+    const p: Prop = { id, x, y, z, a };
+    this.props.push(p);
+    return p;
+  }
+
+  /** keep somebody from wandering off or being drawn into a chat until the job is over */
+  guest(p: Ped, traits: Partial<Ped>): Ped {
+    this.guests.push(p);
+    return Object.assign(p, { busy: true }, traits);
+  }
+
+  /** tidy up before the last word: nothing left to point at, nothing left to draw */
+  clear() {
+    this.props = [];
+    this.actors = [];
+    this.trigger = null;
+    this.other = this.target = null;
+    this.status = null;
+    this.objective = '';
+  }
+
+  /** the job's own song, if the radio has it */
+  tune(song: string) {
+    this.g.tuneTo(song);
   }
 
   /** the car is handed over and leaves the game */
@@ -465,13 +493,14 @@ export class Missions {
   private succeed() {
     const m = this.active!;
     const pay = this.payout ?? m.reward;
+    const news = NEWS_AFTER[this.outcome ?? m.id];
     this.done.add(m.id);
     this.stop(true);
     this.g.player.money += pay;
     this.g.showBanner(m.id === 'kseft' ? 'KONEC PŘÍBĚHU' : 'ÚKOL SPLNĚN', m.id === 'kseft' ? `Velký kšeft vyšel! +${pay.toLocaleString('cs-CZ')} Kč · Díky za hraní.` : `${m.title} · +${pay.toLocaleString('cs-CZ')} Kč`, 'good');
     this.g.audio.success();
     this.g.narrate(m.id === 'kseft' ? NARR.end : NARR.done);
-    this.g.news(NEWS_AFTER[m.id], 9);
+    this.g.news(news, 9);
     this.g.save();
   }
 
@@ -492,8 +521,16 @@ export class Missions {
     this.timer = null;
     this.status = null;
     this.payout = null;
-    this.objective = '';
-    this.target = null;
+    this.outcome = null;
+    this.clear();
+    for (const p of this.guests) {
+      if (p.gone || p.state === 'dead') continue;
+      p.busy = false;
+      p.walk = null;
+      p.pace = rnd(1, 1.6);
+      if (p.state === 'idle') p.timer = 1;
+    }
+    this.guests = [];
     this.ring = 3.2;
     this.armed = false;
     this.g.dialog = null;
@@ -681,5 +718,6 @@ export class Missions {
       out.push({ x: at.x, z: at.z, r: 2.4, h: 4.5, color: YELLOW });
     }
     if (this.target) out.push({ x: this.target.x, z: this.target.z, r: this.ring, h: 6, color: this.active ? GREEN : YELLOW });
+    if (this.other) out.push({ x: this.other.x, z: this.other.z, r: this.ring, h: 6, color: BLUE });
   }
 }

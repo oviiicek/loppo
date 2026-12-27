@@ -23,8 +23,13 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 
 ## Co ve hře je
 
-- 8 úkolů příběhu, od nákupu pro babku po Velký kšeft
+- 12 úkolů příběhu, od nákupu pro babku po Velký kšeft
 - poslední jízda strejdy Lojzy (rakev na střeše, pozor do zatáček)
+- Prase zdrhlo: honička traktorem v Dolních Prdelicích, na sousedy s nožem platí klakson; prase skončí u řezníka, nebo u babky ve vaně
+- Hasičský bál: hasičák plný piva a Kocourkova hořící stodola, kterou se vyplatí nezachránit
+- Ťuk, ťuk: exekutorovy samolepky na starostův majetek i na starostu
+- Zájezd s hrncema: osm babek na střeše náklaďáku, v zatáčkách vypadávají a dají se nabrat zpátky
+- hrob s výhledem na hřbitově (25 000 Kč): skrýš před policií a místo na přespání
 - policie s hvězdičkami (od tří hvězd střílí), lakovna, špitál, služebna
 - zbraně: pěsti, vánoční kapr, lopata po hrobníkovi, barvička, dědova pistole, samopal, myslivecká dvojka, slivovice a silvestrovská rachejtle
 - Železářství U Reza (na mapě „Zbraně“) prodává, něco se taky válí po městě
@@ -43,9 +48,13 @@ npm install
 ./build.sh          # dist/kseft.html (jeden soubor) a dist/app/ (instalovatelný web)
 ./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
+python3 test/jobs.py    # prase, stodola, samolepky, zájezd a hrob, včetně druhých konců
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
 python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py   # rádio v autě a seznam písniček
+
+# stránka, kde jdou vybrané úkoly spustit rovnou z menu (postup se neukládá)
+KSEFT_TRIAL=prase,bal,exekutor,zajezd,hrob ./build.sh
 ```
 
 ## Dabing

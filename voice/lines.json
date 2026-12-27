@@ -408,6 +408,366 @@
   "mood": "happy"
  },
  {
+  "key": "strejc-26fccc25",
+  "v": "strejc",
+  "text": "<fear> Ogare, katastrofa! Zdrhlo mi prase. Dva metráky, slyší na jméno Exekutor.",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc-3674f6c5",
+  "v": "strejc",
+  "text": "Sousedi už brúsijú nože. Kdo ho chytne první, ten má zabijačku. A já enom oči pro pláč.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-95f7b01e",
+  "v": "tonda",
+  "text": "A jak se chytá dvoumetrákový prase, do prdele?",
+  "mood": "talk"
+ },
+ {
+  "key": "strejc-b7399881",
+  "v": "strejc",
+  "text": "Traktorem. Drž sa u něho, až sa uhoní. Potom si vyleze na střechu samo, je línej po mně.",
+  "mood": "talk"
+ },
+ {
+  "key": "strejc-7d1d0ad8",
+  "v": "strejc",
+  "text": "A na sousedy trúb jak blázen, klaksonu sa bojíja. Idi, kurňa, idi!",
+  "mood": "talk"
+ },
+ {
+  "key": "strejc-5b66f19f",
+  "v": "strejc",
+  "text": "<happy> Exekutor! Ty můj chlapečku tlustej! Šak sem sa už bál, že tě sežerú bez hořčice.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-78e5874a",
+  "v": "strejc",
+  "text": "Tady máš tři tisíce. A v sobotu přijdi, bude zabijačka.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-45ecbff4",
+  "v": "tonda",
+  "text": "<surprise> Počkej. Jaká zabijačka?",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc-d5e9fafb",
+  "v": "strejc",
+  "text": "No šak jeho. Já sem neřekl, že ho chcu zachránit. Já sem řekl, že ho chcu první.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-871ec570",
+  "v": "tonda",
+  "text": "Babi, potřebuju u tebe na chvíli někoho schovat. Má dva metráky a je dost nervózní.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-05f1edaa",
+  "v": "babka",
+  "text": "<surprise> Prase? Do vany? Tam už mám kapra, ty trubko!",
+  "mood": "surprise"
+ },
+ {
+  "key": "babka-e5bf5ab7",
+  "v": "babka",
+  "text": "<sigh> No dobře. Aspoň bude s kým mluvit. Děda taky jenom chrochtal a nikdo se nedivil.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-a1b6c610",
+  "v": "babka",
+  "text": "Kapra si vem, ten musí pryč. A tady máš patnáct stovek na brambory, ať máme co žrat. Teda já a on.",
+  "mood": "talk"
+ },
+ {
+  "key": "franta-b56760de",
+  "v": "franta",
+  "text": "<fear> Tondo, do prdele! Hasiči mají bál a v Prdelicích hoří stodola. Velitel už potřetí bleje do tomboly.",
+  "mood": "fear"
+ },
+ {
+  "key": "franta-08698e1b",
+  "v": "franta",
+  "text": "Nikdo z nich netrefí na hajzl, natož k požáru. Auto stojí venku. To jediný je dneska střízlivý.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-60d2dd4f",
+  "v": "tonda",
+  "text": "Já ale nejsem hasič.",
+  "mood": "talk"
+ },
+ {
+  "key": "franta-eb711935",
+  "v": "franta",
+  "text": "Umíš zapnout maják? Tak seš hasič.",
+  "mood": "talk"
+ },
+ {
+  "key": "franta-704098fe",
+  "v": "franta",
+  "text": "Akorát maj prázdnou cisternu, udělali si z ní kluziště. Stav se u pivovaru a načepuj, co poteče.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-4b1f0ae8",
+  "v": "boss",
+  "text": "Pane Tondo, slyším, že jedete hasit mou stodolu. Nespěchejte. Bezpečnost především.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-3f983a9b",
+  "v": "boss",
+  "text": "Je pojištěná na půl milionu. Když ji uhasíte, máte můj dík. Když lehne popelem, máte šest tisíc.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-7e5e4281",
+  "v": "tonda",
+  "text": "A co je v ní?",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-69557638",
+  "v": "boss",
+  "text": "Seno. Nářadí. A od včerejška účetnictví.",
+  "mood": "talk"
+ },
+ {
+  "key": "strejc-cf42f002",
+  "v": "strejc",
+  "text": "<surprise> Tys to uhasil pivem? <sad> Ogare, to je hřích. <happy> Ale krásnej.",
+  "mood": "sad"
+ },
+ {
+  "key": "strejc-82caf37a",
+  "v": "strejc",
+  "text": "Celá dědina tam leží a líže trámy. Tady máš dva a půl tisíca a slivovicu na cestu.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-5f743b67",
+  "v": "tonda",
+  "text": "A Kocourkovo účetnictví?",
+  "mood": "talk"
+ },
+ {
+  "key": "strejc-f49c21bf",
+  "v": "strejc",
+  "text": "<laugh> Suchý jak troud. V neděli sa čte v kostele místo kázání. Farář už dvakrát omdlel.",
+  "mood": "happy"
+ },
+ {
+  "key": "boss-1c195a19",
+  "v": "boss",
+  "text": "<sad> Strašná tragédie, pane Tondo. Takhle vypadají slzy za půl milionu.",
+  "mood": "sad"
+ },
+ {
+  "key": "boss-3d538e96",
+  "v": "boss",
+  "text": "Účetnictví netrpělo. Hořelo rychle.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-08aca7fa",
+  "v": "boss",
+  "text": "<happy> Šest tisíc, přesně jak jsme si neřekli.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-61cae443",
+  "v": "tonda",
+  "text": "A co hasiči?",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-45050a0a",
+  "v": "boss",
+  "text": "Dostali medaili. Za to, že nepřekáželi.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-e6e386f9",
+  "v": "babka",
+  "text": "<upset> Tondo, byl tu exekutor! Polepil mi telku, gauč, křečka i mě!",
+  "mood": "upset"
+ },
+ {
+  "key": "babka-3c750d63",
+  "v": "babka",
+  "text": "Mám samolepku na zádech a nedosáhnu na ni. Teď sem majetek státu, do prdele.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-a11ef9e5",
+  "v": "tonda",
+  "text": "Za co, babi?",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-5a8c841a",
+  "v": "babka",
+  "text": "Za rádio. Poplatek z roku devadesát čtyři. A to rádio už tehdy nehrálo.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-312c4d71",
+  "v": "babka",
+  "text": "Teď straší u nás na sídlišti. Vem mu auto, samolepky vozí v kufru. A polep s nima starostu, ten má majetku, že neví, co je čí.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-6d53c385",
+  "v": "babka",
+  "text": "<laugh> Přijel a odvez všecko! Rysa, kašnu, radnici i starostu.",
+  "mood": "happy"
+ },
+ {
+  "key": "babka-99ed51f1",
+  "v": "babka",
+  "text": "Prej seděl v dodávce mezi skříní a lednicí a chtěl právníka. Toho odvezli taky.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-0b2a9812",
+  "v": "tonda",
+  "text": "A tvoje telka?",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-179317d9",
+  "v": "babka",
+  "text": "Tu tady nechal. Prej je tak stará, že by musel připlatit.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-db0c40ba",
+  "v": "babka",
+  "text": "Tady máš čtyři a půl tisíce, našly se v gauči. A sundej mi tu samolepku, kouše.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-2ff8ded6",
+  "v": "boss",
+  "text": "Pane Tondo, mám srdce ze zlata. Pozval jsem naše seniory na výlet. Zcela zdarma.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-9d814edb",
+  "v": "boss",
+  "text": "Zaplatí až na místě. Hrnec za devět tisíc, poklička zvlášť. Dveře se zamykají zvenčí.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-01956a7b",
+  "v": "boss",
+  "text": "Autobus bohužel nedorazil. Řidič si přečetl smlouvu.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-a5138ad8",
+  "v": "tonda",
+  "text": "A v čem je mám jako vozit?",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-3d5555c0",
+  "v": "boss",
+  "text": "V náklaďáku. Dovnitř se nevejdou, tam jsou hrnce. Takže na střeše. Senioři milují výhled.",
+  "mood": "talk"
+ },
+ {
+  "key": "boss-07e92527",
+  "v": "boss",
+  "text": "Platím od kusu. Od živého kusu, pane Tondo. Minule jsme si nerozuměli.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-1cdeeb55",
+  "v": "babka",
+  "text": "<happy> Co čumíš, ogare? Celou cestu ti sedím na střeše a ani nepozdravíš!",
+  "mood": "happy"
+ },
+ {
+  "key": "babka-05878a28",
+  "v": "babka",
+  "text": "Dojely sme všecky. Vlasta brečela štěstím a Jarmila se počůrala. To byl výlet!",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-fd71152e",
+  "v": "babka",
+  "text": "Pár jich vypadlo v zatáčkách. Nevadí, dojdou pěšky. Doktor jim stejně předepsal pohyb.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-7cd6cb18",
+  "v": "babka",
+  "text": "<upset> Půlka jich leží po příkopech, ty hovado! Ještě že sem se držela Vlasty. A Vlasta komína.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-351ba84f",
+  "v": "tonda",
+  "text": "A co ty hrnce? Prodal vám něco?",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-16728dc1",
+  "v": "babka",
+  "text": "Kocourek? Zamkl dveře, jak měl v plánu. Akorát že klíč sme měly my.",
+  "mood": "talk"
+ },
+ {
+  "key": "babka-13a649fc",
+  "v": "babka",
+  "text": "<laugh> Koupil od nás dvacet svetrů. Po devíti tisících. Rukávy zvlášť.",
+  "mood": "happy"
+ },
+ {
+  "key": "babka-2992a4ae",
+  "v": "babka",
+  "text": "Tady máš za odvoz. A hrnec. Ten je zadarmo, poctivě ukradenej.",
+  "mood": "talk"
+ },
+ {
+  "key": "priest-17e5a1ed",
+  "v": "priest",
+  "text": "Á, Tondo. Koukáš na hrob s výhledem? Klidná lokalita, tichý sousedi, žádný domovní schůze.",
+  "mood": "talk"
+ },
+ {
+  "key": "priest-ac3dab4a",
+  "v": "priest",
+  "text": "Dvacet pět tisíc a je tvůj na věčnost. Výpovědní lhůta není.",
+  "mood": "talk"
+ },
+ {
+  "key": "tonda-d2ab3afa",
+  "v": "tonda",
+  "text": "A šlo by tam bydlet už teď?",
+  "mood": "talk"
+ },
+ {
+  "key": "priest-a9be613f",
+  "v": "priest",
+  "text": "Proč ne. Půlka farnosti taky žije jenom na papíře.",
+  "mood": "talk"
+ },
+ {
+  "key": "priest-756304de",
+  "v": "priest",
+  "text": "Hlavně v noci nechrápej. Posledně mi kvůli tomu utekla celá pohřební kapela.",
+  "mood": "talk"
+ },
+ {
   "key": "brnak-0943b68c",
   "v": "brnak",
   "text": "Tramvaj zase nejede. Tak du pěšky jak nějakej chudák.",
@@ -4044,6 +4404,18 @@
   "mood": "happy"
  },
  {
+  "key": "brnak3-ac6c79d6",
+  "v": "brnak3",
+  "text": "Do Prdelic, ke Kozovi. Prej tam ještě umí čepovat.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-1702703b",
+  "v": "mlada3",
+  "text": "Do Prdelic, ke Kozovi. Prej tam ještě umí čepovat.",
+  "mood": "chat"
+ },
+ {
   "key": "bezdak-f6828aac",
   "v": "bezdak",
   "text": "Šéfe! Nemáš chálku? Od rána sem neměl nic, kurva. Jenom jednu slivovici, a ta se nepočítá.",
@@ -5466,6 +5838,30 @@
   "mood": "announce"
  },
  {
+  "key": "narr-cdf0180c",
+  "v": "narr",
+  "text": "Prase zdrhlo",
+  "mood": "announce"
+ },
+ {
+  "key": "narr-5d467d41",
+  "v": "narr",
+  "text": "Hasičský bál",
+  "mood": "announce"
+ },
+ {
+  "key": "narr-5020b3a3",
+  "v": "narr",
+  "text": "Ťuk, ťuk",
+  "mood": "announce"
+ },
+ {
+  "key": "narr-a06f8781",
+  "v": "narr",
+  "text": "Zájezd s hrncema",
+  "mood": "announce"
+ },
+ {
   "key": "narr-4ea97935",
   "v": "narr",
   "text": "Strážmistr Vonásek ti vzal tkaničky a důstojnost. Vrátil jen tkaničky.",
@@ -5760,6 +6156,42 @@
   "mood": "read"
  },
  {
+  "key": "news-bedad4ac",
+  "v": "news",
+  "text": "Ztracené prase z Dolních Prdelic se našlo. V sobotu bude mít rozlučku. S hořčicí.",
+  "mood": "read"
+ },
+ {
+  "key": "news-ffff7e42",
+  "v": "news",
+  "text": "Nájemníci paneláku si stěžují na chrochtání ve stoupačkách. Babička Libuše tvrdí, že je to pračka.",
+  "mood": "read"
+ },
+ {
+  "key": "news-3fc56df9",
+  "v": "news",
+  "text": "Stodola v Prdelicích byla uhašena pivem. Hasiči pláčou, že u toho nebyli.",
+  "mood": "read"
+ },
+ {
+  "key": "news-86464e17",
+  "v": "news",
+  "text": "Stodola pana Kocourka lehla popelem. Pojišťovna drží smutek, pan Kocourek účtenku.",
+  "mood": "read"
+ },
+ {
+  "key": "news-40e53e81",
+  "v": "news",
+  "text": "Exekuce na radnici: zabaveno auto, kašna i starosta. V dražbě za něj nikdo nedal ani stovku.",
+  "mood": "read"
+ },
+ {
+  "key": "news-69b690d9",
+  "v": "news",
+  "text": "Předváděcí akce v Prdelicích skončila. Pořadatel přišel o hrnce, kalhoty a víru v seniory.",
+  "mood": "read"
+ },
+ {
   "key": "news-42dc2845",
   "v": "news",
   "text": "Policie varuje před mužem, který útočí vlastním zadkem. Nepřibližujte se a nezapalujte sirky.",
@@ -5932,5 +6364,293 @@
   "v": "reza",
   "text": "Bez peněz ani hřebík, somráku.",
   "mood": "upset"
+ },
+ {
+  "key": "tetka-ebe7e24b",
+  "v": "tetka",
+  "text": "Tož kde je ten autobus? Mám řízky a žízeň.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-5120d82f",
+  "v": "tetka2",
+  "text": "Prej hrnce zadarmo! Taková blbost. Jedu!",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-2a5afe66",
+  "v": "tetka3",
+  "text": "Já jedu enom kvůli chlebíčkom. A kvůli šoférovi.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka-52760932",
+  "v": "tetka",
+  "text": "<scream> Brzdi, kurňa! Vlasta visí za trenky!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka2-fe8f2605",
+  "v": "tetka2",
+  "text": "<scream> Pomalu, ogare! Mám novej kyčel!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-15cf0890",
+  "v": "tetka3",
+  "text": "<scream> Ježišmarjá, už vidím dědu! A mračí sa!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka-36bd4b27",
+  "v": "tetka",
+  "text": "<scream> Vlasto, já letím!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka2-81873193",
+  "v": "tetka2",
+  "text": "<angry> Vrať sa pro mě, ty hovado!",
+  "mood": "angry"
+ },
+ {
+  "key": "tetka3-1dc9cc4d",
+  "v": "tetka3",
+  "text": "<scream> Au! Řízky! Zachraňte řízky!",
+  "mood": "panic"
+ },
+ {
+  "key": "tetka-601b95c2",
+  "v": "tetka",
+  "text": "No konečně. Tramvaj jezdí častějc.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka2-bf047bd1",
+  "v": "tetka2",
+  "text": "Eště jednou a jedu stopem.",
+  "mood": "chat"
+ },
+ {
+  "key": "tetka3-8d2239b0",
+  "v": "tetka3",
+  "text": "<laugh> To bylo lepší než na púti! Eště!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-4f74e0d1",
+  "v": "strejc",
+  "text": "<angry> Stoj, ty jitrnico na nohách!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-ed0d69f2",
+  "v": "strejc2",
+  "text": "<happy> Ovar! Už cítím ovar!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-c170b876",
+  "v": "strejc3",
+  "text": "Já ho viděl první! Mám nůž aj hořčicu!",
+  "mood": "shout"
+ },
+ {
+  "key": "strejc-38009938",
+  "v": "strejc",
+  "text": "<fear> Utíkajte, je to magor!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc2-0ed32fb1",
+  "v": "strejc2",
+  "text": "<scream> Kurňa, on nebrzdí!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc3-db8f8442",
+  "v": "strejc3",
+  "text": "<fear> Já su vegetarián! Vod teďka!",
+  "mood": "fear"
+ },
+ {
+  "key": "strejc-ae55995b",
+  "v": "strejc",
+  "text": "<angry> Zloději prasat! A já už měl nabróšeno!",
+  "mood": "angry"
+ },
+ {
+  "key": "strejc2-82649783",
+  "v": "strejc2",
+  "text": "<sad> Tož zasej budú enom brambory.",
+  "mood": "sad"
+ },
+ {
+  "key": "strejc3-e1c44018",
+  "v": "strejc3",
+  "text": "<upset> Zavolám na tebe myslivce, ty cype!",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak-4cb2f92e",
+  "v": "brnak",
+  "text": "Pivo z nebe! Já věděl, že Bůh je Čech!",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak2-51c41377",
+  "v": "brnak2",
+  "text": "Ty vole, prší desítka!",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak3-d84d6a5a",
+  "v": "brnak3",
+  "text": "Mámo, přines kýbl!",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada-546cac46",
+  "v": "mlada",
+  "text": "Pivo z nebe! Já věděla, že Bůh je Čech!",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada2-d00627d2",
+  "v": "mlada2",
+  "text": "Ty vole, prší desítka!",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada3-ce808ecf",
+  "v": "mlada3",
+  "text": "Mámo, přines kýbl!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-eeadd050",
+  "v": "strejc",
+  "text": "Pivo! Zadarmo! Vzbuďte dědu!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc2-36dbc3cc",
+  "v": "strejc2",
+  "text": "Otvírajte huby, prší!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-f0ad20a0",
+  "v": "strejc3",
+  "text": "Kurňa, a já mám deštník!",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-553f331e",
+  "v": "tetka",
+  "text": "Pivo! Zadarmo! Vzbuďte dědu!",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka2-b7ed829e",
+  "v": "tetka2",
+  "text": "Otvírajte huby, prší!",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka3-d9e1460e",
+  "v": "tetka3",
+  "text": "Kurňa, a já mám deštník!",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak2-d99ff720",
+  "v": "brnak2",
+  "text": "<angry> To je krádež! Tady kradu já!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-2397178f",
+  "v": "brnak3",
+  "text": "<angry> Co mi to lepíte na záda?! Já jsem veřejnej majetek!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-1d1af066",
+  "v": "brnak3",
+  "text": "<upset> Mně nemůžete nic zabavit! Všechno je psaný na manželku!",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-58deebea",
+  "v": "tonda",
+  "text": "Rys zabavenej. Leasing pláče.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-5cdb6472",
+  "v": "tonda",
+  "text": "Radnice zabavená. Úřední hodiny zůstávaj žádný.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-da2b9225",
+  "v": "tonda",
+  "text": "Kašna zabavená. I s holubama.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-bd942237",
+  "v": "tonda",
+  "text": "Volební slib zabavenej. Stejně byl prázdnej.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-b03ced97",
+  "v": "tonda",
+  "text": "Služebna zabavená. Nikdo si nevšiml, maj oběd.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-255b939e",
+  "v": "tonda",
+  "text": "Starosta zabavenej. Odhadní cena stovka.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-61f95f94",
+  "v": "tonda",
+  "text": "Vyspanej jak mrtvola.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-6d000216",
+  "v": "tonda",
+  "text": "Dobrý ráno, sousedi. <sigh> Zase nikdo.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-ad1227f2",
+  "v": "tonda",
+  "text": "Tady je klid. Jenom ty červi furt něco chtěj.",
+  "mood": "dry"
+ },
+ {
+  "key": "priest-9d27781b",
+  "v": "priest",
+  "text": "Na věčnost se nepůjčuje, synu. Přijď, až budeš mít dvacet pět tisíc.",
+  "mood": "talk"
+ },
+ {
+  "key": "priest-3b3800b5",
+  "v": "priest",
+  "text": "Vítej doma, synu. Klíč je pod věncem.",
+  "mood": "talk"
+ },
+ {
+  "key": "cop-13976191",
+  "v": "cop",
+  "text": "<surprise> Kde je? Ten se snad propadl do země!",
+  "mood": "surprise"
  }
 ]

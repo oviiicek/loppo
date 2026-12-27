@@ -98,7 +98,9 @@ export class Panels {
     if (busy) return;
     const car = !!g.player.vehicle;
     if (this.changed('mode', car ? 'car' : 'foot')) $('panels').dataset.mode = car ? 'car' : 'foot';
-    if (this.changed('verb', g.arms.active)) $('shootLabel').textContent = WEAPONS[g.arms.active].verb;
+    const trigger = g.missions.trigger;
+    const verb = trigger && trigger.car === g.player.vehicle ? trigger.label : WEAPONS[g.arms.active].verb;
+    if (this.changed('verb', verb)) $('shootLabel').textContent = verb;
     this.weapons(car);
     this.talk(g.focus.talker);
   }

@@ -4,7 +4,7 @@ name: KŠEFT dabing
 # Lines already spoken stay; voice/cast.json and voice/refs/ remember who sounds how.
 on:
   push:
-    branches: [kseft, kseft-hlasy]
+    branches: [kseft, kseft-hlasy, kseft-napady]
     paths: ['voice/lines.json', 'tools/hlasy.py', '.github/workflows/kseft-dabing.yml']
   workflow_dispatch:
 

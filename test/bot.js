@@ -19,7 +19,7 @@ window.playStory = (only) => {
   };
   G.wanted.clear();
   let guard = 0;
-  while (m.next && guard++ < 9) {
+  while (m.next && guard++ < 40) {
     const mis = m.next;
     if (only && !only.includes(mis.id)) { m.done.add(mis.id); continue; }
     // visit the giver
@@ -39,7 +39,10 @@ window.playStory = (only) => {
       if (obj !== last && !/\d+ s|brána|[0-9]\/[0-9]/.test(obj)) { log.push(mis.id + ' > ' + obj); last = obj; }
       p.health = 100;
       if (G.over) { G.over = null; }
-      if (/Nasedni|Vrať se|Vezmi/.test(obj) && tgt && tgt.spec) getInto(tgt);
+      if (/Nasedni|Vrať se|Vezmi|Ukradni/.test(obj) && tgt && tgt.spec) getInto(tgt);
+      // a hose reaches one side of the barn at a time
+      else if (mis.id === 'bal' && m.trigger) { jump(600, steps % 2 ? 86 : 51); for (let i = 0; i < 60; i++) { m.trigger?.pull(); tick(); } }
+      else if (/^Polep|^Vystup/.test(obj) && tgt) { if (p.vehicle) p.exit(true); jump(tgt.x + 0.5, tgt.z + 0.5); tick(40); }
       else if (mis.id === 'barva' && tgt && tgt.spec) { tgt.paint = 2; tick(3); }
       else if (/Naštvi policii/.test(obj)) { G.wanted.setStars(3); tick(3); }
       else if (/Utíkej jim|Vychládají/.test(obj)) { if (G.wanted.stars < 3) G.wanted.setStars(3); tick(60); }

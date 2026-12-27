@@ -144,6 +144,19 @@ export class Radio {
     else this.left = { id: song.id, at: Math.max(0, t - since), when: t };
   }
 
+  /** this song next, from the start; says which station it is on, or null if it is not here */
+  cue(id: string): number | null {
+    const song = this.songs.find((s) => s.id === id);
+    if (!song) return null;
+    if (this.now?.song === song) return song.station;
+    if (this.now) this.halt();
+    this.loading = null;
+    this.left = null;
+    this.turn[song.station] = this.of(song.station).indexOf(song);
+    this.next = 0;
+    return song.station;
+  }
+
   /** forget what was on: a new game starts every station from its first song */
   rewind() {
     if (this.now) this.halt();

@@ -1,8 +1,13 @@
 """dist/game.js + src/index.html -> one self-contained page (dist/kseft.html) and the installable app (dist/app/)"""
-import base64, hashlib, json, pathlib, shutil
+import base64, hashlib, json, os, pathlib, shutil
 
 root = pathlib.Path(__file__).resolve().parent.parent
 html = (root / 'src/index.html').read_text()
+# KSEFT_TRIAL=prase,bal ./build.sh: a page to try single jobs on, straight from the menu
+trial = os.environ.get('KSEFT_TRIAL')
+if trial:
+    assert html.count('<body>') == 1
+    html = html.replace('<body>', f'<body data-trial="{trial}">')
 js = (root / 'dist/game.js').read_text().replace('</script', '<\\/script').replace('<!--', '<\\!--')
 script = '<script>\n' + js + '</script>'
 assert html.count('<!--SCRIPT-->') == 1 and html.count('<!--HEAD-->') == 1
@@ -23,7 +28,10 @@ print('voices', len(clips), 'of', len(lines), 'missing', len(missing))
 # the radio songs: a list of what they are, then one block of audio for each, unpacked only when played
 radio = json.loads((root / 'radio/songs.json').read_text())
 songs, blocks = [], []
+only = os.environ.get('KSEFT_SONGS')
 for song in radio['songs']:
+    if only and song['id'] not in only.split(','):
+        continue
     mp3 = root / 'radio/songs' / (song['id'] + '.mp3')
     report = root / 'radio/report' / (song['id'] + '.json')
     if not (mp3.exists() and report.exists()):

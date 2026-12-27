@@ -2,7 +2,7 @@
 import type { Speech } from '../audio/voice.ts';
 import { clean, ME } from '../game/dialogue.ts';
 import type { Game } from '../game/game.ts';
-import type { Who } from './cast.ts';
+import { faceOf } from './cast.ts';
 import type { Input } from './input.ts';
 import type { TownMap } from './map.ts';
 import { Stage } from './stage.ts';
@@ -227,7 +227,7 @@ export class Hud {
       // the mouth follows the voice; without one it flaps while the words are typed
       this.chatter += dt;
       const level = this.said ? this.said.level() : this.typed < text.length ? 0.15 + 0.6 * Math.abs(Math.sin(this.chatter * 11)) : 0;
-      this.stage.update(dt, line.voice as Who, level, $('dialog'));
+      this.stage.update(dt, faceOf(line.voice), level, $('dialog'));
     }
     if (this.said && waiting) return;
     if (this.typed < text.length) {

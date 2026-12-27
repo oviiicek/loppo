@@ -530,6 +530,40 @@ export class Audio {
     [72, 76, 79].forEach((n, i) => this.blip(n, 0.2, 'sine', 0.12, i * 0.08));
   }
 
+  oink(dist: number) {
+    if (dist > 45 || !this.gate('oink', 0.25)) return;
+    const v = 1 - dist / 50;
+    for (const d of [0, 0.13]) {
+      this.noise(0.09, 260 + Math.random() * 90, 'bandpass', 0.9 * v, d);
+      this.blip(38 + Math.random() * 3, 0.09, 'sawtooth', 0.13 * v, d, 520);
+    }
+  }
+  /** the same animal, offended */
+  squeal(dist: number) {
+    if (dist > 60 || !this.ctx || !this.gate('squeal', 0.6)) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain(), f = this.ctx.createBiquadFilter();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(620, t);
+    o.frequency.linearRampToValueAtTime(1250 + Math.random() * 250, t + 0.12);
+    o.frequency.linearRampToValueAtTime(760, t + 0.42);
+    f.type = 'bandpass';
+    f.frequency.value = 1700;
+    f.Q.value = 1.2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.17 * (1 - dist / 70), t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    o.connect(f).connect(g).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 0.5);
+  }
+  /** a jet of beer, as long as it is called */
+  hose() {
+    if (!this.gate('hose', 0.1)) return;
+    this.noise(0.16, 2600 + Math.random() * 500, 'highpass', 0.13);
+    this.noise(0.14, 700, 'bandpass', 0.12);
+  }
+
   /** a slide whistle, for things that fall off */
   fall() {
     if (!this.ctx || !this.gate('fall', 0.5)) return;

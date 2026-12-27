@@ -7,6 +7,7 @@ const LABELS: [string, string, number, number][] = [
   ['trafika', 'Trafika', 0, -1], ['hospoda', 'Hospoda', -1.6, 0], ['ruda', 'Autoservis', 0, 1.6], ['lakovna', 'Lakovna', 0, -1],
   ['kocourek', 'Kocourek', -0.8, -1], ['nemocnice', 'Špitál', 0, -1], ['policie', 'Policie', 0, 1.6], ['hrbitov', 'Hřbitov', 0.8, 1.4],
   ['pivovar', 'Pivovar', -0.8, -1], ['nadrazi', 'Nádraží', 0, -1], ['radnice', 'Radnice', 0, -1], ['vecerka', 'Večerka', 1.2, -0.6], ['zbrane', 'Zbraně', 1.6, -0.5],
+  ['koza', 'Dolní Prdelice', 0, 1.2],
 ];
 
 export class TownMap {
@@ -128,6 +129,7 @@ export class TownMap {
       const at = g.city.places[m.next.giver];
       pin(at.x, at.z, '#ffd23a', size * 0.055);
     }
+    if (m.other) pin(m.other.x, m.other.z, '#46b4ff', size * 0.055);
     if (m.target) pin(m.target.x, m.target.z, '#43ff7a', size * 0.055);
     this.arrow(c, size / 2, size / 2, p.a, size * 0.065);
     c.restore();
@@ -163,6 +165,7 @@ export class TownMap {
       const at = g.city.places[m.next.giver];
       this.dot(c, at.x * k, at.z * k, 7, '#ffd23a');
     }
+    if (m.other) this.dot(c, m.other.x * k, m.other.z * k, 7, '#46b4ff');
     if (m.target) this.dot(c, m.target.x * k, m.target.z * k, 7, '#43ff7a');
     this.arrow(c, g.player.x * k, g.player.z * k, g.player.a, 10);
   }

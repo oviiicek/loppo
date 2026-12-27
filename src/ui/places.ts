@@ -1,11 +1,11 @@
 /**
- * The eight places the story talks in. Each is drawn small: a still back wall, somebody busy,
+ * The places the story talks in. Each is drawn small: a still back wall, somebody busy,
  * a still front (counter, table, desk) and whatever moves on top of it all.
  */
 import { BODY_W, drawBody, type Mouth, type Pose, type Who } from './cast.ts';
 import { c, mix, Pix, type C } from './pix.ts';
 
-export type PlaceId = 'trafika' | 'vecerka' | 'kitchen' | 'pub' | 'garage' | 'office' | 'graveyard' | 'station';
+export type PlaceId = 'trafika' | 'vecerka' | 'kitchen' | 'pub' | 'garage' | 'office' | 'graveyard' | 'station' | 'dvur' | 'hrob';
 
 /** w, h: size of the picture; base: the line of the counter top; cx: the middle */
 export interface Room { w: number; h: number; base: number; cx: number }
@@ -892,4 +892,155 @@ const station: Place = {
   },
 };
 
-export const PLACES: Record<PlaceId, Place> = { trafika, vecerka, kitchen, pub, garage, office, graveyard, station };
+// ---------------------------------------------------------------- Kroupa's yard in Dolní Prdelice
+
+/** who leans on the fence: Kroupa, unless babka is back from her trip */
+let guest: Who = 'kroupa';
+
+const dvur: Place = {
+  host: 'kroupa',
+  back(p, r) {
+    const { w, base, cx } = r;
+    sky(p, w, base - 4, c('#3c5c9c'), c('#f6b878'), 12);
+    p.glow(cx + 47, base - 42, 28, c('#ffd89a'), 0.55);
+    p.ellipse(cx + 47, base - 42, 7, 7, c('#ffe8b0'));
+    p.poly([0, base - 18, cx - 44, base - 36, cx - 4, base - 22, cx + 40, base - 33, w, base - 15, w, base + 12, 0, base + 12], c('#6a8a5e'));
+    p.poly([0, base - 8, cx - 18, base - 20, cx + 30, base - 12, w, base - 22, w, base + 12, 0, base + 12], c('#4c7044'));
+    // rows of plum trees up the hill: next year's bottle
+    for (let x = (cx % 13) - 13; x < w; x += 13) {
+      p.rect(x + 6, base - 13, 1, 5, c('#4a3426'));
+      p.ellipse(x + 6, base - 16, 4, 4, c('#35603a'));
+      p.dot(x + 4, base - 16, c('#6a4a9a'));
+      p.dot(x + 8, base - 14, c('#6a4a9a'));
+    }
+    // the cottage with its blue skirting
+    const hx = cx - 84;
+    p.rect(hx, base - 36, 58, 44, c('#f6efdf'));
+    p.poly([hx - 5, base - 36, hx + 9, base - 60, hx + 49, base - 60, hx + 63, base - 36], c('#b2462f'));
+    for (let y = base - 57; y < base - 36; y += 4) p.line(hx + 6 - (y - base + 57) / 2, y, hx + 52 + (y - base + 57) / 2, y, c('#8e3422'));
+    p.rect(hx + 38, base - 71, 7, 15, c('#a8604a'));
+    p.rect(hx + 37, base - 72, 9, 2, c('#5a4038'));
+    p.rect(hx, base - 3, 58, 11, c('#3a68b4'));
+    for (const x of [8, 40]) {
+      p.rect(hx + x - 1, base - 27, 12, 15, c('#6a4a2e'));
+      p.rect(hx + x, base - 26, 10, 13, c('#ffd86a'));
+      p.rect(hx + x + 4, base - 26, 2, 13, c('#6a4a2e'));
+      p.rect(hx + x, base - 20, 10, 1, c('#6a4a2e'));
+      p.rect(hx + x - 1, base - 12, 12, 3, c('#7a4a2a'));
+      for (let i = 0; i < 4; i++) p.ellipse(hx + x + 1 + i * 3, base - 13, 1.5, 1.5, c(i % 2 ? '#e23a4a' : '#3f7a3c'));
+    }
+    p.rect(hx + 23, base - 25, 13, 33, c('#4a6a4e'));
+    p.rect(hx + 24, base - 24, 11, 32, c('#5c8060'));
+    p.dot(hx + 33, base - 9, c('#ffd23a'));
+    // bacon hung up to dry under the eaves
+    for (const x of [27, 31]) {
+      p.line(hx + x + 22, base - 36, hx + x + 22, base - 33, c('#4a3426'));
+      p.rect(hx + x + 21, base - 33, 3, 6, c('#a83a34'));
+      p.rect(hx + x + 21, base - 31, 3, 1, c('#f0c0b0'));
+    }
+    p.rect(0, base + 5, w, r.h, c('#6e8e40'));
+  },
+  fore(p, r) {
+    const { w, h, base, cx } = r;
+    p.rect(0, base + 20, w, h, c('#5a452c'));
+    const rand = rng(53);
+    for (let i = 0; i < (w * (h - base)) / 22; i++) p.dot(rand() * w, base + 21 + rand() * (h - base), c(['#6c5436', '#48361f', '#7a8a44'][Math.floor(rand() * 3)]));
+    // the fence they lean on
+    p.rect(0, base + 3, w, 3, c('#7c5026'));
+    p.rect(0, base + 15, w, 3, c('#7c5026'));
+    for (let x = (cx % 9) - 9, i = 0; x < w; x += 9, i++) {
+      const top = base - 3 + ((i * 7) % 3), dark = i % 4 === 2;
+      p.rect(x, top, 6, 26, c(dark ? '#94622e' : '#aa763e'));
+      p.poly([x, top, x + 3, top - 4, x + 6, top], c(dark ? '#94622e' : '#aa763e'));
+      p.rect(x, top, 1, 25, c('#cc9a5e'));
+      p.rect(x + 5, top, 1, 26, c('#6a4220'));
+      p.dot(x + 3, base + 4, c('#3a2412'));
+      p.dot(x + 3, base + 16, c('#3a2412'));
+    }
+    // the heap, its fork and a cloud of character
+    const mx = cx - 56;
+    p.ellipse(mx, base + 24, 20, 9, c('#4a3520'));
+    p.ellipse(mx - 3, base + 19, 13, 6, c('#5c4428'));
+    for (let i = 0; i < 16; i++) p.line(mx - 14 + rand() * 28, base + 16 + rand() * 10, mx - 12 + rand() * 28, base + 16 + rand() * 10, c('#d8b14a'));
+    p.line(mx + 5, base + 18, mx + 13, base - 6, c('#a8783e'), 2);
+    // a bottle and two small ones on the post
+    p.rect(cx + 16, base - 4, 22, 3, c('#7c5026'));
+    bottle(p, cx + 19, base - 4, c('#7a9a3a'), 12);
+    for (const x of [27, 33]) {
+      p.rect(cx + x, base - 8, 4, 4, c('#dfeef4'));
+      p.rect(cx + x + 1, base - 7, 2, 2, c('#f2e6a8'));
+    }
+  },
+  folk(p, r, t, who, open, body) {
+    if (who === 'babka' || who === 'kroupa') guest = who;
+    stand(p, r, body, guest, guest === 'babka' ? 'rub' : 'whet', t, who, open, -10);
+  },
+  over(p, r, t) {
+    const { base, cx } = r;
+    // somebody large on the other side would like to know what the knife is for
+    const up = Math.min(1, Math.max(0, Math.sin(t * 0.9) * 2.2)) * 9;
+    const x = cx + 52, y = base + 6 - up;
+    if (up > 0.5) {
+      p.poly([x - 9, y - 7, x - 11, y - 15, x - 3, y - 10], c('#d97f78'));
+      p.poly([x + 9, y - 7, x + 11, y - 15, x + 3, y - 10], c('#d97f78'));
+      p.ellipse(x, y - 3, 11, 9, c('#f4a79c'));
+      p.ellipse(x, y, 5, 4, c('#d97f78'));
+      p.rect(x - 3, y - 1, 2, 2, c('#8a4a48'));
+      p.rect(x + 2, y - 1, 2, 2, c('#8a4a48'));
+      for (const e of [-6, 5]) {
+        p.rect(x + e, y - 7, 2, 2, c('#fbf6ec'));
+        p.dot(x + e + (t % 3 < 1.5 ? 0 : 1), y - 6, c('#170d14'));
+      }
+      // (the pickets in front of its chin)
+      for (let k = (cx % 9) - 9; k < x + 14; k += 9) if (k > x - 16) p.rect(k, base + 1, 6, 9, c('#aa763e'));
+      if (t % 4 > 2.6) p.text('CHRO', x - 9, y - 26, c('#fbf6ec'), c('#170d14'));
+    }
+    // a hen going about her business
+    const hx = cx - 22 + Math.round(Math.sin(t * 0.35) * 26), peck = Math.sin(t * 7) > 0.4 ? 2 : 0, hy = base + 31;
+    p.ellipse(hx, hy, 5, 3.5, c('#f4efe2'));
+    p.ellipse(hx + 5, hy - 4 + peck * 2, 2, 2, c('#f4efe2'));
+    p.rect(hx + 4, hy - 7 + peck * 2, 2, 1, c('#d8362c'));
+    p.dot(hx + 7, hy - 4 + peck * 2, c('#f0a020'));
+    p.poly([hx - 4, hy - 1, hx - 9, hy - 5, hx - 5, hy + 1], c('#e0d8c4'));
+    p.rect(hx - 1, hy + 3, 1, 3, c('#f0a020'));
+    p.rect(hx + 2, hy + 3, 1, 3, c('#f0a020'));
+    puffs(p, cx - 60, base + 12, t, c('#9aa85a'), 4, 26, 3);
+    puffs(p, cx - 43, base - 72, t, c('#d8d0d8'), 4, 24, 3);
+  },
+};
+
+// ---------------------------------------------------------------- the plot with a view
+
+const hrob: Place = {
+  host: 'priest',
+  back: graveyard.back,
+  fore(p, r) {
+    const { w, h, base, cx } = r;
+    p.rect(0, base + 1, w, h, c('#2c2a28'));
+    const rand = rng(23);
+    for (let i = 0; i < (w * (h - base)) / 25; i++) p.dot(rand() * w, base + 1 + rand() * (h - base), c(['#3a3834', '#24221f', '#31402e'][Math.floor(rand() * 3)]));
+    for (let x = 1; x < w; x += 4) p.line(x, base + 1, x + rand() * 3 - 1, base - 2, c('#31563c'));
+    // the hole, already furnished: a ladder, an armchair, a standard lamp
+    const x = cx + 6, y = base + 16;
+    p.ellipse(x, y, 36, 10, c('#0c0a0c'));
+    p.glow(x + 12, y - 8, 26, c('#ffcf6a'), 0.5);
+    p.rect(x - 9, y - 12, 18, 13, c('#8a2f34'));
+    p.rect(x - 12, y - 6, 5, 9, c('#a83c40'));
+    p.rect(x + 7, y - 6, 5, 9, c('#74242a'));
+    p.rect(x - 7, y - 10, 14, 6, c('#b04a4c'));
+    p.rect(x + 18, y - 21, 1, 24, c('#c9a64a'));
+    p.poly([x + 13, y - 20, x + 16, y - 27, x + 22, y - 27, x + 25, y - 20], c('#f0d890'));
+    for (const d of [-24, -18]) p.line(x + d, y - 15, x + d + 3, y + 5, c('#a9753f'), 2);
+    for (let k = 0; k < 4; k++) p.line(x - 23 + k, y - 11 + k * 4, x - 16 + k, y - 11 + k * 4, c('#a9753f'));
+    p.ellipse(x, y + 8, 34, 4, c('#3a3026'));
+    sign(p, ['S VÝHLEDEM', '25 000 KČ'], cx + 45, base - 15, c('#f4e7b0'), c('#7a1f1f'), c('#7a1f1f'));
+    p.rect(cx + 44, base + 7, 3, 12, c('#8a5a30'));
+    for (const k of [-27, 30]) p.rect(cx + k, base + 2, 3, 6, c('#c8302a'));
+  },
+  folk(p, r, t, who, open, body) {
+    stand(p, r, body, 'priest', 'count', t, who, open, -24);
+  },
+  over: graveyard.over,
+};
+
+export const PLACES: Record<PlaceId, Place> = { trafika, vecerka, kitchen, pub, garage, office, graveyard, station, dvur, hrob };

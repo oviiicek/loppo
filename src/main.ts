@@ -1,9 +1,11 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
 import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
+import { buildProp, PROPS, type PropId } from './entities/props.ts';
 import { buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
+import { STORY } from './game/missions.ts';
 import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
 import { paintLayers, paintSigns } from './gfx/textures.ts';
 import { Hud } from './ui/hud.ts';
@@ -59,6 +61,8 @@ async function boot() {
   const city = buildCity(christmas);
   const types: VehicleType[] = ['kuna', 'jezevec', 'rys', 'mravenec', 'bizon', 'policie', 'taxi', 'sanitka', 'hasici', 'popelari', 'traktor', 'tram', 'tramMid', 'loco', 'wagon'];
   const meshes = types.map((t) => buildVehicle(t));
+  // (built before the signs are painted: some of them carry one)
+  const props = PROPS.map((id) => buildProp(id));
   await paintFrame();
   const canvas = $<HTMLCanvasElement>('gl');
   const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns());
@@ -72,6 +76,7 @@ async function boot() {
     gnome: renderer.addInstanced(buildGnome(), 'vehicle', 12),
     statue: renderer.addInstanced(buildStatue(), 'vehicle', 1),
     coffin: renderer.addInstanced(buildCoffin(), 'vehicle', 1),
+    props: Object.fromEntries(PROPS.map((id, i) => [id, renderer.addInstanced(props[i], 'vehicle', 8)])) as Record<PropId, Instanced>,
   };
   // the chunk buffers live on the GPU now
   city.chunks.length = 0;
@@ -142,7 +147,7 @@ async function boot() {
     game.attractStart();
   };
 
-  const play = (saved: boolean) => {
+  const play = (saved: boolean, trial?: string) => {
     audio.start();
     sinceSave = 0;
     goFullscreen();
@@ -151,7 +156,7 @@ async function boot() {
     input.clear();
     hud.reset();
     panels.reset();
-    game.begin(saved);
+    game.begin(saved, trial);
     state = 'play';
   };
   $('continue').addEventListener('click', () => play(true));
@@ -177,7 +182,7 @@ async function boot() {
     map.full(mapCv.getContext('2d')!, size);
     const s = game.stats;
     const rows = [
-      `Úkoly: ${game.missions.done.size}/8`,
+      `Úkoly: ${STORY.filter((m) => game.missions.done.has(m.id)).length}/${STORY.length}`,
       `Trpaslíci: ${game.missions.gnomes.size}/12`,
       `Sražení důchodci: ${s.knocked}`,
       `Natažené bačkory: ${s.killed}`,
@@ -296,6 +301,19 @@ async function boot() {
     labels();
   }, 300);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labels, { once: true });
+
+  // a trial build (see tools/pack.py) offers single jobs straight from the menu and keeps its hands off the save
+  const trial = document.body.dataset.trial;
+  if (trial) {
+    const row = Object.assign(document.createElement('div'), { className: 'row' });
+    for (const id of trial.split(',')) {
+      const job = STORY.find((m) => m.id === id);
+      const b = Object.assign(document.createElement('button'), { className: 'small', textContent: job?.title ?? 'Hrob s výhledem' });
+      b.addEventListener('click', () => play(false, id));
+      row.appendChild(b);
+    }
+    $('new').parentElement!.after(Object.assign(document.createElement('div'), { className: 'tag', textContent: 'Vyzkoušej rovnou nový úkol:' }), row);
+  }
 
   // when a new version of the page replaces the running one, carry straight on
   type Kept = { playing?: boolean };

@@ -14,6 +14,7 @@ const BAND: Record<Who, [string, string]> = {
   boss: ['#5a1f9e', '#a83ad8'],
   shop: ['#2c7a34', '#8ac832'],
   priest: ['#38288a', '#7a5ae0'],
+  kroupa: ['#8a4a14', '#e0a030'],
 };
 
 export class Stage {

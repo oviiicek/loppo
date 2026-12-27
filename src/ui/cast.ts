@@ -1,9 +1,12 @@
 /** the story's people in pixels: big talking heads, and the small ones busy in the background */
 import { c, Pix, type C } from './pix.ts';
 
-export type Who = 'tonda' | 'babka' | 'franta' | 'ruda' | 'boss' | 'shop' | 'priest';
+export type Who = 'tonda' | 'babka' | 'franta' | 'ruda' | 'boss' | 'shop' | 'priest' | 'kroupa';
 export type Mouth = 0 | 1 | 2;
-export type Pose = 'wipe' | 'count' | 'coins' | 'stir' | 'knit' | 'wrench' | 'read' | 'rub' | 'hanky' | 'idle';
+export type Pose = 'wipe' | 'count' | 'coins' | 'stir' | 'knit' | 'wrench' | 'read' | 'rub' | 'hanky' | 'whet' | 'idle';
+
+/** whose head goes with a voice: old Kroupa borrows his from the village */
+export const faceOf = (voice: string): Who => (voice === 'strejc' ? 'kroupa' : (voice as Who));
 
 export const FACE_W = 56;
 export const FACE_H = 60;
@@ -307,6 +310,44 @@ const FACES: Record<Who, (p: Pix, open: Mouth, blink: boolean) => void> = {
     }
     p.line(22, 42, 34, 42, shade);
   },
+
+  kroupa(p, open, blink) {
+    const skin = c('#dd9a72'), shade = c('#b06f4c'), straw = c('#e6bd52'), strawDark = c('#b0852c'), grey = c('#d8d3c8');
+    const shirt = c('#3f7a52'), shirtDark = c('#2a5638'), stripe = c('#cfd2a0');
+    bust(p, shirt, shirtDark, skin, shade, 7);
+    // checked flannel, and braces to hold the rest
+    for (let y = 44; y < 60; y++)
+      for (let x = 3; x < 53; x++) if ((x % 7 === 2 || y % 6 === 1) && [shirt, shirtDark].includes(p.get(x, y))) p.dot(x, y, stripe);
+    p.line(17, 47, 15, 60, c('#7a3a24'), 3);
+    p.line(39, 47, 41, 60, c('#5c2a1a'), 3);
+    skull(p, skin, shade, 28, 26, 13, 15);
+    p.ellipse(15, 28, 2.5, 5, grey);
+    p.ellipse(41, 28, 2.5, 5, c('#a8a298'));
+    p.poly([17, 32, 39, 32, 37, 41, 32, 44, 24, 44, 19, 41], skin);
+    speckle(p, 16, 34, 25, 11, [skin, shade], grey, 3);
+    // the straw hat, older than the republic
+    p.ellipse(28, 17, 25, 5, strawDark);
+    p.ellipse(28, 16, 24, 4, straw);
+    p.poly([15, 16, 17, 6, 22, 2, 34, 2, 39, 6, 41, 16], straw);
+    p.poly([35, 3, 39, 6, 41, 16, 36, 16], strawDark);
+    p.rect(15, 12, 27, 3, c('#8a2f24'));
+    for (const [a, b, d, e] of [[20, 5, 19, 11], [25, 3, 25, 11], [30, 3, 31, 11], [8, 16, 18, 17], [34, 18, 46, 16]]) p.line(a, b, d, e, strawDark);
+    p.line(5, 15, 1, 11, straw);
+    p.line(50, 14, 54, 10, straw);
+    p.line(19, 23, 26, 22, grey, 2);
+    p.line(30, 22, 37, 23, grey, 2);
+    eyes(p, 26, blink, c('#3f6a7a'), 1, shade);
+    p.ellipse(28, 33, 4, 3.4, c('#d8503e'));
+    p.dot(26, 31, c('#f2a08c'));
+    p.ellipse(19, 34, 3, 2, c('#d87460'));
+    p.ellipse(37, 34, 3, 2, c('#d87460'));
+    mouth(p, open, 28, 40, 10, c('#8a3f32'));
+    // some of the teeth stayed at the wedding
+    if (open) p.rect(27, open === 2 ? 39 : 40, 3, 2, INSIDE);
+    p.poly([18, 40, 21, 36, 28, 37, 35, 36, 38, 40, 36, 41, 33, 38, 28, 39, 23, 38, 20, 41], grey);
+    p.line(34, 40, 45, 44, c('#c8a03a'));
+    p.line(44, 43, 48, 45, c('#f0d070'), 2);
+  },
 };
 
 /** a talking head, 56 x 60, outlined */
@@ -329,6 +370,7 @@ const LOOKS: Record<Who, Look> = {
   boss: { skin: '#ebb291', shade: '#c28967', shirt: '#2d3042', dark: '#1c1e2b' },
   shop: { skin: '#dcb59a', shade: '#b48a70', shirt: '#e8e4d6', dark: '#c2bdac' },
   priest: { skin: '#edb89a', shade: '#c78d6c', shirt: '#24222e', dark: '#15141c' },
+  kroupa: { skin: '#dd9a72', shade: '#b06f4c', shirt: '#3f7a52', dark: '#2a5638' },
 };
 
 export const BODY_W = 48;
@@ -362,6 +404,11 @@ export function drawBody(p: Pix, who: Who, t: number, open: Mouth, pose: Pose) {
     p.line(22, 32, 26, 32, GOLD);
   } else if (who === 'shop') for (let x = 14; x < 36; x += 4) p.line(x, 27, x, 56, c('#3f7a52'));
   else if (who === 'babka') p.poly([19, 30, 29, 30, 33, 56, 15, 56], c('#8a6ea8'));
+  else if (who === 'kroupa') {
+    for (let y = 29; y < 56; y += 5) p.line(13, y, 36, y, c('#6a9a6a'));
+    p.line(18, 25, 17, 56, c('#7a3a24'), 2);
+    p.line(29, 25, 31, 56, c('#5c2a1a'), 2);
+  }
   // head
   if (who === 'babka') p.ellipse(hx, hy - 1, 11, 11, c('#801820'));
   p.ellipse(hx - 8, hy + 1, 2, 2.5, skin);
@@ -422,6 +469,16 @@ export function drawBody(p: Pix, who: Who, t: number, open: Mouth, pose: Pose) {
       p.rect(hx - 5, hy - 1, 3, 2, c('#dbe8ef'));
       p.rect(hx + 2, hy - 1, 3, 2, c('#dbe8ef'));
       p.ellipse(hx, hy + 2, 1.5, 1.5, c('#de7662'));
+      break;
+    case 'kroupa':
+      p.ellipse(hx, hy - 5, 13, 2.6, c('#b0852c'));
+      p.ellipse(hx, hy - 6, 12, 2, c('#e6bd52'));
+      p.rect(hx - 6, hy - 12, 13, 6, c('#e6bd52'));
+      p.rect(hx - 6, hy - 8, 13, 2, c('#8a2f24'));
+      p.rect(hx - 9, hy - 2, 2, 5, c('#d8d3c8'));
+      p.rect(hx + 8, hy - 2, 2, 5, c('#a8a298'));
+      p.ellipse(hx, hy + 2, 2, 1.8, c('#d8503e'));
+      p.line(hx - 4, hy + 4, hx + 4, hy + 4, c('#d8d3c8'));
       break;
     default:
   }
@@ -561,6 +618,23 @@ function hands(p: Pix, who: Who, t: number, pose: Pose, skin: C, shade: C, sleev
     arm(1, r[0], r[1], dark);
     hand(l[0], l[1]);
     hand(r[0], r[1]);
+    return;
+  }
+  if (pose === 'whet') {
+    // a knife going over the stone, slowly and with love
+    const k = (Math.sin(t * 5.5) + 1) / 2;
+    l = [16, 42];
+    r = [35 - k * 7, 36 + k * 2];
+    arm(-1, l[0], l[1], sleeve);
+    p.rect(12, 37, 13, 4, c('#8a8a92'));
+    p.rect(12, 37, 13, 1, c('#b8b8c0'));
+    hand(l[0], l[1]);
+    arm(1, r[0], r[1], dark);
+    p.poly([r[0] - 1, r[1] - 2, r[0] - 13, r[1] - 3, r[0] - 17, r[1], r[0] - 1, r[1] + 1], c('#e8ecf2'));
+    p.line(r[0] - 14, r[1], r[0] - 2, r[1], c('#aab0ba'));
+    p.rect(r[0] - 1, r[1] - 2, 5, 4, c('#5a3a24'));
+    hand(r[0] + 1, r[1] + 1);
+    if (k > 0.86) for (const [x, y] of [[11, 35], [9, 32], [13, 33]]) p.dot(x, y, c('#ffe27a'));
     return;
   }
   if (pose === 'hanky') {

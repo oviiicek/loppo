@@ -183,4 +183,6 @@ export const LOADING_TIPS = [
   'Tip: Brzda je ta prostřední. Říká se to.',
   'Tip: Lakovna smaže hvězdy. A občas i auto.',
   'Tip: Trpaslíci se nenajdou sami. To už by udělali.',
+  'Tip: Na sousedy s nožem platí klakson. Na tchyni nic.',
+  'Tip: Na hřbitově je volný hrob s výhledem. Nájem se platí předem.',
 ];
