@@ -1,0 +1,32 @@
+name: KŠEFT rádio záchrana
+
+# one song was sung in run 52044035554 but the keep job looked for it in the wrong folder: fetch and commit it
+on:
+  push:
+    branches: [kseft-radio2]
+    paths: ['.github/workflows/kseft-radio-zachrana.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  keep:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: radio-exekutor
+          run-id: 52044035554
+          github-token: ${{ github.token }}
+          path: radio-in/radio-exekutor
+      - run: |
+          python3 tools/radio.py keep radio-in
+          rm -rf radio-in
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A radio/songs radio/report
+          git diff --cached --quiet && exit 1
+          git commit -m 'KŠEFT rádio: nazpívaný Exekutor'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
