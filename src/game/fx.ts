@@ -1,5 +1,6 @@
 /** particles, flashes, speech bubbles and floating numbers */
 import type { Batch } from '../gfx/renderer.ts';
+import { dist } from '../core/math.ts';
 import { rnd } from '../core/rng.ts';
 
 export const enum PK {
@@ -21,7 +22,8 @@ interface Particle {
 }
 
 export interface Flash { x: number; z: number; r: number; c: [number, number, number]; i: number; life: number; max: number }
-export interface Bubble { id: number; text: string; follow: () => { x: number; y: number; z: number } | null; life: number; kind: 'say' | 'money' | 'bad' }
+/** spoken: somebody says it. Money and knocks only float over their spot */
+export interface Bubble { id: number; text: string; follow: () => { x: number; y: number; z: number } | null; life: number; kind: 'say' | 'money' | 'bad'; spoken: boolean }
 
 const MAX = 1400;
 
@@ -81,9 +83,18 @@ export class Fx {
     this.flash(x, z, 30, [1, 0.6, 0.25], 3.2, 0.7);
   }
 
-  say(text: string, follow: Bubble['follow'], life = 2.2, kind: Bubble['kind'] = 'say') {
-    if (this.bubbles.filter((b) => b.kind === 'say').length >= 3 && kind === 'say') return;
-    this.bubbles.push({ id: ++this.bubbleId, text, follow, life, kind });
+  /** words over a spot in town; spoken ones take the place of whatever the same mouth was still saying */
+  say(text: string, follow: Bubble['follow'], life = 2.2, kind: Bubble['kind'] = 'say', spoken = false) {
+    const at = spoken ? follow() : null;
+    if (at) this.hush(at);
+    this.bubbles.push({ id: ++this.bubbleId, text, follow, life, kind, spoken });
+  }
+  /** whoever talks on this spot stops. No two people stand on one, so that is what a speaker is known by */
+  hush(at: { x: number; z: number }) {
+    this.bubbles = this.bubbles.filter((b) => {
+      const was = b.spoken ? b.follow() : null;
+      return !was || dist(was.x, was.z, at.x, at.z) > 0.1;
+    });
   }
   money(x: number, z: number, amount: number) {
     let y = 2.5;

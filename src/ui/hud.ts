@@ -1,6 +1,8 @@
 /** everything drawn in HTML over the town */
 import type { Speech } from '../audio/voice.ts';
+import { clamp } from '../core/math.ts';
 import { clean, ME } from '../game/dialogue.ts';
+import type { Bubble } from '../game/fx.ts';
 import type { Game } from '../game/game.ts';
 import type { Who } from './cast.ts';
 import type { Input } from './input.ts';
@@ -8,6 +10,26 @@ import type { TownMap } from './map.ts';
 import { Stage } from './stage.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+
+/** something on the screen: its bottom middle and its size */
+interface Spot { x: number; y: number; w: number; h: number }
+/** a bubble: its speaker's head (ax, ay), where it would hang alone (hx, hy), and how far from there it is now (dx, dy) on its way to (x, y) */
+interface Words extends Spot { b: Bubble; el: HTMLElement; ax: number; ay: number; hx: number; hy: number; dx: number; dy: number }
+
+/** what words must not end up under: the bars along the top, and what lies over the middle of the town for a while */
+const BARS = ['stats', 'weapons', 'pause', 'radar', 'top'];
+const SHEETS = ['banner', 'toasts', 'talk', 'btn-talk'];
+/** pixels between two bubbles, and between a bubble and the edge of the screen */
+const GAP = 4, EDGE = 6;
+/** nobody can read more people than this at once */
+const READABLE = 3;
+/** words make way by no more pixels than this: they would only fly over somebody else's */
+const HOP = 250;
+
+const spots = (ids: string[]): Spot[] =>
+  ids.map((id) => $(id).getBoundingClientRect()).filter((r) => r.height > 0).map((r) => ({ x: r.x + r.width / 2, y: r.bottom, w: r.width, h: r.height }));
+const clash = (a: Spot, b: Spot) =>
+  Math.abs(a.x - b.x) < (a.w + b.w) / 2 + GAP - 0.1 && a.y > b.y - b.h - GAP + 0.1 && a.y - a.h < b.y + GAP - 0.1;
 
 export class Hud {
   private g: Game;
@@ -17,7 +39,10 @@ export class Hud {
   private radar = $<HTMLCanvasElement>('radar');
   private radarCtx: CanvasRenderingContext2D;
   private radarTimer = 0;
-  private bubbles = new Map<number, HTMLElement>();
+  private bubbles = new Map<number, Words>();
+  private bars: Spot[] = [];
+  private sheets: Spot[] = [];
+  private glance = 0;
   private toastKey = '';
   private typed = 0;
   private lineKey = '';
@@ -68,7 +93,7 @@ export class Hud {
 
   reset() {
     this.cache.clear();
-    for (const el of this.bubbles.values()) el.remove();
+    for (const { el } of this.bubbles.values()) el.remove();
     this.bubbles.clear();
     this.lineKey = '';
     this.toastKey = '-';
@@ -188,7 +213,7 @@ export class Hud {
     this.dialogue(dt);
     this.show('bubbles', !g.dialog && !g.over);
     $('controls').classList.toggle('quiet', !!g.dialog || !!g.over);
-    this.speech();
+    this.speech(dt);
 
     this.radarTimer -= dt;
     if (this.radarTimer <= 0) {
@@ -256,31 +281,126 @@ export class Hud {
     this.set('line', text.slice(0, Math.floor(this.typed)));
   }
 
-  private speech() {
+  /**
+   * Words over people's heads: the last to speak has them right there, older ones make way.
+   * Everything is looked at before anything is written, or the page would be laid out over and over.
+   */
+  private speech(dt: number) {
     const g = this.g;
-    const seen = new Set<number>();
+    // (hidden just now, and what is hidden has no size to measure)
+    if (g.dialog || g.over) return;
+    const talk: Words[] = [], fresh = new Set<Words>();
     for (const b of g.fx.bubbles) {
       const at = b.follow();
-      if (!at) continue;
-      const s = g.renderer.toScreen(at.x, at.y, at.z);
-      if (!s.visible) continue;
-      let el = this.bubbles.get(b.id);
-      if (!el) {
-        el = document.createElement('div');
+      const s = at && b.life > 0 && g.renderer.toScreen(at.x, at.y, at.z);
+      if (!s || !s.visible) continue;
+      let words = this.bubbles.get(b.id);
+      if (!words) {
+        const el = document.createElement('div');
         el.className = `bubble ${b.kind}`;
         el.textContent = b.text;
-        $('bubbles').appendChild(el);
-        this.bubbles.set(b.id, el);
+        words = { b, el, x: 0, y: 0, w: 0, h: 0, ax: 0, ay: 0, hx: 0, hy: 0, dx: 0, dy: 0 };
+        this.bubbles.set(b.id, words);
+        fresh.add(words);
       }
-      seen.add(b.id);
-      const w = el.offsetWidth / 2;
-      const x = Math.max(w + 6, Math.min(innerWidth - w - 6, s.x));
-      el.style.transform = `translate(${x}px, ${s.y}px) translate(-50%, -100%)`;
+      words.ax = s.x;
+      words.ay = s.y;
+      talk.push(words);
     }
-    for (const [id, el] of this.bubbles)
-      if (!seen.has(id)) {
+    if (!talk.length && !this.bubbles.size) return;
+    for (const { el } of fresh) $('bubbles').appendChild(el);
+    for (const words of fresh) {
+      words.w = words.el.offsetWidth;
+      words.h = words.el.offsetHeight;
+    }
+    if (fresh.size || (this.glance -= dt) <= 0) {
+      this.glance = 0.2;
+      this.bars = spots(BARS);
+      this.sheets = spots(SHEETS);
+    }
+
+    // the newest looks for a place first; money and knocks take what is left
+    talk.sort((p, q) => Number(q.b.spoken) - Number(p.b.spoken) || q.b.id - p.b.id);
+    const feet = g.renderer.toScreen(g.player.x, 0, g.player.z);
+    const hero = { x: feet.x, y: feet.y, w: 24, h: 30 };
+    const live = new Set<Words>();
+    for (const words of talk) {
+      const toll = this.settle(words, [...this.sheets, ...live], hero);
+      // the newest always stays; the others go for good when they are too many, have no place, or are too nearly over to be worth a move
+      const stays = !live.size || (toll < Infinity && words.b.life > Math.min(1, toll / 250) && (!words.b.spoken || live.size < READABLE));
+      if (stays) live.add(words);
+      else words.b.life = 0;
+    }
+    // a column too tall for the room above comes down as a whole, so it still reads from the top, but never off the screen
+    const hung = [...this.sheets], bottom = innerHeight - EDGE, [newest] = live;
+    const drop = (words: Words) => {
+      words.b.life = 0;
+      live.delete(words);
+    };
+    for (const words of [...live].sort((p, q) => p.y - q.y)) {
+      const own = Math.max(words.y, this.ceiling(words.x, words.w) + words.h);
+      words.y = own;
+      for (let o; (o = hung.find((s) => clash(words, s))); ) words.y = o.y + GAP + words.h;
+      if (words.y > bottom) {
+        if (words !== newest) {
+          drop(words);
+          continue;
+        }
+        // the newest stays where it hung, partly under a sheet if need be, and older words there go
+        words.y = Math.min(own, bottom);
+        for (let i = hung.length - 1; i >= this.sheets.length; i--) if (clash(words, hung[i])) drop(hung.splice(i, 1)[0] as Words);
+      }
+      hung.push(words);
+    }
+
+    for (const [id, words] of this.bubbles) {
+      const { el, x, y, w, h, hx, hy, dx, dy } = words;
+      if (!live.has(words)) {
         el.remove();
         this.bubbles.delete(id);
+        continue;
       }
+      // out of the way at once, back again without a hurry
+      const tx = x - hx, ty = y - hy;
+      const back = tx * dx >= 0 && ty * dy >= 0 && Math.abs(tx) <= Math.abs(dx) && Math.abs(ty) <= Math.abs(dy);
+      const k = fresh.has(words) ? 1 : 1 - Math.exp(-(back ? 5 : 25) * dt);
+      words.dx += (tx - dx) * k;
+      words.dy += (ty - dy) * k;
+      const mid = hx + words.dx;
+      el.style.transform = `translate(${mid - w / 2}px, ${Math.max(hy + words.dy - h, this.ceiling(mid, w))}px)`;
+    }
+  }
+
+  /** how high words this wide may go. It slopes up past the end of a bar, so that nothing jumps when somebody walks by */
+  private ceiling(x: number, w: number) {
+    return Math.max(EDGE, ...this.bars.map((b) => b.y + GAP - Math.max(0, Math.abs(x - b.x) - (b.w + w) / 2)));
+  }
+
+  /**
+   * The best free place for words: over the head, else above whoever is there, so that it all reads from the top.
+   * With no room above: beside them on a wide screen, through the ceiling on a tall one. Returns how bad a place it is,
+   * Infinity when there is none.
+   */
+  private settle(words: Words, taken: Spot[], hero: Spot): number {
+    const { w, h, ax, ay, dx, dy } = words;
+    const left = EDGE + w / 2, right = innerWidth - left, bottom = innerHeight - EDGE, tall = innerHeight > innerWidth;
+    const hang = (x: number) => Math.min(Math.max(ay, this.ceiling(x, w) + h), bottom);
+    const hx = (words.x = words.hx = clamp(ax, left, right));
+    const hy = (words.y = words.hy = hang(hx));
+    if (!taken.some((o) => clash(words, o))) return 0;
+    let least = Infinity, toll = Infinity;
+    for (const x of [hx, ...taken.flatMap((o) => [o.x - (o.w + w) / 2 - GAP, o.x + (o.w + w) / 2 + GAP])]) {
+      if (x < left || x > right) continue;
+      for (const y of [hang(x), ...taken.flatMap((o) => [o.y - o.h - GAP, o.y + GAP + h])]) {
+        const over = Math.max(0, this.ceiling(x, w) + h - y), hop = Math.abs(x - hx - dx) + Math.abs(y - hy - dy);
+        if ((over && !tall) || y > bottom || hop > HOP || taken.some((o) => clash({ x, y, w, h }, o))) continue;
+        // up is good, aside is worse, down is bad: that is where the people are, and the hero
+        const down = !tall && clash({ x, y, w, h }, hero) ? 50 : 20;
+        const bad = Math.abs(x - hx) * 1.5 + (y < hy ? hy - y : (y - hy) * down) + Math.min(over * 5, 200);
+        // the way there counts as well, or two places nearly as good would take turns
+        if (bad + hop < least) [least, toll, words.x, words.y] = [bad + hop, bad, x, y];
+      }
+    }
+    return toll;
   }
 }

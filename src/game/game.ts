@@ -372,7 +372,7 @@ export class Game {
     const heard = d <= 30 && !this.attracting;
     const prio = o.prio ?? CHAT;
     if (heard && !this.street.may(prio, o.flowing)) return false;
-    this.fx.say(clean(text), follow, o.life ?? 1.4 + clean(text).length * 0.045, o.bad ? 'bad' : 'say');
+    this.fx.say(clean(text), follow, o.life ?? 1.4 + clean(text).length * 0.045, o.bad ? 'bad' : 'say', true);
     if (!heard) return true;
     const vol = clamp(1.15 - d / 30, 0.12, 1) * (o.vol ?? 1);
     const speech = this.voices.say(v, text, {

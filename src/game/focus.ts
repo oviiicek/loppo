@@ -228,6 +228,7 @@ export class Focus {
     this.talker = null;
     // the greeting gets cut off by the answer
     g.voices.stop('street');
+    g.fx.hush(o);
     o.state = id === 'rob' ? 'hands' : 'talk';
     o.timer = 3.5;
     o.a = Math.atan2(pl.z - o.z, pl.x - o.x);

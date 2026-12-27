@@ -24,7 +24,7 @@ def serve(directory=DIST):
 
 class Game:
     def __init__(self, p, w=844, h=390, dpr=1.5, touch=True, path="kseft.html", storage=None):
-        self.srv = serve()
+        self.srv = serve(DIST)
         self.b = p.chromium.launch(channel="chrome", args=ARGS)
         ctx = self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, has_touch=touch, is_mobile=touch)
         ctx.add_init_script(HOLD)
