@@ -3,7 +3,7 @@ name: KŠEFT rádio
 # sings the radio songs that are new or changed (ACE-Step 1.5 on the runner's CPU) and commits them
 on:
   push:
-    branches: [kseft]
+    branches: [kseft, kseft-radio]
     paths: ['radio/songs.json', 'tools/radio.py', '.github/workflows/kseft-radio.yml']
 
 permissions:
