@@ -519,6 +519,64 @@ export class Audio {
     if (dist > 90 || !this.gate('crackle', 0.3)) return;
     for (let i = 0; i < 14; i++) this.noise(0.03, 3000 + Math.random() * 3000, 'bandpass', 0.22 * (1 - dist / 100), 0.15 + Math.random() * 0.7);
   }
+  /** a New Year's rocket climbs: a thin short whistle, now and then, or it would get on the nerves */
+  whizz(dist: number) {
+    if (dist > 70 || !this.gate('whizz', 2)) return;
+    const ctx = this.ctx!, t = ctx.currentTime;
+    const dur = 0.4 + Math.random() * 0.25, from = 1000 + Math.random() * 700;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(from, t);
+    o.frequency.exponentialRampToValueAtTime(from * 1.8, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime((0.012 + Math.random() * 0.014) * (1 - dist / 80), t + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(this.sfx);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+  /**
+   * and opens: a soft thump from up there and a little crackle after it, no crack of a gun at the start.
+   * It goes on for minutes and a phone has to bear it, so three a second at most and seven nodes each.
+   */
+  pop(dist: number, loud = 1) {
+    if (dist > 90 || !this.gate('pop', 0.35)) return;
+    const ctx = this.ctx!, t = ctx.currentTime;
+    const v = loud * (1 - dist / 110), deep = 0.85 + Math.random() * 0.4;
+    const swell = (vol: number, attack: number, dur: number) => {
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      return g;
+    };
+    const o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(180 * deep, t);
+    o.frequency.exponentialRampToValueAtTime(55 * deep, t + 0.3);
+    o.connect(swell(0.2 * v, 0.02, 0.45)).connect(this.sfx);
+    o.start(t);
+    o.stop(t + 0.5);
+    // one hiss makes both the puff and the crackle
+    const hiss = ctx.createBufferSource(), puff = ctx.createBiquadFilter(), spit = ctx.createBiquadFilter(), sparks = ctx.createGain();
+    hiss.buffer = this.noiseBuf;
+    hiss.loop = true;
+    puff.type = 'lowpass';
+    puff.frequency.setValueAtTime(850 * deep, t);
+    puff.frequency.exponentialRampToValueAtTime(140, t + 0.4);
+    hiss.connect(puff).connect(swell(0.34 * v, 0.03, 0.55)).connect(this.sfx);
+    spit.type = 'highpass';
+    spit.frequency.value = 3800;
+    sparks.gain.setValueAtTime(0, t);
+    let at = 0.2;
+    for (let n = 4 + Math.random() * 9; n > 0; n--) {
+      at += 0.015 + Math.random() * 0.1;
+      sparks.gain.setValueAtTime((0.01 + Math.random() * 0.03) * v, t + at);
+      sparks.gain.setTargetAtTime(0, t + at, 0.006);
+    }
+    hiss.connect(spit).connect(sparks).connect(this.sfx);
+    hiss.start(t, Math.random() * 0.9);
+    hiss.stop(t + Math.max(0.6, at + 0.06));
+  }
   swing() {
     if (!this.gate('swing', 0.1)) return;
     this.noise(0.12, 900, 'bandpass', 0.12);

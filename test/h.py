@@ -13,6 +13,22 @@ HOLD = """
 })();
 """
 
+# the calendar of the phone: the clock runs on, but from the noon of the given day
+DATE = """
+((day) => {
+  const Real = Date;
+  let shift = 0;
+  window.__date = (iso) => { const [y, m, d] = iso.split('-'); shift = new Real(y, m - 1, d, 12).getTime() - Real.now(); };
+  window.__date(day);
+  const now = () => Real.now() + shift;
+  window.Date = new Proxy(Real, {
+    construct: (T, args) => new T(...(args.length ? args : [now()])),
+    apply: () => new Real(now()).toString(),
+    get: (T, key) => (key === 'now' ? now : Reflect.get(T, key)),
+  });
+})(%r);
+"""
+
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -23,11 +39,13 @@ def serve(directory=DIST):
     return srv
 
 class Game:
-    def __init__(self, p, w=844, h=390, dpr=1.5, touch=True, path="kseft.html", storage=None):
+    # (an ordinary day whatever the real one is, or New Year's Eve would come into every test)
+    def __init__(self, p, w=844, h=390, dpr=1.5, touch=True, path="kseft.html", storage=None, date='2026-12-15'):
         self.srv = serve(DIST)
         self.b = p.chromium.launch(channel="chrome", args=ARGS)
         ctx = self.b.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, has_touch=touch, is_mobile=touch)
         ctx.add_init_script(HOLD)
+        ctx.add_init_script(DATE % date)
         if storage:
             ctx.add_init_script("".join(f"localStorage.setItem({k!r}, {v!r});" for k, v in storage.items()))
         self.pg = ctx.new_page()
@@ -42,6 +60,10 @@ class Game:
 
     def ev(self, js, arg=None):
         return self.pg.evaluate(js, arg)
+
+    def day(self, date):
+        """the phone slept until this day; the game finds out when it next looks"""
+        self.ev("(date) => __date(date)", date)
 
     def step(self, seconds, menu=False):
         """run the simulation without drawing"""

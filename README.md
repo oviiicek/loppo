@@ -39,6 +39,7 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 - 9 druhů aut, tramvaj, vlak, chodci s názorem
 - tři rádia v autě po šesti vlastních sprostých písničkách (18+), titulky a zprávami o tobě
 - 12 zlatých trpaslíků
+- na Silvestra a na Nový rok (podle data v mobilu) ohňostroj nad náměstím, o půlnoci salva a lidi, co slaví nebo mají kocovinu
 - postup se ukládá sám
 
 ## Vývoj

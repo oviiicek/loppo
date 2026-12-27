@@ -4,7 +4,7 @@ import { pick } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import {
   ASK, ASK_ALT, BUM_CALL, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_INSULTS, COP_POOR, COP_TIME, GIVE, GNOME, GREET, GUNS,
-  HOW, INSULTED, JOKES, L, LAUGH, ME, MUTE_ASKS, NOGNOME, NOWORK, part, RAGE, REFUSE, ROBBED, WORK, type AskId, type Reaction,
+  HOW, INSULTED, JOKES, L, LAUGH, ME, MUTE_ASKS, NOGNOME, NOWORK, part, RAGE, REFUSE, ROBBED, share, WORK, type AskId, type Reaction,
 } from './dialogue.ts';
 import { voiceOf } from './peds.ts';
 import { mouth, YOU } from './street.ts';
@@ -195,7 +195,8 @@ export class Focus {
       o.bum.waiting = false;
       o.bum.next = g.time + 25;
     }
-    const hello = o.cop ? g.street.fresh(COP_HELLO) : o.bum ? g.street.fresh(BUM_CALL) : g.street.fresh(part(GREET, o.persona!, o.actor));
+    const festive = o.cop || o.bum ? null : g.street.festive(o.persona!);
+    const hello = g.street.fresh(o.cop ? COP_HELLO : o.bum ? BUM_CALL : festive ? share(festive, o.actor) : part(GREET, o.persona!, o.actor));
     o.spoke = true;
     g.bark(voiceOf(o), hello, mouth(o), { rate: o.rate, prio: YOU });
     g.audio.blipUi();

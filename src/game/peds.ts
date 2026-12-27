@@ -422,7 +422,7 @@ export class Peds {
       const near = this.list.filter((p) => !p.cop && !p.bum && p.state === 'walk' && dist(p.x, p.z, pl.x, pl.z) < 14);
       if (near.length && !g.street.chatting) {
         const p = pick(near);
-        this.speak(p, SMALL_TALK[p.persona!], CHAT);
+        this.speak(p, g.street.festive(p.persona!) ?? SMALL_TALK[p.persona!], CHAT);
       }
     }
 

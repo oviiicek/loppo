@@ -5,7 +5,7 @@
 import type { Speech } from '../audio/voice.ts';
 import { angleDiff, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
-import { ACTORS, BUM_BYE, BUM_CALL, regionOf, TALKS } from './dialogue.ts';
+import { ACTORS, BUM_BYE, BUM_CALL, NEWS_IDLE, PARTY_CHAT, PARTY_NEWS, PARTY_TALKS, regionOf, TALKS, type Persona } from './dialogue.ts';
 import type { Game } from './game.ts';
 import { voiceOf, type Ped } from './peds.ts';
 
@@ -37,7 +37,8 @@ export class Street {
   private restUntil = 0;
   private meeting: Meeting | null = null;
   private nextMeeting = 3;
-  private heard: number[] = [];
+  /** every conversation so far, the latest first */
+  private heard: (typeof TALKS)[number][] = [];
   private recent = new Map<string, number>();
 
   constructor(g: Game) {
@@ -71,6 +72,19 @@ export class Street {
   /** this has just been said */
   note(text: string) {
     this.recent.set(text, this.g.time);
+  }
+
+  /** when there is nothing to report. On the two party days their own news go first, each once, and then in with the rest */
+  news(): string {
+    if (!this.g.party) return this.next(NEWS_IDLE);
+    const today = PARTY_NEWS.filter((text) => !this.recent.has(text));
+    return this.next(today.length ? today : [...PARTY_NEWS, ...NEWS_IDLE]);
+  }
+
+  /** on those two days every other thing people say is about it; null for anything else */
+  festive(who: Persona): string[] | null {
+    const day = this.g.party;
+    return day && Math.random() < 0.5 ? PARTY_CHAT[day][who] : null;
   }
 
   /** two people are in the middle of a conversation */
@@ -157,15 +171,19 @@ export class Street {
   private start(a: Ped, b: Ped): boolean {
     // the n-th conversation is recorded by one actor on each side: somebody already heard keeps their voice
     const voiced = (p: Ped, n: number) => !p.spoke || p.actor === n % ACTORS;
-    const fits = TALKS.map((t, n) => ({ t, n })).filter(({ t, n }) => {
+    // (n counts from the start of its own list, for the talks of a party day too)
+    const today = this.g.party ? PARTY_TALKS[this.g.party] : [];
+    const fits = [today, TALKS].flatMap((list) => list.map((t, n) => ({ t, n }))).filter(({ t, n }) => {
       const [x, y] = t.who[0] === a.persona ? [a, b] : [b, a];
       return t.who[0] === x.persona && t.who[1] === y.persona && voiced(x, n) && voiced(y, n);
     });
     if (!fits.length) return false;
-    // whatever was heard lately waits its turn
-    const fresh = fits.filter((f) => !this.heard.includes(f.n));
-    const { t, n } = pick(fresh.length ? fresh : fits);
-    this.heard = [n, ...this.heard.filter((h) => h !== n)].slice(0, 6);
+    // what belongs to the day goes first until it has been heard; whatever was heard lately waits its turn
+    const news = fits.filter((f) => today.includes(f.t) && !this.heard.includes(f.t));
+    const lately = this.heard.slice(0, 6);
+    const fresh = fits.filter((f) => !lately.includes(f.t));
+    const { t, n } = pick(news.length ? news : fresh.length ? fresh : fits);
+    this.heard = [t, ...this.heard.filter((h) => h !== t)];
     if (t.who[0] !== a.persona) [a, b] = [b, a];
     a.actor = b.actor = n % ACTORS;
     a.state = b.state = 'chat';

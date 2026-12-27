@@ -1,6 +1,6 @@
 /** particles, flashes, speech bubbles and floating numbers */
 import type { Batch } from '../gfx/renderer.ts';
-import { dist } from '../core/math.ts';
+import { clamp, dist, smoothstep } from '../core/math.ts';
 import { rnd } from '../core/rng.ts';
 
 export const enum PK {
@@ -19,6 +19,8 @@ interface Particle {
   kind: PK;
   gravity: number;
   drag: number;
+  /** seconds of its own flight that still glow behind it */
+  tail: number;
 }
 
 export interface Flash { x: number; z: number; r: number; c: [number, number, number]; i: number; life: number; max: number }
@@ -33,19 +35,24 @@ export class Fx {
   bubbles: Bubble[] = [];
   shake = 0;
   private bubbleId = 0;
+  /** somebody on the ground whom nothing up in the air may hide from the camera */
+  keep: { x: number; z: number; cam: [number, number, number] } | null = null;
+  /** share of the dots in the tails there was room for in the last frame */
+  private thin = 1;
 
   clear() {
     this.list = [];
     this.flashes = [];
     this.bubbles = [];
     this.shake = 0;
+    this.keep = null;
   }
 
   add(p: Partial<Particle> & { x: number; y: number; z: number }) {
     if (this.list.length >= MAX) this.list.shift();
     const life = p.life ?? 1;
     this.list.push({
-      vx: 0, vy: 0, vz: 0, size: 0.5, grow: 0, r: 1, g: 1, b: 1, a: 1, kind: PK.Smoke, gravity: 0, drag: 0,
+      vx: 0, vy: 0, vz: 0, size: 0.5, grow: 0, r: 1, g: 1, b: 1, a: 1, kind: PK.Smoke, gravity: 0, drag: 0, tail: 0,
       ...p, life, max: life,
     } as Particle);
   }
@@ -110,6 +117,8 @@ export class Fx {
       const d = Math.max(0, 1 - p.drag * dt);
       p.vx *= d;
       p.vz *= d;
+      // (a ball of stars has to stay round, so the air holds those back up and down too)
+      if (p.tail) p.vy *= d;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.z += p.vz * dt;
@@ -129,10 +138,48 @@ export class Fx {
   }
 
   write(batch: Batch) {
+    // (straight into the buffer: push() is too slow for the thousands of dots a night of rockets needs)
+    const { data, size: step } = batch;
+    const room = data.length / step;
+    const keep = this.keep;
+    let dots = 0;
+    const put = (p: Particle, x: number, y: number, z: number, size: number, a: number) => {
+      if (batch.n >= room) return;
+      const o = batch.n++ * step;
+      data[o] = x; data[o + 1] = y; data[o + 2] = z; data[o + 3] = size;
+      data[o + 4] = p.r; data[o + 5] = p.g; data[o + 6] = p.b; data[o + 7] = a;
+      data[o + 8] = p.kind; data[o + 9] = data[o + 10] = data[o + 11] = 0;
+    };
     for (const p of this.list) {
       const t = p.life / p.max;
-      const fade = p.kind === PK.Smoke ? Math.min(1, t * 1.8) * Math.min(1, (1 - t) * 8 + 0.3) : Math.min(1, t * 2.5);
-      batch.push(p.x, p.y, p.z, p.size, p.r, p.g, p.b, p.a * fade, p.kind, 0, 0, 0);
+      let a = p.a * (p.kind === PK.Smoke ? Math.min(1, t * 1.8) * Math.min(1, (1 - t) * 8 + 0.3) : Math.min(1, t * 2.5));
+      let size = p.size;
+      if (keep && p.y > 3) {
+        // the closer to him the spot on the ground that it covers, the fainter
+        const [cx, cy, cz] = keep.cam, l = cy / Math.max(1, cy - p.y);
+        a *= smoothstep(1.5, 4, dist(cx + (p.x - cx) * l, cz + (p.z - cz) * l, keep.x, keep.z) - Math.min(4, size) * 0.7 * l);
+      }
+      if (p.tail) {
+        // a crowd of them starts from one point and would be a white ball, so they light up on the way
+        const age = p.max - p.life, young = Math.min(1, age * 6);
+        a *= young * young;
+        size *= 0.4 + 0.6 * young;
+        // before it dies it gutters
+        if (t < 0.4 && Math.sin(p.life * 75 + p.max * 900) < 0) a *= 0.25;
+        // the glitter left along its way: the slower it flies the shorter
+        const k = p.drag || 0.01, sink = p.gravity / k, ago = Math.min(p.tail, age);
+        const far = Math.hypot(p.vx, p.vy, p.vz) * ((Math.exp(k * ago) - 1) / k);
+        const many = Math.min(6 + p.tail * 8, Math.ceil(far / size / 1.2));
+        const n = Math.round(many * this.thin);
+        dots += many;
+        for (let i = n; i > 0; i--) {
+          const s = (ago * i) / n, b = (Math.exp(k * s) - 1) / k, f = 1 - i / (n + 1);
+          put(p, p.x - p.vx * b, p.y - (p.vy + sink) * b + sink * s, p.z - p.vz * b, size * (0.75 + 0.45 * f), a * f * rnd(0.1, 0.45));
+        }
+      }
+      put(p, p.x, p.y, p.z, size, a);
     }
+    // the rain and whatever else flies about needs some of the room too
+    this.thin = dots ? clamp((room - this.list.length - 580) / dots, 0, 1) : 1;
   }
 }

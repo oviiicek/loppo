@@ -10,9 +10,10 @@ import type { City } from '../world/city.ts';
 import { inVillage, RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
 import { Fx } from './fx.ts';
+import { Fireworks } from './fireworks.ts';
 import { Arms, handAt, SLOTS } from './arms.ts';
 import type { PlaceId } from '../ui/places.ts';
-import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_IDLE, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type VoiceId } from './dialogue.ts';
+import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type Party, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
 import { Gas } from './gas.ts';
 import { Goods, type PickupId } from './goods.ts';
@@ -88,6 +89,9 @@ export class Game {
   readonly focus: Focus;
   readonly goods: Goods;
   readonly gas: Gas;
+  readonly newYear: Fireworks;
+  /** the night the calendar in the phone brings: rockets over the square, or null for any other day */
+  party: Party | null = null;
   /** the ironmonger's counter is open and the town waits */
   shop = false;
   /** somewhere a passer-by pointed to */
@@ -150,6 +154,7 @@ export class Game {
     this.focus = new Focus(this);
     this.goods = new Goods(this);
     this.gas = new Gas(this);
+    this.newYear = new Fireworks(this);
   }
 
   // ---------- life cycle ----------
@@ -191,6 +196,7 @@ export class Game {
     this.village = null;
     this.goods.reset();
     this.gas.reset();
+    this.newYear.reset();
     this.player.armor = 0;
     this.player.stamina = 1;
     this.player.winded = false;
@@ -272,6 +278,7 @@ export class Game {
     this.updateVehicles(dt);
     this.peds.update(dt);
     this.emitters(dt);
+    this.newYear.update(dt);
     this.fx.update(dt);
   }
 
@@ -715,6 +722,7 @@ export class Game {
     }
     this.time += dt;
     this.clock = (this.clock + dt) % 1440;
+    if (this.clock < dt) this.newYear.midnight();
     this.weather(dt);
     this.damageFlash = Math.max(0, this.damageFlash - dt * 1.3);
 
@@ -758,6 +766,7 @@ export class Game {
     if (!this.over) this.missions.update(dt);
     this.stats.km += (p.speed * dt) / 1000;
     this.emitters(dt);
+    this.newYear.update(dt);
     this.fx.update(dt);
     this.updateNews(dt);
     this.updateCamera(dt);
@@ -963,7 +972,7 @@ export class Game {
     } else if (this.newsTimer <= 0 && !this.audio.radio.busy) {
       // idle chatter waits for the song to finish
       this.newsTimer = rnd(45, 75);
-      if (this.player.vehicle && this.audio.station < 3) this.broadcast(this.street.next(NEWS_IDLE));
+      if (this.player.vehicle && this.audio.station < 3) this.broadcast(this.street.news());
     }
   }
 

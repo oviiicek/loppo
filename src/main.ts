@@ -137,8 +137,18 @@ async function boot() {
     if (matchMedia('(pointer: coarse)').matches && el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
   };
 
+  /** the phone keeps the app alive for days, so whoever comes back to it brings today's date */
+  const lookAtCalendar = () => {
+    const now = new Date(), day = `${now.getDate()}.${now.getMonth() + 1}.`;
+    const party = day === '31.12.' ? 'silvestr' : day === '1.1.' ? 'novyrok' : null;
+    if (party === game.party) return;
+    game.party = party;
+    game.newYear.reset();
+  };
+
   const openMenu = () => {
     state = 'menu';
+    lookAtCalendar();
     $('menu').hidden = false;
     $('hud').hidden = $('controls').hidden = $('pausemenu').hidden = $('panels').hidden = $('shop').hidden = true;
     $('continue').hidden = !Game.hasSave();
@@ -155,6 +165,7 @@ async function boot() {
     input.clear();
     hud.reset();
     panels.reset();
+    lookAtCalendar();
     game.begin(saved);
     state = 'play';
   };
@@ -235,7 +246,10 @@ async function boot() {
       audio.radio.stop();
       if (state === 'play') pause();
       else audio.suspend();
-    } else if (state !== 'pause') audio.resume();
+    } else {
+      lookAtCalendar();
+      if (state !== 'pause') audio.resume();
+    }
   });
   addEventListener('keydown', (e) => {
     if (state === 'play' && game.dialog && (e.code === 'Enter' || e.code === 'Space')) {
