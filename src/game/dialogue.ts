@@ -686,6 +686,11 @@ export const COP_GUN = [
 export const COP_CARP = '<angry> Kapra na zem! Pomalu, ty zvrhlíku!';
 export const COP_HIT = ['<scream> Strážník v prdeli! Pošlete posily a svačinu!', 'Au! Tohle mi nikdo nezaplatí, kurva!'];
 export const COP_DOWN = 'Já měl… za pět minut… padla…';
+export const COP_FART = [
+  '<angry> Kurva, to je chemická zbraň!',
+  '<scream> Nemůžu dejchat, volejte hasiče!',
+  'Ježíši Kriste, co ten člověk žral?!',
+];
 export const COP_HELLO = ['Co chceš, občane? Mám za deset minut padla.', 'Neotravuj, nebo si tě zapíšu jen tak.'];
 export const COP_DEAL = 'Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.';
 export const COP_POOR = 'Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!';
@@ -801,7 +806,24 @@ export const PICKUP: Record<string, string> = {
   shotgun: 'Myslivecká dvojka. Zajíci můžou klidně spát.',
   molotov: 'Domácí slivovice, sedmdesát procent. <sigh> Škoda ji pít.',
   rocket: 'Silvestrovská rachejtle. Návod byl čínsky, tak to bude překvapení.',
+  vest: 'Neprůstřelná vesta. <laugh> Teď vypadám jak policajt, akorát mám mozek.',
 };
+
+export const KEBAB_EAT = [
+  'Kebab s dvojitou cibulí a chilli. Kurva, to bude masakr.',
+  'Tohle maso pamatuje sametovou revoluci. Ale chutná.',
+  '<laugh> Česneková omáčka. Zadek mám nabitej.',
+];
+export const KEBAB_POOR = 'Na kebab nemám ani na cibuli, do prdele.';
+export const FART_SAY = [
+  '<laugh> Nadechnout, pánové!',
+  'To máte od kebabu, vy hajzlové!',
+  'Dejchejte z hluboka, je to zadarmo!',
+  '<laugh> Chemická válka, vole!',
+];
+export const TIRED = ['<breath> Já už nemůžu. Mám plíce jak komín.', '<breath> Počkej, já chcípnu.'];
+export const VEST_GONE = 'Vesta je v hajzlu. Zbyla mi jenom frajeřina.';
+export const NEWS_FART = 'Policie varuje před mužem, který útočí vlastním zadkem. Nepřibližujte se a nezapalujte sirky.';
 export const BARKS = [
   'Na, ty píčo!', 'Tumáš, debile!', 'Za babku!', 'Tohle je od exekutora!', 'Máš po čumáku!', 'Šťastný a veselý, šmejde!', 'Máš to i s mašlí!',
   'Pozdravuj Ježíška!', 'Neber si to osobně, kokote!', 'Tohle bude bolet! Teda tebe.', 'Spi sladce, čuráku!', 'To máš za ten účet!', 'Lehni, vole!', 'Tady máš, hovado!',
@@ -957,6 +979,8 @@ export function allSays(): Say[] {
   add('tonda', 'talk', ...Object.values(PICKUP));
   add('tonda', 'shout', ...BARKS);
   add('tonda', 'dry', ...Object.values(CAR_QUIPS).flat());
+  add('tonda', 'happy', ...KEBAB_EAT, ...FART_SAY);
+  add('tonda', 'upset', KEBAB_POOR, ...TIRED, VEST_GONE);
   for (const v of ['cop', 'cop2'] as const) {
     add(v, 'shout', ...COP_SHOUTS, ...COP_GUN, COP_CARP);
     add(v, 'pain', ...COP_HIT);
@@ -964,10 +988,11 @@ export function allSays(): Say[] {
     add(v, 'dry', ...COP_HELLO, COP_DEAL, COP_TIME);
     add(v, 'angry', COP_POOR, ...COP_INSULTS);
     add(v, 'chat', COP_CLEAN);
+    add(v, 'panic', ...COP_FART);
   }
   add('narr', 'announce', ...Object.values(NARR), ...Object.values(TITLES));
   add('narr', 'dry', ...BUSTED, ...WASTED);
-  add('news', 'read', ...NEWS_IDLE, ...NEWS_STARS, NEWS_SHOOTING, NEWS_RAIN, ...Object.values(NEWS_AFTER));
+  add('news', 'read', ...NEWS_IDLE, ...NEWS_STARS, NEWS_SHOOTING, NEWS_RAIN, ...Object.values(NEWS_AFTER), NEWS_FART);
   add('dj', 'announce', ...STATION_LINES);
   add('gnome', 'chat', ...GNOMES);
   add('reza', 'talk', ...REZA_HELLO, ...REZA_SOLD);

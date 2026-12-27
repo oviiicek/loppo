@@ -4626,6 +4626,12 @@
   "mood": "talk"
  },
  {
+  "key": "tonda-bec0ab07",
+  "v": "tonda",
+  "text": "Neprůstřelná vesta. <laugh> Teď vypadám jak policajt, akorát mám mozek.",
+  "mood": "happy"
+ },
+ {
   "key": "tonda-9b346bf2",
   "v": "tonda",
   "text": "Na, ty píčo!",
@@ -4872,6 +4878,72 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-8b2fae3e",
+  "v": "tonda",
+  "text": "Kebab s dvojitou cibulí a chilli. Kurva, to bude masakr.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-84856c35",
+  "v": "tonda",
+  "text": "Tohle maso pamatuje sametovou revoluci. Ale chutná.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-2c040c95",
+  "v": "tonda",
+  "text": "<laugh> Česneková omáčka. Zadek mám nabitej.",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-d8269093",
+  "v": "tonda",
+  "text": "<laugh> Nadechnout, pánové!",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-79b57669",
+  "v": "tonda",
+  "text": "To máte od kebabu, vy hajzlové!",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-2fd0da64",
+  "v": "tonda",
+  "text": "Dejchejte z hluboka, je to zadarmo!",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-0fb3f5ab",
+  "v": "tonda",
+  "text": "<laugh> Chemická válka, vole!",
+  "mood": "happy"
+ },
+ {
+  "key": "tonda-19fe06d9",
+  "v": "tonda",
+  "text": "Na kebab nemám ani na cibuli, do prdele.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-ec9471fa",
+  "v": "tonda",
+  "text": "<breath> Já už nemůžu. Mám plíce jak komín.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-a24bf1a5",
+  "v": "tonda",
+  "text": "<breath> Počkej, já chcípnu.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-6af430b0",
+  "v": "tonda",
+  "text": "Vesta je v hajzlu. Zbyla mi jenom frajeřina.",
+  "mood": "upset"
+ },
+ {
   "key": "cop-af719a4e",
   "v": "cop",
   "text": "<angry> Stát, policie!",
@@ -5052,6 +5124,24 @@
   "mood": "chat"
  },
  {
+  "key": "cop-3eb2249d",
+  "v": "cop",
+  "text": "<angry> Kurva, to je chemická zbraň!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-251421dd",
+  "v": "cop",
+  "text": "<scream> Nemůžu dejchat, volejte hasiče!",
+  "mood": "panic"
+ },
+ {
+  "key": "cop-fc3c4860",
+  "v": "cop",
+  "text": "Ježíši Kriste, co ten člověk žral?!",
+  "mood": "panic"
+ },
+ {
   "key": "cop2-d7926b44",
   "v": "cop2",
   "text": "<angry> Stát, policie!",
@@ -5230,6 +5320,24 @@
   "v": "cop2",
   "text": "Domluvit? Máš klobásu? Od rána sem nežral.",
   "mood": "chat"
+ },
+ {
+  "key": "cop2-bd5cb8a3",
+  "v": "cop2",
+  "text": "<angry> Kurva, to je chemická zbraň!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-cdfefa3b",
+  "v": "cop2",
+  "text": "<scream> Nemůžu dejchat, volejte hasiče!",
+  "mood": "panic"
+ },
+ {
+  "key": "cop2-363b123e",
+  "v": "cop2",
+  "text": "Ježíši Kriste, co ten člověk žral?!",
+  "mood": "panic"
  },
  {
   "key": "narr-d5cf4386",
@@ -5649,6 +5757,12 @@
   "key": "news-dcf159ac",
   "v": "news",
   "text": "Z radnice zmizela zlatá socha. Starosta tvrdí, že byla sádrová. Pojišťovna tvrdí opak.",
+  "mood": "read"
+ },
+ {
+  "key": "news-42dc2845",
+  "v": "news",
+  "text": "Policie varuje před mužem, který útočí vlastním zadkem. Nepřibližujte se a nezapalujte sirky.",
   "mood": "read"
  },
  {
