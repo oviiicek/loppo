@@ -35,7 +35,8 @@ jobs:
       matrix:
         song: ${{ fromJSON(needs.plan.outputs.songs) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    # a song takes about an hour; one that hangs must not hold the others back for three
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v6
         with:

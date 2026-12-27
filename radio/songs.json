@@ -343,6 +343,7 @@
     },
     {
       "id": "veselka",
+      "rev": 1,
       "station": 0,
       "title": "Veselka v Brodě",
       "bpm": 126,
@@ -472,6 +473,7 @@
     },
     {
       "id": "revizor",
+      "rev": 1,
       "station": 1,
       "title": "Šalina číslo pět",
       "bpm": 168,
