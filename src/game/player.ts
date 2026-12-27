@@ -85,7 +85,13 @@ export class Player {
         mz = at.z;
       }
     }
-    const m = Math.hypot(mx, mz);
+    let m = Math.hypot(mx, mz);
+    // the run button on its own carries him on the way he is facing
+    if (input.run && !this.winded && m <= 0.12) {
+      mx = Math.cos(this.a);
+      mz = Math.sin(this.a);
+      m = 1;
+    }
     let speed = 0;
     this.running = input.run && !this.winded && m > 0.12;
     this.breathe(dt, m > 0.12);
