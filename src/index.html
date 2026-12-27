@@ -228,22 +228,22 @@
   #pausemenu .side { display: flex; flex-direction: column; gap: 9px; align-items: center; max-width: 380px; }
 
   /* ---- the song list ---- */
-  #songs { background: rgba(12, 9, 18, 0.96); z-index: 6; }
-  #songs .cols { display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(760px, 94vw); flex: none; }
-  #song-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; width: 100%; max-width: 440px; }
-  .song { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px; background: var(--panel); border: 2px solid rgba(255,244,214,0.3); text-align: left; min-height: 52px; }
+  #songs { background: rgba(12, 9, 18, 0.985); z-index: 6; overflow: hidden; }
+  #songs :is(h2, .hint, .big) { flex: none; }
+  #songs .cols { display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(760px, 94vw); flex: 1; min-height: 0; }
+  #song-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; max-width: 440px; flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; align-content: start; }
+  #song-list h3 { grid-column: 1 / -1; font-size: 13px; font-weight: 900; color: var(--gold); text-align: left; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+  .song { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 11px; background: var(--panel); border: 2px solid rgba(255,244,214,0.3); text-align: left; min-height: 44px; }
   .song i { font-style: normal; font-size: 17px; width: 18px; flex: none; color: var(--gold); text-align: center; }
   .song span { display: flex; flex-direction: column; line-height: 1.15; }
   .song b { font-size: 13.5px; }
-  .song small { font-size: 11px; opacity: 0.7; }
   .song.on { border-color: var(--gold); background: rgba(255,210,58,0.16); }
-  #song-lyrics { width: 100%; max-width: 440px; height: 30vh; min-height: 130px; overflow-y: auto; touch-action: pan-y; font-size: 15px; line-height: 1.45; border-radius: 11px; background: rgba(0,0,0,0.35); padding: 10px 12px; }
+  #song-lyrics { width: 100%; max-width: 440px; height: 32vh; min-height: 130px; flex: none; overflow-y: auto; touch-action: pan-y; font-size: 15px; line-height: 1.45; border-radius: 11px; background: rgba(0,0,0,0.35); padding: 10px 12px; }
   #song-lyrics p.now { color: var(--gold); font-weight: 900; }
 
   @media (orientation: landscape) {
     #songs .cols { flex-direction: row; align-items: stretch; justify-content: center; }
-    #song-list { grid-template-columns: repeat(2, 1fr); align-content: start; }
-    #song-lyrics { height: auto; max-height: 56vh; }
+    #song-lyrics { height: auto; flex: 1; }
     #talk { left: auto; right: calc(10px + var(--r)); transform: none; bottom: calc(10px + var(--b)); width: 330px; max-height: calc(100vh - 134px - var(--t)); }
   }
   @media (orientation: landscape) and (max-height: 520px) {

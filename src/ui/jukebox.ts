@@ -45,13 +45,17 @@ export class Jukebox {
     if (this.built) return;
     this.built = true;
     const list = $('song-list');
-    for (const song of this.audio.radio.songs) {
+    let station = -1;
+    for (const song of [...this.audio.radio.songs].sort((a, c) => a.station - c.station)) {
+      if (song.station !== station) {
+        station = song.station;
+        list.appendChild(Object.assign(document.createElement('h3'), { textContent: STATIONS[station] }));
+      }
       const b = document.createElement('button');
       b.className = 'song';
       b.dataset.song = song.id;
-      b.innerHTML = '<i>▶</i><span><b></b><small></small></span>';
+      b.innerHTML = '<i>▶</i><span><b></b></span>';
       b.querySelector('b')!.textContent = song.title;
-      b.querySelector('small')!.textContent = STATIONS[song.station];
       b.addEventListener('click', () => {
         if (this.audio.radio.playing?.song === song) this.audio.radio.stop();
         else {
@@ -78,7 +82,7 @@ export class Jukebox {
     const id = playing?.song.id ?? '';
     if (id !== this.lit) {
       this.lit = id;
-      for (const b of $('song-list').children as HTMLCollectionOf<HTMLElement>) {
+      for (const b of $('song-list').querySelectorAll<HTMLElement>('.song')) {
         const on = b.dataset.song === id;
         b.classList.toggle('on', on);
         b.querySelector('i')!.textContent = on ? '■' : '▶';
