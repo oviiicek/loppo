@@ -243,6 +243,8 @@ def keep(folder):
     folder = pathlib.Path(folder)
     for s in book()['songs']:
         got = folder / ('radio-' + s['id'])
+        if not got.is_dir():
+            got = folder  # a run that sang only one song leaves its two files right in the folder
         mp3, report = got / (s['id'] + '.mp3'), got / (s['id'] + '.json')
         if not (mp3.is_file() and report.is_file()):
             continue

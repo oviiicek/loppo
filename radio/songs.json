@@ -343,7 +343,6 @@
     },
     {
       "id": "veselka",
-      "rev": 1,
       "station": 0,
       "title": "Veselka v Brodě",
       "bpm": 126,
@@ -476,11 +475,11 @@
       "rev": 1,
       "station": 1,
       "title": "Šalina číslo pět",
-      "bpm": 168,
+      "bpm": 132,
       "keyscale": "A major",
       "timesignature": "4",
-      "duration": 95,
-      "caption": "Czech ska punk with bouncy brass stabs, off-beat guitar, driving drums and bass. Opens with a dreamy acoustic morning tune and soft voice, then explodes into fast ska punk. Energetic male singer with clear Czech diction, vocals up front, shouted gang chorus.",
+      "duration": 105,
+      "caption": "Czech ska with bouncy brass stabs, off-beat guitar, drums and bass at an easy mid tempo, sparse arrangement. Opens with a dreamy acoustic morning tune and soft voice, then turns into bouncy ska. Male singer who articulates every word clearly in Czech, vocals loud and up front, shouted gang chorus.",
       "sections": [
         ["Intro - dreamy morning guitar", []],
         ["Verse 1 - soft, sweet, innocent", [
