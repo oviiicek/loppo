@@ -28,6 +28,11 @@
   #hp { width: 128px; height: 9px; border: 2px solid #000; border-radius: 6px; background: rgba(0,0,0,0.55); overflow: hidden; }
   #hpbar { height: 100%; width: 100%; background: linear-gradient(#ff7a6a, var(--red)); transition: width 0.15s; }
   #hpbar.low { animation: blink 0.5s steps(2) infinite; }
+  .mini { width: 128px; height: 7px; border: 2px solid #000; border-radius: 5px; background: rgba(0,0,0,0.55); overflow: hidden; }
+  .mini div { height: 100%; width: 100%; }
+  #vestbar { background: linear-gradient(#8fd0ff, #2f7fe0); }
+  #breathbar { background: linear-gradient(#fff29a, #e2b51e); }
+  #breath.out #breathbar { background: #ff6a3a; }
   #stars { display: flex; gap: 1px; font-style: normal; font-size: 22px; line-height: 1; }
   #stars i { font-style: normal; color: rgba(255,255,255,0.22); }
   #stars i.lit { color: var(--gold); }
@@ -117,26 +122,38 @@
   .btn.dim { opacity: 0.35; }
   .btn svg { width: 46%; height: 46%; fill: currentColor; pointer-events: none; }
   .btn span { pointer-events: none; }
+  .btn.iconed { flex-direction: column; gap: 2px; line-height: 1; }
+  .btn.iconed svg { width: 46%; height: 44%; }
+  .btn.iconed small { font-size: 9.5px; font-weight: 900; letter-spacing: 0.3px; pointer-events: none; text-shadow: 0 1px 2px #000; }
+  #btn-horn .i-siren, #btn-horn.siren .i-horn, #btn-enter .i-out, #btn-enter.out .i-in { display: none; }
+  #btn-horn.siren .i-siren, #btn-enter.out .i-out { display: block; }
+  #fartCount { position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #b6ff5a; color: #16210a; border: 2px solid #000; font-size: 12px; font-weight: 900; line-height: 16px; text-align: center; pointer-events: none; }
   #btn-left { left: calc(14px + var(--l)); bottom: calc(22px + var(--b)); width: 82px; height: 82px; }
   #btn-right { left: calc(108px + var(--l)); bottom: calc(22px + var(--b)); width: 82px; height: 82px; }
   #btn-gas { right: calc(14px + var(--r)); bottom: calc(18px + var(--b)); width: 90px; height: 90px; border-color: rgba(120, 255, 150, 0.75); font-size: 17px; }
   #btn-brake { right: calc(112px + var(--r)); bottom: calc(16px + var(--b)); width: 74px; height: 74px; border-color: rgba(255, 120, 100, 0.75); }
-  #btn-hand { right: calc(120px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; font-size: 11px; }
+  #btn-hand { right: calc(120px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; }
   #btn-shoot { right: calc(20px + var(--r)); bottom: calc(116px + var(--b)); width: 62px; height: 62px; }
-  #btn-enter { right: calc(22px + var(--r)); bottom: calc(186px + var(--b)); width: 58px; height: 58px; font-size: 12px; }
-  #btn-talk { right: calc(38px + var(--r)); bottom: calc(126px + var(--b)); width: 156px; height: 58px; border-radius: 29px; flex-direction: column; gap: 1px; background: rgba(255, 210, 58, 0.92); border-color: #000; color: #1b1408; font-size: 16px; }
+  #btn-enter { right: calc(22px + var(--r)); bottom: calc(186px + var(--b)); width: 58px; height: 58px; }
+  #btn-talk { right: calc(38px + var(--r)); bottom: calc(204px + var(--b)); width: 156px; height: 58px; border-radius: 29px; flex-direction: column; gap: 1px; background: rgba(255, 210, 58, 0.92); border-color: #000; color: #1b1408; font-size: 16px; }
   #btn-talk.on { transform: scale(0.95); background: #fff; }
   #btn-talk span { display: flex; align-items: center; gap: 6px; }
   #btn-talk svg { width: 19px; height: 19px; }
   #btn-talk small { font-size: 10.5px; font-weight: 700; opacity: 0.75; pointer-events: none; }
-  #btn-horn { right: calc(90px + var(--r)); bottom: calc(166px + var(--b)); width: 52px; height: 52px; font-size: 10px; }
-  #btn-radio { right: calc(150px + var(--r)); bottom: calc(150px + var(--b)); width: 48px; height: 48px; font-size: 10px; }
+  #btn-horn { right: calc(90px + var(--r)); bottom: calc(168px + var(--b)); width: 56px; height: 56px; }
+  /* out of the way of the pedals, over the steering arrows */
+  #btn-radio { left: calc(14px + var(--l)); bottom: calc(116px + var(--b)); width: 56px; height: 56px; }
+  #btn-fart { border-color: #b6ff5a; }
+  #controls[data-mode="car"] #btn-fart { right: calc(188px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; }
   #controls[data-mode="foot"] :is(#btn-left, #btn-right, #btn-gas, #btn-brake, #btn-hand, #btn-horn, #btn-radio) { display: none; }
-  #controls[data-mode="car"] #btn-talk { display: none; }
+  #controls[data-mode="car"] :is(#btn-talk, #btn-run) { display: none; }
   body.locked #btn-shoot { border-color: #ff3b2e; background: rgba(230, 61, 46, 0.45); }
-  body.talking :is(#btn-shoot, #btn-enter, #btn-talk, #stickhint) { visibility: hidden; }
-  #controls[data-mode="foot"] #btn-enter { right: calc(18px + var(--r)); bottom: calc(22px + var(--b)); width: 92px; height: 92px; font-size: 13px; border-color: var(--gold); }
-  #controls[data-mode="foot"] #btn-shoot { right: calc(122px + var(--r)); bottom: calc(20px + var(--b)); width: 72px; height: 72px; }
+  body.talking :is(#btn-shoot, #btn-enter, #btn-talk, #btn-run, #btn-fart, #stickhint) { visibility: hidden; }
+  /* on foot the right thumb rests on running */
+  #btn-run { right: calc(14px + var(--r)); bottom: calc(22px + var(--b)); width: 92px; height: 92px; border-color: #7ad8ff; }
+  #controls[data-mode="foot"] #btn-shoot { right: calc(116px + var(--r)); bottom: calc(20px + var(--b)); width: 72px; height: 72px; }
+  #controls[data-mode="foot"] #btn-enter { right: calc(20px + var(--r)); bottom: calc(126px + var(--b)); width: 66px; height: 66px; border-color: var(--gold); }
+  #controls[data-mode="foot"] #btn-fart { right: calc(100px + var(--r)); bottom: calc(108px + var(--b)); width: 62px; height: 62px; }
   #stick { position: absolute; display: none; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; border: 2.5px solid rgba(255, 244, 214, 0.45); background: rgba(18, 16, 26, 0.3); pointer-events: none; }
   #knob { position: absolute; left: 34px; top: 34px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 244, 214, 0.75); }
   #stickhint { position: absolute; left: calc(30px + var(--l)); bottom: calc(30px + var(--b)); width: 110px; height: 110px; border-radius: 50%; border: 2px dashed rgba(255, 244, 214, 0.35); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; opacity: 0.7; pointer-events: none; }
@@ -237,13 +254,21 @@
     #shop .ware { min-height: 50px; padding: 5px 8px; gap: 7px; }
     #shop .big { padding: 7px 22px; font-size: 17px; }
   }
+  /* a short upright phone: the same nine things, packed tighter */
+  @media (orientation: portrait) and (max-height: 760px) {
+    #shop { gap: 5px; padding-top: calc(8px + var(--t)); padding-bottom: calc(8px + var(--b)); }
+    #shop h2 { font-size: 21px; }
+    #shop-line { min-height: 36px; font-size: 14px; }
+    #shop-list { gap: 5px; }
+    #shop .ware { min-height: 46px; padding: 4px 9px; }
+    #shop .big { padding: 8px 24px; font-size: 17px; }
+  }
   @media (orientation: portrait) {
     #weapons { top: calc(126px + var(--t)); }
     #top { top: calc(182px + var(--t)); width: 94vw; }
     #banner { top: max(31%, calc(228px + var(--t))); }
     #toasts { top: max(41%, calc(312px + var(--t))); bottom: auto; width: 92vw; }
-    #btn-radio { right: calc(14px + var(--r)); bottom: calc(256px + var(--b)); }
-    #btn-horn { right: calc(92px + var(--r)); bottom: calc(176px + var(--b)); }
+    #btn-horn { right: calc(92px + var(--r)); bottom: calc(172px + var(--b)); }
   }
   @media (max-width: 380px) {
     #weapons button { width: 40px; height: 42px; }
@@ -254,7 +279,8 @@
     #btn-right { width: 74px; height: 74px; left: calc(90px + var(--l)); }
     #btn-gas { width: 82px; height: 82px; right: calc(10px + var(--r)); }
     #btn-brake { width: 66px; height: 66px; right: calc(98px + var(--r)); }
-    #btn-hand { right: calc(106px + var(--r)); bottom: calc(100px + var(--b)); width: 52px; height: 52px; }
+    #btn-hand { right: calc(106px + var(--r)); bottom: calc(96px + var(--b)); width: 56px; height: 56px; }
+    #controls[data-mode="car"] #btn-fart { right: calc(172px + var(--r)); bottom: calc(92px + var(--b)); }
   }
 </style>
 </head>
@@ -266,14 +292,16 @@
   <div id="stick"><div id="knob"></div></div>
   <div class="btn" data-btn="left" id="btn-left"><svg viewBox="0 0 24 24"><path d="M15.5 3 6 12l9.5 9z"/></svg></div>
   <div class="btn" data-btn="right" id="btn-right"><svg viewBox="0 0 24 24"><path d="M8.5 3 18 12l-9.5 9z"/></svg></div>
-  <div class="btn" data-btn="gas" id="btn-gas"><span>PLYN</span></div>
-  <div class="btn" data-btn="brake" id="btn-brake"><span>BRZDA</span></div>
-  <div class="btn" data-btn="hand" id="btn-hand"><span>RUČKA</span></div>
-  <div class="btn" data-btn="shoot" id="btn-shoot"><span id="shootLabel">BARVA</span></div>
-  <div class="btn" data-btn="enter" id="btn-enter"><span id="enterLabel">NASTOUPIT</span></div>
+  <div class="btn iconed" data-btn="gas" id="btn-gas"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.5 1.5h7a2 2 0 0 1 2 1.8l1.4 16.4a2.6 2.6 0 0 1-2.6 2.8H7.7a2.6 2.6 0 0 1-2.6-2.8L6.5 3.3a2 2 0 0 1 2-1.8zM8.4 5.5v2h7.2v-2zM8.2 10v2h7.6v-2zM8 14.5v2h8v-2zM7.8 19v1.6h8.4V19z"/></svg><small>PLYN</small></div>
+  <div class="btn iconed" data-btn="brake" id="btn-brake"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.8 8h2.4v5.2h-2.4zM10.8 14.4h2.4v2.2h-2.4z"/><path d="M4.4 5.4a10.4 10.4 0 0 0 0 13.2M19.6 5.4a10.4 10.4 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><small>BRZDA</small></div>
+  <div class="btn iconed" data-btn="hand" id="btn-hand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path fill-rule="evenodd" d="M9.4 7.8h3.3a2.9 2.9 0 0 1 0 5.8h-1.1v2.8H9.4zm2.2 1.9v2.1h1a1 1 0 0 0 0-2.100z"/><path d="M4.4 5.4a10.4 10.4 0 0 0 0 13.2M19.6 5.4a10.4 10.4 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><small>RUČKA</small></div>
+  <div class="btn iconed" data-btn="shoot" id="btn-shoot"><svg viewBox="0 0 24 24"><path id="shootIcon" fill-rule="evenodd" d=""/></svg><small id="shootLabel">BARVA</small></div>
+  <div class="btn iconed" data-btn="enter" id="btn-enter"><svg class="i-in" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.500h10l2.200 5.500h.300A2.500 2.500 0 0 1 22 11.500V18h-2v2.500h-3.500V18h-9v2.500H4V18H2v-6.500A2.500 2.500 0 0 1 4.500 9h.300zM8.100 5.400 6.700 9h10.6l-1.400-3.600zM6.200 12a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200zM17.800 12a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200z"/></svg><svg class="i-out" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 2.500h11V7h-2.400V4.900H5.4v14.200h6.2V17H14v4.5H3zM10 10.6h6V6.8l6.500 5.200-6.500 5.200v-3.8h-6z"/></svg><small id="enterLabel">NASTOUPIT</small></div>
   <div class="btn" data-btn="talk" id="btn-talk" hidden><span><svg viewBox="0 0 24 24"><path d="M3 3h18a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 17h-9l-5.5 4.5V17H3a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 3 3z"/></svg>INTERAKCE</span><small id="talkName"></small></div>
-  <div class="btn" data-btn="horn" id="btn-horn"><span id="hornLabel">KLAKSON</span></div>
-  <div class="btn" data-btn="radio" id="btn-radio"><span>RÁDIO</span></div>
+  <div class="btn iconed" data-btn="horn" id="btn-horn"><svg class="i-horn" viewBox="0 0 24 24"><path d="M2 9h4.500L14 3.500v17L6.500 15H2z"/><path d="M16.8 8.500a5 5 0 0 1 0 7M19.400 5.800a9 9 0 0 1 0 12.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="i-siren" viewBox="0 0 24 24"><path d="M6.500 17v-4.500a5.500 5.500 0 0 1 11 0V17zM4 18.500h16V22H4z"/><path d="M12 2v2.500M4.200 5.200 6 7M19.800 5.200 18 7M1.500 12.500H4M20 12.500h2.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><small id="hornLabel">KLAKSON</small></div>
+  <div class="btn iconed" data-btn="radio" id="btn-radio"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 8.500h18a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9.500a1 1 0 0 1 1-1zM8 11.200a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM13.500 11.500v2h6v-2zM13.500 15.800v2h6v-2z"/><path d="M5.500 8 17.500 2.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><small>RÁDIO</small></div>
+  <div class="btn iconed" data-btn="run" id="btn-run"><svg viewBox="0 0 24 24"><circle cx="15" cy="3.600" r="2.500"/><path d="M13.200 7.600 10.400 13l4 3.200-1.600 6M10.400 13l-2.200 4.200-4.4.600M11.800 8.800 8 9.600 6 13M13.600 9.800l2.400 2.700h4.200" fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></svg><small>BĚH</small></div>
+  <div class="btn iconed" data-btn="fart" id="btn-fart" hidden><svg viewBox="0 0 24 24"><path d="M8 17a4.8 4.8 0 0 1-.7-9.5 5.8 5.8 0 0 1 11.2 1.2A4.2 4.2 0 0 1 17.8 17z"/><circle cx="4.200" cy="19.500" r="1.900"/><circle cx="9.500" cy="21.500" r="1.400"/><circle cx="2.200" cy="14.500" r="1.100"/></svg><b id="fartCount"></b><small>PRD</small></div>
 </div>
 
 <div id="hud" class="layer" hidden>
@@ -284,6 +312,8 @@
   <div id="stats">
     <div id="money">0 Kč</div>
     <div id="hp"><div id="hpbar"></div></div>
+    <div id="vest" class="mini" hidden><div id="vestbar"></div></div>
+    <div id="breath" class="mini" hidden><div id="breathbar"></div></div>
     <div id="stars" hidden><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
     <div id="clock">17:00</div>
   </div>

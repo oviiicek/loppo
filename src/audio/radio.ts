@@ -1,4 +1,4 @@
-/** the car radio: sung songs carried inside the page, decoded when their turn comes */
+/** the car radio: sung songs lying next to the page, fetched and decoded when their turn comes */
 import type { Audio } from './audio.ts';
 
 export interface Song {
@@ -62,19 +62,44 @@ export class Radio {
     return !!this.now || !!this.loading;
   }
 
+  /** radio/<id>.js puts the song's audio, in base64, into a shelf on the window */
+  private fetch(id: string): Promise<string | null> {
+    const take = () => {
+      const shelf = (window as { kseftSongs?: Record<string, string> }).kseftSongs;
+      const data = shelf?.[id] ?? null;
+      if (shelf) delete shelf[id];
+      return data;
+    };
+    return new Promise((resolve) => {
+      const tag = document.createElement('script');
+      tag.src = `radio/${id}.js`;
+      tag.onload = tag.onerror = () => {
+        tag.remove();
+        resolve(take());
+      };
+      document.head.appendChild(tag);
+    });
+  }
+
   private load(song: Song): Promise<AudioBuffer | null> {
     let p = this.buffers.get(song.id);
     if (p) return p;
-    const data = document.getElementById(`song-${song.id}`)?.textContent?.trim();
     const ctx = this.audio.context!;
-    p = new Promise<AudioBuffer | null>((resolve) => {
-      if (!data) return resolve(null);
-      const bin = atob(data);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      void ctx.decodeAudioData(bytes.buffer, resolve, () => resolve(null))?.catch?.(() => {});
-    });
+    p = this.fetch(song.id).then(
+      (data) =>
+        new Promise<AudioBuffer | null>((resolve) => {
+          if (!data) return resolve(null);
+          const bin = atob(data);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          void ctx.decodeAudioData(bytes.buffer, resolve, () => resolve(null))?.catch?.(() => {});
+        }),
+    );
     this.buffers.set(song.id, p);
+    // one that did not arrive may arrive next time
+    void p.then((buffer) => {
+      if (!buffer && this.buffers.get(song.id) === p) this.buffers.delete(song.id);
+    });
     // a decoded song is tens of megabytes: keep two
     if (this.buffers.size > 2) this.buffers.delete(this.buffers.keys().next().value!);
     return p;
@@ -149,7 +174,8 @@ export class Radio {
     if (this.now) this.halt();
     this.loading = null;
     this.left = null;
-    this.turn = [0, 0, 0];
+    // each station comes on somewhere in its own list, so no two evenings start alike
+    this.turn = this.turn.map(() => Math.floor(Math.random() * 60));
     this.next = 0;
   }
 

@@ -11,6 +11,7 @@ CODE="${VERSION_CODE:-1}"
 rm -rf "$OUT"
 mkdir -p "$OUT/assets" "$OUT/classes" "$OUT/dex"
 cp ../dist/kseft.html "$OUT/assets/index.html"
+cp -r ../dist/radio "$OUT/assets/radio"
 
 "$BT/aapt2" compile --dir res -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" --manifest AndroidManifest.xml -A "$OUT/assets" \

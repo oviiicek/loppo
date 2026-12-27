@@ -20,9 +20,11 @@ voices = '<script type="application/json" id="voices">' + json.dumps(clips, sepa
 script += '\n' + voices
 print('voices', len(clips), 'of', len(lines), 'missing', len(missing))
 
-# the radio songs: a list of what they are, then one block of audio for each, unpacked only when played
+# the radio songs: the page carries only the list of them; the audio of each is a little script of its own
+# next to it (radio/<id>.js), fetched when the song's turn comes. A script tag loads from anywhere the page
+# can sit: a web server, the files inside the Android app or a plain folder on disk.
 radio = json.loads((root / 'radio/songs.json').read_text())
-songs, blocks = [], []
+songs, audio = [], {}
 for song in radio['songs']:
     mp3 = root / 'radio/songs' / (song['id'] + '.mp3')
     report = root / 'radio/report' / (song['id'] + '.json')
@@ -31,16 +33,24 @@ for song in radio['songs']:
     made = json.loads(report.read_text())
     songs.append({'id': song['id'], 'station': song['station'], 'title': song['title'],
                   'duration': made['duration'], 'lines': made['lines']})
-    blocks.append('<script type="application/octet-stream" id="song-' + song['id'] + '">'
-                  + base64.b64encode(mp3.read_bytes()).decode() + '</script>')
+    audio[song['id']] = ("(window.kseftSongs=window.kseftSongs||{})['" + song['id'] + "']='"
+                         + base64.b64encode(mp3.read_bytes()).decode() + "';\n")
 listing = json.dumps(songs, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-script += '\n<script type="application/json" id="radio">' + listing + '</script>' + ''.join('\n' + b for b in blocks)
+script += '\n<script type="application/json" id="radio">' + listing + '</script>'
 print('songs', len(songs), 'of', len(radio['songs']))
 
+def write_songs(folder):
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for name, body in audio.items():
+        (folder / (name + '.js')).write_text(body)
+
+write_songs(root / 'dist/radio')
 (root / 'dist/kseft.html').write_text(html.replace('<!--HEAD-->\n', '').replace('<!--SCRIPT-->', script))
 
 app = root / 'dist/app'
 app.mkdir(parents=True, exist_ok=True)
+write_songs(app / 'radio')
 head = ('<link rel="manifest" href="manifest.webmanifest">\n'
         '<link rel="icon" href="icon-192.png">\n'
         '<link rel="apple-touch-icon" href="icon-192.png">\n')

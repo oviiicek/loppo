@@ -1,7 +1,7 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
 import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
-import { buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
+import { buildLoot, buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
 import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
@@ -68,7 +68,11 @@ async function boot() {
     person: renderer.addInstanced(buildPerson(), 'person', 96),
     woman: renderer.addInstanced(buildPerson(true), 'person', 64),
     held: weapons(renderer, 1.45, 14, IN_HAND),
-    loose: weapons(renderer, 2.3, 4),
+    loose: {
+      ...weapons(renderer, 2.3, 4),
+      vest: renderer.addInstanced(buildLoot('vest', 1.7), 'vehicle', 2),
+      kebab: renderer.addInstanced(buildLoot('kebab', 1.9), 'vehicle', 8),
+    },
     gnome: renderer.addInstanced(buildGnome(), 'vehicle', 12),
     statue: renderer.addInstanced(buildStatue(), 'vehicle', 1),
     coffin: renderer.addInstanced(buildCoffin(), 'vehicle', 1),

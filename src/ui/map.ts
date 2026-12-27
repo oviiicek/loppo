@@ -158,6 +158,14 @@ export class TownMap {
       c.fillStyle = '#fff';
       c.fillText(name, tx, ty);
     }
+    // where a kebab can be had
+    c.font = `900 ${font * 0.8}px system-ui, sans-serif`;
+    for (const at of Object.values(g.city.places)) {
+      if (!at.id.startsWith('kebab')) continue;
+      this.dot(c, at.x * k, at.z * k, font * 0.55, '#b6ff5a');
+      c.fillStyle = '#16210a';
+      c.fillText('K', at.x * k, at.z * k + 0.5);
+    }
     const m = g.missions;
     if (!m.active && m.next) {
       const at = g.city.places[m.next.giver];

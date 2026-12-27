@@ -496,7 +496,8 @@ export class Arms {
     const tx = v ? v.x : p.x, tz = v ? v.z : p.z;
     const d = dist(x, z, tx, tz);
     const a = Math.atan2(tz - z, tx - x);
-    const hit = Math.random() < (v ? 0.75 : clamp(0.8 - d * 0.028, 0.3, 0.7));
+    // (a running man is hard to hit)
+    const hit = Math.random() < (v ? 0.75 : clamp(0.8 - d * 0.028, 0.3, 0.7) * (p.running ? 0.45 : 1));
     const aim = hit ? a : a + (Math.random() < 0.5 ? -1 : 1) * rnd(0.08, 0.16);
     const reach = hit ? d - 0.3 : d + 5;
     const mx = x + Math.cos(a) * 0.95, mz = z + Math.sin(a) * 0.95;
@@ -507,6 +508,6 @@ export class Arms {
     if (v) {
       g.damageVehicle(v, 4 + stars, tx, tz, 2);
       if (Math.random() < 0.25) p.hurt(3);
-    } else p.hurt(4 + stars);
+    } else p.hurt(4 + stars, 0, 0, 0.9);
   }
 }

@@ -241,6 +241,11 @@ export function buildCity(christmas: boolean): City {
       rng.next();
       // one colour per name keeps the sign atlas small
       const bg = SHOP_COLS[[...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) % SHOP_COLS.length];
+      if (name.startsWith('KEBAB')) {
+        // where the man stands to be served, out on the pavement
+        const at = o.shop === 's' ? [cx, b.z1 + 2.2] : o.shop === 'n' ? [cx, b.z0 - 2.2] : o.shop === 'e' ? [b.x1 + 2.2, cz] : [b.x0 - 2.2, cz];
+        place(`kebab${Object.keys(places).filter((k) => k.startsWith('kebab')).length}`, name, at[0], at[1]);
+      }
       if (o.shop === 's' || o.shop === 'n') {
         const sx = cx, sz = o.shop === 's' ? b.z1 : b.z0;
         awningSign(sx, sz, o.shop, Math.min(6.5, len - 1), name, bg);
