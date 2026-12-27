@@ -52,10 +52,15 @@ def t(g):
     r = g.ev("""() => { const G = kseft.game, p = G.player; G.wanted.clear(); G.peds.list = G.peds.list.filter((q) => q.bum); p.place(236, 244); G.snapCamera(); T.clean(); G.street.reset();
       const a = G.peds.make(240, 244, false, 'm', 'strejc'), b = G.peds.make(241.4, 244, false, 'f', 'tetka');
       a.state = b.state = 'chat'; a.mate = b; b.mate = a; a.walk = b.walk = G.city.walks[0];
-      window.A = a; window.BB = b; LOG.length = 0; const states = []; for (let i = 0; i < 1500; i++) { T.tick(1); if (i === 60) states.push(a.state, b.state); }
-      states.push(a.state, b.state); return [states, LOG.filter((l) => l.v.startsWith('strejc') || l.v.startsWith('tetka')).map((l) => [+l.t.toFixed(1), l.v, l.text])]; }""")
-    states, lines = r
-    check("two people stop for a word", states[:2] == ['chat', 'chat'] and len(lines) >= 3, lines[:6])
+      const look = () => ({ states: [a.state, b.state], gone: [a.gone, b.gone], 'focus.ped': G.focus.ped && G.focus.ped.name, dialog: G.dialog && G.dialog.lines.map((l) => l.text), over: G.over && [G.over.kind, +G.over.t.toFixed(1)], stars: G.wanted.stars, at: +G.time.toFixed(1) });
+      window.A = a; window.BB = b; LOG.length = 0; const states = [], why = []; for (let i = 0; i < 1500; i++) { T.tick(1); if (i === 60) { states.push(a.state, b.state); why.push(look()); } }
+      states.push(a.state, b.state); why.push(look()); return [states, LOG.filter((l) => l.v.startsWith('strejc') || l.v.startsWith('tetka')).map((l) => [+l.t.toFixed(1), l.v, l.text]), why]; }""")
+    states, lines, why = r
+    met = states[:2] == ['chat', 'chat'] and len(lines) >= 3
+    check("two people stop for a word", met, lines[:6])
+    if not met:
+        print('     after a second:', why[0])
+        print('     at the end:    ', why[1])
     talk = [l for i, l in enumerate(lines) if i == 0 or l[0] - lines[i - 1][0] < 6.5]
     check("they take turns", all(talk[i][1] != talk[i + 1][1] for i in range(len(talk) - 1)), [l[1] for l in talk])
     check("then walk on", 'chat' not in states[2:], states)

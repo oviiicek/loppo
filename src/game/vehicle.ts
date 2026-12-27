@@ -85,6 +85,8 @@ export class Vehicle {
   parkSpot = -1;
   /** seconds since anything touched it */
   idle = 0;
+  /** when the hero last sat in it, rammed it, shot at it or set it alight */
+  blame = -999;
   horn = 0;
   skidL: [number, number] | null = null;
   skidR: [number, number] | null = null;

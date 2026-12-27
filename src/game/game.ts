@@ -61,6 +61,8 @@ interface Shot { x: number; z: number; vx: number; vz: number; life: number; own
 
 const PAINT: [number, number, number][] = [[1, 0.18, 0.55], [0.2, 0.95, 0.3], [0.15, 0.6, 1], [1, 0.78, 0.08], [0.72, 0.28, 1]];
 const SAVE_KEY = 'kseft.save';
+/** a car that goes up this many seconds after the hero had a hand in it is his doing; what others do to it later is not */
+const BLAME = 15;
 /** the colour a thing glows in, where it is not a weapon */
 const LOOT_GLOW: Partial<Record<PickupId, [number, number, number]>> = { vest: [0.25, 0.6, 1], kebab: [0.55, 0.95, 0.2] };
 
@@ -441,6 +443,7 @@ export class Game {
 
   explode(v: Vehicle) {
     if (v.wreck) return;
+    const his = this.time - v.blame < BLAME;
     v.wreck = true;
     v.burn = -1;
     v.health = 0;
@@ -467,6 +470,7 @@ export class Game {
       o.vx += ((o.x - v.x) / (od || 1)) * 12 * k;
       o.vz += ((o.z - v.z) / (od || 1)) * 12 * k;
       o.w += rnd(-4, 4) * k;
+      if (his) o.blame = this.time;
       this.damageVehicle(o, 65 * k, (o.x + v.x) / 2, (o.z + v.z) / 2, 10 * k);
     }
     this.blastPeople(v.x, v.z, 9);
@@ -474,7 +478,8 @@ export class Game {
       const pd = dist(this.player.x, this.player.z, v.x, v.z);
       if (pd < 8) this.player.hurt(70 * (1 - pd / 8), ((this.player.x - v.x) / (pd || 1)) * 9, ((this.player.z - v.z) / (pd || 1)) * 9);
     }
-    this.wanted.crime(20, v.x, v.z);
+    // two strangers may crash and burn as they like
+    if (his) this.wanted.crime(20, v.x, v.z);
   }
 
   private blastPeople(x: number, z: number, radius: number) {
@@ -510,6 +515,7 @@ export class Game {
       o.vx += ((o.x - x) / (od || 1)) * 11 * k;
       o.vz += ((o.z - z) / (od || 1)) * 11 * k;
       o.w += rnd(-4, 4) * k;
+      o.blame = this.time;
       this.damageVehicle(o, 120 * k, (o.x + x) / 2, (o.z + z) / 2, 9 * k);
     }
     const dead = this.blastPeople(x, z, 7.5);
@@ -533,6 +539,7 @@ export class Game {
 
   /** bullets, shovels and the like against a car */
   shotCar(v: Vehicle, amount: number, x: number, z: number) {
+    v.blame = this.time;
     this.damageVehicle(v, amount, x, z, 2);
     if (v.driver === 'cop') this.wanted.crime(26, v.x, v.z, true);
     else if (v.driver === 'ai') {
@@ -790,6 +797,7 @@ export class Game {
 
   private updateVehicles(dt: number) {
     const list = this.vehicles;
+    if (this.player.vehicle) this.player.vehicle.blame = this.time;
     for (const v of list) {
       v.idle += dt;
       if (v.blind > 0) v.blind -= dt;
@@ -818,7 +826,10 @@ export class Game {
           const total = a.spec.mass + b.spec.mass;
           this.crashDamage(a, (hit.impact - 4) * 3.4 * (b.spec.mass / total), hit.x, hit.z, hit.impact);
           this.crashDamage(b, (hit.impact - 4) * 3.4 * (a.spec.mass / total), hit.x, hit.z, hit.impact);
-          if (mine) this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
+          if (mine) {
+            mine.blame = this.time;
+            this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
+          }
         }
         if (mine && mine.driver === 'ai' && hit.impact > 2.5) {
           mine.horn = 0.9;

@@ -83,6 +83,25 @@ def t(g):
     st = g.ev("() => [V.blind, kseft.game.gas.charges]")
     check("a patrol car in the cloud loses its way", st[0] > 0 and st[1] == 4, st)
 
+    # ---- whose fault is it when a car goes up ----
+    g.ev("""() => { const G = kseft.game;
+        // an empty street with somebody to see it, the hero by the kerb
+        T.street = () => { T.empty(); G.wanted.clear(); G.over = null; G.wanted.spawn = () => {}; G.arms.reset(); G.focus.clear(); G.player.place(236, 310, 0); G.snapCamera(); T.w = G.peds.make(238, 297, false, 'm'); };
+        T.car = (x, z, a, health, driver) => { const v = G.spawnVehicle('kuna', x, z, a); v.health = health; v.driver = driver; return v; };
+        // what the police make of it at the very moment it goes up, with a witness who does not run away
+        T.bang = (v) => { for (let i = 0; i < 900; i++) { Object.assign(T.w, { x: 238, z: 297, state: 'idle', timer: 99 }); const heat = G.wanted.heat; T.tick(1); if (v.wreck) return +(G.wanted.heat - heat).toFixed(1); } return null; }; }""")
+    st = g.ev("""() => { T.street(); const G = kseft.game, a = T.car(238, 322, 0, 5, 'ai'), b = T.car(256, 322, Math.PI, 5, 'ai'); a.vx = 14; b.vx = -14;
+        const bang = T.bang(a); T.tick(120); return [bang, b.wreck, G.wanted.heat, G.wanted.stars]; }""")
+    check("two strangers crash and burn, people watch, and nobody blames the hero", st == [0, True, 0, 0], st)
+    st = g.ev("""() => { T.street(); const G = kseft.game, v = T.car(250, 310, 0, 100, 'none'), next = T.car(250, 314, 0, 30, 'none'); G.arms.give('smg'); G.arms.select('smg'); G.focus.vehicle = v;
+        for (let i = 0; i < 1200 && v.burn < 0; i++) { G.arms.fire(); T.tick(1); }
+        return [T.bang(v), T.bang(next), G.wanted.stars]; }""")
+    check("a car he shot to pieces is on him, and so is the one next to it", all(x and x >= 19 for x in st[:2]) and st[2] >= 1, st)
+    st = g.ev("""() => { T.street(); const G = kseft.game, v = T.car(254, 310, 0, 5, 'none'), his = T.car(240, 310, 0, 100, 'none'); G.enterNow(his); his.vx = 16;
+        for (let i = 0; i < 120 && v.burn < 0; i++) T.tick(1); G.player.exit(true); const rammed = T.bang(v);
+        T.street(); const own = T.car(236, 310, 0, 5, 'none'); G.enterNow(own); T.tick(2); G.damageVehicle(own, 50, own.x, own.z, 5); G.player.exit(true); return [rammed, T.bang(own)]; }""")
+    check("so is the one he rammed, and his own", all(x and x >= 19 for x in st), st)
+
     # ---- out of sight, out of mind ----
     g.ev("() => { const G = kseft.game, p = G.player; T.empty(); G.wanted.clear(); G.wanted.setStars(2); G.wanted.spawn = () => {}; p.place(236, 310); }")
     st = g.ev("() => { T.tick(60 * 11); const a = kseft.game.wanted.stars; T.tick(60 * 2); return [a, kseft.game.wanted.stars]; }")
