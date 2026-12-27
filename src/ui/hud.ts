@@ -258,16 +258,19 @@ export class Hud {
       this.lineKey = key;
       this.typed = 0;
       this.lingered = 0;
-      this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'street', after: waiting ? this.g.narration : undefined });
+      this.said = this.g.voices.say(line.voice, line.text, { ch: 'talk', rate: line.rate, fx: line.voice === 'priest' ? 'church' : 'street', after: waiting ? this.g.narration : undefined, patience: Infinity });
       $('who').textContent = line.who;
       $('dialog').classList.toggle('me', line.who === ME);
       $('dialog').dataset.who = line.voice;
       this.set('line', '');
     }
+    // the recording did not come: go on as if there was none
+    if (this.said?.done && !this.said.heard) this.said = null;
     if (d.scene) {
-      // the mouth follows the voice; without one it flaps while the words are typed
+      // the mouth follows the voice; without one, or while it is still on its way, it flaps as the words are typed
       this.chatter += dt;
-      const level = this.said ? this.said.level() : this.typed < text.length ? 0.15 + 0.6 * Math.abs(Math.sin(this.chatter * 11)) : 0;
+      const voiced = !!this.said && (this.said.heard || this.typed < 6);
+      const level = voiced ? this.said!.level() : this.typed < text.length ? 0.15 + 0.6 * Math.abs(Math.sin(this.chatter * 11)) : 0;
       this.stage.update(dt, line.voice as Who, level, $('dialog'));
     }
     if (this.said && waiting) return;

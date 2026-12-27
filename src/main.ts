@@ -118,6 +118,7 @@ async function boot() {
       settings.sound = !settings.sound;
       audio.start();
       audio.setMuted(!settings.sound);
+      void game.voices.warm();
       saveSettings();
       labels();
     }),
@@ -126,6 +127,7 @@ async function boot() {
     b.addEventListener('click', () => {
       settings.voice = game.voices.enabled = !settings.voice;
       if (!settings.voice) game.voices.stop();
+      void game.voices.warm();
       saveSettings();
       labels();
     }),
@@ -308,11 +310,12 @@ async function boot() {
   openMenu();
   $('loading').hidden = true;
   requestAnimationFrame(frame);
-  // unpacking the recorded lines takes a moment; do it while the menu is up
+  // the recorded lines come in quietly once the menu is up, and those that did not when the internet is back
   setTimeout(() => {
-    game.voices.warm();
+    void game.voices.warm();
     labels();
   }, 300);
+  addEventListener('online', () => void game.voices.warm());
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labels, { once: true });
 
   // when a new version of the page replaces the running one, carry straight on

@@ -99,6 +99,8 @@ export class Street {
 
   /** still being said? (a clip that never reports its end must not silence the street for good) */
   private busy(speech: Speech | null, until: number) {
+    // the recording did not come: the words over the head take their time all the same
+    if (speech?.done && !speech.heard) speech = null;
     return speech ? !speech.done && this.g.time < until + 4 : this.g.time < until;
   }
 

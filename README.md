@@ -46,13 +46,15 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 
 ```sh
 npm install
-./build.sh          # dist/kseft.html s písničkami v dist/radio/ a dist/app/ (instalovatelný web)
+./build.sh          # dist/kseft.html, vedle ní dist/radio/ (písničky) a dist/voice/ (hlasy), a dist/app/ (instalovatelný web)
 ./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
 python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py   # rádio v autě a seznam písniček
 ```
+
+Ke stránce `dist/kseft.html` patří složky `radio/` a `voice/`: kam ji nahraješ, tam musí ležet vedle ní. Bez nich se hraje taky, jen bez hlasů a písniček. `dist/app/` a APK už je v sobě mají.
 
 ## Dabing
 

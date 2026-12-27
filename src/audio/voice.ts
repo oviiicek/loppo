@@ -1,6 +1,7 @@
-/** recorded voices: mp3 clips carried inside the page, decoded when first needed */
+/** recorded voices: mp3 clips lying in a few files next to the page, fetched ahead or when somebody is to speak, decoded when first needed */
 import { voiceKey, type VoiceId } from '../game/dialogue.ts';
 import type { Audio } from './audio.ts';
+import { fromShelf } from './shelf.ts';
 
 export type VoiceFx = 'none' | 'street' | 'radio' | 'mega' | 'church';
 /** talk and narr replace what they were saying; the street has one voice at a time */
@@ -19,10 +20,14 @@ export interface VoiceOpts {
   cut?: number;
   /** play after this one has finished */
   after?: Speech | null;
+  /** how many seconds late it may still start when its recording is on the way; then only the words are left */
+  patience?: number;
 }
 
 export interface Speech {
   done: boolean;
+  /** it has begun to sound. Done without it: the recording did not come and there are only the words */
+  heard: boolean;
   /** seconds, known before the clip is decoded */
   readonly duration: number;
   stop(): void;
@@ -33,6 +38,10 @@ export interface Speech {
 
 const BITRATE = 4000; // bytes per second of the clips (32 kbit/s)
 const SLICE = 0.03;
+const PATIENCE = 2;
+
+/** what one file brings: mp3 in base64 by the name of the clip */
+type Clips = Record<string, string>;
 
 /** how loud a clip is, every 30 ms, against its own peak */
 function envelope(buf: AudioBuffer): Float32Array {
@@ -54,7 +63,10 @@ function envelope(buf: AudioBuffer): Float32Array {
 export class Voices {
   enabled = true;
   private audio: Audio;
-  private table: Record<string, string> | null = null;
+  /** every recording there is and its size in bytes, by the file it is in; the files in the order the player will want them */
+  private files: Record<string, Record<string, number>> = JSON.parse(document.getElementById('voices')?.textContent || '{}');
+  private fetched = new Map<string, Promise<Clips | null>>();
+  private warming = false;
   private cache = new Map<string, Promise<AudioBuffer | null>>();
   private live = new Map<Speech, Channel>();
   private inputs = new Map<VoiceFx, AudioNode>();
@@ -63,35 +75,44 @@ export class Voices {
     this.audio = audio;
   }
 
-  private clips(): Record<string, string> {
-    if (this.table) return this.table;
-    // the block sits at the end of the page and may still be arriving
-    const el = document.readyState !== 'loading' ? document.getElementById('voices') : null;
-    if (!el) return {};
-    try {
-      this.table = JSON.parse(el.textContent || '{}');
-    } catch {
-      this.table = {};
-    }
-    el.textContent = '';
-    return this.table!;
+  private fileOf(key: string) {
+    return Object.keys(this.files).find((file) => key in this.files[file]);
   }
 
-  /** parse the clips ahead of time so the first line does not stall a frame */
-  warm() {
-    this.clips();
+  private fetch(file: string): Promise<Clips | null> {
+    let p = this.fetched.get(file);
+    if (p) return p;
+    p = fromShelf<Clips>('voice', file);
+    this.fetched.set(file, p);
+    // one that did not arrive may arrive next time
+    void p.then((clips) => clips || this.fetched.delete(file));
+    return p;
+  }
+
+  /** fetch everything ahead, quietly, one file after another; nothing while nobody wants to hear it */
+  async warm() {
+    if (this.warming) return;
+    this.warming = true;
+    for (const file of Object.keys(this.files)) {
+      if (!this.enabled || this.audio.muted) break;
+      await this.fetch(file);
+      // somebody is waiting for theirs: that one goes first
+      await Promise.all(this.fetched.values());
+    }
+    this.warming = false;
   }
 
   has(v: VoiceId, t: string) {
-    return this.enabled && !!this.clips()[voiceKey(v, t)];
+    return this.enabled && !!this.fileOf(voiceKey(v, t));
   }
 
+  /** somebody can be heard who is not just a passer-by */
   get talking() {
-    for (const [s, ch] of this.live) if (!s.done && ch !== 'street') return true;
+    for (const [s, ch] of this.live) if (s.heard && ch !== 'street') return true;
     return false;
   }
 
-  /** somebody is speaking on this channel right now */
+  /** somebody is speaking on this channel right now, or is just about to */
   speaking(ch: Channel) {
     return this.busy(ch).length > 0;
   }
@@ -104,8 +125,8 @@ export class Voices {
     const ctx = this.audio.context;
     if (!ctx || !this.enabled || this.audio.muted || this.audio.quiet) return null;
     const key = voiceKey(v, t);
-    const data = this.clips()[key];
-    if (!data) return null;
+    const file = this.fileOf(key);
+    if (!file) return null;
     const ch = o.ch ?? 'street';
     const same = this.busy(ch);
     if (ch === 'street') {
@@ -118,6 +139,8 @@ export class Voices {
       if (same.length) return null;
     } else if (!o.after) for (const s of same) s.stop();
 
+    // (asked for now, even if somebody else has to finish first)
+    const clips = this.fetch(file);
     let source: AudioBufferSourceNode | null = null;
     let buffer: AudioBuffer | null = null, env: Float32Array | null = null, startedAt = 0;
     const waiting: (() => void)[] = [];
@@ -130,7 +153,8 @@ export class Voices {
     };
     const speech: Speech = {
       done: false,
-      duration: (data.length * 0.75) / BITRATE / (o.rate ?? 1),
+      heard: false,
+      duration: this.files[file][key] / BITRATE / (o.rate ?? 1),
       stop: () => {
         try {
           source?.stop();
@@ -150,10 +174,14 @@ export class Voices {
       },
     };
     this.live.set(speech, ch);
-    if (ch !== 'street') this.audio.duck(0.4);
 
-    const start = () => {
+    const start = async () => {
       if (speech.done) return;
+      const patience = o.patience ?? PATIENCE;
+      if (patience < Infinity) setTimeout(() => speech.heard || finish(), patience * 1000);
+      const data = (await clips)?.[key];
+      if (speech.done) return;
+      if (!data) return finish();
       void this.decode(key, data).then((buf) => {
         if (speech.done) return;
         if (!buf) return finish();
@@ -178,12 +206,14 @@ export class Voices {
         node.connect(this.input(o.fx ?? 'none'));
         source.onended = finish;
         source.start();
+        speech.heard = true;
+        if (ch !== 'street') this.audio.duck(0.4);
         buffer = buf;
         startedAt = ctx.currentTime;
       });
     };
     if (o.after) o.after.then(start);
-    else start();
+    else void start();
     return speech;
   }
 

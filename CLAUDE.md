@@ -29,7 +29,7 @@ Definice jsou v `.claude/agents/`, fronta práce a deník směn v `UKOLY.md`.
 ## Sestavení a testy
 
 ```sh
-./build.sh                 # typy a dist/kseft.html, asi 2 s
+./build.sh                 # typy a dist/kseft.html, vedle ní dist/radio a dist/voice, asi 2 s
 python3 test/story.py      # robot projde celý příběh
 python3 test/arms.py       # zbraně, obchod, zaměřování, rozhovory
 python3 test/street.py     # ulice: jeden hlas naráz, rozhovory, bezďák
@@ -40,6 +40,7 @@ python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze h
 ```
 
 - Testy hrají `dist/kseft.html`, takže před nimi vždycky `./build.sh`.
+- Písničky a hlasy nejsou ve stránce, ale vedle ní v `dist/radio/` a `dist/voice/`. Kdo hru někam nahrává, musí vzít i tyhle dvě složky. Se stránkou to smí být nejvýš 40 souborů, malé hlasy proto sdílejí jeden (`CASTS` v `tools/pack.py`).
 - Čti výpis, ne návratový kód: některé testy skončí nulou, i když napíšou `FAIL`.
 - Testy mají datum připíchnuté na 15. 12. 2026. Jiný den: `run(t, date='2026-12-31')`.
 - `GPU stall due to ReadPixels` a `404 (File not found)` jsou neškodné.

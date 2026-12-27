@@ -1,5 +1,6 @@
 /** the car radio: sung songs lying next to the page, fetched and decoded when their turn comes */
 import type { Audio } from './audio.ts';
+import { fromShelf } from './shelf.ts';
 
 export interface Song {
   id: string;
@@ -62,30 +63,11 @@ export class Radio {
     return !!this.now || !!this.loading;
   }
 
-  /** radio/<id>.js puts the song's audio, in base64, into a shelf on the window */
-  private fetch(id: string): Promise<string | null> {
-    const take = () => {
-      const shelf = (window as { kseftSongs?: Record<string, string> }).kseftSongs;
-      const data = shelf?.[id] ?? null;
-      if (shelf) delete shelf[id];
-      return data;
-    };
-    return new Promise((resolve) => {
-      const tag = document.createElement('script');
-      tag.src = `radio/${id}.js`;
-      tag.onload = tag.onerror = () => {
-        tag.remove();
-        resolve(take());
-      };
-      document.head.appendChild(tag);
-    });
-  }
-
   private load(song: Song): Promise<AudioBuffer | null> {
     let p = this.buffers.get(song.id);
     if (p) return p;
     const ctx = this.audio.context!;
-    p = this.fetch(song.id).then(
+    p = fromShelf<string>('radio', song.id).then(
       (data) =>
         new Promise<AudioBuffer | null>((resolve) => {
           if (!data) return resolve(null);
