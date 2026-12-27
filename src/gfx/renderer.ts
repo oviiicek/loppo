@@ -427,7 +427,12 @@ export class Renderer {
   addChunk(data: Vertices, minX: number, minZ: number, maxX: number, maxZ: number) {
     if (data.byteLength === 0) return;
     const pieces = cutUp(data);
-    for (let o = 1; o < pieces.box.length; o += 6) this.floor = Math.min(this.floor, pieces.box[o]);
+    // (long things reach far out of their square: the tram rails cross the whole town)
+    for (let o = 0; o < pieces.box.length; o += 6) {
+      this.floor = Math.min(this.floor, pieces.box[o + 1]);
+      minX = Math.min(minX, pieces.box[o]); maxX = Math.max(maxX, pieces.box[o + 3]);
+      minZ = Math.min(minZ, pieces.box[o + 2]); maxZ = Math.max(maxZ, pieces.box[o + 5]);
+    }
     this.chunks.push({ ...this.meshVao(data), ...pieces, count: data.byteLength / STRIDE, minX, minZ, maxX, maxZ });
   }
 
