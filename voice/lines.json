@@ -5932,5 +5932,287 @@
   "v": "reza",
   "text": "Bez peněz ani hřebík, somráku.",
   "mood": "upset"
+ },
+ {
+  "key": "brnak-1da92170",
+  "v": "brnak",
+  "text": "Soused už slaví. Přiťuk sem si s ním přes zeď. Kladivem.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak2-0aba8499",
+  "v": "brnak2",
+  "text": "Koupil sem chlast na celou noc. Vydržel do druhýho patra.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak3-6e845010",
+  "v": "brnak3",
+  "text": "Od zejtra nechlastám, nekouřím a nelžu. Dneska ještě lžu.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada-a0f3ea81",
+  "v": "mlada",
+  "text": "Silvestra strávím v posteli s pěti najednou. S chlebíčkama.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada2-92f75602",
+  "v": "mlada2",
+  "text": "Na Silvestra nosím flitry. Ať mě ráno v křoví najdou.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada3-0f1b9a8a",
+  "v": "mlada3",
+  "text": "Bejvalýmu sem poslala rachejtli. Zapálenou.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-126fc602",
+  "v": "strejc",
+  "text": "Předsevzetí mám enom jedno. Dožít sa oběda.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc2-a3202ab0",
+  "v": "strejc2",
+  "text": "Šampus nechcu. Bublinky si dělám sám. Ve vaně.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-2fdb65f0",
+  "v": "strejc3",
+  "text": "Strčil sem petardu do hnoja. Celá dědina má novou fasádu.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-7c418db1",
+  "v": "tetka",
+  "text": "Na Silvestra sa nesmí prat, umřel by mi starej. Peru už třetí várku.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka2-091c7317",
+  "v": "tetka2",
+  "text": "Pes je pod stolem ze strachu. Dědek ze židle.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka3-1bd148a2",
+  "v": "tetka3",
+  "text": "Sousedova rachejtla skončila u nás v ložnici. Konečně tam něco bouchlo.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-9fe7a324",
+  "v": "strejc",
+  "text": "<surprise> Anežko, proč máte v kuchyni hasiče?",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka-5a5aff5d",
+  "v": "tetka",
+  "text": "Starej koupil rachejtle.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc-31e1fe78",
+  "v": "strejc",
+  "text": "<surprise> A proč tam sedí aj farář?",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka-1e119081",
+  "v": "tetka",
+  "text": "Tu největší si vyrobil sám.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak2-256872b4",
+  "v": "brnak2",
+  "text": "Dáš si šampus? Je z benzínky.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada2-e1e2813c",
+  "v": "mlada2",
+  "text": "<surprise> Ty vole, proč je modrej?",
+  "mood": "surprise"
+ },
+ {
+  "key": "brnak2-d2548b07",
+  "v": "brnak2",
+  "text": "Aby v autě nezamrznul.",
+  "mood": "happy"
+ },
+ {
+  "key": "mlada2-41f8cc0a",
+  "v": "mlada2",
+  "text": "Tak nalej.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak-57300520",
+  "v": "brnak",
+  "text": "Nevím, kde sem včera slavil, vole. Na čele mám razítko z pošty.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak2-076a7f72",
+  "v": "brnak2",
+  "text": "Chodím se omlouvat za včerejšek. Zbejvaj mi ještě dvě ulice.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak3-9fbcb422",
+  "v": "brnak3",
+  "text": "Slíbil sem si, že začnu běhat. Už mě honil pes. Splněno.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada-4644a88e",
+  "v": "mlada",
+  "text": "Novej rok, nový já. To starý ještě leží u popelnic.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada2-4c97414d",
+  "v": "mlada2",
+  "text": "Spala sem v cizí předsíni. A ta svině je větší než můj byt.",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada3-1d2f4783",
+  "v": "mlada3",
+  "text": "Letos už nebudu mluvit sprostě. Ani hovno.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc-38680fa2",
+  "v": "strejc",
+  "text": "Kdo tu tak dupe, kurňa? <breath> Aha. To su já.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc2-1784d53a",
+  "v": "strejc2",
+  "text": "Hledám zuby. Naposled sem je viděl v salátu.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-c4846866",
+  "v": "strejc3",
+  "text": "<happy> Po včerejší petardě neslyším starou. Tož šťastnej novej rok!",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka-9a91b3f3",
+  "v": "tetka",
+  "text": "<happy> Sbíraly sme chlapy po příkopách. Mám cizího, ale neměním.",
+  "mood": "happy"
+ },
+ {
+  "key": "tetka2-e16d8727",
+  "v": "tetka2",
+  "text": "Uvařila sem čočku, aby byly peníze. Zatím sú enom prdy.",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka3-d5025ef7",
+  "v": "tetka3",
+  "text": "Aj náš kohút má kocovinu. Dneska enom zašeptal.",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka-951db099",
+  "v": "tetka",
+  "text": "<surprise> Ferdo, kde máš obočí?",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc-1e9d6914",
+  "v": "strejc",
+  "text": "Zbyla mi jedna rachejtla.",
+  "mood": "upset"
+ },
+ {
+  "key": "tetka-1fe47442",
+  "v": "tetka",
+  "text": "A aspoň letěla?",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc-01330e28",
+  "v": "strejc",
+  "text": "Rachejtla né. Zato kůlňa.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak2-160022fc",
+  "v": "brnak2",
+  "text": "<fear> Ty vole, v noci sem prej někoho požádal o ruku.",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada2-291d171d",
+  "v": "mlada2",
+  "text": "Jo. Lampu na náměstí.",
+  "mood": "upset"
+ },
+ {
+  "key": "brnak2-30b60cc4",
+  "v": "brnak2",
+  "text": "A co řekla?",
+  "mood": "upset"
+ },
+ {
+  "key": "mlada2-33a9afec",
+  "v": "mlada2",
+  "text": "Nic. Jenom zhasla.",
+  "mood": "upset"
+ },
+ {
+  "key": "news-1e332901",
+  "v": "news",
+  "text": "Město odpálilo rozpočet na celý rok. Trval čtyři minuty a byl převážně zelený.",
+  "mood": "read"
+ },
+ {
+  "key": "news-1e1cbb4a",
+  "v": "news",
+  "text": "Nemocnice prosí oběti petard: prsty noste s sebou. A podepsané.",
+  "mood": "read"
+ },
+ {
+  "key": "news-ba2fb1a7",
+  "v": "news",
+  "text": "Televize vysílá silvestrovskou zábavu ze záznamu. Smějící se publikum už nežije.",
+  "mood": "read"
+ },
+ {
+  "key": "tonda-a191b0da",
+  "v": "tonda",
+  "text": "Všude to bouchá a výjimečně za to nemůžu já.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-bb811456",
+  "v": "tonda",
+  "text": "Pálej to moc vysoko. Radnice ještě stojí.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-8d056aff",
+  "v": "tonda",
+  "text": "Babka ohňostroje miluje. Vždycky to někoho trefí.",
+  "mood": "dry"
+ },
+ {
+  "key": "narr-98746e58",
+  "v": "narr",
+  "text": "Šťastný nový rok, ten starý už tě měl dost!",
+  "mood": "announce"
  }
 ]

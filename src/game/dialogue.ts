@@ -923,6 +923,88 @@ export const REZA_SOLD = [
 ];
 export const REZA_POOR = 'Bez peněz ani hřebík, somráku.';
 
+// ---------------------------------------------------------------- the last day of the year and the first one
+
+/** the last day of the year, or the first one: the phone knows which */
+export type Party = 'silvestr' | 'novyrok';
+
+/** what people in the street say on those two days, to themselves or to the hero */
+export const PARTY_CHAT: Record<Party, Record<Persona, string[]>> = {
+  silvestr: {
+    strejc: [
+      'Předsevzetí mám enom jedno. Dožít sa oběda.',
+      'Šampus nechcu. Bublinky si dělám sám. Ve vaně.',
+      'Strčil sem petardu do hnoja. Celá dědina má novou fasádu.',
+    ],
+    brnak: [
+      'Soused už slaví. Přiťuk sem si s ním přes zeď. Kladivem.',
+      'Koupil sem chlast na celou noc. Vydržel do druhýho patra.',
+      'Od zejtra nechlastám, nekouřím a nelžu. Dneska ještě lžu.',
+    ],
+    tetka: [
+      'Na Silvestra sa nesmí prat, umřel by mi starej. Peru už třetí várku.',
+      'Pes je pod stolem ze strachu. Dědek ze židle.',
+      'Sousedova rachejtla skončila u nás v ložnici. Konečně tam něco bouchlo.',
+    ],
+    mlada: [
+      'Silvestra strávím v posteli s pěti najednou. S chlebíčkama.',
+      'Na Silvestra nosím flitry. Ať mě ráno v křoví najdou.',
+      'Bejvalýmu sem poslala rachejtli. Zapálenou.',
+    ],
+  },
+  novyrok: {
+    strejc: [
+      'Kdo tu tak dupe, kurňa? <breath> Aha. To su já.',
+      'Hledám zuby. Naposled sem je viděl v salátu.',
+      '<happy> Po včerejší petardě neslyším starou. Tož šťastnej novej rok!',
+    ],
+    brnak: [
+      'Nevím, kde sem včera slavil, vole. Na čele mám razítko z pošty.',
+      'Chodím se omlouvat za včerejšek. Zbejvaj mi ještě dvě ulice.',
+      'Slíbil sem si, že začnu běhat. Už mě honil pes. Splněno.',
+    ],
+    tetka: [
+      '<happy> Sbíraly sme chlapy po příkopách. Mám cizího, ale neměním.',
+      'Uvařila sem čočku, aby byly peníze. Zatím sú enom prdy.',
+      'Aj náš kohút má kocovinu. Dneska enom zašeptal.',
+    ],
+    mlada: [
+      'Novej rok, nový já. To starý ještě leží u popelnic.',
+      'Spala sem v cizí předsíni. A ta svině je větší než můj byt.',
+      'Letos už nebudu mluvit sprostě. Ani hovno.',
+    ],
+  },
+};
+
+/** what two of them say to each other; the k-th of a day is recorded by the k-th actor, just like TALKS */
+export const PARTY_TALKS: Record<Party, { who: [Persona, Persona]; lines: string[] }[]> = {
+  silvestr: [
+    { who: ['strejc', 'tetka'], lines: ['<surprise> Anežko, proč máte v kuchyni hasiče?', 'Starej koupil rachejtle.', '<surprise> A proč tam sedí aj farář?', 'Tu největší si vyrobil sám.'] },
+    { who: ['brnak', 'mlada'], lines: ['Dáš si šampus? Je z benzínky.', '<surprise> Ty vole, proč je modrej?', 'Aby v autě nezamrznul.', 'Tak nalej.'] },
+  ],
+  novyrok: [
+    { who: ['tetka', 'strejc'], lines: ['<surprise> Ferdo, kde máš obočí?', 'Zbyla mi jedna rachejtla.', 'A aspoň letěla?', 'Rachejtla né. Zato kůlňa.'] },
+    { who: ['brnak', 'mlada'], lines: ['<fear> Ty vole, v noci sem prej někoho požádal o ruku.', 'Jo. Lampu na náměstí.', 'A co řekla?', 'Nic. Jenom zhasla.'] },
+  ],
+};
+
+/** the radio, good for both days */
+export const PARTY_NEWS: string[] = [
+  'Město odpálilo rozpočet na celý rok. Trval čtyři minuty a byl převážně zelený.',
+  'Nemocnice prosí oběti petard: prsty noste s sebou. A podepsané.',
+  'Televize vysílá silvestrovskou zábavu ze záznamu. Smějící se publikum už nežije.',
+];
+
+/** Tonda looking up at the fireworks */
+export const PARTY_TONDA: string[] = [
+  'Všude to bouchá a výjimečně za to nemůžu já.',
+  'Pálej to moc vysoko. Radnice ještě stojí.',
+  'Babka ohňostroje miluje. Vždycky to někoho trefí.',
+];
+
+/** the narrator at midnight; also printed under the headline PŮLNOC! */
+export const MIDNIGHT = 'Šťastný nový rok, ten starý už tě měl dost!';
+
 // ---------------------------------------------------------------- everything, for the voice generator
 
 const TAG_MOODS: [string, Mood][] = [
@@ -997,6 +1079,14 @@ export function allSays(): Say[] {
   add('gnome', 'chat', ...GNOMES);
   add('reza', 'talk', ...REZA_HELLO, ...REZA_SOLD);
   add('reza', 'upset', REZA_POOR);
+  // the last day of the year is merry, on the first one everything hurts
+  for (const [day, m] of [['silvestr', 'happy'], ['novyrok', 'upset']] as const) {
+    each((who, n) => add(actorOf(who, n), m, ...share(PARTY_CHAT[day][who], n)));
+    PARTY_TALKS[day].forEach((t, k) => t.lines.forEach((line, i) => add(actorOf(t.who[i % 2], k), m, line)));
+  }
+  add('news', 'read', ...PARTY_NEWS);
+  add('tonda', 'dry', ...PARTY_TONDA);
+  add('narr', 'announce', MIDNIGHT);
   return out;
 }
 
