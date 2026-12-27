@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2026-12-27 13:45: směna dělá Silvestra a Nový rok (Fronta 1) a k tomu výpis při pádu v testu ulice.
 
 ## Fronta
 
