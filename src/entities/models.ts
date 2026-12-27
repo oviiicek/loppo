@@ -1,5 +1,5 @@
 /** all moving models: cars, tram, train and people. Forward = +x, up = +y, right = +z. */
-import { MeshBuilder, Mat, type Look, type P3 } from '../gfx/geometry.ts';
+import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
 
 const paint: Look = { col: 0xffffff, layer: L.WHITE, mat: Mat.Paint };
@@ -165,7 +165,7 @@ function beacons(m: MeshBuilder, x: number, y: number, half: number) {
   m.box(x, y + 0.12, half, 0.28, 0.18, 0.34, 0, { col: 0x2a62ff, layer: L.WHITE, mat: Mat.BeaconRed });
 }
 
-export function buildVehicle(type: VehicleType): ArrayBuffer {
+export function buildVehicle(type: VehicleType): Vertices {
   const m = new MeshBuilder();
   switch (type) {
     case 'kuna':
@@ -306,7 +306,7 @@ export function buildVehicle(type: VehicleType): ArrayBuffer {
 }
 
 /** people: parts are animated in the shader (see worldVS) */
-export function buildPerson(female = false): ArrayBuffer {
+export function buildPerson(female = false): Vertices {
   const m = new MeshBuilder();
   const S = 1.22;
   const skin = 0xf0bd98;
@@ -335,7 +335,7 @@ export function buildPerson(female = false): ArrayBuffer {
 // ---------- small things drawn with the vehicle shader ----------
 
 /** a garden gnome, all in gold */
-export function buildGnome(): ArrayBuffer {
+export function buildGnome(): Vertices {
   const m = new MeshBuilder();
   const gold: Look = { col: 0xffffff, layer: L.WHITE, mat: Mat.Paint };
   const beard: Look = { col: 0xfff1c4, layer: L.WHITE };
@@ -349,7 +349,7 @@ export function buildGnome(): ArrayBuffer {
 }
 
 /** the golden raven from the town hall */
-export function buildStatue(): ArrayBuffer {
+export function buildStatue(): Vertices {
   const m = new MeshBuilder();
   const gold: Look = { col: 0xffffff, layer: L.WHITE, mat: Mat.Paint };
   const stone: Look = { col: 0x8f8a82, layer: L.CONCRETE };
@@ -368,7 +368,7 @@ export function buildStatue(): ArrayBuffer {
 }
 
 /** uncle Lojza's last vehicle */
-export function buildCoffin(): ArrayBuffer {
+export function buildCoffin(): Vertices {
   const m = new MeshBuilder();
   const wood: Look = { col: 0x7a4a2a, layer: L.WOOD };
   const lid: Look = { col: 0x96603a, layer: L.WOOD };

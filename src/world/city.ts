@@ -1,5 +1,5 @@
 /** builds the whole town of Vraní Brod: meshes, obstacles, roads, sidewalks and points of interest */
-import { MeshBuilder, Mat, type Look, type P3 } from '../gfx/geometry.ts';
+import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
 import { addWeapon } from '../entities/weapons.ts';
 import { Rng } from '../core/rng.ts';
@@ -18,7 +18,7 @@ export interface Walk { pts: [number, number][]; village?: boolean }
 export interface Footprint { x0: number; z0: number; x1: number; z1: number; col: string }
 
 export interface City {
-  chunks: { data: ArrayBuffer; minX: number; minZ: number; maxX: number; maxZ: number }[];
+  chunks: { data: Vertices; minX: number; minZ: number; maxX: number; maxZ: number }[];
   col: Collision;
   surf: Uint8Array;
   places: Record<string, Place>;

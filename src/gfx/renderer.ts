@@ -1,5 +1,6 @@
 import { lookAt, mul, ortho, perspective, project, type Mat4 } from '../core/math.ts';
-import { STRIDE } from './geometry.ts';
+import { STRIDE, type Vertices } from './geometry.ts';
+import { cutUp, HEAD, HIDES, pyramid, reaches, SHADES, sunward, type Pieces, type Planes } from './pieces.ts';
 import * as SH from './shaders.ts';
 
 export interface Mesh {
@@ -7,7 +8,7 @@ export interface Mesh {
   buf: WebGLBuffer;
   count: number;
 }
-export interface Chunk extends Mesh {
+export interface Chunk extends Mesh, Pieces {
   minX: number; minZ: number; maxX: number; maxZ: number;
 }
 export type InstKind = 'vehicle' | 'person';
@@ -18,8 +19,15 @@ export interface Instanced {
   inst: WebGLBuffer;
   data: Float32Array;
   n: number;
+  /** how far from its spot any part of it gets */
+  reach: number;
+  /** what this frame needs of them: so many are on the display, and so many (those included) throw a shadow into it */
+  seen: number;
+  shading: number;
 }
 export const INST_FLOATS = 16;
+/** a call costs more than this many vertices, so shorter gaps between the pieces of the town are drawn as well */
+const GAP = 360;
 const TILT = 0.4;
 export const SPRITE_FLOATS = 12;
 
@@ -100,12 +108,15 @@ export class Renderer {
   private quality: Quality;
   private hdr: boolean;
   private programs = new Map<string, Program>();
+  private using: Program | null = null;
+  /** by their source: programs that share a half compile it once */
+  private shaders = new Map<string, WebGLShader>();
   private texArray!: WebGLTexture;
   private texSigns!: WebGLTexture;
   private shadowTex!: WebGLTexture;
   private shadowFbo!: WebGLFramebuffer;
   private lightT!: Target;
-  private sceneMs: { fbo: WebGLFramebuffer; color: WebGLRenderbuffer; depth: WebGLRenderbuffer } | null = null;
+  private sceneMs: { fbo: WebGLFramebuffer; color: WebGLRenderbuffer | null; depth: WebGLRenderbuffer } | null = null;
   private scene!: Target;
   private bright!: Target;
   private blurA!: [Target, Target];
@@ -123,6 +134,11 @@ export class Renderer {
   private markerVao!: WebGLVertexArrayObject;
   private markerCount = 0;
   private emptyVao!: WebGLVertexArrayObject;
+  /** the instances of one kind that this frame needs */
+  private picked = new Float32Array(0);
+  private around = new Float32Array(6);
+  /** the lowest spot of the town, where the last shadow can fall */
+  private floor = 0;
   chunks: Chunk[] = [];
   instanced: Instanced[] = [];
   width = 1;
@@ -159,7 +175,10 @@ export class Renderer {
   private compile(name: string, vs: string, fs: string) {
     const gl = this.gl;
     const sh = (type: number, src: string) => {
+      const known = this.shaders.get(src);
+      if (known) return known;
       const s = gl.createShader(type)!;
+      this.shaders.set(src, s);
       gl.shaderSource(s, src);
       gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(`${name}: ${gl.getShaderInfoLog(s)}`);
@@ -185,6 +204,9 @@ export class Renderer {
       this.compile(name, SH.worldVS([def]), SH.worldFS([def]));
       this.compile(name + 'Depth', SH.worldVS([def]), SH.depthFS);
     }
+    // the town once more, for the few roofs and walls that may open over the hero. A shader that drops pixels
+    // costs a phone its early depth test, so the rest of the town goes without
+    this.compile('open', SH.worldVS(['STATIC']), SH.worldFS(['STATIC', 'OPEN']));
     this.compile('light', SH.lightVS, SH.lightFS);
     this.compile('decal', SH.decalVS, SH.decalFS);
     this.compile('part', SH.partVS, SH.partFS);
@@ -366,10 +388,13 @@ export class Renderer {
     const samples = Math.min(this.quality.msaa, maxS);
     const fbo = gl.createFramebuffer()!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    const color = gl.createRenderbuffer()!;
-    gl.bindRenderbuffer(gl.RENDERBUFFER, color);
-    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, fmt, w, h);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+    // (with no smoothing there is nothing to resolve, and the scene goes straight into its texture)
+    const color = samples ? gl.createRenderbuffer() : null;
+    if (color) {
+      gl.bindRenderbuffer(gl.RENDERBUFFER, color);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, fmt, w, h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+    } else gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.scene.tex, 0);
     const depth = gl.createRenderbuffer()!;
     gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
     gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, w, h);
@@ -379,7 +404,7 @@ export class Renderer {
   }
 
   // ---------- geometry ----------
-  private meshVao(data: ArrayBuffer): { vao: WebGLVertexArrayObject; buf: WebGLBuffer } {
+  private meshVao(data: Vertices): { vao: WebGLVertexArrayObject; buf: WebGLBuffer } {
     const gl = this.gl;
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);
@@ -399,12 +424,14 @@ export class Renderer {
     return { vao, buf };
   }
 
-  addChunk(data: ArrayBuffer, minX: number, minZ: number, maxX: number, maxZ: number) {
+  addChunk(data: Vertices, minX: number, minZ: number, maxX: number, maxZ: number) {
     if (data.byteLength === 0) return;
-    this.chunks.push({ ...this.meshVao(data), count: data.byteLength / STRIDE, minX, minZ, maxX, maxZ });
+    const pieces = cutUp(data);
+    for (let o = 1; o < pieces.box.length; o += 6) this.floor = Math.min(this.floor, pieces.box[o]);
+    this.chunks.push({ ...this.meshVao(data), ...pieces, count: data.byteLength / STRIDE, minX, minZ, maxX, maxZ });
   }
 
-  addInstanced(data: ArrayBuffer, kind: InstKind, capacity: number): Instanced {
+  addInstanced(data: Vertices, kind: InstKind, capacity: number): Instanced {
     const gl = this.gl;
     const m = this.meshVao(data);
     gl.bindVertexArray(m.vao);
@@ -414,8 +441,14 @@ export class Renderer {
     gl.bufferData(gl.ARRAY_BUFFER, arr.byteLength, gl.DYNAMIC_DRAW);
     this.instanceAttribs(inst, 5, 4, INST_FLOATS);
     gl.bindVertexArray(null);
-    const it: Instanced = { kind, vao: m.vao, count: data.byteLength / STRIDE, inst, data: arr, n: 0 };
+    const v = new Float32Array(data.buffer, data.byteOffset, data.length / 4);
+    let reach = 0;
+    for (let o = 0; o < v.length; o += STRIDE / 4) reach = Math.max(reach, Math.hypot(v[o], v[o + 1], v[o + 2]));
+    // (people lift their arms over the head, cars lean in a bend)
+    reach += kind === 'person' ? 1 : 0.5;
+    const it: Instanced = { kind, vao: m.vao, count: data.byteLength / STRIDE, inst, data: arr, n: 0, reach, seen: 0, shading: 0 };
     this.instanced.push(it);
+    if (arr.length > this.picked.length) this.picked = new Float32Array(arr.length);
     return it;
   }
 
@@ -507,7 +540,8 @@ export class Renderer {
   // ---------- frame ----------
   private use(name: string) {
     const p = this.programs.get(name)!;
-    this.gl.useProgram(p.p);
+    if (p !== this.using) this.gl.useProgram(p.p);
+    this.using = p;
     return p.u;
   }
 
@@ -535,18 +569,72 @@ export class Renderer {
     gl.uniform1i(u.uShadow, 3);
   }
 
+  /** upload the cars and people this frame needs: those on the display first, then those that only throw a shadow into it */
+  private pickInstances(seen: Planes, shading: Planes) {
+    const gl = this.gl, b = this.around;
+    for (const it of this.instanced) {
+      it.seen = it.shading = 0;
+      if (!it.n) continue;
+      const late: number[] = [];
+      const take = (o: number) => this.picked.set(it.data.subarray(o, o + INST_FLOATS), it.shading++ * INST_FLOATS);
+      for (let o = 0; o < it.n * INST_FLOATS; o += INST_FLOATS) {
+        for (let i = 0; i < 3; i++) {
+          b[i] = it.data[o + i] - it.reach;
+          b[i + 3] = it.data[o + i] + it.reach;
+        }
+        if (reaches(seen, b, 0)) take(o);
+        else if (reaches(shading, b, 0)) late.push(o);
+      }
+      it.seen = it.shading;
+      late.forEach(take);
+      if (!it.shading) continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, it.inst);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.picked, 0, it.shading * INST_FLOATS);
+    }
+  }
+
+  /**
+   * Draw the pieces of a chunk that reach into the planes: in the order they were built, in as few calls as it takes.
+   * For the picture, those that reach into `over` too get the program that can open them over the hero.
+   * With no `over` it is for the shadows, and flat ground is left out.
+   */
+  private drawPieces(c: Chunk, planes: Planes, over?: Planes) {
+    const gl = this.gl;
+    // the stretch being put together, and where the last piece of it that has to open ends
+    let a = 0, b = 0, open = 0;
+    const flush = (end = b) => {
+      if (end <= a) return;
+      if (over) this.use(open ? 'open' : 'static');
+      gl.drawArrays(gl.TRIANGLES, a, end - a);
+      a = end;
+    };
+    gl.bindVertexArray(c.vao);
+    for (let i = 0; i < c.can.length; i++) {
+      const from = c.from[i], to = c.from[i + 1], can = c.can[i];
+      const flat = !over && !(can & SHADES);
+      if (!flat && !reaches(planes, c.box, i * 6)) continue;
+      const hides = !!over && !!(can & HIDES) && reaches(over, c.box, i * 6);
+      if (flat || from - b > GAP || (hides && !open && b - a > GAP)) {
+        flush();
+        a = b = from;
+        open = 0;
+        if (flat) continue;
+      } else if (open && !hides && to - open > GAP) {
+        flush(open);
+        open = 0;
+      }
+      if (a === b) a = from;
+      b = to;
+      if (hides) open = to;
+    }
+    flush();
+  }
+
   render(f: Frame) {
     if (this.lost) return;
     const gl = this.gl;
     this.resize();
     this.updateCamera(f);
-
-    // upload instances
-    for (const it of this.instanced) {
-      if (!it.n) continue;
-      gl.bindBuffer(gl.ARRAY_BUFFER, it.inst);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, it.data, 0, it.n * INST_FLOATS);
-    }
 
     const v = this.view;
     const margin = 26;
@@ -565,6 +653,11 @@ export class Renderer {
     shadowMat[12] += Math.round(o[0] / texel) * texel - o[0];
     shadowMat[13] += Math.round(o[1] / texel) * texel - o[1];
 
+    const seen = pyramid(this.viewProj);
+    // (a shadow has soft edges a few texels wide)
+    const shading = sunward(seen, sd, this.floor, 0.3 + 2.5 * half * texel);
+    this.pickInstances(seen, shading);
+
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     gl.enable(gl.CULL_FACE);
@@ -580,17 +673,15 @@ export class Renderer {
     gl.uniformMatrix4fv(u.uViewProj, false, shadowMat);
     gl.uniform1f(u.uTime, f.time);
     for (const c of this.chunks) {
-      if (!visible(c, cx - half - 20, cx + half + 20, cz - half - 20, cz + half + 20)) continue;
-      gl.bindVertexArray(c.vao);
-      gl.drawArrays(gl.TRIANGLES, 0, c.count);
+      if (visible(c, cx - half - 20, cx + half + 20, cz - half - 20, cz + half + 20)) this.drawPieces(c, shading);
     }
     for (const kind of ['vehicle', 'person'] as const) {
       u = this.use(kind + 'Depth');
       gl.uniformMatrix4fv(u.uViewProj, false, shadowMat);
       for (const it of this.instanced) {
-        if (it.kind !== kind || !it.n) continue;
+        if (it.kind !== kind || !it.shading) continue;
         gl.bindVertexArray(it.vao);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.n);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.shading);
       }
     }
     gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -639,23 +730,31 @@ export class Renderer {
 
     u = this.use('static');
     this.sharedUniforms(u, f, shadowMat, lightArea);
-    const ps = project(this.viewProj, f.playerX, f.playerY, f.playerZ);
+    u = this.use('open');
+    this.sharedUniforms(u, f, shadowMat, lightArea);
+    const { playerX: px, playerY: py, playerZ: pz } = f, cam = this.camPos;
+    const ps = project(this.viewProj, px, py, pz);
+    const cutR = Math.min(this.width, this.height) * 0.19;
+    const far = Math.hypot(cam[0] - px, cam[1] - py, cam[2] - pz);
     gl.uniform2f(u.uPlayerScr, (ps[0] * 0.5 + 0.5) * this.width, (ps[1] * 0.5 + 0.5) * this.height);
-    gl.uniform3f(u.uPlayerPos, f.playerX, f.playerY, f.playerZ);
-    gl.uniform1f(u.uCutR, Math.min(this.width, this.height) * 0.19);
-    gl.uniform1f(u.uPlayerDist, Math.hypot(this.camPos[0] - f.playerX, this.camPos[1] - f.playerY, this.camPos[2] - f.playerZ));
+    gl.uniform3f(u.uPlayerPos, px, py, pz);
+    gl.uniform1f(u.uCutR, cutR);
+    gl.uniform1f(u.uPlayerDist, far);
+    // the space where something would open, see worldFS: round the hero on the display, above his head, on the camera's side of him and nearer to it
+    const rx = (2 * cutR) / this.width, ry = (2 * cutR) / this.height, side = Math.sign(cam[2] - pz);
+    const over = pyramid(this.viewProj, ps[0] - rx, ps[0] + rx, ps[1] - ry, ps[1] + ry);
+    over.push(0, 1, 0, -HEAD, 0, 0, side, 0.3 - side * pz);
+    over.push((cam[0] - px) / far, (cam[1] - py) / far, (cam[2] - pz) / far, (px * (px - cam[0]) + py * (py - cam[1]) + pz * (pz - cam[2])) / far - 1.4);
     for (const c of this.chunks) {
-      if (!visible(c, v.minX - margin, v.maxX + margin, v.minZ - margin, v.maxZ + margin)) continue;
-      gl.bindVertexArray(c.vao);
-      gl.drawArrays(gl.TRIANGLES, 0, c.count);
+      if (visible(c, v.minX - margin, v.maxX + margin, v.minZ - margin, v.maxZ + margin)) this.drawPieces(c, seen, over);
     }
     for (const kind of ['vehicle', 'person'] as const) {
       u = this.use(kind);
       this.sharedUniforms(u, f, shadowMat, lightArea);
       for (const it of this.instanced) {
-        if (it.kind !== kind || !it.n) continue;
+        if (it.kind !== kind || !it.seen) continue;
         gl.bindVertexArray(it.vao);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.n);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.seen);
       }
     }
 
@@ -709,13 +808,22 @@ export class Renderer {
     gl.disable(gl.DEPTH_TEST);
 
     // ---- resolve + bloom + compose ----
+    // Phones draw tile by tile and move whole pictures between the tiles and the memory. Whatever nobody will read
+    // is therefore thrown away, and so is what a pass is about to paint over
+    // (the canvas itself is left alone, the browser wipes it before every frame).
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.sceneMs!.fbo);
-    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.scene.fbo);
-    gl.blitFramebuffer(0, 0, this.width, this.height, 0, 0, this.width, this.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.DEPTH_ATTACHMENT]);
+    if (this.sceneMs!.color) {
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.scene.fbo);
+      gl.invalidateFramebuffer(gl.DRAW_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0]);
+      gl.blitFramebuffer(0, 0, this.width, this.height, 0, 0, this.width, this.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+      gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0]);
+    }
     gl.bindVertexArray(this.emptyVao);
     const pass = (name: string, src: WebGLTexture, dst: Target, set: (u: Uniforms) => void) => {
       const uu = this.use(name);
       gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+      gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.COLOR_ATTACHMENT0]);
       gl.viewport(0, 0, dst.w, dst.h);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, src);

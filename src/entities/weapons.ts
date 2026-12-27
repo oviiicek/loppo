@@ -1,5 +1,5 @@
 /** things to hold, lying grip at the origin and pointing along +x */
-import { MeshBuilder, type Look } from '../gfx/geometry.ts';
+import { MeshBuilder, type Look, type Vertices } from '../gfx/geometry.ts';
 import { L } from '../gfx/textures.ts';
 
 export type WeaponId = 'fists' | 'carp' | 'shovel' | 'paint' | 'pistol' | 'smg' | 'shotgun' | 'molotov' | 'rocket';
@@ -80,7 +80,7 @@ export function addWeapon(m: MeshBuilder, id: WeaponId, ox: number, oy: number, 
 }
 
 /** things that lie about but are never held: a kebab and a vest */
-export function buildLoot(id: 'vest' | 'kebab', s: number): ArrayBuffer {
+export function buildLoot(id: 'vest' | 'kebab', s: number): Vertices {
   const m = new MeshBuilder();
   const box = (x: number, y: number, z: number, sx: number, sy: number, sz: number, col: number) => m.box(x * s, y * s, z * s, sx * s, sy * s, sz * s, 0, c(col), true);
   const ball = (x: number, y: number, z: number, rx: number, ry: number, rz: number, col: number) => m.ball(x * s, y * s, z * s, rx * s, ry * s, rz * s, c(col), 8, 6);
@@ -101,7 +101,7 @@ export function buildLoot(id: 'vest' | 'kebab', s: number): ArrayBuffer {
   return m.data();
 }
 
-export function buildWeapon(id: WeaponId, scale: number): ArrayBuffer {
+export function buildWeapon(id: WeaponId, scale: number): Vertices {
   const m = new MeshBuilder();
   addWeapon(m, id, 0, 0, 0, scale);
   return m.data();

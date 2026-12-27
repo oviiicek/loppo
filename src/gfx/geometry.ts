@@ -3,6 +3,7 @@
  *   pos f32x3 | normal i8x4 | uv f32x2 | color u8x4 | info u8x4 (texture layer, material, part, extra)
  */
 export const STRIDE = 32;
+export type Vertices = Uint8Array<ArrayBuffer>;
 
 export const enum Mat {
   Plain = 0,
@@ -203,7 +204,8 @@ export class MeshBuilder {
     this.tri([x0, y, z0], [x0, y, z1], apex, look, [0, 0, (z1 - z0) / 2, 0, (z1 - z0) / 4, h / 2]);
   }
 
-  data(): ArrayBuffer {
-    return this.buf.slice(0, this.count * STRIDE);
+  /** (a view, not a copy: the town has tens of megabytes) */
+  data(): Vertices {
+    return new Uint8Array(this.buf, 0, this.count * STRIDE);
   }
 }

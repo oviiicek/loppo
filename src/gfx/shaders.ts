@@ -3,7 +3,7 @@ precision highp float;
 precision highp int;
 `;
 
-/** one program per variant: STATIC / VEHICLE / PERSON, optionally DEPTH for the shadow pass */
+/** one program per variant: STATIC / VEHICLE / PERSON; OPEN is for the parts of the town that may hide the player */
 export const worldVS = (defs: string[]) => HEAD + defs.map((d) => `#define ${d}\n`).join('') + `
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec4 aNormal;
@@ -159,7 +159,7 @@ uniform float uCutR, uPlayerDist;
 out vec4 outColor;
 ` + LIGHTING + `
 void main() {
-#ifdef STATIC
+#ifdef OPEN
   // see through roofs and walls that hide the player. The line of sight runs from the camera's side of the
   // player, so whatever stands on the far side can never be in the way
   if (vMat != 15 && vPos.y > 2.4 && (vPos.z - uPlayerPos.z) * sign(uCamPos.z - uPlayerPos.z) > -0.2) {
