@@ -449,6 +449,17 @@ export function buildCity(christmas: boolean): City {
       }
   };
 
+  /**
+   * A cabbage, but only as much of it as can be seen from above: there are hundreds of them.
+   * (Nothing of it may reach under the ground, or cutUp() would take the whole place for a river bank.)
+   */
+  const cabbage = (m: MeshBuilder, x: number, z: number, look: Look) => {
+    const leaf = (i: number): P3 => {
+      const k = i % 6, t = (k / 6) * Math.PI * 2 + x * 7, r = 0.35 + 0.05 * Math.sin(k * 12.9 + x * 3.1 + z * 1.7);
+      return [x + Math.cos(t) * r, 0.24, z + Math.sin(t) * r];
+    };
+    for (let i = 0; i < 6; i++) m.tri([x, 0.42, z], leaf(i + 1), leaf(i), look);
+  };
   const allotments = (b: Rect) => {
     ground(b.x0, b.z0, b.x1, b.z1, Surf.Grass);
     ground(b.x0, (b.z0 + b.z1) / 2 - 2.5, b.x1, (b.z0 + b.z1) / 2 + 2.5, Surf.Dirt, 0.02);
@@ -471,7 +482,7 @@ export function buildCity(christmas: boolean): City {
           if (bz > z + d - 1) break;
           ground(x + 2, bz - 0.45, x + w - 2, bz + 0.45, Surf.Dirt, 0.025, undefined, 2, false);
           for (let px = x + 2.4; px < x + w - 2.2; px += 1.1)
-            m.ball(px, 0.18, bz, 0.34, 0.26, 0.34, { col: rng.pick([0x5aa03a, 0x79b84a, 0x4a8a34]), layer: L.GRASS }, 5, 3, 0.3);
+            cabbage(m, px, bz, { col: rng.pick([0x5aa03a, 0x79b84a, 0x4a8a34]), layer: L.GRASS });
         }
         if (rng.chance(0.5)) tree(x + w - 3, z + 4, 0.55);
         if (rng.chance(0.3)) m.cylinder(x + 2, z + 3, 0, 1, 0.5, 0.5, 8, { col: 0x3a6ea8, layer: L.PLASTER });
