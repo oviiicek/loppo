@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2026-12-28 08:45: směna uklízí nápisy na malém mobilu naležato, ať je v autě vidět na cestu (Fronta 3).
 
 ## Fronta
 
