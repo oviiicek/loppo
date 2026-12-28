@@ -133,7 +133,7 @@ export class Goods {
     g.audio.coin();
     g.audio.heal();
     g.message(`${price ? `Kebab −${price} Kč` : 'První kebab zdarma'} · tlačítko PRD`, 'good');
-    g.tonda(g.street.fresh(KEBAB_EAT), ALARM);
+    if (!g.moles.sold(s)) g.tonda(g.street.fresh(KEBAB_EAT), ALARM);
     g.save();
   }
 

@@ -24,11 +24,12 @@ SETUP = """() => {
   };
   window.T = {
     tick(n) { for (let i = 0; i < n; i++) { k.input.inCar = !!p.vehicle; k.input.poll(1/60); G.update(1/60); } },
-    go(x, z, hour, car, span) {
+    go(x, z, hour, car, span, moles) {
       if (p.vehicle) G.removeVehicle(p.vehicle);
       G.dialog = G.over = null; p.place(x, z); G.snapCamera(); G.clock = hour * 60;
       if (car) G.enterNow(G.spawnVehicle(car, x, z, 0));
       T.tick(20);
+      if (moles) G.moles.holes.forEach((q, i) => Object.assign(q, { who: i ? 'miner' : 'neighbour', hat: i > 0, stay: 9, h: 1 }));
       G.span = span;
     },
     /** [calls, vertices, pixels that differ when nothing is left out, WebGL error] */
@@ -48,7 +49,7 @@ SETUP = """() => {
   };
 }"""
 
-# what, where, hour, car, metres across the display
+# what, where, hour, car, metres across the display (and all the moles looking out)
 PLACES = [
     ('a street', 236, 318, 17, None, 24),
     ('the square at night', 368, 381, 23, None, 24),
@@ -58,6 +59,7 @@ PLACES = [
     ('behind a block of flats', 491, 105, 17, None, 24),
     ('a car in the woods', 60, 60, 8, 'kuna', 50),
     ('a bridge', 141, 318, 7, None, 30),
+    ('the mole patch at night, nine helmets out', 54.6, 602.2, 23, None, 24, True),
 ]
 # (now some 20 to 50 calls and 6 to 48 thousand vertices for the shadows and the picture together)
 CALLS, VERTS = 60, 60000

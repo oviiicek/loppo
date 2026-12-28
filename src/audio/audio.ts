@@ -622,6 +622,46 @@ export class Audio {
     [72, 76, 79].forEach((n, i) => this.blip(n, 0.2, 'sine', 0.12, i * 0.08));
   }
 
+  /** a tone that slides by way of the given pitches (Hz) */
+  private slide(pitches: number[], dur: number, type: OscillatorType, vol: number, delay = 0) {
+    const ctx = this.ctx!, t = ctx.currentTime + delay;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(pitches[0], t);
+    pitches.slice(1).forEach((f, i) => o.frequency.exponentialRampToValueAtTime(f, t + (dur * (i + 1)) / (pitches.length - 1)));
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.setValueAtTime(vol, t + dur * 0.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(this.sfx);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+  /** a mole looks out: a cork leaves a bottle */
+  peek(dist: number) {
+    if (dist > 28 || !this.gate('peek', 0.06)) return;
+    this.slide([210, 640], 0.09, 'sine', 0.16 * (1 - dist / 32));
+  }
+  /** he got it over the head */
+  squeak() {
+    if (!this.gate('squeak', 0.05)) return;
+    const up = 0.9 + Math.random() * 0.25;
+    this.slide([1250 * up, 2100 * up, 820 * up], 0.2, 'triangle', 0.13, 0.03);
+  }
+  /** only the helmet got it, and off it goes */
+  helmet() {
+    if (!this.gate('helmet', 0.05)) return;
+    this.blip(76, 0.06, 'square', 0.07, 0, 1900);
+    this.blip(69, 0.09, 'triangle', 0.16, 0.07);
+  }
+  /** the end of a shift at the works */
+  hooter() {
+    if (!this.gate('hooter', 2)) return;
+    this.slide([150, 233, 233, 233, 190], 1.3, 'sawtooth', 0.1);
+    this.slide([190, 294, 294, 294, 240], 1.3, 'square', 0.05);
+    this.noise(1.1, 1500, 'bandpass', 0.05);
+  }
+
   /** a slide whistle, for things that fall off */
   fall() {
     if (!this.ctx || !this.gate('fall', 0.5)) return;

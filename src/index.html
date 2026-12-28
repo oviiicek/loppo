@@ -60,6 +60,8 @@
   #toasts { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12px + var(--b)); width: clamp(240px, calc(100vw - 500px), 460px); display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .toast { background: var(--panel); border-radius: 9px; padding: 6px 13px; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.3; animation: pop 0.22s ease-out; border-left: 4px solid #9ab; }
   .toast.good { border-left-color: var(--green); }
+  /* among the moles only the latest news, a pile of them would lie over the holes */
+  .moles .toast:not(:last-child) { display: none; }
   .toast.bad { border-left-color: var(--red); }
   @keyframes pop { from { transform: scale(0.8); opacity: 0; } }
 
@@ -81,6 +83,8 @@
   #arrow.offer::before { border-left-color: var(--gold); }
   #bubbles { position: absolute; inset: 0; overflow: hidden; }
   .bubble { position: absolute; left: 0; top: 0; max-width: 210px; width: max-content; background: #fffdf5; color: #1b1820; border: 2px solid #1b1820; border-radius: 11px; padding: 3px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.22; text-align: center; }
+  /* narrow enough to stand beside the holes of the moles, even on a small phone */
+  .moles .bubble { max-width: 172px; }
   .bubble.money, .bubble.bad { background: none; border: 0; color: #b6ff8a; font-size: 19px; font-weight: 900; text-shadow: 0 2px 0 #000, 0 0 5px #000; }
   .bubble.bad { color: #ff7a66; }
 
@@ -290,6 +294,7 @@
     #top { top: calc(182px + var(--t)); width: 94vw; }
     #banner { top: max(31%, calc(228px + var(--t))); }
     #toasts { top: max(41%, calc(312px + var(--t))); bottom: auto; width: 92vw; }
+    .moles #toasts { top: calc(222px + var(--t)); }
     #btn-horn { right: calc(92px + var(--r)); bottom: calc(172px + var(--b)); }
   }
   @media (max-width: 380px) {

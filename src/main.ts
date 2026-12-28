@@ -1,6 +1,7 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
 import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
+import { buildHelmet, buildMole } from './entities/mole.ts';
 import { buildLoot, buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
@@ -77,6 +78,8 @@ async function boot() {
     gnome: renderer.addInstanced(buildGnome(), 'vehicle', 12),
     statue: renderer.addInstanced(buildStatue(), 'vehicle', 1),
     coffin: renderer.addInstanced(buildCoffin(), 'vehicle', 1),
+    mole: renderer.addInstanced(buildMole(), 'vehicle', 18),
+    helmet: renderer.addInstanced(buildHelmet(), 'vehicle', 24),
   };
   // the chunk buffers live on the GPU now
   city.chunks.length = 0;

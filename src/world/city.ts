@@ -1,6 +1,7 @@
 /** builds the whole town of Vraní Brod: meshes, obstacles, roads, sidewalks and points of interest */
 import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
+import { addHelmet, addMole } from '../entities/mole.ts';
 import { addWeapon } from '../entities/weapons.ts';
 import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
@@ -30,6 +31,8 @@ export interface City {
   gnomes: { x: number; z: number }[];
   signals: { x: number; y: number; z: number; node: number; axis: 0 | 1 }[];
   footprints: Footprint[];
+  /** the mole patch: the dug-up bed, the holes in it, and where the man who buys them leans out of his window */
+  moles: { bed: Rect; holes: { x: number; z: number }[]; man: { x: number; z: number } };
   roads: RoadGraph;
 }
 
@@ -1507,6 +1510,104 @@ export function buildCity(christmas: boolean): City {
     }
   }
 
+  // ---------- the man who buys moles, on the lawn among the southern allotments ----------
+  const moles: City['moles'] = { bed: { x0: 46.8, z0: 594.8, x1: 59.2, z1: 606.2 }, holes: [], man: { x: 62.9, z: 605.1 } };
+  {
+    const r = new Rng(77);
+    const { bed, holes, man } = moles;
+    const hut: Rect = { x0: 61, z0: 600.6, x1: 68.5, z1: 604 };
+    const cx = (hut.x0 + hut.x1) / 2, cz = (hut.z0 + hut.z1) / 2;
+    const m = mb(cx, cz);
+    const plain = (c: number, mat: Mat = Mat.Plain): Look => ({ col: c, layer: L.WHITE, mat });
+    /** thrown-up earth, as round as a mole makes it, with or without a way down */
+    const heap = (x: number, z: number, wide: number, h: number, open: boolean, y = 0) => {
+      const n = open ? 10 : 7, soil: Look = { col: 0x8f6442, layer: L.DIRT, mat: Mat.Soft };
+      const rough = Array.from({ length: n }, () => r.range(0.86, 1.14)), turn = r.range(0, 1);
+      const at = (i: number, k: number, up: number): P3 => {
+        const t = ((i + turn) / n) * Math.PI * 2, d = wide * k * (k < 1 ? 1 : rough[i % n]);
+        return [x + Math.cos(t) * d, y + up, z + Math.sin(t) * d];
+      };
+      for (let i = 0; i < n; i++) {
+        const lip = open ? 0.62 : 0.3;
+        m.quad(at(i + 1, 1, 0), at(i, 1, 0), at(i, lip, h), at(i + 1, lip, h), soil);
+        if (open) {
+          m.quad(at(i, 0.42, 0.2), at(i + 1, 0.42, 0.2), at(i + 1, lip, h), at(i, lip, h), plain(0x26160c));
+          m.tri([x, 0.2, z], at(i + 1, 0.42, 0.2), at(i, 0.42, 0.2), plain(0x0a0604));
+        } else m.tri([x, y + h * 1.25, z], at(i + 1, lip, h), at(i, lip, h), soil);
+      }
+    };
+    ground(bed.x0, bed.z0, bed.x1, bed.z1, Surf.Dirt, 0.035, { col: 0xc79a72, layer: L.DIRT, mat: Mat.Soft }, 5);
+    foot(bed.x0, bed.z0, bed.x1, bed.z1, '#8a6242');
+    for (let j = -1; j <= 1; j++)
+      for (let i = -1; i <= 1; i++) {
+        const at = { x: 53 + i * 4 + r.range(-0.35, 0.35), z: 600.5 + j * 3.5 + r.range(-0.3, 0.3) };
+        holes.push(at);
+        heap(at.x, at.z, 1.3, 0.5, true);
+      }
+    // the lawn has had its share as well
+    for (let i = 0; i < 9; i++) heap(r.range(14, 43), r.chance(0.5) ? r.range(593, 605) : r.range(617, 628), r.range(0.6, 1), r.range(0.25, 0.4), false);
+    // what is left of the carrots, round the edge
+    for (let k = 0; k < 12; k++) {
+      const t = r.range(0.04, 0.96), side = k % 4;
+      const x = side === 2 ? bed.x0 + 0.5 : side === 3 ? bed.x1 - 0.5 : bed.x0 + (bed.x1 - bed.x0) * t, z = side === 0 ? bed.z0 + 0.45 : side === 1 ? bed.z1 - 0.45 : bed.z0 + (bed.z1 - bed.z0) * t;
+      m.cylinder(x, z, 0.14, 0.62, 0.34, 0.04, 5, { col: 0x4f9a34, layer: L.PLASTER, mat: Mat.Foliage, extra: 60 }, false);
+    }
+
+    // the hut: moles go in at one window, kebab comes out at the other
+    m.walls(hut.x0, hut.z0, hut.x1, hut.z1, 0, 2.7, { col: 0xd8a45c, layer: L.WOOD }, 2, 2.7);
+    m.box(cx, 2.77, cz, 8.2, 0.14, 4.1, 0, { col: 0x8a3c2c, layer: L.TILES });
+    for (const x of [hut.x0 + 1.9, hut.x1 - 1.9]) {
+      m.quad([x - 1.4, 1.05, hut.z1 + 0.03], [x + 1.4, 1.05, hut.z1 + 0.03], [x + 1.4, 2.2, hut.z1 + 0.03], [x - 1.4, 2.2, hut.z1 + 0.03], plain(0x1a1412));
+      m.box(x, 1.0, hut.z1 + 0.45, 3, 0.1, 0.9, 0, { col: 0xf1e2c0, layer: L.WOOD });
+    }
+    solidBox(hut.x0, hut.z0, hut.x1, hut.z1 + 0.9);
+    foot(hut.x0, hut.z0, hut.x1, hut.z1, '#8a3c2c');
+    board(cx - 1.93, 2.5, hut.z1 + 0.75, 3.85, 1.35, 'VÝKUP KRTKŮ\n20 Kč ZA KUS', '#1f2730', '#ffd23a');
+    board(cx + 1.93, 2.5, hut.z1 + 0.75, 3.85, 1.35, 'KEBAB\nMASO JE MÍSTNÍ', '#7a1f1f', '#fff4d6');
+    // the old man leans out over his counter: a cap, a moustache and two elbows
+    const coat = plain(0x3d5f94), cap = plain(0x6b5138);
+    m.box(man.x, 1.32, man.z - 0.6, 0.62, 0.5, 1, 0, coat);
+    for (const side of [-0.45, 0.45]) {
+      m.box(man.x + side, 1.16, man.z - 0.25, 0.2, 0.18, 0.7, side * 0.5, coat);
+      m.box(man.x + side * 0.6, 1.14, man.z + 0.1, 0.17, 0.12, 0.17, 0, plain(0xe0a184));
+    }
+    m.ball(man.x, 1.72, man.z, 0.22, 0.23, 0.22, plain(0xe0a184), 7, 5);
+    m.box(man.x, 1.62, man.z + 0.2, 0.36, 0.1, 0.12, 0, plain(0xefebe0));
+    m.cylinder(man.x, man.z - 0.05, 1.8, 1.95, 0.27, 0.2, 7, cap);
+    m.box(man.x, 1.82, man.z + 0.2, 0.36, 0.05, 0.2, 0, cap);
+
+    // the giant has dug his way through the roof, helmet, fag and all
+    const top = 2.84, big = 2.1, back = hut.z0 + 0.55;
+    heap(cx, back + 0.5, 1.7, 0.5, false, top);
+    addMole(m, cx, top - 0.1, back, Math.PI / 2, big);
+    addHelmet(m, cx, top - 0.1 + 1.16 * big, back, Math.PI / 2, big * 1.15, plain(0xffc21a, Mat.Paint));
+
+    // (from the tip of the fag)
+    smoke.push([cx - 0.8, top + 1.5, back + 2.9]);
+
+    // the law on one side of the bed, the trade at the crossroads
+    board(49.5, 0.7, 607.9, 7, 2.1, 'KRTEK JE CHRÁNĚNÝ\nMÁ HELMU', '#1f5a32', '#ffffff');
+    solidBox(46, 607.7, 53, 607.95);
+    board(66.6, 1.9, 570.6, 7, 2.1, 'VÝKUP KRTKŮ ZA ROHEM\nHOTOVĚ, BEZ OTÁZEK', '#1f2730', '#ffd23a');
+    for (const x of [63.4, 69.8]) {
+      mb(x, 570.5).box(x, 0.95, 570.5, 0.15, 1.9, 0.15, 0, { col: 0x444448, layer: L.WHITE });
+      col.circle(x, 570.5, 0.15);
+    }
+
+    // a bulb on every corner, so that the shift can go on at night
+    for (const x of [bed.x0 - 0.5, bed.x1 + 0.5])
+      for (const z of [bed.z0 - 0.5, bed.z1 + 0.5]) {
+        m.cylinder(x, z, 0, 3.1, 0.09, 0.06, 5, { col: 0x8a6a45, layer: L.WOOD, mat: Mat.Thin }, false);
+        m.box(x, 3.15, z, 0.26, 0.26, 0.26, 0, plain(0xffd9a0, Mat.Lamp));
+        col.circle(x, z, 0.12);
+        lamps.push({ x: x + (x < 53 ? 1.6 : -1.6), z: z + (z < 600 ? 1.6 : -1.6), r: 8.5, c: [1, 0.82, 0.55], i: 0.8 });
+      }
+    lamps.push({ x: 53, z: 600.5, r: 9, c: [1, 0.82, 0.55], i: 0.7 }, { x: cx, z: 606, r: 7, c: [1, 0.8, 0.55], i: 0.9 });
+    walks.push({ pts: [[70.7, 572], [70.7, 614.5], [18, 614.5], [70.7, 614.5], [70.7, 648]] });
+    place('krtci', 'Výkup krtků', 60, 610.6);
+    place('kebab6', 'KEBAB MASO JE MÍSTNÍ', 66.7, 606);
+  }
+
   const chunks = meshes.map((m, k) => ({
     data: m.data(),
     minX: (k % NCH) * CHUNK - 8,
@@ -1517,5 +1618,5 @@ export function buildCity(christmas: boolean): City {
 
   // no car may be parked inside something solid
   const free = parking.filter((p) => !col.solid(p.x, p.z, 1));
-  return { chunks, col, surf, places, parking: free, lamps, walks, smoke, fountains, gnomes, signals, footprints, roads };
+  return { chunks, col, surf, places, parking: free, lamps, walks, smoke, fountains, gnomes, signals, footprints, moles, roads };
 }

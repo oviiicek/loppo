@@ -153,6 +153,14 @@ export class Hud {
       target = g.city.places[ms.next.giver];
       offer = true;
     }
+    // a round at the mole patch is the only thing that counts while it lasts
+    const round = g.moles.caption;
+    if (round) {
+      objective = round;
+      target = null;
+      offer = false;
+    }
+    this.set('moles', g.moles.busy ? '1' : '', () => $('hud').classList.toggle('moles', g.moles.busy));
     this.set('offer', offer ? '1' : '', () => {
       $('objective').classList.toggle('offer', offer);
       $('arrow').classList.toggle('offer', offer);
@@ -171,7 +179,7 @@ export class Hud {
     // arrow around the player pointing at the target
     this.pointer(target);
 
-    this.show('ticker', !!g.ticker && !g.dialog);
+    this.show('ticker', !!g.ticker && !g.dialog && !g.moles.busy);
     if (g.ticker) this.set('ticker-text', g.ticker.text);
 
     const lyric = g.audio.radio.caption();
@@ -289,7 +297,7 @@ export class Hud {
    * Everything is looked at before anything is written, or the page would be laid out over and over.
    */
   private speech(dt: number) {
-    const g = this.g;
+    const g = this.g, patch = this.patch();
     // (hidden just now, and what is hidden has no size to measure)
     if (g.dialog || g.over) return;
     const talk: Words[] = [], fresh = new Set<Words>();
@@ -328,7 +336,7 @@ export class Hud {
     const hero = { x: feet.x, y: feet.y, w: 24, h: 30 };
     const live = new Set<Words>();
     for (const words of talk) {
-      const toll = this.settle(words, [...this.sheets, ...live], hero);
+      const toll = this.settle(words, [...this.sheets, ...(words.b.spoken ? patch : []), ...live], hero);
       // the newest always stays; the others go for good when they are too many, have no place, or are too nearly over to be worth a move
       const stays = !live.size || (toll < Infinity && words.b.life > Math.min(1, toll / 250) && (!words.b.spoken || live.size < READABLE));
       if (stays) live.add(words);
@@ -343,7 +351,7 @@ export class Hud {
     for (const words of [...live].sort((p, q) => p.y - q.y)) {
       const own = Math.max(words.y, this.ceiling(words.x, words.w) + words.h);
       words.y = own;
-      for (let o; (o = hung.find((s) => clash(words, s))); ) words.y = o.y + GAP + words.h;
+      for (let o; (o = [...(words.b.spoken ? patch : []), ...hung].find((s) => clash(words, s))); ) words.y = o.y + GAP + words.h;
       if (words.y > bottom) {
         if (words !== newest) {
           drop(words);
@@ -372,6 +380,15 @@ export class Hud {
       const mid = hx + words.dx;
       el.style.transform = `translate(${mid - w / 2}px, ${Math.max(hy + words.dy - h, this.ceiling(mid, w))}px)`;
     }
+  }
+
+  /** the holes the moles look out of: nobody's words may hang over them (crowns may, they float up from there) */
+  private patch(): Spot[] {
+    const { moles, city, renderer: r } = this.g;
+    if (!moles.busy) return [];
+    const { x0, z0, x1, z1 } = city.moles.bed;
+    const a = r.toScreen(x0, 0, z1), b = r.toScreen(x1, 0, z1), top = r.toScreen(x0, 1.5, z0).y;
+    return [{ x: (a.x + b.x) / 2, y: a.y, w: b.x - a.x, h: a.y - top }];
   }
 
   /** how high words this wide may go. It slopes up past the end of a bar, so that nothing jumps when somebody walks by */

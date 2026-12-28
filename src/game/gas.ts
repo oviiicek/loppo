@@ -44,7 +44,7 @@ export class Gas {
     const back = v ? v.spec.len / 2 + 0.6 : 0.7;
     this.clouds.push({ x: p.x - Math.cos(p.a) * back, z: p.z - Math.sin(p.a) * back, t: LASTS, hit: new Set() });
     g.audio.fart();
-    g.tonda(g.street.fresh(FART_SAY), ALARM);
+    if (!g.moles.smoke(p.x, p.z)) g.tonda(g.street.fresh(FART_SAY), ALARM);
     // the first one with the police about makes the news
     if (!this.reported && g.wanted.stars > 0) {
       this.reported = true;

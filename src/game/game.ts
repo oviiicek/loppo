@@ -18,6 +18,7 @@ import { Focus } from './focus.ts';
 import { Gas } from './gas.ts';
 import { Goods, type PickupId } from './goods.ts';
 import { Missions } from './missions.ts';
+import { Moles } from './moles.ts';
 import { Peds } from './peds.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
@@ -52,6 +53,8 @@ export interface Instances {
   gnome: Instanced;
   statue: Instanced;
   coffin: Instanced;
+  mole: Instanced;
+  helmet: Instanced;
 }
 
 export interface Toast { text: string; kind: 'good' | 'bad' | 'info'; t: number }
@@ -90,6 +93,7 @@ export class Game {
   readonly goods: Goods;
   readonly gas: Gas;
   readonly newYear: Fireworks;
+  readonly moles: Moles;
   /** the night the calendar in the phone brings: rockets over the square, or null for any other day */
   party: Party | null = null;
   /** the ironmonger's counter is open and the town waits */
@@ -155,6 +159,7 @@ export class Game {
     this.goods = new Goods(this);
     this.gas = new Gas(this);
     this.newYear = new Fireworks(this);
+    this.moles = new Moles(this);
   }
 
   // ---------- life cycle ----------
@@ -197,6 +202,7 @@ export class Game {
     this.goods.reset();
     this.gas.reset();
     this.newYear.reset();
+    this.moles.reset();
     this.player.armor = 0;
     this.player.stamina = 1;
     this.player.winded = false;
@@ -225,6 +231,7 @@ export class Game {
         for (const id of s.done ?? []) this.missions.done.add(String(id));
         for (const i of s.gnomes ?? []) this.missions.gnomes.add(Number(i));
         Object.assign(this.stats, s.stats ?? {});
+        this.moles.load(s.moles);
         this.arms.load(s.arms);
         this.player.armor = clamp(Number(s.armor) || 0, 0, 100);
         at = { x: 368, z: 366 };
@@ -305,7 +312,7 @@ export class Game {
 
   save() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save(), armor: Math.round(this.player.armor) }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save(), armor: Math.round(this.player.armor), moles: this.moles.save() }));
     } catch {
       /* private mode: play without saving */
     }
@@ -491,6 +498,7 @@ export class Game {
 
   private blastPeople(x: number, z: number, radius: number) {
     let dead = 0;
+    this.moles.blast(x, z, radius);
     for (const p of this.peds.list) {
       if (p.state === 'dead') continue;
       const d = dist(p.x, p.z, x, z);
@@ -536,6 +544,7 @@ export class Game {
 
   /** bangs clear the street, make the news and interest the police */
   gunfire(x: number, z: number, heat: number) {
+    this.moles.scare(x, z);
     this.peds.gunfire(x, z, heat > 10 ? 40 : 22);
     if (this.time - this.shotNews > 100) {
       this.shotNews = this.time;
@@ -764,6 +773,7 @@ export class Game {
     this.coffin?.update(dt, this);
     this.lakovna();
     if (!this.over) this.missions.update(dt);
+    this.moles.update(dt);
     this.stats.km += (p.speed * dt) / 1000;
     this.emitters(dt);
     this.newYear.update(dt);
@@ -964,7 +974,8 @@ export class Game {
     for (const n of this.newsQueue) n.delay -= dt;
     this.newsTimer -= dt;
     if (this.ticker && (this.ticker.t -= dt) <= 0) this.ticker = null;
-    if (this.ticker) return;
+    // (what is new would hang right over the moles)
+    if (this.ticker || this.moles.busy) return;
     const i = this.newsQueue.findIndex((n) => n.delay <= 0);
     if (i >= 0) {
       this.broadcast(this.newsQueue.splice(i, 1)[0].text);
@@ -1004,8 +1015,7 @@ export class Game {
     const p = this.player;
     const v = p.vehicle;
     const lead = v ? 0.42 : 0.25;
-    const tx = p.x + clamp(p.vx * lead, -15, 15);
-    const tz = p.z + clamp(p.vz * lead, -15, 15);
+    const [tx, tz] = this.moles.look(p.x + clamp(p.vx * lead, -15, 15), p.z + clamp(p.vz * lead, -15, 15));
     this.camX = damp(this.camX, tx, 5, dt);
     this.camZ = damp(this.camZ, tz, 5, dt);
     if (dist(this.camX, this.camZ, p.x, p.z) > 26) this.snapCamera();
@@ -1055,6 +1065,7 @@ export class Game {
     parts.clear();
     for (const m of Object.values(this.inst.vehicles)) m.n = 0;
     this.inst.person.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
+    this.inst.mole.n = this.inst.helmet.n = 0;
     for (const set of [this.inst.held, this.inst.loose]) for (const it of Object.values(set)) if (it) it.n = 0;
 
     const put = (it: Instanced, ...f: number[]) => {
@@ -1141,6 +1152,7 @@ export class Game {
       if (!this.missions.gnomes.has(i) && near(g.x, g.z)) put(this.inst.gnome, g.x, Math.abs(Math.sin(this.time * 2 + i)) * 0.12, g.z, this.time * 1.4 + i, gold[0], gold[1], gold[2], 0);
     });
     if (this.statue) put(this.inst.statue, this.statue.x, 0, this.statue.z, Math.PI * 0.75, gold[0], gold[1], gold[2], 0);
+    this.moles.draw(this.inst, put);
     const cf = this.coffin;
     if (cf) {
       put(this.inst.coffin, cf.box.x, cf.box.y, cf.box.z, cf.box.a, 1, 1, 1, 0, 0, 0, 0, cf.loaded ? cf.car.roll : 0);

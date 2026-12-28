@@ -33,6 +33,7 @@ Další verze už si appka stáhne sama: po spuštění se zeptá GitHubu, jestl
 - zbraně: pěsti, vánoční kapr, lopata po hrobníkovi, barvička, dědova pistole, samopal, myslivecká dvojka, slivovice a silvestrovská rachejtle
 - Železářství U Reza (na mapě „Zbraně“) prodává, něco se taky válí po městě
 - neprůstřelná vesta (u Reza, nebo ji „vypůjčit“ strážníkům před služebnou)
+- výkup krtků na zahrádkách na západním kraji (na mapě „Krtci“): 45 vteřin je mlátíš po hlavě za dvacku kus, za 10, 20 a 30 v jednom kole jsou odměny; v červené helmě je soused
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
 - když tě honí policie, běž a zmiz jim z očí za roh
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)

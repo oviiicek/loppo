@@ -242,6 +242,12 @@ export class Arms {
     const def = WEAPONS[id];
     const v = p.vehicle;
     if (v && def.kind === 'melee') return;
+    // a mole within reach gets it over the head, with whatever is in the hand
+    if (!v && g.moles.strike(id)) {
+      this.cooldown = WEAPONS.fists.cooldown;
+      this.swing = 0;
+      return;
+    }
     if (def.ammo && this.ammoOf(id) <= 0) return;
     const ox = v ? v.x : p.x, oz = v ? v.z : p.z;
     const aim = this.aim(ox, oz, v, def);

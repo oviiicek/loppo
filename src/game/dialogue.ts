@@ -1005,6 +1005,48 @@ export const PARTY_TONDA: string[] = [
 /** the narrator at midnight; also printed under the headline PŮLNOC! */
 export const MIDNIGHT = 'Šťastný nový rok, ten starý už tě měl dost!';
 
+// ---------------------------------------------------------------- the mole buyer at the allotments
+// (not in allSays() yet: until they are recorded, these are only words in bubbles, see UKOLY.md)
+
+/** the old man in the window, to whoever walks by while no round is on */
+export const MOLE_CALL = [
+  'Vykupuju krtky za hotové! Aj bourané, aj nepojízdné.',
+  'Krtky beru. Měď už né, pak nejezdily vlaky.',
+  'Na co ty krtky chcu? Neptaj sa a daj si kebab.',
+];
+/** he has just sold somebody a kebab */
+export const MOLE_KEBAB = [
+  'Kdyby ti v tom křupla helma, vyplivni ju. Je na zálohu.',
+  'Šak je to zdravé. Bez lepku, bez laktózy a bez hygieny.',
+];
+/** the round is over and there are too few of them */
+export const MOLE_BAD = [
+  'Krtek je slepý, ogare. Na co sa vymluvíš ty?',
+  'Toto? Moja stará jich víc zašlape cestou na hajzl.',
+  'Kurňa! Máš dvě ruky a obě na reklamaci.',
+];
+/** the round is over and there is a heap of them, or a record */
+export const MOLE_GOOD = [
+  'Tolik tunelářů nechytli policajti za třicet roků!',
+  'Tebe sem měl mít za zeťa! Ten náš netrefí ani dom.',
+  'Tož to je úroda! Musím koupit větší mlýnek.',
+];
+/** no mole but the neighbour in the red helmet, digging his way to the pub */
+export const MOLE_NEIGHBOUR = [
+  'Nejsem krtek, vole! Sem ženatej!',
+  'Kurva! A teď nevím, kterým směrem je hospoda!',
+  'Naval kilo! Kopu tunel do hospody a nemám na pivo!',
+  'Konečně světlo na konci tunelu! A hned po palici!',
+];
+/** Tonda as a round begins */
+export const MOLE_TONDA = [
+  'Devět jamek. Golf pro chudý.',
+  'Dvacka za hlavu. Jindy mlátím zadarmo.',
+  'Vždycky sem chtěl dělat se zvířatama.',
+];
+/** on the radio after the first round that went well */
+export const NEWS_MOLES = 'Policie hledá ve svých řadách krtka. Zahrádkáři za něj nabízejí dvacet korun.';
+
 // ---------------------------------------------------------------- everything, for the voice generator
 
 const TAG_MOODS: [string, Mood][] = [
