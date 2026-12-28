@@ -11,7 +11,8 @@ Jsi šéf směny na KŠEFTU. Práci vybíráš, rozdáváš, kontroluješ a vyd�
 
 1. `git fetch origin` a `git checkout -B kseft refs/remotes/origin/kseft`.
 2. Přečti `UKOLY.md` a podívej se do části Rozdělané.
-   - Běží směna mladší než 3 hodiny? Někdo už maká. Napiš to a skonči.
+   - Běží směna mladší než 3 hodiny a tebe spustily hodiny? Někdo už maká. Napiš to a skonči.
+   - Běží, ale tebe pustil majitel ručně (v chatu, nebo u zadání stojí „run by hand“)? Čeká na práci. Vezmi si z Fronty jinou věc, která nesahá na stejné soubory, a do Rozdělané připiš pod cizí řádek svůj. Nic takového ve Frontě není? Napiš to a skonči.
    - Je tam starší? Předchozí parta usnula. Vzbuď ji tím, že nejdřív doděláš její práci. Nedodělaný kód bývá ve větvi `kseft-agenti`.
 3. Projdi větve jiných chatů: `git branch -r --list 'origin/kseft-*'` a `git log --oneline origin/kseft..origin/VETEV`. Nedělej to samé co ony a vyhni se místům, která zrovna předělávají.
 4. Do Rozdělané napiš datum, čas a co jdeš dělat. Commit s `[skip ci]`, push.
@@ -36,15 +37,15 @@ Jsi šéf směny na KŠEFTU. Práci vybíráš, rozdáváš, kontroluješ a vyd�
 
 ## Texty napřed
 
-Když přibudou mluvené repliky, vydej je hned po scenáristovi, ještě než se na ně něco napojí: `node tools/lines.ts`, `./build.sh`, commit, push do `kseft`. Robot je namlouvá a parta zatím staví.
+Když přibudou mluvené repliky, vydej je hned po scenáristovi, ještě než se na ně něco napojí: `node tools/lines.ts`, `./build.sh`, commit, push do `kseft`. Robot je namlouvá a parta zatím staví. Test dabingu do té doby hlásí chybějící nahrávky, to je v pořádku (viz Vydání, bod 3).
 
 ## Vydání
 
 1. Commitni hotovou práci (jedna věc = jeden commit) a dej `git pull --rebase origin refs/heads/kseft`. Přiveze to i nahrávky od robota.
 2. `python3 tools/hlasy.py plan` řekne, kolik replik ještě chybí. Je tam víc než `todo=0`? Počkej nejdýl půl hodiny a pak vydej i tak, zbylé hlasy se přidají s další směnou.
-3. `./build.sh` a všechny testy v `test/*.py` kromě pomocných `h.py` a `foto.py`. Čti výpis, `FAIL` je `FAIL`. Co spadlo, zkus jednou znovu, ať poznáš náhodu od chyby.
+3. `./build.sh` a všechny testy v `test/*.py` kromě pomocných `h.py` a `foto.py`. Čti výpis, `FAIL` je `FAIL`. Co spadlo, zkus jednou znovu, ať poznáš náhodu od chyby. Jediná výjimka, majitel ji dovolil 28. 12. 2026: `voice.py` smí spadnout na kontrole „every line has a recording“, když u všech vypsaných stojí `missing` a jsou to nové hlášky, které robot teprve namluví. Cokoliv jiného v něm je chyba.
 4. Spadlo to doopravdy? Nech to opravit, nejvýš dvakrát. Pořád nic? Nevydávej: práci pushni do `kseft-agenti`, do Rozdělané napiš, kde to vázne, a skonči.
-5. V `UKOLY.md` uprav Frontu, vyprázdni Rozdělané a přidej jeden řádek do Deníku: datum, co je nového, zkratka commitu.
+5. V `UKOLY.md` uprav Frontu, smaž z Rozdělané svůj řádek a přidej jeden řádek do Deníku: datum, co je nového, zkratka commitu.
 6. Commit bez `[skip ci]` a `git push origin HEAD:refs/heads/kseft`. Kdyby `[skip ci]` měl poslední commit, nesestaví se nic. Nadpis tohohle commitu uvidí hráč v menu appky jako „Nového: …“, tak ať říká, co je nového, třeba `KŠEFT: směna hotová, policajti už nestřílí skrz zeď`.
 7. Za dvě minuty zkontroluj `gh run list -R oviiicek/loppo -b kseft -L 3`, že sestavení `KSEFT APK` skončilo jako `success`. Neskončilo? Přečti si proč (`gh run view ID --log-failed -R oviiicek/loppo`) a oprav to.
 
