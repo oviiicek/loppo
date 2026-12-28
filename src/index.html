@@ -262,7 +262,6 @@
   @media (orientation: landscape) {
     #songs .cols { flex-direction: row; align-items: stretch; justify-content: center; }
     #song-lyrics { height: auto; flex: 1; }
-    #talk { left: auto; right: calc(10px + var(--r)); transform: none; bottom: calc(10px + var(--b)); width: 330px; max-height: calc(100vh - 134px - var(--t)); }
   }
   @media (orientation: landscape) and (max-height: 520px) {
     #shop { gap: 5px; padding-top: calc(8px + var(--t)); padding-bottom: calc(8px + var(--b)); }
@@ -296,6 +295,96 @@
     #toasts { top: max(41%, calc(312px + var(--t))); bottom: auto; width: 92vw; }
     .moles #toasts { top: calc(222px + var(--t)); }
     #btn-horn { right: calc(92px + var(--r)); bottom: calc(172px + var(--b)); }
+  }
+  /* ---- a phone on its side: the middle is for the road and for whoever is on it, all the rest keeps to the edges ---- */
+  :root { --high: 100vh; }
+  @supports (height: 1dvh) {
+    :root { --high: 100dvh; }
+  }
+  @media (orientation: landscape) {
+    :root {
+      /* the radar leaves room for the column of buttons under it */
+      --radar: clamp(80px, calc(var(--high) - var(--t) - var(--b) - 256px), 112px);
+      /* what the corners take of the top edge; where there is plenty of it, what lies between them hangs in the middle of the display */
+      --west: calc(146px + var(--l)); --east: calc(64px + var(--radar) + var(--r));
+      --from: max(var(--west), min(var(--east), 50vw - 230px)); --till: max(var(--east), min(var(--west), 50vw - 230px));
+      /* 54px where all seven weapons do not fit in there: on foot the money goes under them then */
+      --tight: clamp(0px, calc((var(--west) + 326px + var(--east) - 100vw) * 999), 54px);
+    }
+    #radar { width: var(--radar); height: var(--radar); }
+    #pause { right: calc(14px + var(--radar) + var(--r)); width: 44px; height: 44px; }
+    #stats { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-items: start; column-gap: 6px; }
+    #stats > :not(#clock, #stars) { grid-column: 1 / -1; }
+    #money { font-size: 22px; }
+    #clock { order: 1; }
+    #stars { order: 2; font-size: 17px; gap: 0; }
+    #hud:not(.driving) #stats { top: calc(8px + var(--t) + var(--tight)); }
+
+    /* on foot along the top; in a car only what can be used there, by the thumb that steers */
+    #weapons { gap: 2px; transform: none; left: clamp(calc(var(--west) - 2.5 * var(--tight)), calc(50vw - 163px), calc(100vw - var(--east) - 326px)); }
+    #panels[data-mode="car"] #weapons { left: calc(76px + var(--l)); top: auto; bottom: calc(119px + var(--b)); }
+    #panels[data-mode="car"] #weapons button:is(.empty, .off) { display: none; }
+
+    /* the goal and the time, in one line if they fit. A headline stands in for the goal, the time stays */
+    #top { left: var(--from); right: var(--till); width: fit-content; margin: 0 auto; transform: none; top: calc(60px + var(--t)); flex-flow: row wrap; justify-content: center; gap: 2px 10px; }
+    .driving #top { top: calc(6px + var(--t)); }
+    #status { white-space: pre-wrap; font-size: clamp(14.5px, 2.3vw, 16px); line-height: 1.2; }
+    .titled #objective { display: none; }
+    body:not(.staged) #banner { left: var(--from); right: var(--till); width: fit-content; margin: 0 auto; top: calc(56px + var(--t)); padding: 2px 16px 3px; }
+    body:not(.staged) .timed #banner { top: calc(80px + var(--t)); }
+    body:not(.staged) .driving #banner { top: calc(4px + var(--t)); }
+    body:not(.staged) .driving.timed #banner { top: calc(26px + var(--t)); }
+    body:not(.staged) #banner-title { font-size: clamp(22px, 6.4vmin, 48px); }
+    body:not(.staged) #banner-sub { font-size: clamp(13px, 3.7vmin, 20px); line-height: 1.15; margin-top: 1px; }
+
+    /* what the radio says comes out of the radio, one thing at a time, and ends before the place his car can get to */
+    #ticker, #lyric { position: fixed; left: calc(12px + var(--l)); bottom: calc(154px + var(--b) - var(--tight)); max-width: min(330px, calc(50vw - 0.2 * var(--high) - 12px - var(--l))); text-align: left; line-height: 1.25; }
+    #ticker { animation: pop 0.22s ease-out; transform-origin: 30px 100%; }
+    #ticker:not([hidden]) ~ #lyric { display: none; }
+    .driving :is(#ticker, #lyric) { bottom: calc(181px + var(--b)); max-width: min(330px, calc(50vw - 0.31 * var(--high) - 12px - var(--l))); }
+    .driving :is(#ticker, #lyric)::after { content: ''; position: absolute; left: 22px; top: 100%; border: 7px solid transparent; border-bottom-width: 0; border-top-color: rgba(16, 14, 22, 0.8); }
+    .driving #ticker::after { border-top-color: rgba(120, 20, 20, 0.82); }
+
+    #toasts { left: calc(194px + var(--l)); right: calc(192px + var(--r)); width: fit-content; max-width: 460px; margin: 0 auto; transform: none; bottom: calc(8px + var(--b)); }
+    .toast { font-size: clamp(14px, 3.8vmin, 16px); line-height: 1.2; padding: 5px 11px; }
+    /* three of them would reach up to the hero, and one is all a driver can read */
+    .toast:nth-last-child(n + 3), .driving .toast:not(:last-child) { display: none; }
+
+    .driving .bubble { max-width: clamp(152px, 24vw, 210px); text-wrap: balance; }
+    #objective, #banner-sub, .toast { text-wrap: balance; }
+    #ticker, #lyric { text-wrap: pretty; }
+
+    #btn-talk { bottom: calc(clamp(196px, calc(var(--high) - var(--t) - var(--b) - var(--radar) - 70px), 204px) + var(--b)); height: clamp(44px, calc(var(--high) - var(--t) - var(--b) - var(--radar) - 208px), 58px); }
+    /* the questions leave him standing beside them, and the notices make way */
+    #talk { left: auto; right: calc(10px + var(--r)); transform: none; bottom: calc(10px + var(--b)); width: min(330px, 50vw - 30px - var(--r)); max-height: calc(var(--high) - var(--t) - var(--b) - var(--radar) - 22px); }
+    body.talking #toasts { left: calc(12px + var(--l)); right: calc(min(330px, 50vw - 30px - var(--r)) + 18px + var(--r)); }
+  }
+  /* the smallest ones, and those with everything on the display made bigger */
+  @media (orientation: landscape) and (max-height: 349px) {
+    /* two long ones would cover what the radio says, on foot as well */
+    .toast:not(:last-child) { display: none; }
+    #btn-left, #btn-right { width: 72px; height: 72px; bottom: calc(12px + var(--b)); }
+    #btn-left { left: calc(12px + var(--l)); }
+    #btn-right { left: calc(90px + var(--l)); }
+    #btn-radio { left: calc(12px + var(--l)); width: 52px; height: 52px; bottom: calc(90px + var(--b)); }
+    #panels[data-mode="car"] #weapons { left: calc(70px + var(--l)); padding: 2px; bottom: calc(92px + var(--b)); }
+    #ticker, #lyric { max-width: calc(50vw - 0.25 * var(--high) - 12px - var(--l)); font-size: 12.5px; line-height: 1.2; padding: 3px 8px; }
+    .driving :is(#ticker, #lyric) { bottom: calc(149px + var(--b)); }
+    #btn-gas { right: calc(12px + var(--r)); width: 86px; height: 86px; bottom: calc(12px + var(--b)); }
+    #btn-brake { right: calc(104px + var(--r)); width: 70px; height: 70px; bottom: calc(12px + var(--b)); }
+    #btn-shoot { right: calc(22px + var(--r)); width: 58px; height: 58px; bottom: calc(104px + var(--b)); }
+    #btn-enter { right: calc(18px + var(--r)); width: 54px; height: 54px; bottom: calc(168px + var(--b)); }
+    #btn-hand { right: calc(112px + var(--r)); width: 52px; height: 52px; bottom: calc(88px + var(--b)); }
+    #btn-horn { right: calc(86px + var(--r)); width: 52px; height: 52px; bottom: calc(148px + var(--b)); }
+    #controls[data-mode="car"] #btn-fart { right: calc(172px + var(--r)); width: 52px; height: 52px; bottom: calc(88px + var(--b)); }
+    #toasts { left: calc(168px + var(--l)); right: calc(180px + var(--r)); bottom: calc(6px + var(--b)); }
+    #btn-run { width: 88px; height: 88px; bottom: calc(14px + var(--b)); }
+    #controls[data-mode="foot"] #btn-shoot { right: calc(110px + var(--r)); width: 68px; height: 68px; bottom: calc(14px + var(--b)); }
+    #controls[data-mode="foot"] #btn-enter { width: 58px; height: 58px; bottom: calc(108px + var(--b)); }
+    #controls[data-mode="foot"] #btn-fart { right: calc(92px + var(--r)); width: 58px; height: 58px; bottom: calc(94px + var(--b)); }
+    #btn-talk { right: calc(20px + var(--r)); width: 136px; bottom: calc(170px + var(--b)); height: 46px; }
+    #talk { max-height: calc(var(--high) - var(--t) - var(--b) - 134px); }
+    #objective { font-size: 14px; line-height: 1.2; padding: 3px 10px; }
   }
   @media (max-width: 380px) {
     #weapons button { width: 40px; height: 42px; }
@@ -395,7 +484,7 @@
     <button class="small" data-voice></button>
     <button class="small" data-songs hidden>📻 Písničky</button>
   </div>
-  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, pravým držíš BĚH, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš a tlačítkem po něm vypálíš (nebo ho přetáhneš kaprem). Když k němu dojdeš, objeví se INTERAKCE. Zbraně měníš nahoře. Policajtům uteč za roh; po kebabu je můžeš i zprdnout. Žlutá značka je práce, zelená je cíl.</div>
+  <div class="hint">Telefon klidně otoč na šířku. Palcem vlevo chodíš, pravým držíš BĚH, v autě šipky zatáčí a vpravo je plyn a brzda. Klepnutím na člověka ho zaměříš a tlačítkem po něm vypálíš (nebo ho přetáhneš kaprem). Když k němu dojdeš, objeví se INTERAKCE. Zbraně měníš nahoře, v autě vedle rádia. Policajtům uteč za roh; po kebabu je můžeš i zprdnout. Žlutá značka je práce, zelená je cíl.</div>
   <div class="hint credit">Hlasy jsou syntetické (ZONOS3-Mini od Zyphry, licence Apache 2.0) a písničky v rádiu nazpívala umělá inteligence (ACE-Step 1.5), žádný skutečný člověk se za nimi neskrývá. Rádio je fakt sprosté (18+).<span id="version"></span></div>
 </div>
 

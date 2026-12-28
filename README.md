@@ -22,7 +22,7 @@ Další verze už si appka stáhne sama: po spuštění se zeptá GitHubu, jestl
 | Nastoupit / vystoupit | tlačítko | E |
 | Útok / střelba | tlačítko | X |
 | Zaměřit člověka | klepni na něj | klik |
-| Vybrat zbraň | lišta nahoře | 1–7, Q |
+| Vybrat zbraň | lišta nahoře, v autě vedle RÁDIA | 1–7, Q |
 | Klakson / rádio | tlačítka | H / R |
 
 ## Co ve hře je
