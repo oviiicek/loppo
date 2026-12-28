@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2026-12-28 05:45: směna hledá nejnudnější kout města a jde ho oživit (Fronta 1).
 
 ## Fronta
 
