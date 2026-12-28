@@ -4,14 +4,14 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-- 2026-12-28 08:45: směna uklízí nápisy na malém mobilu naležato, ať je v autě vidět na cestu (Fronta 3).
+nic
 
 ## Fronta
 
 1. **Nový úkol příběhu.** Až bude vydaná větev `kseft-napady` z jiného chatu (čtyři nové úkoly a hrob s výhledem). Do té doby přeskočit, sahalo by se na stejné soubory.
 2. **Hlášky, které se brzo opakují.** Krátké seznamy v `src/game/dialogue.ts`, na které hráč naráží často, doplnit aspoň na šest: Tonda má k hasičskému autu jednu, policajt na pozdrav dvě, řidiči při útěku z auta dvě. (Přeskočit, dokud majitel nerozhodne první nápad dole: nové hlášky teď nejde namluvit.)
-3. **Malý mobil na šířku (640 × 360).** V autě se nápisy naskládají přes celý střed displeje a není vidět vlastní auto: cíl, čas úkolu, zpráva z rádia, text písničky a dole oznámení. Naráz ukazovat nejvýš dva nahoře, třeba text písničky schovat, dokud běží zpráva. Radar tam taky přikrývá roh tlačítka INTERAKCE, tlačítko pauzy sedmou zbraň a velký titulek (splněný úkol, půlnoc) Tondovi hlavu. (Našel tester. `#top` a `#btn-talk` v `src/index.html`, vyzkouší to `driving()` v `test/street.py`.)
-4. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
+3. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
+4. **Zbytky po úklidu nápisů.** Na výšku (jen v prohlížeči) leží velký titulek přes zprávu z rádia i přes text písničky. Na úplně malém displeji (568 × 320) zakrývá INTERAKCE konec dlouhého stavu úkolu a v obchodě se k tlačítku ZAVŘÍT musí posunout. (Našel tester.)
 
 ## Nápady
 
@@ -31,3 +31,4 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 - 2026-12-27: hra se načítá rychleji a kreslí se jen to, co je vidět. Stránka má 449 KB místo 21 MB (hlasy se dotahují na pozadí) a snímek zpracuje asi osmkrát míň vrcholů. Zároveň vedou koleje tramvaje celým městem, dřív mimo střed chyběly (046ca3c, d7dba60, 2abfbd9). Na skutečném slabém mobilu to nikdo neměřil.
 - 2026-12-27: appka se umí sama aktualizovat: po spuštění zjistí novou verzi a v menu nabídne AKTUALIZOVAT (eaac0cd). Na skutečném telefonu to poprvé prověří až vydání po téhle verzi.
 - 2026-12-28: na zahrádkách na západním kraji, kam nebylo proč chodit, vykupují krtky. 45 vteřin je mlátíš po hlavě, v červené helmě je soused, po kebabu je jde z děr vyprdět, za 10, 20 a 30 v jednom kole jsou odměny (c8338bb). Zahrádky se přitom kreslí třikrát levněji (2049915). Hlášky k tomu jsou zatím bez hlasu, viz první nápad.
+- 2026-12-28: naležato je v autě konečně vidět na cestu. Střed displeje je volný: nahoře jen cíl a čas, zprávy a text písničky mluví z rádia vlevo, zbraně máš v autě vedle tlačítka RÁDIO. Bublina s řečí se vlastnímu autu vyhne a velký titulek nikomu neleží přes hlavu (743dc91). Na skutečném telefonu to nikdo nezkoušel, hlavně jak padnou zbraně do palce.
