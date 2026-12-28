@@ -4044,6 +4044,18 @@
   "mood": "happy"
  },
  {
+  "key": "brnak3-48d4cf97",
+  "v": "brnak3",
+  "text": "Na zahrádky, honem! Soused kope tunel a mně tuhne beton.",
+  "mood": "chat"
+ },
+ {
+  "key": "mlada3-3b0c8cba",
+  "v": "mlada3",
+  "text": "Na zahrádky, honem! Soused kope tunel a mně tuhne beton.",
+  "mood": "chat"
+ },
+ {
   "key": "bezdak-f6828aac",
   "v": "bezdak",
   "text": "Šéfe! Nemáš chálku? Od rána sem neměl nic, kurva. Jenom jednu slivovici, a ta se nepočítá.",
@@ -6214,5 +6226,119 @@
   "v": "narr",
   "text": "Šťastný nový rok, ten starý už tě měl dost!",
   "mood": "announce"
+ },
+ {
+  "key": "strejc3-29209c7a",
+  "v": "strejc3",
+  "text": "Vykupuju krtky za hotové! Aj bourané, aj nepojízdné.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-a563d27b",
+  "v": "strejc3",
+  "text": "Krtky beru. Měď už né, pak nejezdily vlaky.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-49ebe2c3",
+  "v": "strejc3",
+  "text": "Na co ty krtky chcu? Neptaj sa a daj si kebab.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-881ab40e",
+  "v": "strejc3",
+  "text": "Kdyby ti v tom křupla helma, vyplivni ju. Je na zálohu.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-fc231dec",
+  "v": "strejc3",
+  "text": "Šak je to zdravé. Bez lepku, bez laktózy a bez hygieny.",
+  "mood": "chat"
+ },
+ {
+  "key": "strejc3-642a800d",
+  "v": "strejc3",
+  "text": "Krtek je slepý, ogare. Na co sa vymluvíš ty?",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-427698ca",
+  "v": "strejc3",
+  "text": "Toto? Moja stará jich víc zašlape cestou na hajzl.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-9534235f",
+  "v": "strejc3",
+  "text": "Kurňa! Máš dvě ruky a obě na reklamaci.",
+  "mood": "upset"
+ },
+ {
+  "key": "strejc3-9ce72631",
+  "v": "strejc3",
+  "text": "Tolik tunelářů nechytli policajti za třicet roků!",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-18f3f512",
+  "v": "strejc3",
+  "text": "Tebe sem měl mít za zeťa! Ten náš netrefí ani dom.",
+  "mood": "happy"
+ },
+ {
+  "key": "strejc3-0e9acdc2",
+  "v": "strejc3",
+  "text": "Tož to je úroda! Musím koupit větší mlýnek.",
+  "mood": "happy"
+ },
+ {
+  "key": "brnak2-56745f99",
+  "v": "brnak2",
+  "text": "Nejsem krtek, vole! Sem ženatej!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-2de2db4c",
+  "v": "brnak2",
+  "text": "Kurva! A teď nevím, kterým směrem je hospoda!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-0926bc4c",
+  "v": "brnak2",
+  "text": "Naval kilo! Kopu tunel do hospody a nemám na pivo!",
+  "mood": "pain"
+ },
+ {
+  "key": "brnak2-926cdc91",
+  "v": "brnak2",
+  "text": "Konečně světlo na konci tunelu! A hned po palici!",
+  "mood": "pain"
+ },
+ {
+  "key": "tonda-b5607eb6",
+  "v": "tonda",
+  "text": "Devět jamek. Golf pro chudý.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-c505a744",
+  "v": "tonda",
+  "text": "Dvacka za hlavu. Jindy mlátím zadarmo.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-29babab0",
+  "v": "tonda",
+  "text": "Vždycky sem chtěl dělat se zvířatama.",
+  "mood": "dry"
+ },
+ {
+  "key": "news-07b61c8f",
+  "v": "news",
+  "text": "Policie hledá ve svých řadách krtka. Zahrádkáři za něj nabízejí dvacet korun.",
+  "mood": "read"
  }
 ]

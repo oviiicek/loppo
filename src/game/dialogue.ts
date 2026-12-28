@@ -879,6 +879,7 @@ export const TO: Record<string, string> = {
   vecerka: 'Do večerky. Došel mi rum.',
   panelak: 'K paneláku na sídlišti. Kde smrdí výtah.',
   zbrane: 'Do železářství U Reza. Pro hřebíky. <laugh> Jasně, pro hřebíky.',
+  krtci: 'Na zahrádky, honem! Soused kope tunel a mně tuhne beton.',
 };
 
 export const HELLO: Reaction = {
@@ -1006,7 +1007,6 @@ export const PARTY_TONDA: string[] = [
 export const MIDNIGHT = 'Šťastný nový rok, ten starý už tě měl dost!';
 
 // ---------------------------------------------------------------- the mole buyer at the allotments
-// (not in allSays() yet: until they are recorded, these are only words in bubbles, see UKOLY.md)
 
 /** the old man in the window, to whoever walks by while no round is on */
 export const MOLE_CALL = [
@@ -1129,6 +1129,13 @@ export function allSays(): Say[] {
   add('news', 'read', ...PARTY_NEWS);
   add('tonda', 'dry', ...PARTY_TONDA);
   add('narr', 'announce', MIDNIGHT);
+  // the mole buyer and his neighbour
+  add('strejc3', 'chat', ...MOLE_CALL, ...MOLE_KEBAB);
+  add('strejc3', 'upset', ...MOLE_BAD);
+  add('strejc3', 'happy', ...MOLE_GOOD);
+  add('brnak2', 'pain', ...MOLE_NEIGHBOUR);
+  add('tonda', 'dry', ...MOLE_TONDA);
+  add('news', 'read', NEWS_MOLES);
   return out;
 }
 
