@@ -6,6 +6,7 @@ import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
 import { clamp, damp, dist, lerp, smoothstep, TAU } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
+import * as store from '../core/store.ts';
 import type { City } from '../world/city.ts';
 import { inVillage, RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
@@ -64,7 +65,6 @@ export type Spoken = Line & { rate?: number };
 interface Shot { x: number; z: number; vx: number; vz: number; life: number; owner: Vehicle | null; color: [number, number, number] }
 
 const PAINT: [number, number, number][] = [[1, 0.18, 0.55], [0.2, 0.95, 0.3], [0.15, 0.6, 1], [1, 0.78, 0.08], [0.72, 0.28, 1]];
-const SAVE_KEY = 'kseft.save';
 /** a car that goes up this many seconds after the hero had a hand in it is his doing; what others do to it later is not */
 const BLAME = 15;
 /** the colour a thing glows in, where it is not a weapon */
@@ -164,11 +164,7 @@ export class Game {
 
   // ---------- life cycle ----------
   static hasSave() {
-    try {
-      return !!localStorage.getItem(SAVE_KEY);
-    } catch {
-      return false;
-    }
+    return !!store.load('kseft.save');
   }
 
   /** empty the streets and forget everything that was going on */
@@ -226,7 +222,7 @@ export class Game {
     let at = { x: 236.5, z: 310.2 };
     if (continueSaved) {
       try {
-        const s = JSON.parse(localStorage.getItem(SAVE_KEY) ?? '{}');
+        const s = JSON.parse(store.load('kseft.save') ?? '{}');
         this.player.money = Number(s.money) || 0;
         for (const id of s.done ?? []) this.missions.done.add(String(id));
         for (const i of s.gnomes ?? []) this.missions.gnomes.add(Number(i));
@@ -311,11 +307,7 @@ export class Game {
   }
 
   save() {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save(), armor: Math.round(this.player.armor), moles: this.moles.save() }));
-    } catch {
-      /* private mode: play without saving */
-    }
+    store.save('kseft.save', JSON.stringify({ money: this.player.money, done: [...this.missions.done], gnomes: [...this.missions.gnomes], stats: this.stats, arms: this.arms.save(), armor: Math.round(this.player.armor), moles: this.moles.save() }));
   }
 
   // ---------- helpers used by the parts ----------

@@ -1,7 +1,7 @@
-/** recorded voices: mp3 clips lying in a few files next to the page, fetched ahead or when somebody is to speak, decoded when first needed */
+/** recorded voices: mp3 clips, decoded as soon as somebody is to speak */
 import { voiceKey, type VoiceId } from '../game/dialogue.ts';
 import type { Audio } from './audio.ts';
-import { fromShelf } from './shelf.ts';
+import { decode, shelf } from './shelf.ts';
 
 export type VoiceFx = 'none' | 'street' | 'radio' | 'mega' | 'church';
 /** talk and narr replace what they were saying; the street has one voice at a time */
@@ -40,9 +40,6 @@ const BITRATE = 4000; // bytes per second of the clips (32 kbit/s)
 const SLICE = 0.03;
 const PATIENCE = 2;
 
-/** what one file brings: mp3 in base64 by the name of the clip */
-type Clips = Record<string, string>;
-
 /** how loud a clip is, every 30 ms, against its own peak */
 function envelope(buf: AudioBuffer): Float32Array {
   const d = buf.getChannelData(0);
@@ -63,10 +60,9 @@ function envelope(buf: AudioBuffer): Float32Array {
 export class Voices {
   enabled = true;
   private audio: Audio;
-  /** every recording there is and its size in bytes, by the file it is in; the files in the order the player will want them */
-  private files: Record<string, Record<string, number>> = JSON.parse(document.getElementById('voices')?.textContent || '{}');
-  private fetched = new Map<string, Promise<Clips | null>>();
-  private warming = false;
+  /** (here for the tests to look into) */
+  private shelf = shelf;
+  /** decoded clips, the one asked for last at the end */
   private cache = new Map<string, Promise<AudioBuffer | null>>();
   private live = new Map<Speech, Channel>();
   private inputs = new Map<VoiceFx, AudioNode>();
@@ -75,35 +71,13 @@ export class Voices {
     this.audio = audio;
   }
 
-  private fileOf(key: string) {
-    return Object.keys(this.files).find((file) => key in this.files[file]);
-  }
-
-  private fetch(file: string): Promise<Clips | null> {
-    let p = this.fetched.get(file);
-    if (p) return p;
-    p = fromShelf<Clips>('voice', file);
-    this.fetched.set(file, p);
-    // one that did not arrive may arrive next time
-    void p.then((clips) => clips || this.fetched.delete(file));
-    return p;
-  }
-
-  /** fetch everything ahead, quietly, one file after another; nothing while nobody wants to hear it */
-  async warm() {
-    if (this.warming) return;
-    this.warming = true;
-    for (const file of Object.keys(this.files)) {
-      if (!this.enabled || this.audio.muted) break;
-      await this.fetch(file);
-      // somebody is waiting for theirs: that one goes first
-      await Promise.all(this.fetched.values());
-    }
-    this.warming = false;
+  /** the web fetches the voices ahead, quietly, unless nobody wants to hear them; in the app there is nothing to do */
+  warm() {
+    return this.shelf.warm(() => this.enabled && !this.audio.muted);
   }
 
   has(v: VoiceId, t: string) {
-    return this.enabled && !!this.fileOf(voiceKey(v, t));
+    return this.enabled && !!this.shelf.size(voiceKey(v, t));
   }
 
   /** somebody can be heard who is not just a passer-by */
@@ -125,8 +99,8 @@ export class Voices {
     const ctx = this.audio.context;
     if (!ctx || !this.enabled || this.audio.muted || this.audio.quiet) return null;
     const key = voiceKey(v, t);
-    const file = this.fileOf(key);
-    if (!file) return null;
+    const size = this.shelf.size(key);
+    if (!size) return null;
     const ch = o.ch ?? 'street';
     const same = this.busy(ch);
     if (ch === 'street') {
@@ -139,8 +113,8 @@ export class Voices {
       if (same.length) return null;
     } else if (!o.after) for (const s of same) s.stop();
 
-    // (asked for now, even if somebody else has to finish first)
-    const clips = this.fetch(file);
+    // (made ready now even if somebody else has to finish first, so that a talk has no gaps)
+    const clip = this.clip(key);
     let source: AudioBufferSourceNode | null = null;
     let buffer: AudioBuffer | null = null, env: Float32Array | null = null, startedAt = 0;
     const waiting: (() => void)[] = [];
@@ -154,7 +128,7 @@ export class Voices {
     const speech: Speech = {
       done: false,
       heard: false,
-      duration: this.files[file][key] / BITRATE / (o.rate ?? 1),
+      duration: size / BITRATE / (o.rate ?? 1),
       stop: () => {
         try {
           source?.stop();
@@ -179,38 +153,34 @@ export class Voices {
       if (speech.done) return;
       const patience = o.patience ?? PATIENCE;
       if (patience < Infinity) setTimeout(() => speech.heard || finish(), patience * 1000);
-      const data = (await clips)?.[key];
+      const buf = await clip;
       if (speech.done) return;
-      if (!data) return finish();
-      void this.decode(key, data).then((buf) => {
-        if (speech.done) return;
-        if (!buf) return finish();
-        source = ctx.createBufferSource();
-        source.buffer = buf;
-        source.playbackRate.value = o.rate ?? 1;
-        const gain = ctx.createGain();
-        gain.gain.value = o.vol ?? 1;
-        let node: AudioNode = source.connect(gain);
-        if (o.cut) {
-          const far = ctx.createBiquadFilter();
-          far.type = 'lowpass';
-          far.frequency.value = o.cut;
-          far.Q.value = 0.5;
-          node = node.connect(far);
-        }
-        if (o.pan && ctx.createStereoPanner) {
-          const p = ctx.createStereoPanner();
-          p.pan.value = o.pan;
-          node = node.connect(p);
-        }
-        node.connect(this.input(o.fx ?? 'none'));
-        source.onended = finish;
-        source.start();
-        speech.heard = true;
-        if (ch !== 'street') this.audio.duck(0.4);
-        buffer = buf;
-        startedAt = ctx.currentTime;
-      });
+      if (!buf) return finish();
+      source = ctx.createBufferSource();
+      source.buffer = buf;
+      source.playbackRate.value = o.rate ?? 1;
+      const gain = ctx.createGain();
+      gain.gain.value = o.vol ?? 1;
+      let node: AudioNode = source.connect(gain);
+      if (o.cut) {
+        const far = ctx.createBiquadFilter();
+        far.type = 'lowpass';
+        far.frequency.value = o.cut;
+        far.Q.value = 0.5;
+        node = node.connect(far);
+      }
+      if (o.pan && ctx.createStereoPanner) {
+        const p = ctx.createStereoPanner();
+        p.pan.value = o.pan;
+        node = node.connect(p);
+      }
+      node.connect(this.input(o.fx ?? 'none'));
+      source.onended = finish;
+      source.start();
+      speech.heard = true;
+      if (ch !== 'street') this.audio.duck(0.4);
+      buffer = buf;
+      startedAt = ctx.currentTime;
     };
     if (o.after) o.after.then(start);
     else void start();
@@ -221,19 +191,17 @@ export class Voices {
     for (const [s, c] of [...this.live]) if (!ch || c === ch) s.stop();
   }
 
-  private decode(key: string, data: string): Promise<AudioBuffer | null> {
-    let p = this.cache.get(key);
-    if (p) return p;
-    const bin = atob(data);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const ctx = this.audio.context!;
-    p = new Promise<AudioBuffer | null>((resolve) => {
-      // the callback form is the one every browser has
-      void ctx.decodeAudioData(bytes.buffer, resolve, () => resolve(null))?.catch?.(() => {});
+  /** the clip ready to be played; null when it did not come, and then it may come next time */
+  private clip(key: string): Promise<AudioBuffer | null> {
+    const kept = this.cache.get(key);
+    const p = kept ?? this.shelf.take('voice', key).then((mp3) => mp3 && decode(this.audio.context!, mp3));
+    if (!kept) void p.then((buf) => {
+      if (!buf && this.cache.get(key) === p) this.cache.delete(key);
     });
+    // to the end of the row, and whoever has not been heard for the longest makes way
+    this.cache.delete(key);
     this.cache.set(key, p);
-    if (this.cache.size > 80) this.cache.delete(this.cache.keys().next().value!);
+    if (this.cache.size > this.shelf.keep.lines) this.cache.delete(this.cache.keys().next().value!);
     return p;
   }
 

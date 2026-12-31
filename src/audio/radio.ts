@@ -1,6 +1,7 @@
-/** the car radio: sung songs lying next to the page, fetched and decoded when their turn comes */
+/** the car radio: sung songs, taken from the shelf when their turn comes */
 import type { Audio } from './audio.ts';
-import { fromShelf } from './shelf.ts';
+import { Reel, type Playing } from './reel.ts';
+import { shelf } from './shelf.ts';
 
 export interface Song {
   id: string;
@@ -22,14 +23,14 @@ const RESUME = 25;
 export class Radio {
   private audio: Audio;
   private list: Song[] | null = null;
-  private buffers = new Map<string, Promise<AudioBuffer | null>>();
+  private reels = new Map<string, Promise<Reel | null>>();
   private gain: GainNode | null = null;
-  private now: { song: Song; source: AudioBufferSourceNode; since: number } | null = null;
+  private now: { song: Song; source: Playing; since: number } | null = null;
   private loading: Song | null = null;
   private left: { id: string; at: number; when: number } | null = null;
   private turn = [0, 0, 0];
   private next = 0;
-  private sample: { song: Song; source: AudioBufferSourceNode | null; since: number } | null = null;
+  private sample: { song: Song; source: Playing | null; since: number } | null = null;
   /** 0 nobody is talking, 1 people are, 2 the radio's own announcer is */
   hush: () => number = () => 0;
 
@@ -63,35 +64,17 @@ export class Radio {
     return !!this.now || !!this.loading;
   }
 
-  private load(song: Song): Promise<AudioBuffer | null> {
-    let p = this.buffers.get(song.id);
-    if (p) return p;
-    const ctx = this.audio.context!;
-    p = fromShelf<string>('radio', song.id).then(
-      (data) =>
-        new Promise<AudioBuffer | null>((resolve) => {
-          if (!data) return resolve(null);
-          const bin = atob(data);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          void ctx.decodeAudioData(bytes.buffer, resolve, () => resolve(null))?.catch?.(() => {});
-        }),
-    );
-    this.buffers.set(song.id, p);
-    // one that did not arrive may arrive next time
-    void p.then((buffer) => {
-      if (!buffer && this.buffers.get(song.id) === p) this.buffers.delete(song.id);
-    });
-    // a decoded song is tens of megabytes: keep two
-    if (this.buffers.size > 2) this.buffers.delete(this.buffers.keys().next().value!);
-    return p;
-  }
-
-  private source(buffer: AudioBuffer, out: AudioNode) {
-    const src = this.audio.context!.createBufferSource();
-    src.buffer = buffer;
-    src.connect(out);
-    return src;
+  /** the song ready to sound from `at` on; null when it did not come, and then it may come next time */
+  private async load(song: Song, at = 0): Promise<Playing | null> {
+    let p = this.reels.get(song.id);
+    if (!p) {
+      p = shelf.take('radio', song.id).then((mp3) => mp3 && new Reel(this.audio.context!, mp3, shelf.keep.seconds));
+      this.reels.set(song.id, p);
+      if (this.reels.size > shelf.keep.songs) this.reels.delete(this.reels.keys().next().value!);
+    }
+    const playing = (await (await p)?.from(at)) ?? null;
+    if (!playing && this.reels.get(song.id) === p) this.reels.delete(song.id);
+    return playing;
   }
 
   /** every frame of the game: `on` while somebody sits in a car with this station tuned */
@@ -120,23 +103,21 @@ export class Radio {
 
   private start(song: Song, at: number) {
     this.loading = song;
-    void this.load(song).then((buffer) => {
+    void this.load(song, at).then((source) => {
       if (this.loading !== song) return;
       this.loading = null;
-      if (!buffer) {
+      if (!source) {
         this.turn[song.station]++;
         this.next = this.audio.context!.currentTime + 5;
         return;
       }
-      const source = this.source(buffer, this.gain!);
       source.onended = () => {
         if (this.now?.source !== source) return;
         this.now = null;
         this.turn[song.station]++;
         this.next = this.audio.context!.currentTime + GAP;
       };
-      source.start(0, at);
-      this.now = { song, source, since: this.audio.context!.currentTime - at };
+      this.now = { song, source, since: source.start(this.gain!) };
     });
   }
 
@@ -182,16 +163,14 @@ export class Radio {
   play(song: Song) {
     this.stop();
     const sample: Radio['sample'] = (this.sample = { song, source: null, since: 0 });
-    void this.load(song).then((buffer) => {
+    void this.load(song).then((source) => {
       if (this.sample !== sample) return;
-      if (!buffer) return void (this.sample = null);
-      const source = this.source(buffer, this.audio.masterIn!);
+      if (!source) return void (this.sample = null);
       source.onended = () => {
         if (this.sample === sample) this.sample = null;
       };
-      source.start();
+      sample!.since = source.start(this.audio.masterIn!);
       sample!.source = source;
-      sample!.since = this.audio.context!.currentTime;
     });
   }
 

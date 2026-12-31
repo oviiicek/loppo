@@ -33,26 +33,6 @@ class Server(h.Q):
 
 h.Q = Server
 
-SETUP = """() => {
-  const k = window.kseft, G = k.game, p = G.player, V = k.voices;
-  // the recordings that really began to play, by their length (the noise of the town is made of a buffer too)
-  window.PLAYED = [];
-  const start = AudioBufferSourceNode.prototype.start;
-  AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer !== k.audio.noiseBuf) PLAYED.push(this.buffer.duration); return start.apply(this, a); };
-  const mouth = () => ({ x: p.x + 2, y: 2.6, z: p.z });
-  window.T = {
-    tick(n = 1) { for (let i = 0; i < n; i++) { k.input.inCar = !!p.vehicle; k.input.poll(1/60); G.update(1/60); } },
-    alone() { G.peds.list = []; G.peds.max = 0; G.vehicles = []; G.traffic.update = () => {}; G.wanted.clear(); G.dialog = null; G.fx.bubbles = []; G.street.reset(); V.stop(); T.tick(1); },
-    say(name, v, text, o) { return window[name] = V.say(v, text, o); },
-    bark(name, v, text) { return window[name] = G.bark(v, text, mouth, { prio: 1 }); },
-    look(s) { return { done: s.done, heard: s.heard, level: s.level(), seconds: s.duration }; },
-    line: () => document.getElementById('line').textContent,
-    /** a dialogue goes on for so many frames; how wide did the mouth open? */
-    async roll(n) { let mouth = 0; for (let i = 0; i < n; i++) { k.hud.update(1/60); mouth = Math.max(mouth, k.hud.stage.open); if (i % 10 === 0) await new Promise((r) => setTimeout(r, 1)); } return mouth; },
-  };
-}"""
-
-
 def t(g):
     failed = []
 
@@ -79,7 +59,7 @@ def t(g):
     check("with its songs and voices no more than 40 files", len(files) < 40, len(files) + 1)
 
     # ---- the dubbing is off, and then the sound ----
-    g.ev(SETUP)
+    g.ev(h.SPEECH)
     wait(1.2)
     g.pg.tap("#new")
     g.ev("(text) => { T.alone(); T.bark('S', 'tonda', text); T.tick(60); }", line['tonda'][0])
@@ -129,7 +109,7 @@ def t(g):
 
     # ---- some of them cannot be had ----
     # (polling: without it the wait hangs on the draw loop, which is held still)
-    fetched = "() => { const V = kseft.voices; return V.warming ? null : Object.keys(V.files).filter((f) => !V.fetched.has(f)); }"
+    fetched = "() => { const S = kseft.voices.shelf; return S.warming ? null : Object.keys(S.lines).filter((f) => !S.fetched.has(f)); }"
     r = g.pg.wait_for_function(fetched, polling=100, timeout=60000).json_value()
     check("a missing file does not stop the rest", sorted(r) == ['franta', 'strejc'], r)
     tried = ASKED.count('strejc')
@@ -151,22 +131,19 @@ def t(g):
     check("the last one comes when the internet is back", r == [], r)
 
     # ---- every line there is ----
-    r = g.ev("""async (lines) => { const V = kseft.voices, here = Object.assign({}, ...(await Promise.all(V.fetched.values()))), ctx = new OfflineAudioContext(1, 1, 24000), bad = [];
-      const one = async ({ key, v, text }) => { if (!V.has(v, text) || !here[key]) return bad.push([key, 'missing']);
-        const buffer = await ctx.decodeAudioData(Uint8Array.from(atob(here[key]), (c) => c.charCodeAt(0)).buffer).catch(() => null), said = V.files[V.fileOf(key)][key] / 4000;
-        if (!buffer || buffer.duration < 0.2 || Math.abs(buffer.duration - said) > 0.25) bad.push([key, buffer ? [buffer.duration, said] : 'broken']); };
-      for (let i = 0; i < lines.length; i += 40) await Promise.all(lines.slice(i, i + 40).map(one));
-      return [V.fetched.size, Object.keys(here).length, bad]; }""", LINES)
-    check("every line has a recording that can be played and is as long as the game thinks", r[1] == len(LINES) and not r[2], [r[0], r[1], len(LINES), r[2][:4]])
+    asked = len(ASKED)
+    good, bad = g.ev(h.LISTEN, ['voice', [[l['key'], None] for l in LINES]])
+    check("every line has a recording that can be played and is as long as the game thinks", good == len(LINES) and not bad, [good, len(LINES), bad[:4]])
+    check("and all of them were here already", len(ASKED) == asked, len(ASKED) - asked)
 
     errs = [e for e in g.errors if e.startswith('PAGEERROR') or 'Uncaught' in e]
     check("no page errors", not errs, errs[:3])
 
-    # ---- from a folder on disk, as inside the Android app ----
+    # ---- from a folder on disk, where a page may not fetch() ----
     g.pg.goto((ROOT / 'dist/kseft.html').as_uri())
     g.pg.wait_for_function("window.kseft !== undefined", timeout=60000)
     g.ev("() => { window.__hold = true; }")
-    g.ev(SETUP)
+    g.ev(h.SPEECH)
     g.pg.tap("#menu [data-voice]")
     g.pg.tap("#menu [data-sound]")
     g.pg.tap("#new")

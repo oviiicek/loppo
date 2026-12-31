@@ -17,14 +17,18 @@ interface Spot { x: number; y: number; w: number; h: number }
 interface Words extends Spot { b: Bubble; el: HTMLElement; ax: number; ay: number; hx: number; hy: number; dx: number; dy: number }
 
 /** what words must not end up under: the bars along the top, and what lies over the middle of the town for a while */
-const BARS = ['stats', 'weapons', 'pause', 'radar', 'top'];
+const BARS = ['stats', 'pause', 'radar', 'top'];
 const SHEETS = ['banner', 'toasts', 'talk', 'btn-talk'];
+/** on a phone on its side the radio talks out of its corner; in a car the words had better not hang over what is around the wheel either */
+const ASIDE = ['ticker', 'lyric'], WHEEL = ['weapons', 'btn-radio', 'btn-horn', 'btn-hand', 'btn-fart'];
 /** pixels between two bubbles, and between a bubble and the edge of the screen */
 const GAP = 4, EDGE = 6;
 /** nobody can read more people than this at once */
 const READABLE = 3;
 /** words make way by no more pixels than this: they would only fly over somebody else's */
 const HOP = 250;
+/** how bad it is to hang over the road ahead of his car, or over a button: he would rather have the words so many pixels away */
+const POOR = 300;
 
 const spots = (ids: string[]): Spot[] =>
   ids.map((id) => $(id).getBoundingClientRect()).filter((r) => r.height > 0).map((r) => ({ x: r.x + r.width / 2, y: r.bottom, w: r.width, h: r.height }));
@@ -42,7 +46,10 @@ export class Hud {
   private bubbles = new Map<number, Words>();
   private bars: Spot[] = [];
   private sheets: Spot[] = [];
+  private wheel: Spot[] = [];
   private glance = 0;
+  /** the window and the seat the bubbles were measured in */
+  private fit = '';
   private toastKey = '';
   private typed = 0;
   private lineKey = '';
@@ -130,6 +137,7 @@ export class Hud {
     const car = p.vehicle;
     this.set('mode', car ? 'car' : 'foot', (_el, v) => {
       $('controls').dataset.mode = v;
+      $('hud').classList.toggle('driving', v === 'car');
     });
     const near = !car && p.nearCar();
     this.set('enterLabel', car ? 'VEN' : 'NASTOUPIT');
@@ -171,6 +179,7 @@ export class Hud {
     const t = ms.timer;
     const status = [t !== null ? `⏱ ${Math.floor(Math.max(0, t) / 60)}:${String(Math.floor(Math.max(0, t) % 60)).padStart(2, '0')}` : '', ms.status?.() ?? ''].filter(Boolean).join('   ');
     this.show('status', !!status && !g.dialog);
+    this.set('timed', status ? '1' : '', () => $('hud').classList.toggle('timed', !!status));
     this.set('status', status, (el, v) => {
       el.textContent = v;
       el.classList.toggle('hurry', t !== null && t < 15);
@@ -203,6 +212,7 @@ export class Hud {
     const b = g.banner;
     this.set('banner', b ? `${b.kind}|${b.title}|${b.sub}` : '', (el, v) => {
       el.hidden = !v;
+      $('hud').classList.toggle('titled', !!v);
       if (!b) return;
       el.className = b.kind;
       $('banner-title').textContent = b.title;
@@ -320,30 +330,50 @@ export class Hud {
     }
     if (!talk.length && !this.bubbles.size) return;
     for (const { el } of fresh) $('bubbles').appendChild(el);
+    const wide = innerWidth > innerHeight, wheel = wide && !!g.player.vehicle;
+    // getting in or out, turning the phone or a round at the moles changes how wide words may be: all that hang are as good as new
+    const fit = `${innerWidth} ${innerHeight} ${wheel} ${g.moles.busy}`;
+    if (fit !== this.fit) {
+      this.fit = fit;
+      for (const words of talk) {
+        words.el.style.width = '';
+        words.dx = words.dy = 0;
+        fresh.add(words);
+      }
+    }
+    // to a driver every bit of the road counts: no wider than the longest line (and the padding and the border)
+    const narrow = [...fresh].filter((words) => wheel && words.b.spoken).map((words) => {
+      const line = document.createRange();
+      line.selectNodeContents(words.el);
+      return [words.el, Math.ceil(line.getBoundingClientRect().width) + 21] as const;
+    });
+    for (const [el, width] of narrow) el.style.width = `${width}px`;
     for (const words of fresh) {
       words.w = words.el.offsetWidth;
       words.h = words.el.offsetHeight;
     }
     if (fresh.size || (this.glance -= dt) <= 0) {
       this.glance = 0.2;
-      this.bars = spots(BARS);
-      this.sheets = spots(SHEETS);
+      this.bars = spots(wheel ? BARS : [...BARS, 'weapons']);
+      this.sheets = spots(wide ? [...SHEETS, ...ASIDE] : SHEETS);
+      this.wheel = spots(wheel ? WHEEL : []);
     }
 
     // the newest looks for a place first; money and knocks take what is left
     talk.sort((p, q) => Number(q.b.spoken) - Number(p.b.spoken) || q.b.id - p.b.id);
     const feet = g.renderer.toScreen(g.player.x, 0, g.player.z);
     const hero = { x: feet.x, y: feet.y, w: 24, h: 30 };
+    const [car, road] = this.ride(), fixed = [...car, ...this.sheets], poor = [...road, ...this.wheel];
     const live = new Set<Words>();
     for (const words of talk) {
-      const toll = this.settle(words, [...this.sheets, ...(words.b.spoken ? patch : []), ...live], hero);
+      const toll = this.settle(words, [...fixed, ...(words.b.spoken ? patch : []), ...live], poor, car[0] ? null : hero);
       // the newest always stays; the others go for good when they are too many, have no place, or are too nearly over to be worth a move
       const stays = !live.size || (toll < Infinity && words.b.life > Math.min(1, toll / 250) && (!words.b.spoken || live.size < READABLE));
       if (stays) live.add(words);
       else words.b.life = 0;
     }
     // a column too tall for the room above comes down as a whole, so it still reads from the top, but never off the screen
-    const hung = [...this.sheets], bottom = innerHeight - EDGE, [newest] = live;
+    const hung = [...fixed], bottom = innerHeight - EDGE, [newest] = live;
     const drop = (words: Words) => {
       words.b.life = 0;
       live.delete(words);
@@ -359,7 +389,7 @@ export class Hud {
         }
         // the newest stays where it hung, partly under a sheet if need be, and older words there go
         words.y = Math.min(own, bottom);
-        for (let i = hung.length - 1; i >= this.sheets.length; i--) if (clash(words, hung[i])) drop(hung.splice(i, 1)[0] as Words);
+        for (let i = hung.length - 1; i >= fixed.length; i--) if (clash(words, hung[i])) drop(hung.splice(i, 1)[0] as Words);
       }
       hung.push(words);
     }
@@ -377,6 +407,8 @@ export class Hud {
       const k = fresh.has(words) ? 1 : 1 - Math.exp(-(back ? 5 : 25) * dt);
       words.dx += (tx - dx) * k;
       words.dy += (ty - dy) * k;
+      // (not even on the way may they sweep over his car)
+      if (car.some((o) => clash({ x: hx + words.dx, y: hy + words.dy, w, h }, o))) [words.dx, words.dy] = [tx, ty];
       const mid = hx + words.dx;
       el.style.transform = `translate(${mid - w / 2}px, ${Math.max(hy + words.dy - h, this.ceiling(mid, w))}px)`;
     }
@@ -391,6 +423,20 @@ export class Hud {
     return [{ x: (a.x + b.x) / 2, y: a.y, w: b.x - a.x, h: a.y - top }];
   }
 
+  /** on a phone on its side: his car as it is seen, and the lane ahead of it up to the edge. Nobody's words ever hang over the one, and seldom over the other */
+  private ride(): [Spot[], Spot[]] {
+    const { player: { vehicle: v }, renderer } = this.g;
+    if (!v || innerWidth <= innerHeight) return [[], []];
+    // (vans and lorries are twice as tall)
+    const c = Math.cos(v.a), s = Math.sin(v.a), l = v.spec.len / 2, w = v.spec.wid / 2 + 0.2, top = v.spec.wid > 2 ? 3 : 1.6;
+    const at = [-l, l].flatMap((i) => [-w, w].flatMap((j) => [0, top].map((y) => renderer.toScreen(v.x + c * i - s * j, y, v.z + s * i + c * j))));
+    const xs = at.map((q) => q.x), ys = at.map((q) => q.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const car = { x: (x0 + x1) / 2, y: y1, w: x1 - x0, h: y1 - y0 };
+    if (v.speed < 3) return [[car], []];
+    const far = innerWidth, [i, j] = Math.abs(v.vx) > Math.abs(v.vz) ? [Math.sign(v.vx), 0] : [0, Math.sign(v.vz)];
+    return [[car], [{ x: car.x + (i * far) / 2, y: car.y + Math.max(0, j) * far, w: car.w + Math.abs(i) * far, h: car.h + Math.abs(j) * far }]];
+  }
+
   /** how high words this wide may go. It slopes up past the end of a bar, so that nothing jumps when somebody walks by */
   private ceiling(x: number, w: number) {
     return Math.max(EDGE, ...this.bars.map((b) => b.y + GAP - Math.max(0, Math.abs(x - b.x) - (b.w + w) / 2)));
@@ -398,25 +444,31 @@ export class Hud {
 
   /**
    * The best free place for words: over the head, else above whoever is there, so that it all reads from the top.
-   * With no room above: beside them on a wide screen, through the ceiling on a tall one. Returns how bad a place it is,
-   * Infinity when there is none.
+   * With no room above: beside them on a wide screen, through the ceiling on a tall one. What is taken stays free, a poor
+   * place will do when there is no better one. Returns how bad a place it is, Infinity when there is none.
    */
-  private settle(words: Words, taken: Spot[], hero: Spot): number {
+  private settle(words: Words, taken: Spot[], poor: Spot[], hero: Spot | null): number {
     const { w, h, ax, ay, dx, dy } = words;
     const left = EDGE + w / 2, right = innerWidth - left, bottom = innerHeight - EDGE, tall = innerHeight > innerWidth;
-    const hang = (x: number) => Math.min(Math.max(ay, this.ceiling(x, w) + h), bottom);
+    const hang = (top: number) => Math.min(Math.max(ay, top + h), bottom);
     const hx = (words.x = words.hx = clamp(ax, left, right));
-    const hy = (words.y = words.hy = hang(hx));
-    if (!taken.some((o) => clash(words, o))) return 0;
+    const hy = (words.y = words.hy = hang(this.ceiling(hx, w)));
+    const all = [...taken, ...poor];
+    if (!all.some((o) => clash(words, o))) return 0;
     let least = Infinity, toll = Infinity;
-    for (const x of [hx, ...taken.flatMap((o) => [o.x - (o.w + w) / 2 - GAP, o.x + (o.w + w) / 2 + GAP])]) {
+    const ys = all.flatMap((o) => [o.y - o.h - GAP, o.y + GAP + h]);
+    for (const x of [hx, ...all.flatMap((o) => [o.x - (o.w + w) / 2 - GAP, o.x + (o.w + w) / 2 + GAP])]) {
       if (x < left || x > right) continue;
-      for (const y of [hang(x), ...taken.flatMap((o) => [o.y - o.h - GAP, o.y + GAP + h])]) {
-        const over = Math.max(0, this.ceiling(x, w) + h - y), hop = Math.abs(x - hx - dx) + Math.abs(y - hy - dy);
-        if ((over && !tall) || y > bottom || hop > HOP || taken.some((o) => clash({ x, y, w, h }, o))) continue;
-        // up is good, aside is worse, down is bad: that is where the people are, and the hero
-        const down = !tall && clash({ x, y, w, h }, hero) ? 50 : 20;
-        const bad = Math.abs(x - hx) * 1.5 + (y < hy ? hy - y : (y - hy) * down) + Math.min(over * 5, 200);
+      const top = this.ceiling(x, w);
+      for (const y of [hang(top), ...ys]) {
+        const over = Math.max(0, top + h - y), hop = Math.abs(x - hx - dx) + Math.abs(y - hy - dy);
+        if ((over && !tall) || y > bottom || hop > HOP) continue;
+        const at = { x, y, w, h };
+        // up is good, aside is worse, down is bad: that is where the people are, and the hero (unless he sits in a car, that one is taken)
+        const down = !hero ? 3 : !tall && clash(at, hero) ? 50 : 20;
+        let bad = Math.abs(x - hx) * 1.5 + (y < hy ? hy - y : (y - hy) * down) + Math.min(over * 5, 200);
+        if (bad + hop >= least || taken.some((o) => clash(at, o))) continue;
+        for (const o of poor) if (clash(at, o)) bad += POOR;
         // the way there counts as well, or two places nearly as good would take turns
         if (bad + hop < least) [least, toll, words.x, words.y] = [bad + hop, bad, x, y];
       }

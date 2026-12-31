@@ -1,4 +1,4 @@
-"""the street: one voice at a time, people stopping for a word, the man who needs a smoke, words that can be read"""
+"""the street: one voice at a time, people stopping for a word, the man who needs a smoke, words that can be read, a car that can be seen on any phone"""
 from h import run
 
 SETUP = """() => {
@@ -207,33 +207,132 @@ def words(g):
     no_errors(g)
 
 
+SIDE = """() => {
+  const k = window.kseft, G = k.game, p = G.player, ms = G.missions;
+  window.D = {
+    /** everything drawn over the town just now. Of a headline only the words, it fades out at the ends */
+    seen(what = '#controls .btn, #pause, #radar, #stats, #weapons, #objective, #status, #ticker, #lyric, .toast, #banner-title, #banner-sub, #talk') {
+      return [...document.querySelectorAll(what)].filter((e) => getComputedStyle(e).visibility !== 'hidden').map((e) => { const r = e.getBoundingClientRect(); return { what: e.id || e.className, l: r.left, t: r.top, r: r.right, b: r.bottom, disc: e.matches('.btn:not(#btn-talk), #pause, #radar') }; }).filter((q) => q.b > q.t); },
+    /** do two of them touch? Round ones only with their discs */
+    hit(a, b) {
+      const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t); if (w < 0.5 || h < 0.5) return false;
+      const [x, y, d] = a.disc ? [(a.l + a.r) / 2, (a.t + a.b) / 2, (a.r - a.l) / 2] : [0, 0, 0], [u, v, e] = b.disc ? [(b.l + b.r) / 2, (b.t + b.b) / 2, (b.r - b.l) / 2] : [0, 0, 0];
+      if (d && e) return Math.hypot(x - u, y - v) < d + e;
+      const far = (x, y, q) => Math.hypot(Math.max(q.l - x, 0, x - q.r), Math.max(q.t - y, 0, y - q.b));
+      return d ? far(x, y, b) < d : e ? far(u, v, a) < e : true;
+    },
+    /** what lies over what, and what sticks out of the display */
+    mess() { const all = D.seen(); return all.flatMap((a, i) => [...all.slice(i + 1).filter((b) => D.hit(a, b)).map((b) => a.what + ' x ' + b.what), ...(a.l < 0 || a.t < 0 || a.r > innerWidth || a.b > innerHeight ? [a.what + ' off'] : [])]); },
+    /** buttons too small for a thumb, or with something else in the way of it */
+    lost() { return [...document.querySelectorAll('#controls .btn, #pause, #weapons button')].filter((e) => { const r = e.getBoundingClientRect(); return r.height && (Math.min(r.width, r.height) < 43.9 || !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))); }).map((e) => e.id || 'weapon ' + e.dataset.slot); },
+    /** a cutout of the display on either side */
+    cut(px) { for (const side of ['--l', '--r']) document.documentElement.style.setProperty(side, px + 'px'); },
+    hud(n) { for (let i = 0; i < n; i++) { const f = G.frame(); f.shakeX = f.shakeZ = 0; k.renderer.updateCamera(f); k.hud.update(1 / 60); k.panels.update(); } },
+    /** by how much what the game thinks a bubble measures differs from what it does */
+    off() { return [...k.hud.bubbles.values()].map((q) => Math.max(Math.abs(q.w - q.el.offsetWidth), Math.abs(q.h - q.el.offsetHeight))); },
+    car() { const v = p.vehicle, c = Math.cos(v.a), s = Math.sin(v.a), q = [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [0, 1.6].map((y) => [i * v.spec.len / 2, j * (v.spec.wid / 2 + 0.2), y]))).map(([l, w, y]) => k.renderer.toScreen(v.x + c * l - s * w, y, v.z + s * l + c * w)), x = q.map((e) => e.x), y = q.map((e) => e.y);
+      return { l: Math.min(...x), t: Math.min(...y), r: Math.max(...x), b: Math.max(...y) }; },
+    /** he goes four ways at four speeds, the camera as far ahead of him as it ever wants to look (really it lags behind that), and says something each time: what is over his car, and words nobody can read */
+    ways(text) { const v = p.vehicle, over = {}, lost = []; for (const kmh of [0, 43, 72, 100]) for (const [way, x, z] of [['up', 0, -1], ['down', 0, 1], ['right', 1, 0], ['left', -1, 0]]) {
+        const s = kmh / 3.6, lead = Math.min(15, s * 0.42), name = way + ' ' + kmh; Object.assign(v, { a: Math.atan2(z, x), vx: x * s, vz: z * s }); G.camX = v.x + x * lead; G.camZ = v.z + z * lead; G.span = 30 + Math.min(20, s * 0.6);
+        G.fx.bubbles = []; D.hud(1); G.street.reset(); G.tonda(text, 3); D.hud(30); const car = D.car(), said = D.seen('.bubble'), under = [...D.seen(), ...said].filter((q) => D.hit(car, q)).map((q) => q.what);
+        if (under.length) over[name] = under; if (said.length !== 1 || said.some((q) => q.l < 0 || q.t < 0 || q.r > innerWidth || q.b > innerHeight || D.seen('#stats, #radar, #pause, #objective, #status, #ticker, #lyric, .toast').some((o) => D.hit(o, q)))) lost.push(name); }
+      return [over, lost]; },
+    /** every weapon, wanted, hurt and out of breath, after a kebab, on a job against the clock, with news on the radio and two notices, and a song under it all */
+    all(long) { for (const w of ['carp', 'pistol', 'smg', 'shotgun', 'molotov', 'rocket']) if (!G.arms.has(w)) G.arms.give(w); G.arms.select('paint'); G.gas.charges = 2; G.wanted.setStars(3); Object.assign(p, { armor: 60, money: 123456 });
+      ms.objective = long ? 'Zastav autem u rakve a nalož strejdu' : 'Odvez strejdu na hřbitov (jemně!)'; ms.target = { x: 400, z: 100 }; ms.timer = 142; ms.status = () => long ? 'Strejda je na silnici! · spadl 3×' : 'Popruhy: 80 %';
+      G.audio.radio.caption = () => 'v noci chrápe tak, že se nám v kuchyni třesou skla,'; G.ticker = { text: long ? 'Policie varuje před mužem, který útočí vlastním zadkem. Nepřibližujte se a nezapalujte sirky.' : 'Policie hledá muže v bundě. Našli tři, ani jeden to není.', t: 60 };
+      G.toasts = []; G.message('Kuna 1.2 · Rádio chytá jenom sračky.', 'info'); G.message(long ? 'Starosta má alarm napojený na služebnu! Setřes policajty.' : 'Zdarma to není, vole', 'bad'); D.hud(15); },
+    on() { return D.seen('#objective, #status, #ticker, #lyric, .toast, #banner-title').map((q) => q.what.split(' ')[0]).join(' '); },
+  };
+}"""
+
+
 def driving(g):
-    """a small phone on its side, in a car, with everything on the screen at once"""
+    """a phone on its side with everything on the display at once: nothing lies over anything, and least of all over the hero and his car"""
     g.ev(SETUP)
     g.ev(STAGE)
+    g.ev(SIDE)
+    # (things fly in, and they are measured where they land)
+    g.pg.add_style_tag(content='* { animation: none !important; }')
     g.pg.tap("#new")
     g.step(0.5)
-    g.ev("""() => { S.empty(); const G = kseft.game, p = G.player, v = G.vehicles.find((q) => !q.wreck && q.spec); v.x = 236; v.z = 310; p.place(v.x, v.z + 2.2); G.snapCamera(); }""")
-    g.pg.tap('#btn-enter')
-    g.ev("() => { for (let i = 0; i < 400; i++) { T.tick(1); kseft.renderer.updateCamera(kseft.game.frame()); } }")
-    for toasts in (1, 2):
-        r = g.ev("""(toasts) => { const k = window.kseft, G = k.game, ms = G.missions; G.toasts = []; G.banner = null; G.fx.bubbles = [];
-          G.audio.radio.caption = () => 'Ve Vraním Brodě prší a já nemám na nájem, pošli aspoň rohlík';
-          G.ticker = { text: 'Policie hledá muže, který v centru vypustil něco, z čeho omdlévají i holubi.', t: 60 };
-          Object.defineProperty(ms, 'timer', { get: () => 42, configurable: true }); ms.status = () => 'Popruhy: 80 %';
-          G.message('Kuna 1.2 · Rádio chytá jenom sračky.', 'info'); if (toasts > 1) G.message('Zdarma to není, vole', 'bad');
-          const run = (n) => { for (let i = 0; i < n; i++) { T.tick(1); k.renderer.updateCamera(G.frame()); k.hud.update(1 / 60); } };
-          run(20); G.street.reset(); G.tonda(S.LONG[0], 3); run(30);
-          return [!!G.player.vehicle, S.boxes('#objective, #status, #ticker, #lyric, .toast').length, S.boxes('.bubble'), innerWidth, innerHeight]; }""", toasts)
-        car, sheets, said, w, h = r
-        check(f"in a car with {toasts} notice(s): the latest words are all on the screen", car and sheets == 4 + toasts and len(said) == 1
-              and said[0]['l'] >= 0 and said[0]['t'] >= 0 and said[0]['r'] <= w and said[0]['b'] <= h, r)
-        g.shot(f's4-car-{toasts}')
+    size = g.pg.viewport_size
+    way = f"{size['width']} x {size['height']}"
+
+    # on foot, somebody to talk to next to him
+    g.ev("() => { S.empty(); S.man(1.6, 0); T.tick(2); D.all(); }")
+    r = g.ev("() => [D.on(), D.mess(), D.lost()]")
+    # (the smallest ones have room for one notice only)
+    notices = 'toast' if size['height'] < 350 else 'toast toast'
+    check(way + " on foot: nothing lies over anything, and there is room for thumbs", r == [f'objective status ticker {notices}', [], []], r)
+    g.shot(f's4-foot-{size["width"]}')
+    r = g.ev("""() => { const G = kseft.game; G.focus.openTalk(); D.hud(20); const at = kseft.renderer.toScreen(G.player.x, 1, G.player.z), him = { l: at.x - 12, r: at.x + 12, t: at.y - 15, b: at.y + 15 }, out = [D.seen('#talk').length, D.mess(), D.seen().filter((q) => D.hit(q, him)).map((q) => q.what)]; G.focus.closeTalk(); D.hud(20); return out; }""")
+    check(way + " on foot: he sees himself beside the questions, and nothing lies over them", r == [1, [], []], r)
+    r = g.ev("""() => { const G = kseft.game, out = []; for (const [title, sub, time] of [['PŮLNOC!', 'Šťastný nový rok, ten starý už tě měl dost!', 142], ['ÚKOL SPLNĚN', 'Poslední jízda strejdy Lojzy · +2 000 Kč', null]]) {
+      Object.assign(G.missions, { timer: time, status: null }); G.banner = { title, sub, kind: 'good', t: 9 }; D.hud(2); const head = kseft.renderer.toScreen(G.player.x, 1.9, G.player.z).y; out.push([D.on(), D.mess(), head - Math.max(...D.seen('#banner').map((q) => q.b)) > 5]); }
+      G.banner = null; return out; }""")
+    check(way + " on foot: a headline takes the place of the goal, never of the time, and is over nobody's head",
+          r == [[f'status ticker {notices} banner-title', [], True], [f'ticker {notices} banner-title', [], True]], r)
+    if size['height'] < 350:
+        r = g.ev("""() => { const G = kseft.game; D.all(true); G.toasts = []; G.message('Starosta má alarm napojený na služebnu! Setřes policajty.', 'bad'); G.message('Strejda vypadl z rakve a leží na silnici. Nalož ho, než si ho někdo všimne.', 'bad'); D.hud(15); return [D.on(), D.mess().filter((m) => m.includes('toast') || m.includes('ticker'))]; }""")
+        check(way + " on foot: two long notices do not lie over a long piece of news", r == ['objective status ticker toast', []], r)
+
+    # he gets in while somebody is still talking
+    for i in 0, 1:
+        g.ev("(i) => { S.empty(); const G = kseft.game, p = G.player; G.vehicles = []; G.spawnVehicle('kuna', p.x + 2.2, p.z, -Math.PI / 2); T.tick(2); G.toasts = []; G.street.reset(); G.tonda(S.LONG[i], 30); D.hud(20); }", i)
+        g.pg.tap('#btn-enter')
+        g.step(0.5)
+        r = g.ev("() => { D.hud(40); if (!kseft.game.player.vehicle) return null; const car = D.car(), said = D.seen('.bubble'); return [said.length, said.filter((q) => D.hit(car, q)).length]; }")
+        check(way + f" getting in while line {i} is being said: the words make way for the car", r == [1, 0], r)
+        measured = lambda: g.ev("() => { D.hud(2); return [D.off(), [...document.querySelectorAll('.bubble')].map((e) => e.style.width)]; }")
+        fits = lambda r: r[0] and max(r[0]) <= 1 and r[1] == [''] * len(r[1])
+        g.pg.tap('#btn-enter')
+        g.step(0.1)
+        out = g.ev("() => !kseft.game.player.vehicle")
+        r = measured()
+        check(way + f" getting out while line {i} is being said: the words are measured anew", out and fits(r), [out, r])
+        g.pg.set_viewport_size({'width': size['height'], 'height': size['width']})
+        g.draw()
+        r = measured()
+        check(way + f" turning the phone while line {i} is being said: the words are measured anew", fits(r), r)
+        g.pg.set_viewport_size(size)
+        g.draw()
+        r = measured()
+        check(way + f" and turning it back with line {i}", fits(r), r)
+        g.ev("() => { kseft.game.player.vehicle = null; }")
+
+    # and in a car
+    g.ev("""() => { S.empty(); const G = kseft.game, v = G.spawnVehicle('kuna', 236, 310, 0); G.player.place(v.x, v.z); G.enterNow(v); G.snapCamera(); T.clean(); T.tick(2); D.all(true); }""")
+    r = g.ev("() => [D.on(), D.mess(), D.lost()]")
+    check(way + " in a car: the news silences the song, of the notices only the last one, and nothing lies over anything", r == ['objective status ticker toast', [], []], r)
+    g.pg.tap('#weapons button[data-slot="3"]')
+    r = g.ev("() => { D.hud(2); return [kseft.game.arms.current, [...document.querySelectorAll('#weapons button')].filter((b) => b.offsetHeight).map((b) => b.dataset.slot).join('')]; }")
+    check(way + " in a car: only weapons that work there, and a tap takes one", r == ['smg', '235'], r)
+    g.ev("() => D.all(true)")
+    r = g.ev("() => D.ways(S.LONG[0])")
+    check(way + " in a car: whichever way he goes and however fast, he sees his car and what he says", r == [{}, []], r)
+    g.ev("() => { kseft.game.ticker = null; D.hud(2); }")
+    r = [g.ev("() => [D.on(), D.mess()]"), g.ev("() => D.ways(S.LONG[1])")]
+    check(way + " in a car: after the news the song, and he sees his car", r == [['objective status lyric toast', []], [{}, []]], r)
+    g.ev("() => { const G = kseft.game; G.banner = { title: 'Dolní Prdelice', sub: 'Tady sa mluví po našem.', kind: 'info', t: 9 }; D.hud(2); }")
+    r = [g.ev("() => [D.on(), D.mess()]"), g.ev("() => D.ways(S.LONG[3])")]
+    check(way + " in a car: under a headline the time runs on, and he sees his car", r == [['status lyric toast banner-title', []], [{}, []]], r)
+
+    # a display with a cutout in it
+    g.ev("() => { kseft.game.banner = null; D.cut(40); D.all(); }")
+    r = [g.ev("() => [D.mess(), D.lost()]"), g.ev("() => D.ways('Kdo to tu parkuje, vole?')")]
+    check(way + " with a cutout: the same in a car", r == [[[], []], [{}, []]], r)
+    g.shot(f's4-car-{size["width"]}')
+    g.ev("() => { const G = kseft.game; G.player.vehicle = null; S.empty(); S.man(1.6, 0); T.tick(2); D.all(); }")
+    r = g.ev("() => [D.mess(), D.lost()]")
+    check(way + " with a cutout: the same on foot", r == [[], []], r)
     no_errors(g)
 
 
 run(t)
 run(words)
 run(words, w=390, h=844)
-run(driving, w=640, h=360)
+for w, h in (568, 320), (640, 360), (800, 360), (844, 390), (915, 412):
+    run(driving, w=w, h=h)
 print('FAILED:' if failed else 'all passed', failed or '')
