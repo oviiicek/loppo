@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-- 2026-12-28 21:50: směna dodělává po partě z 10:45, která usnula a nic po ní nezbylo, opravdovou appku bez webu: nahrávky jako obyčejné soubory, postup ve vlastním úložišti (`android/`, `src/audio/`, `tools/pack.py`, ukládání v `src/game/game.ts` a `src/main.ts`).
+- 2026-12-31 21:50: směna dodělává po dvou partách z 28. 12., které usnuly a nic po nich nezbylo, opravdovou appku bez webu: nahrávky jako obyčejné soubory, postup ve vlastním úložišti (`android/`, `src/audio/`, `tools/pack.py`, ukládání v `src/game/game.ts` a `src/main.ts`). Rozdělaný kód průběžně odkládá do `kseft-agenti`, ať se zase neztratí.
 
 ## Fronta
 
