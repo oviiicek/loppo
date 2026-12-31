@@ -51,17 +51,20 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 
 ```sh
 npm install
-./build.sh          # dist/kseft.html, vedle ní dist/radio/ (písničky) a dist/voice/ (hlasy), a dist/app/ (instalovatelný web)
-./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
+./build.sh          # dist/kseft.html, vedle ní dist/radio/ (písničky) a dist/voice/ (hlasy), dist/app/ (instalovatelný web) a dist/assets/ (obsah APK)
+./android/build.sh  # dist/assets/ -> dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
 python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py   # rádio v autě a seznam písniček
 python3 test/update.py  # nabídka nové verze v menu (appku hraje náhražka)
 python3 test/postup.py  # postup a nastavení: v appce, v localStorage, stará uložená hra, rozbitá appka
+python3 test/nahravky.py  # nahrávky v appce jako obyčejné soubory, asi 2 minuty
 ```
 
 Ke stránce `dist/kseft.html` patří složky `radio/` a `voice/`: kam ji nahraješ, tam musí ležet vedle ní. Bez nich se hraje taky, jen bez hlasů a písniček. `dist/app/` a APK už je v sobě mají.
+
+V APK (`dist/assets/`) je stejná stránka a každá replika i písnička leží vedle ní jako obyčejné mp3. Appka je podává na adrese `https://appassets.androidplatform.net/`, která na internetu nikam nevede, a hra si řekne jen o tu, která má zrovna zaznít. V prohlížeči zůstávají zabalené ve skriptech, protože `fetch()` ze složky na disku nefunguje.
 
 ## Dabing
 

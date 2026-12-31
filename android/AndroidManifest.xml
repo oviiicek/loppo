@@ -18,6 +18,9 @@
       android:fullBackupContent="@xml/backup_to_android_11"
       android:dataExtractionRules="@xml/backup_from_android_12"
       android:hasFragileUserData="true">
+    <!-- nothing in the game comes from the web: no recording has to be checked and nothing reported -->
+    <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
     <activity
         android:name=".MainActivity"
         android:exported="true"

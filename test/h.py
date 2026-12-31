@@ -29,6 +29,35 @@ DATE = """
 })(%r);
 """
 
+# for the tests of the dubbing: somebody says something in an empty town, and which recordings really began to play
+SPEECH = """() => {
+  const k = window.kseft, G = k.game, p = G.player, V = k.voices;
+  // the recordings that really began to play, by their length (the noise of the town is made of a buffer too)
+  window.PLAYED = [];
+  const start = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer !== k.audio.noiseBuf) PLAYED.push(this.buffer.duration); return start.apply(this, a); };
+  const mouth = () => ({ x: p.x + 2, y: 2.6, z: p.z });
+  window.T = {
+    tick(n = 1) { for (let i = 0; i < n; i++) { k.input.inCar = !!p.vehicle; k.input.poll(1/60); G.update(1/60); } },
+    alone() { G.peds.list = []; G.peds.max = 0; G.vehicles = []; G.traffic.update = () => {}; G.wanted.clear(); G.dialog = null; G.fx.bubbles = []; G.street.reset(); V.stop(); T.tick(1); },
+    say(name, v, text, o) { return window[name] = V.say(v, text, o); },
+    bark(name, v, text) { return window[name] = G.bark(v, text, mouth, { prio: 1 }); },
+    look(s) { return { done: s.done, heard: s.heard, level: s.level(), seconds: s.duration }; },
+    line: () => document.getElementById('line').textContent,
+    /** a dialogue goes on for so many frames; how wide did the mouth open? */
+    async roll(n) { let mouth = 0; for (let i = 0; i < n; i++) { k.hud.update(1/60); mouth = Math.max(mouth, k.hud.stage.open); if (i % 10 === 0) await new Promise((r) => setTimeout(r, 1)); } return mouth; },
+  };
+}"""
+
+# takes recordings off the shelf of the game, [folder, [[id, seconds or null], ...]]: how many can be played, and which are not there or not as long as the game thinks
+LISTEN = """async ([folder, list]) => { const S = kseft.voices.shelf, ctx = new OfflineAudioContext(1, 1, 24000), bad = []; let good = 0;
+  const one = async ([id, seconds]) => { const mp3 = await S.take(folder, id), said = seconds ?? S.size(id) / 4000; if (!mp3) return bad.push([id, 'missing']);
+    const buffer = await ctx.decodeAudioData(mp3).catch(() => null);
+    if (!buffer || buffer.duration < 0.2 || Math.abs(buffer.duration - said) > 0.25) bad.push([id, buffer ? [buffer.duration, said] : 'broken']); else good++; };
+  const many = folder === 'voice' ? 40 : 3;
+  for (let i = 0; i < list.length; i += many) await Promise.all(list.slice(i, i + many).map(one));
+  return [good, bad]; }"""
+
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass

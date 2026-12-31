@@ -12,19 +12,26 @@ import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.util.Collections;
+import java.util.Map;
 
 /**
- * The whole game is assets/index.html. This gives it a full screen of its own and opens it again
- * when Android has taken it away.
+ * The whole game is assets/index.html. This gives it a full screen of its own, hands it its
+ * recordings and opens it again when Android has taken it away.
  */
 public class MainActivity extends Activity {
   /** back button: leave the pause screen, open it, or (from the title screen) quit */
   private static final String BACK =
       "(function(){var k=window.kseft;if(!k||k.state==='menu')return 'exit';"
           + "if(k.state==='play')k.pause();else k.resume();return 'ok'})()";
+  /** the folder assets/ under an address the page can fetch from; it is nowhere on the internet */
+  private static final String FILES = "https://appassets.androidplatform.net/";
   private static final long SECOND = 1000;
 
   /** null when it was lost in the background and the player is not back yet */
@@ -91,6 +98,13 @@ public class MainActivity extends Activity {
             return true;
           }
 
+          @Override
+          public WebResourceResponse shouldInterceptRequest(
+              WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            return url.toString().startsWith(FILES) ? recording(url) : null;
+          }
+
           /** (from Android 8 on; before that the page runs inside the app and takes it along) */
           @Override
           public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
@@ -126,6 +140,19 @@ public class MainActivity extends Activity {
     close();
     if (visible) open(); // (in the background it would only take up memory, so see onResume)
     return true;
+  }
+
+  /** (not on the main thread) */
+  private WebResourceResponse recording(Uri url) {
+    // the page comes from file://, so this is a foreign address, which has to let it read
+    Map<String, String> anybody = Collections.singletonMap("Access-Control-Allow-Origin", "*");
+    try {
+      InputStream found = getAssets().open(url.getPath().substring(1));
+      return new WebResourceResponse("audio/mpeg", null, 200, "OK", anybody, found);
+    } catch (Throwable e) {
+      InputStream nothing = new ByteArrayInputStream(new byte[0]);
+      return new WebResourceResponse("audio/mpeg", null, 404, "Not Found", anybody, nothing);
+    }
   }
 
   // ---------- the life of the activity ----------
