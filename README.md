@@ -10,6 +10,8 @@ Sestaví se sám po každé změně ve větvi `kseft` (záložka Actions).
 
 Další verze už si appka stáhne sama: po spuštění se zeptá GitHubu, jestli není venku novější, a když je, objeví se v hlavním menu tlačítko AKTUALIZOVAT. Poprvé Android chce povolit instalaci z KŠEFTU, pak se jen zeptá (od Androidu 12 většinou ani to ne) a appku při tom zavře. Uložená hra zůstane. Kdyby to nevyšlo, nabídne tlačítko stažení v prohlížeči. Nic o hráči se neposílá a bez internetu se hraje dál. V prohlížeči tohle není. Kód: `android/java/cz/kseft/app/Updates.java` a `src/ui/updates.ts`.
 
+Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Progress.java`): kdo ji po úkolu rovnou zahodí, o nic nepřijde, a kdo má v Androidu zapnuté zálohy, přenese si postup i na nový telefon. Když Android hře na pozadí sebere paměť, appka nespadne, načte ji znovu a v menu čeká POKRAČOVAT. V prohlížeči je postup jen v `localStorage`.
+
 ## Ovládání
 
 | | Mobil | Počítač |
@@ -49,16 +51,20 @@ Další verze už si appka stáhne sama: po spuštění se zeptá GitHubu, jestl
 
 ```sh
 npm install
-./build.sh          # dist/kseft.html, vedle ní dist/radio/ (písničky) a dist/voice/ (hlasy), a dist/app/ (instalovatelný web)
-./android/build.sh  # dist/kseft.apk (potřebuje ANDROID_HOME)
+./build.sh          # dist/kseft.html, vedle ní dist/radio/ (písničky) a dist/voice/ (hlasy), dist/app/ (instalovatelný web) a dist/assets/ (obsah APK)
+./android/build.sh  # dist/assets/ -> dist/kseft.apk (potřebuje ANDROID_HOME)
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
 python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py   # rádio v autě a seznam písniček
 python3 test/update.py  # nabídka nové verze v menu (appku hraje náhražka)
+python3 test/postup.py  # postup a nastavení: v appce, v localStorage, stará uložená hra, rozbitá appka
+python3 test/nahravky.py  # nahrávky v appce jako obyčejné soubory, asi 2 minuty
 ```
 
 Ke stránce `dist/kseft.html` patří složky `radio/` a `voice/`: kam ji nahraješ, tam musí ležet vedle ní. Bez nich se hraje taky, jen bez hlasů a písniček. `dist/app/` a APK už je v sobě mají.
+
+V APK (`dist/assets/`) je stejná stránka a každá replika i písnička leží vedle ní jako obyčejné mp3. Appka je podává na adrese `https://appassets.androidplatform.net/`, která na internetu nikam nevede, a hra si řekne jen o tu, která má zrovna zaznít. V prohlížeči zůstávají zabalené ve skriptech, protože `fetch()` ze složky na disku nefunguje.
 
 ## Dabing
 

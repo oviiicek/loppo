@@ -29,7 +29,7 @@ Definice jsou v `.claude/agents/`, fronta práce a deník směn v `UKOLY.md`.
 ## Sestavení a testy
 
 ```sh
-./build.sh                 # typy a dist/kseft.html, vedle ní dist/radio a dist/voice, asi 2 s
+./build.sh                 # typy a dist/kseft.html, vedle ní dist/radio a dist/voice, a dist/assets pro APK, asi 2 s
 python3 test/story.py      # robot projde celý příběh
 python3 test/arms.py       # zbraně, obchod, zaměřování, rozhovory
 python3 test/street.py     # ulice: jeden hlas naráz, rozhovory, bezďák
@@ -40,11 +40,14 @@ python3 test/krtci.py      # výkup krtků: kolo, soused, prd, výbuch, rekord a
 python3 test/voice.py      # dabing: balíky vedle stránky, pozdní i chybějící hlas
 python3 test/kresleni.py   # kreslí se jen to, co je vidět; strop na vrcholy a volání
 python3 test/update.py     # nabídka nové verze v menu appky
+python3 test/postup.py     # postup a nastavení: appka, localStorage, stará uložená hra
+python3 test/nahravky.py   # nahrávky v appce jako obyčejné soubory, asi 2 minuty
 python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze hry
 ```
 
 - Testy hrají `dist/kseft.html`, takže před nimi vždycky `./build.sh`.
 - Písničky a hlasy nejsou ve stránce, ale vedle ní v `dist/radio/` a `dist/voice/`. Kdo hru někam nahrává, musí vzít i tyhle dvě složky. Se stránkou to smí být nejvýš 40 souborů, malé hlasy proto sdílejí jeden (`CASTS` v `tools/pack.py`).
+- Do APK jde `dist/assets/`: každá nahrávka je tam obyčejné mp3 a čte se, až když má zaznít. Kde nahrávky leží, ví jen `src/audio/shelf.ts`, a že je hra v appce, pozná podle `data-files` u `<script id="voices">`. Písnička se v appce rozbaluje po deseti vteřinách (`src/audio/reel.ts`), protože celá zabere 38 MB a hru při startu zasekne.
 - Čti výpis, ne návratový kód: některé testy skončí nulou, i když napíšou `FAIL`.
 - Testy mají datum připíchnuté na 15. 12. 2026. Jiný den: `run(t, date='2026-12-31')`.
 - `GPU stall due to ReadPixels` a `404 (File not found)` jsou neškodné.
@@ -52,7 +55,8 @@ python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze h
 
 ## Co z kódu nepoznáš
 
-- **Uložená hra** (`kseft.save` v prohlížeči): id úkolů a zbraní a pořadí trpaslíků se nikdy nemění, jen se přidává na konec. Nové položky čti tak, aby stará uložená hra nespadla.
+- **Uložená hra** (`kseft.save`): id úkolů a zbraní a pořadí trpaslíků se nikdy nemění, jen se přidává na konec. Nové položky čti tak, aby stará uložená hra nespadla.
+- Hra i nastavení (`kseft.settings`) se čtou a ukládají jen přes `src/core/store.ts`. V appce platí to, co drží appka (`window.kseftProgress`, `Progress.java`), `localStorage` je druhá kopie a v prohlížeči jediná. Položky `done` a `quality` v nich musí zůstat, podle nich se pozná platná kopie.
 - **Mluvená replika = nahrávka.** Klíč nahrávky je přesný text i postava, takže i změněná čárka znamená namluvit znovu. Po změně textů spusť `node tools/lines.ts`.
 - **Hlasy dělá robot** (GitHub Actions) po pushi změněného `voice/lines.json` do `kseft`. Trvá mu to 10 až 40 minut a nahrávky si commitne sám. Než je hotový, hláška je ve hře jen jako text.
 - **APK** se sestaví po každém pushi do `kseft`, takže push = vydání hráčům. Commit od robota ho nesestaví, nové hlasy se do APK dostanou až s dalším pushem.
