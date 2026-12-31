@@ -14,6 +14,7 @@ import { TownMap } from './ui/map.ts';
 import { Panels } from './ui/panels.ts';
 import { watchUpdates } from './ui/updates.ts';
 import { pick } from './core/rng.ts';
+import * as store from './core/store.ts';
 import { buildCity } from './world/city.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,7 +30,7 @@ interface Settings { quality: string; sound: boolean; voice: boolean }
 
 const loadSettings = (): Settings => {
   try {
-    return { quality: 'auto', sound: true, voice: true, ...JSON.parse(localStorage.getItem('kseft.settings') ?? '{}') };
+    return { quality: 'auto', sound: true, voice: true, ...JSON.parse(store.load('kseft.settings') ?? '{}') };
   } catch {
     return { quality: 'auto', sound: true, voice: true };
   }
@@ -46,13 +47,7 @@ async function boot() {
   await paintFrame();
 
   const settings = loadSettings();
-  const saveSettings = () => {
-    try {
-      localStorage.setItem('kseft.settings', JSON.stringify(settings));
-    } catch {
-      /* fine without it */
-    }
-  };
+  const saveSettings = () => store.save('kseft.settings', JSON.stringify(settings));
   let autoLevel = 'stredni';
   const quality = () => QUALITY[settings.quality === 'auto' ? autoLevel : settings.quality] ?? QUALITY.stredni;
 
@@ -346,7 +341,9 @@ boot().catch((e) => {
   $('loading').hidden = false;
   $('loading').querySelector('.spin')?.remove();
   $('loading').append($('update'));
-  $('loading').querySelector('h2')!.textContent = msg.includes('WebGL2') ? 'Tenhle prohlížeč neumí WebGL2.' : 'Něco se rozbilo.';
-  $('tip').textContent = msg.includes('WebGL2') ? 'Zkus to v Chromu nebo v novějším Safari.' : msg;
+  const old = msg.includes('WebGL2'), inApp = 'kseftProgress' in window || 'kseftApp' in window;
+  $('loading').querySelector('h2')!.textContent = !old ? 'Něco se rozbilo.' : inApp ? 'Telefon potřebuje aktualizaci.' : 'Tenhle prohlížeč neumí WebGL2.';
+  // (the app has no other browser to go to, but the one it draws with is updated like any app)
+  $('tip').textContent = !old ? msg : inApp ? 'Hra nemá čím kreslit, chybí jí WebGL2. V Obchodě Play aktualizuj „Android System WebView“ a Chrome a pusť ji znovu.' : 'Zkus to v Chromu nebo v novějším Safari.';
 });
 watchUpdates();

@@ -2,32 +2,62 @@ package cz.kseft.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** The whole game is assets/index.html; this only gives it a full screen of its own. */
+/**
+ * The whole game is assets/index.html. This gives it a full screen of its own and opens it again
+ * when Android has taken it away.
+ */
 public class MainActivity extends Activity {
   /** back button: leave the pause screen, open it, or (from the title screen) quit */
   private static final String BACK =
       "(function(){var k=window.kseft;if(!k||k.state==='menu')return 'exit';"
           + "if(k.state==='play')k.pause();else k.resume();return 'ok'})()";
+  private static final long SECOND = 1000;
 
+  /** null when it was lost in the background and the player is not back yet */
   private WebView web;
-  /** null when it could not be had; the game plays without it */
+  private long opened;
+  private boolean visible;
+  /** null when they could not be had; the game plays without either */
   private Updates updates;
+  private Progress progress;
 
   @Override
   protected void onCreate(Bundle saved) {
     super.onCreate(saved);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    setVolumeControlStream(AudioManager.STREAM_MUSIC);
+    try {
+      updates = new Updates(this);
+    } catch (Throwable e) {
+      updates = null;
+    }
+    try {
+      progress = new Progress(this);
+    } catch (Throwable e) {
+      progress = null;
+    }
+    open();
+  }
 
+  // ---------- the page ----------
+
+  /** the game comes up in its menu, where the player can go on from what was saved */
+  private void open() {
+    opened = SystemClock.elapsedRealtime();
     web = new WebView(this);
     web.setBackgroundColor(0xff15131a);
     WebSettings settings = web.getSettings();
@@ -60,19 +90,52 @@ public class MainActivity extends Activity {
             }
             return true;
           }
+
+          /** (from Android 8 on; before that the page runs inside the app and takes it along) */
+          @Override
+          public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            return survive();
+          }
         });
     setContentView(web);
-    try {
-      updates = new Updates(this);
-      web.addJavascriptInterface(updates.page, "kseftApp");
-    } catch (Throwable e) {
-      updates = null;
-    }
+    if (updates != null) lend(updates.page, "kseftApp");
+    if (progress != null) lend(progress, "kseftProgress");
     web.loadUrl("file:///android_asset/index.html");
   }
 
+  private void lend(Object ours, String name) {
+    try {
+      web.addJavascriptInterface(ours, name);
+    } catch (Throwable e) {
+      // the page looks first whether it is there
+    }
+  }
+
+  private void close() {
+    if (web == null) return;
+    ViewGroup screen = (ViewGroup) web.getParent();
+    if (screen != null) screen.removeView(web);
+    web.destroy();
+    web = null;
+  }
+
+  /** the page has crashed, or Android needed its memory; false means the app ends, too */
+  private boolean survive() {
+    // gone as soon as it came: the next one would be no better off, and so round and round
+    if (SystemClock.elapsedRealtime() - opened < 20 * SECOND) return false;
+    close();
+    if (visible) open(); // (in the background it would only take up memory, so see onResume)
+    return true;
+  }
+
+  // ---------- the life of the activity ----------
+
   @Override
   public void onBackPressed() {
+    if (web == null) {
+      finish();
+      return;
+    }
     web.evaluateJavascript(
         BACK,
         new ValueCallback<String>() {
@@ -85,8 +148,11 @@ public class MainActivity extends Activity {
 
   @Override
   protected void onPause() {
-    web.evaluateJavascript("window.kseft&&window.kseft.pause()", null);
-    web.onPause();
+    visible = false;
+    if (web != null) {
+      web.evaluateJavascript("window.kseft&&window.kseft.pause()", null);
+      web.onPause();
+    }
     if (updates != null) updates.pause();
     super.onPause();
   }
@@ -94,6 +160,8 @@ public class MainActivity extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    visible = true;
+    if (web == null) open();
     web.onResume();
     immersive();
     if (updates != null) updates.resume();
@@ -108,7 +176,7 @@ public class MainActivity extends Activity {
   @Override
   protected void onDestroy() {
     if (updates != null) updates.destroy();
-    web.destroy();
+    close();
     super.onDestroy();
   }
 

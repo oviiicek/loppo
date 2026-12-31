@@ -13,7 +13,11 @@
       android:icon="@mipmap/ic_launcher"
       android:theme="@style/Kseft"
       android:appCategory="game"
-      android:isGame="true">
+      android:isGame="true"
+      android:allowBackup="true"
+      android:fullBackupContent="@xml/backup_to_android_11"
+      android:dataExtractionRules="@xml/backup_from_android_12"
+      android:hasFragileUserData="true">
     <activity
         android:name=".MainActivity"
         android:exported="true"

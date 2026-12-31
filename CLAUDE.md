@@ -40,6 +40,7 @@ python3 test/krtci.py      # výkup krtků: kolo, soused, prd, výbuch, rekord a
 python3 test/voice.py      # dabing: balíky vedle stránky, pozdní i chybějící hlas
 python3 test/kresleni.py   # kreslí se jen to, co je vidět; strop na vrcholy a volání
 python3 test/update.py     # nabídka nové verze v menu appky
+python3 test/postup.py     # postup a nastavení: appka, localStorage, stará uložená hra
 python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze hry
 ```
 
@@ -52,7 +53,8 @@ python3 test/foto.py hospoda scene:pub:franta 236,244 --cas 22:30   # fotky ze h
 
 ## Co z kódu nepoznáš
 
-- **Uložená hra** (`kseft.save` v prohlížeči): id úkolů a zbraní a pořadí trpaslíků se nikdy nemění, jen se přidává na konec. Nové položky čti tak, aby stará uložená hra nespadla.
+- **Uložená hra** (`kseft.save`): id úkolů a zbraní a pořadí trpaslíků se nikdy nemění, jen se přidává na konec. Nové položky čti tak, aby stará uložená hra nespadla.
+- Hra i nastavení (`kseft.settings`) se čtou a ukládají jen přes `src/core/store.ts`. V appce platí to, co drží appka (`window.kseftProgress`, `Progress.java`), `localStorage` je druhá kopie a v prohlížeči jediná. Položky `done` a `quality` v nich musí zůstat, podle nich se pozná platná kopie.
 - **Mluvená replika = nahrávka.** Klíč nahrávky je přesný text i postava, takže i změněná čárka znamená namluvit znovu. Po změně textů spusť `node tools/lines.ts`.
 - **Hlasy dělá robot** (GitHub Actions) po pushi změněného `voice/lines.json` do `kseft`. Trvá mu to 10 až 40 minut a nahrávky si commitne sám. Než je hotový, hláška je ve hře jen jako text.
 - **APK** se sestaví po každém pushi do `kseft`, takže push = vydání hráčům. Commit od robota ho nesestaví, nové hlasy se do APK dostanou až s dalším pushem.
