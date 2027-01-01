@@ -37,6 +37,7 @@ python3 test/radio.py      # rádio, asi půl minuty
 python3 test/chase.py      # útěk před policií, vesta, kebab, kdo může za výbuch
 python3 test/silvestr.py   # 31. 12. a 1. 1.: ohňostroj, hlášky, půlnoc
 python3 test/krtci.py      # výkup krtků: kolo, soused, prd, výbuch, rekord a odměny
+python3 test/holubi.py     # holubi: kde sedí, co je zvedne a co ne, kam si sednou, peří, zásah shora, noc, nová hra
 python3 test/voice.py      # dabing: balíky vedle stránky, pozdní i chybějící hlas
 python3 test/kresleni.py   # kreslí se jen to, co je vidět; strop na vrcholy a volání
 python3 test/update.py     # nabídka nové verze v menu appky

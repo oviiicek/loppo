@@ -187,4 +187,5 @@ export const LOADING_TIPS = [
   'Tip: Kebab léčí. A pak z tebe jde hrůza.',
   'Tip: Vesta nezastaví všechno. Hlavně ne tchyni.',
   'Tip: Na zahrádkách na západním kraji vykupují krtky. Hned vedle mají kebab.',
+  'Tip: Do holubů na náměstí se dá vběhnout. Oni ti to vrátí shora.',
 ];

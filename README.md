@@ -39,6 +39,7 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
 - když tě honí policie, běž a zmiz jim z očí za roh
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
+- hejna holubů na náměstí, u kostela, u nádraží a v parku: chodce nechají projít, ale když se k nim rozeběhneš, vletíš do nich autem, vystřelíš, zatroubíš nebo si prdneš, zvednou se všichni naráz a občas ti to některý vrátí shora
 - lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku
 - český dabing postav, vypravěče a rádia (dá se vypnout v menu)
 - 9 druhů aut, tramvaj, vlak, chodci s názorem
@@ -56,6 +57,7 @@ npm install
 python3 test/story.py   # projde celý příběh v headless Chrome
 python3 test/arms.py    # zbraně, obchod, zaměřování a otázky
 python3 test/street.py  # ulice: jeden hlas naráz, rozhovory, bezďák
+python3 test/holubi.py  # holubi: kde sedí, co je zvedne a co ne, kam si sednou, noc, nová hra
 python3 test/radio.py   # rádio v autě a seznam písniček
 python3 test/update.py  # nabídka nové verze v menu (appku hraje náhražka)
 python3 test/postup.py  # postup a nastavení: v appce, v localStorage, stará uložená hra, rozbitá appka

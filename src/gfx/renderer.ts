@@ -21,6 +21,8 @@ export interface Instanced {
   n: number;
   /** how far from its spot any part of it gets */
   reach: number;
+  /** half the length and width of what stands on the ground: a car, a tram */
+  foot: [number, number] | null;
   /** what this frame needs of them: so many are on the display, and so many (those included) throw a shadow into it */
   seen: number;
   shading: number;
@@ -131,6 +133,9 @@ export class Renderer {
   private decalHead = 0;
   private decalUsed = 0;
   private decalDirty: [number, number] | null = null;
+  /** everything in the town that the ground is darker round, see feet.ts, and as much of it and of the cars as a frame needs */
+  feet: Float32Array = new Float32Array(0);
+  private shaded = new Batch(SPRITE_FLOATS, 1500);
   private markerVao!: WebGLVertexArrayObject;
   private markerCount = 0;
   private emptyVao!: WebGLVertexArrayObject;
@@ -447,11 +452,16 @@ export class Renderer {
     this.instanceAttribs(inst, 5, 4, INST_FLOATS);
     gl.bindVertexArray(null);
     const v = new Float32Array(data.buffer, data.byteOffset, data.length / 4);
-    let reach = 0;
-    for (let o = 0; o < v.length; o += STRIDE / 4) reach = Math.max(reach, Math.hypot(v[o], v[o + 1], v[o + 2]));
+    let reach = 0, long = 0, wide = 0;
+    for (let o = 0; o < v.length; o += STRIDE / 4) {
+      reach = Math.max(reach, Math.hypot(v[o], v[o + 1], v[o + 2]));
+      long = Math.max(long, Math.abs(v[o]));
+      wide = Math.max(wide, Math.abs(v[o + 2]));
+    }
+    const foot: Instanced['foot'] = long > 0.8 && kind === 'vehicle' ? [long, wide] : null;
     // (people lift their arms over the head, cars lean in a bend)
     reach += kind === 'person' ? 1 : 0.5;
-    const it: Instanced = { kind, vao: m.vao, count: data.byteLength / STRIDE, inst, data: arr, n: 0, reach, seen: 0, shading: 0 };
+    const it: Instanced = { kind, vao: m.vao, count: data.byteLength / STRIDE, inst, data: arr, n: 0, reach, foot, seen: 0, shading: 0 };
     this.instanced.push(it);
     if (arr.length > this.picked.length) this.picked = new Float32Array(arr.length);
     return it;
@@ -598,6 +608,24 @@ export class Renderer {
     }
   }
 
+  /** what darkens the ground in sight: the town, and the cars and people in it */
+  private pickFeet() {
+    const { minX, maxX, minZ, maxZ } = this.view, out = this.shaded, all = this.feet;
+    const near = (x: number, z: number, r: number) => x + r > minX && x - r < maxX && z + r > minZ && z - r < maxZ;
+    out.clear();
+    for (let o = 0; o < all.length; o += SPRITE_FLOATS)
+      if (near(all[o], all[o + 1], all[o + 2] + all[o + 6] + Math.max(all[o + 4], all[o + 5]))) out.push(...all.subarray(o, o + SPRITE_FLOATS));
+    for (const { kind, foot, data: d, n } of this.instanced) {
+      if (!foot && kind !== 'person') continue;
+      for (let o = 0; o < n * INST_FLOATS; o += INST_FLOATS) {
+        // (what is held in a hand or rides on a roof is not on the ground)
+        if (d[o + 1] > 0.3 || !near(d[o], d[o + 2], foot ? foot[0] + 1 : 1)) continue;
+        if (foot) out.push(d[o], d[o + 2], 0.8, 2, foot[0] - 0.4, foot[1] - 0.4, 0.35, 0.62, Math.cos(d[o + 3]), Math.sin(d[o + 3]), 0, 0);
+        else out.push(d[o], d[o + 2], 0.6, 2, 0, 0, 0.2, 0.45, 1, 0, 0, 0);
+      }
+    }
+  }
+
   /**
    * Draw the pieces of a chunk that reach into the planes: in the order they were built, in as few calls as it takes.
    * For the picture, those that reach into `over` too get the program that can open them over the hero.
@@ -703,17 +731,24 @@ export class Renderer {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
-    if (f.lights.n) {
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      u = this.use('light');
-      gl.uniform4fv(u.uLightArea, lightArea);
-      gl.bindVertexArray(this.lightVao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.lightBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, f.lights.data.subarray(0, f.lights.n * SPRITE_FLOATS), gl.STREAM_DRAW);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, f.lights.n);
-      gl.disable(gl.BLEND);
-    }
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    u = this.use('light');
+    gl.uniform4fv(u.uLightArea, lightArea);
+    gl.bindVertexArray(this.lightVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.lightBuf);
+    const splat = ({ data, n }: Batch) => {
+      if (!n) return;
+      gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * SPRITE_FLOATS), gl.STREAM_DRAW);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n);
+    };
+    // the feet go first and into the alpha. Where two houses meet the darker one counts, not both together
+    this.pickFeet();
+    gl.blendEquation(gl.MIN);
+    splat(this.shaded);
+    gl.blendEquation(gl.FUNC_ADD);
+    splat(f.lights);
+    gl.disable(gl.BLEND);
 
     // ---- scene ----
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.sceneMs!.fbo);

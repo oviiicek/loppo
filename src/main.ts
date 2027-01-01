@@ -2,6 +2,7 @@
 import { Audio } from './audio/audio.ts';
 import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
 import { buildHelmet, buildMole } from './entities/mole.ts';
+import { buildPigeon, type PigeonPose } from './entities/pigeon.ts';
 import { buildLoot, buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
@@ -16,6 +17,7 @@ import { watchUpdates } from './ui/updates.ts';
 import { pick } from './core/rng.ts';
 import * as store from './core/store.ts';
 import { buildCity } from './world/city.ts';
+import { feet } from './world/feet.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -60,6 +62,7 @@ async function boot() {
   const canvas = $<HTMLCanvasElement>('gl');
   const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns());
   for (const c of city.chunks) renderer.addChunk(c.data, c.minX, c.minZ, c.maxX, c.maxZ);
+  renderer.feet = feet(city.col, city.surf);
   const inst: Instances = {
     vehicles: Object.fromEntries(types.map((t, i) => [t, renderer.addInstanced(meshes[i], 'vehicle', 40)])) as Record<VehicleType, Instanced>,
     person: renderer.addInstanced(buildPerson(), 'person', 96),
@@ -75,6 +78,7 @@ async function boot() {
     coffin: renderer.addInstanced(buildCoffin(), 'vehicle', 1),
     mole: renderer.addInstanced(buildMole(), 'vehicle', 18),
     helmet: renderer.addInstanced(buildHelmet(), 'vehicle', 24),
+    pigeon: Object.fromEntries((['sit', 'up', 'down'] as const).map((pose) => [pose, renderer.addInstanced(buildPigeon(pose), 'vehicle', 48)])) as Record<PigeonPose, Instanced>,
   };
   // the chunk buffers live on the GPU now
   city.chunks.length = 0;

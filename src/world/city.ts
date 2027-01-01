@@ -8,6 +8,7 @@ import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
 import { BRIDGES, half, HS, inVillage, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
 import { buildRoads, type RoadGraph } from './roads.ts';
+import { furnishSquare, paveSquare } from './square.ts';
 import { village } from './village.ts';
 
 export const CHUNK = 96;
@@ -71,41 +72,91 @@ export function buildCity(christmas: boolean): City {
   /** everything that grows, planted last, see the end */
   const green: [x: number, z: number, plant: (m: MeshBuilder) => void][] = [];
 
-  const mb = (x: number, z: number) =>
-    meshes[Math.min(NCH - 1, Math.max(0, Math.floor(z / CHUNK))) * NCH + Math.min(NCH - 1, Math.max(0, Math.floor(x / CHUNK)))];
+  const at = (x: number, z: number) => Math.min(NCH - 1, Math.max(0, Math.floor(z / CHUNK))) * NCH + Math.min(NCH - 1, Math.max(0, Math.floor(x / CHUNK)));
+  const mb = (x: number, z: number) => meshes[at(x, z)];
+  /** flat ground goes in at the very end and the highest first: what lies under a house or a road is then never worked out at all */
+  const floor: [y: number, mesh: number, put: (m: MeshBuilder) => void][] = [];
 
   const paint = (x0: number, z0: number, x1: number, z1: number, s: Surf) => {
     for (let z = Math.max(0, Math.round(z0)); z < Math.min(WORLD, Math.round(z1)); z++)
       surf.fill(s, z * WORLD + Math.max(0, Math.round(x0)), z * WORLD + Math.min(WORLD, Math.round(x1)));
   };
 
+  const ROAD = 9;
   const GROUND: Record<Surf, [Look, number]> = {
     [Surf.Grass]: [{ layer: L.GRASS, mat: Mat.Soft }, 9],
-    [Surf.Road]: [{ layer: L.ASPHALT, mat: Mat.Ground }, 9],
+    [Surf.Road]: [{ layer: L.ASPHALT, mat: Mat.Ground }, ROAD],
     [Surf.Sidewalk]: [{ layer: L.SIDEWALK, mat: Mat.Ground }, 2.4],
-    [Surf.Cobble]: [{ layer: L.COBBLE, mat: Mat.Ground, col: 0xe8ddd0 }, 3.2],
+    [Surf.Cobble]: [{ layer: L.COBBLE, mat: Mat.Ground }, 4.8],
     [Surf.Field]: [{ layer: L.RAPE, mat: Mat.Soft }, 6],
     [Surf.Water]: [{ layer: L.WATER, mat: Mat.Water }, 14],
     [Surf.Dirt]: [{ layer: L.DIRT, mat: Mat.Soft }, 6],
     [Surf.Concrete]: [{ layer: L.CONCRETE, mat: Mat.Ground }, 6],
   };
 
-  /** ground rectangle, split along chunk borders */
-  const ground = (x0: number, z0: number, x1: number, z1: number, s: Surf, y = 0, look?: Look, tile?: number, paintSurf = true) => {
+  /** ground rectangle, split along chunk borders. `worn` says how bare the lawn is at a corner (0..1) */
+  const ground = (x0: number, z0: number, x1: number, z1: number, s: Surf, y = 0, look?: Look, tile?: number, paintSurf = true, worn?: (x: number, z: number) => number) => {
     x0 = Math.max(0, x0); z0 = Math.max(0, z0); x1 = Math.min(WORLD, x1); z1 = Math.min(WORLD, z1);
     if (x1 - x0 < 0.01 || z1 - z0 < 0.01) return;
+    if (s === Surf.Grass && y > 0.015 && !worn && !look) {
+      // a lawn on top of something is trodden down all round its edge
+      const rim = Math.min(1, (x1 - x0) / 3, (z1 - z0) / 3), at = (v: number, a: number, b: number) => Math.min(v - a, b - v) / rim;
+      const xs = [x0, x0 + rim, x1 - rim, x1], zs = [z0, z0 + rim, z1 - rim, z1];
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) ground(xs[i], zs[j], xs[i + 1], zs[j + 1], s, y, undefined, tile, false, (x, z) => 0.9 * (1 - Math.min(1, at(x, x0, x1), at(z, z0, z1))));
+      if (paintSurf) paint(x0, z0, x1, z1, s);
+      return;
+    }
     const [dl, dt] = GROUND[s];
     for (let cz = Math.floor(z0 / CHUNK); cz * CHUNK < z1; cz++)
       for (let cx = Math.floor(x0 / CHUNK); cx * CHUNK < x1; cx++) {
         const a = Math.max(x0, cx * CHUNK), b = Math.min(x1, (cx + 1) * CHUNK);
         const c = Math.max(z0, cz * CHUNK), d = Math.min(z1, (cz + 1) * CHUNK);
-        mb(a, c).flat(a, c, b, d, y, look ?? dl, tile ?? dt);
+        floor.push([y, at(a, c), (m) => m.flat(a, c, b, d, y, look ?? dl, tile ?? dt, worn && ((x, z) => [0, worn(x, z)]))]);
       }
-    if (paintSurf) paint(x0, z0, x1, z1, s);
+    if (!paintSurf) return;
+    // what lies on a lawn does not end like a carpet
+    if (y > 0.015 && y < 0.05 && s !== Surf.Grass && s !== Surf.Water) {
+      // (a trodden path also lets the grass grow in over its edge, everything harder only wears the lawn beside it)
+      const path = s === Surf.Dirt && !look, round = { x0, z0, x1, z1 }, wide = path ? 1 : s === Surf.Dirt ? 1.4 : 0.8, most = s === Surf.Dirt ? 1 : 0.55;
+      fray(round, wide, path ? 0.9 : 0, most, 0, 0.012);
+      if (path) overgrown.push(() => fray(round, 0, 0.9, most, wide, y + 0.002));
+    }
+    paint(x0, z0, x1, z1, s);
+  };
+  /** what has to wait until every path is laid: where two of them meet, no grass may grow across */
+  const overgrown: (() => void)[] = [];
+  /**
+   * A strip of lawn along the edge of something, where it lies on a lawn: `out` metres outside the edge and `inside` metres
+   * over it. It is trodden down the most (`most`) at the inner end and not at all `fade` metres further out than the strip goes.
+   */
+  const fray = (b: Rect, out: number, inside: number, most: number, fade: number, y: number) => {
+    const k = Math.min(inside, (b.x1 - b.x0) / 2, (b.z1 - b.z0) / 2), all = out + fade + (fade || inside ? k : 0);
+    const part = (d: number) => Math.min(1, Math.max(0, (out + fade - d) / all));
+    const worn = (x: number, z: number) => most * part(Math.max(b.x0 - x, x - b.x1)) * part(Math.max(b.z0 - z, z - b.z1));
+    const lawn = (x: number, z: number) => surf[Math.floor(z) * WORLD + Math.floor(x)] === Surf.Grass;
+    /** the stretches from a to b where there is a lawn just outside */
+    const along = (a: number, c: number, at: (t: number) => boolean, put: (a: number, c: number) => void) => {
+      for (let from = a, t = a; t < c; ) {
+        const next = Math.min(c, t + 1), on = at((t + next) / 2);
+        if (!on) from = next;
+        t = next;
+        if (on && (t >= c || !at((t + Math.min(c, t + 1)) / 2))) put(from, t);
+      }
+    };
+    const bit = (x0: number, z0: number, x1: number, z1: number) => ground(x0, z0, x1, z1, Surf.Grass, y, undefined, undefined, false, worn);
+    const beside = out / 2 || 0.5;
+    for (const [edge, side] of [[b.z0, -1], [b.z1, 1]] as const) along(b.x0 + k, b.x1 - k, (x) => lawn(x, edge + side * beside), (p, q) => bit(p, Math.min(edge - side * k, edge + side * out), q, Math.max(edge - side * k, edge + side * out)));
+    for (const [edge, side] of [[b.x0, -1], [b.x1, 1]] as const) {
+      const near = Math.min(edge - side * k, edge + side * out), far = Math.max(edge - side * k, edge + side * out);
+      along(b.z0 + k, b.z1 - k, (z) => lawn(edge + side * beside, z), (p, q) => bit(near, p, far, q));
+      // (a corner only where there is a lawn on both sides of it)
+      for (const [e2, s2] of [[b.z0, -1], [b.z1, 1]] as const)
+        if (lawn(edge + side * beside, e2 - s2 * 0.5) && lawn(edge - side * 0.5, e2 + s2 * beside)) bit(near, Math.min(e2 - s2 * k, e2 + s2 * out), far, Math.max(e2 - s2 * k, e2 + s2 * out));
+    }
   };
 
-  const mark = (x0: number, z0: number, x1: number, z1: number, color = 0xe9e6dc) =>
-    mb((x0 + x1) / 2, (z0 + z1) / 2).flat(x0, z0, x1, z1, 0.015, { layer: L.PLASTER, col: color, mat: Mat.Ground }, 3);
+  const mark = (x0: number, z0: number, x1: number, z1: number, y = 0.015, color = 0xe9e6dc) =>
+    mb((x0 + x1) / 2, (z0 + z1) / 2).flat(x0, z0, x1, z1, y, { layer: L.ASPHALT, col: color, mat: Mat.Line }, ROAD, (x, z) => [x === x0 ? 0 : 1, z === z0 ? 0 : 1]);
 
   const foot = (x0: number, z0: number, x1: number, z1: number, c: string) => footprints.push({ x0, z0, x1, z1, col: c });
   const hex = (c: number) => '#' + c.toString(16).padStart(6, '0');
@@ -495,8 +546,11 @@ export function buildCity(christmas: boolean): City {
       }
   };
 
+  /** the houses, the fountain and the column; everything else there is in square.ts */
   const square = (b: Rect) => {
     ground(b.x0, b.z0, b.x1, b.z1, Surf.Cobble);
+    foot(b.x0, b.z0, b.x1, b.z1, '#a39a8c');
+    paveSquare({ mb, col, foot }, christmas);
     const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
     // town hall with its tower
     const hall: Rect = { x0: cx - 19, z0: b.z0, x1: cx + 19, z1: b.z0 + 13 };
@@ -598,21 +652,8 @@ export function buildCity(christmas: boolean): City {
       for (let k = 0; k < 5; k++) t.box(tx, 12.3, tz, 1.5, 0.25, 0.25, (k / 5) * Math.PI, { col: 0xffe36a, layer: L.WHITE, mat: Mat.Bulb });
       col.circle(tx, tz, 3.2);
       lamps.push({ x: tx, z: tz, r: 14, c: [1, 0.8, 0.45], i: 0.9 });
-      // market stalls
-      for (let i = 0; i < 4; i++) {
-        const mx = cx - 30 + i * 7, mz = b.z1 - 8;
-        const s = mb(mx, mz);
-        s.box(mx, 0.6, mz, 3.6, 1.2, 2, 0, { col: 0xb07a45, layer: L.WOOD });
-        for (const px of [-1.7, 1.7]) s.box(mx + px, 1.7, mz - 0.9, 0.14, 2.4, 0.14, 0, { col: 0x7a5232, layer: L.WOOD });
-        for (let k = 0; k < 6; k++) s.box(mx - 1.6 + k * 0.64, 2.85, mz + 0.05, 0.64, 0.14, 2.4, 0, { col: k % 2 ? 0xf4f1e8 : 0xc43a32, layer: L.PLASTER });
-        solidBox(mx - 1.8, mz - 1, mx + 1.8, mz + 1);
-        lamps.push({ x: mx, z: mz + 2, r: 4, c: [1, 0.75, 0.35], i: 0.9 });
-      }
     }
-    for (const [lx, lz] of [[-28, -18], [28, -18], [-28, 8], [28, 4], [-10, 34], [12, 34]] as const) lamp(cx + lx, cz + lz, 0, 1, true);
-    for (const [lx, lz, a] of [[-9, 6, Math.PI / 2], [9, 6, -Math.PI / 2], [0, 15, Math.PI]] as const) bench(cx + lx, cz + lz, a);
     for (let x = cx - 26; x <= cx + 40; x += 13) if (Math.abs(x - cx) > 8) tree(x, b.z1 - 2.5, 0.75);
-    walks.push({ pts: [[cx - 12, cz - 12], [cx + 12, cz - 12], [cx + 16, cz + 14], [cx - 14, cz + 16]] });
   };
 
   const church = (b: Rect) => {
@@ -786,7 +827,7 @@ export function buildCity(christmas: boolean): City {
   const parkingLot = (r: Rect, chance = 0.55) => {
     ground(r.x0, r.z0, r.x1, r.z1, Surf.Road, 0.02);
     for (let x = r.x0 + 0.5; x <= r.x1; x += 3.2) {
-      mark(x, r.z0 + 0.3, x + 0.14, r.z0 + 5.2);
+      mark(x, r.z0 + 0.3, x + 0.14, r.z0 + 5.2, 0.03);
       if (x + 3.2 <= r.x1 && rng.chance(chance)) parking.push({ x: x + 1.65, z: r.z0 + 2.8, a: rng.chance(0.5) ? Math.PI / 2 : -Math.PI / 2 });
     }
   };
@@ -865,11 +906,11 @@ export function buildCity(christmas: boolean): City {
     const r: Rect = { x0: b.x0 + 14, z0: b.z0 + 38, x1: b.x1 - 14, z1: b.z1 - 14 };
     ground(r.x0, r.z0, r.x1, r.z1, Surf.Concrete, 0.02, { col: 0xd9735a, layer: L.CONCRETE, mat: Mat.Ground });
     const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
-    mark(r.x0 + 1, r.z0 + 1, r.x1 - 1, r.z0 + 1.2);
-    mark(r.x0 + 1, r.z1 - 1.2, r.x1 - 1, r.z1 - 1);
-    mark(r.x0 + 1, r.z0 + 1, r.x0 + 1.2, r.z1 - 1);
-    mark(r.x1 - 1.2, r.z0 + 1, r.x1 - 1, r.z1 - 1);
-    mark(cx - 0.1, r.z0 + 1, cx + 0.1, r.z1 - 1);
+    mark(r.x0 + 1, r.z0 + 1, r.x1 - 1, r.z0 + 1.2, 0.03);
+    mark(r.x0 + 1, r.z1 - 1.2, r.x1 - 1, r.z1 - 1, 0.03);
+    mark(r.x0 + 1, r.z0 + 1, r.x0 + 1.2, r.z1 - 1, 0.03);
+    mark(r.x1 - 1.2, r.z0 + 1, r.x1 - 1, r.z1 - 1, 0.03);
+    mark(cx - 0.1, r.z0 + 1, cx + 0.1, r.z1 - 1, 0.03);
     const m = mb(cx, cz);
     const white: Look = { col: 0xf4f4f4, layer: L.WHITE };
     for (const gx of [r.x0 + 2, r.x1 - 2]) {
@@ -1161,7 +1202,9 @@ export function buildCity(christmas: boolean): City {
         const parts: Rect[] = i === 1 ? [{ ...r, x1: Math.min(r.x1, RIVER.x0 - QUAY) }, { ...r, x0: Math.max(r.x0, RIVER.x1 + QUAY) }] : [r];
         for (const p of parts) {
           if (p.x1 - p.x0 < 0.1) continue;
-          ground(p.x0, p.z0, p.x1, p.z1, s, y);
+          // a country road has no kerb, only a worn edge (the block is on the other side of the strip)
+          ground(p.x0, p.z0, p.x1, p.z1, s, y, undefined, undefined, true, s === Surf.Grass
+            ? (x, z) => (x > b.x0 - 0.1 && x < b.x1 + 0.1 && z > b.z0 - 0.1 && z < b.z1 + 0.1 ? 0 : 0.7) : undefined);
         }
       }
       // curbs
@@ -1192,7 +1235,12 @@ export function buildCity(christmas: boolean): City {
 
   // road markings, crossings, tram tracks, lamps
   const xs = VS.map((s) => s.c), zs = HS.map((s) => s.c);
-  const rail = (x0: number, z0: number, x1: number, z1: number) => mb((x0 + x1) / 2, (z0 + z1) / 2).flat(x0, z0, x1, z1, 0.022, { col: 0xc8ccd4, layer: L.METAL, mat: Mat.Ground }, 2);
+  // (bright steel in the middle of a dark groove)
+  const rail = (x0: number, z0: number, x1: number, z1: number) => {
+    const m = mb((x0 + x1) / 2, (z0 + z1) / 2), along = x1 - x0 > z1 - z0, side = 0.07;
+    m.flat(x0 - (along ? 0 : side), z0 - (along ? side : 0), x1 + (along ? 0 : side), z1 + (along ? side : 0), 0.019, { col: 0x3a3b3e, layer: L.WHITE, mat: Mat.Ground }, 2);
+    m.flat(x0, z0, x1, z1, 0.022, { col: 0xa9adb3, layer: L.WHITE, mat: Mat.Ground }, 2);
+  };
   const crossingsX = (cx: number, s: typeof HS[number]) => {
     for (let z = s.c - s.w / 2 + 0.7; z < s.c + s.w / 2 - 0.5; z += 1.5) mark(cx - 1.5, z, cx + 1.5, z + 0.7);
   };
@@ -1270,8 +1318,9 @@ export function buildCity(christmas: boolean): City {
     const bankLook: Look = { col: 0xb9ab96, layer: L.CHURCH };
     const quayLook: Look = { col: 0xd9d0c0, layer: L.SIDEWALK, mat: Mat.Ground };
     ground(RIVER.x0, 0, RIVER.x1, WORLD, Surf.Water, -1.3);
-    ground(RIVER.x0 - QUAY, 0, RIVER.x0, WORLD, Surf.Sidewalk, 0.005, quayLook, 2.4);
-    ground(RIVER.x1, 0, RIVER.x1 + QUAY, WORLD, Surf.Sidewalk, 0.005, quayLook, 2.4);
+    // (lower than the roads that go over the bridges)
+    ground(RIVER.x0 - QUAY, 0, RIVER.x0, WORLD, Surf.Sidewalk, 0.001, quayLook, 2.4);
+    ground(RIVER.x1, 0, RIVER.x1 + QUAY, WORLD, Surf.Sidewalk, 0.001, quayLook, 2.4);
     for (let z = 0; z < WORLD; z += 24) {
       const m = mb(RIVER.x0, z), m2 = mb(RIVER.x1, z);
       m.quad([RIVER.x0, -1.6, z + 24], [RIVER.x0, -1.6, z], [RIVER.x0, 0.01, z], [RIVER.x0, 0.01, z + 24], bankLook, 0, 0, 6, 0.6);
@@ -1600,10 +1649,16 @@ export function buildCity(christmas: boolean): City {
     place('kebab6', 'KEBAB MASO JE MÍSTNÍ', 66.7, 606);
   }
 
+  furnishSquare({ late: (x, z, build) => green.push([x, z, build]), tree, bench, lamp, board, containers, foot, col, parking, walks, lamps, smoke }, christmas);
+
   // neighbours one after another, in strips no wider than a piece of the town may be: a frame gets them in a few long runs
   const strip = (z: number) => Math.floor(z / (CHUNK / 9));
   green.sort((a, b) => strip(a[1]) - strip(b[1]) || a[0] - b[0]);
   for (const [x, z, plant] of green) plant(mb(x, z));
+  for (const grow of overgrown) grow();
+  // (two at the same height stay in the order they were laid: the later one is on top)
+  floor.sort((a, b) => b[0] - a[0]);
+  for (const [, k, put] of floor) put(meshes[k]);
 
   const chunks = meshes.map((m, k) => ({
     data: m.data(),

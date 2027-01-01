@@ -2,6 +2,7 @@
 import { Audio } from '../audio/audio.ts';
 import { Voices, type Speech, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
+import type { PigeonPose } from '../entities/pigeon.ts';
 import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
 import { clamp, damp, dist, lerp, smoothstep, TAU } from '../core/math.ts';
@@ -21,6 +22,7 @@ import { Goods, type PickupId } from './goods.ts';
 import { Missions } from './missions.ts';
 import { Moles } from './moles.ts';
 import { Peds } from './peds.ts';
+import { Pigeons } from './pigeons.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
 import { Rail } from './rail.ts';
@@ -56,6 +58,7 @@ export interface Instances {
   coffin: Instanced;
   mole: Instanced;
   helmet: Instanced;
+  pigeon: Record<PigeonPose, Instanced>;
 }
 
 export interface Toast { text: string; kind: 'good' | 'bad' | 'info'; t: number }
@@ -94,6 +97,7 @@ export class Game {
   readonly gas: Gas;
   readonly newYear: Fireworks;
   readonly moles: Moles;
+  readonly pigeons: Pigeons;
   /** the night the calendar in the phone brings: rockets over the square, or null for any other day */
   party: Party | null = null;
   /** the ironmonger's counter is open and the town waits */
@@ -160,6 +164,7 @@ export class Game {
     this.gas = new Gas(this);
     this.newYear = new Fireworks(this);
     this.moles = new Moles(this);
+    this.pigeons = new Pigeons(this);
   }
 
   // ---------- life cycle ----------
@@ -199,6 +204,7 @@ export class Game {
     this.gas.reset();
     this.newYear.reset();
     this.moles.reset();
+    this.pigeons.reset();
     this.player.armor = 0;
     this.player.stamina = 1;
     this.player.winded = false;
@@ -280,6 +286,7 @@ export class Game {
     this.rail.update(dt);
     this.updateVehicles(dt);
     this.peds.update(dt);
+    this.pigeons.update(dt);
     this.emitters(dt);
     this.newYear.update(dt);
     this.fx.update(dt);
@@ -491,6 +498,7 @@ export class Game {
   private blastPeople(x: number, z: number, radius: number) {
     let dead = 0;
     this.moles.blast(x, z, radius);
+    this.pigeons.scare(x, z, 60);
     for (const p of this.peds.list) {
       if (p.state === 'dead') continue;
       const d = dist(p.x, p.z, x, z);
@@ -537,6 +545,7 @@ export class Game {
   /** bangs clear the street, make the news and interest the police */
   gunfire(x: number, z: number, heat: number) {
     this.moles.scare(x, z);
+    this.pigeons.scare(x, z);
     this.peds.gunfire(x, z, heat > 10 ? 40 : 22);
     if (this.time - this.shotNews > 100) {
       this.shotNews = this.time;
@@ -572,6 +581,7 @@ export class Game {
 
   copShot(x: number, z: number, stars: number) {
     this.arms.copShot(x, z, stars);
+    this.pigeons.scare(x, z);
   }
 
   soul(x: number, z: number) {
@@ -766,6 +776,7 @@ export class Game {
     this.lakovna();
     if (!this.over) this.missions.update(dt);
     this.moles.update(dt);
+    this.pigeons.update(dt);
     this.stats.km += (p.speed * dt) / 1000;
     this.emitters(dt);
     this.newYear.update(dt);
@@ -793,6 +804,7 @@ export class Game {
   }
 
   private honk(v: Vehicle) {
+    this.pigeons.scare(v.x, v.z, 28);
     if (v.type === 'policie' || v.type === 'sanitka' || v.type === 'hasici') {
       v.siren = !v.siren;
       return;
@@ -1017,28 +1029,36 @@ export class Game {
 
   // ---------- drawing ----------
   private env(): Env {
-    const h = this.clock / 60;
-    const night = h > 12 ? smoothstep(18.6, 20.6, h) : 1 - smoothstep(4.8, 6.8, h);
-    const warm = (1 - night) * (h > 12 ? smoothstep(15.5, 18.2, h) : 1 - smoothstep(6.5, 9, h));
-    const mix3 = (day: number[], dusk: number[], dark: number[]) =>
-      [0, 1, 2].map((i) => lerp(lerp(day[i], dusk[i], warm), dark[i], night)) as [number, number, number];
-    const wet = this.wet;
-    const sunDir = mix3([-0.45, 0.72, 0.52], [-0.68, 0.5, 0.5], [-0.3, 0.85, 0.42]);
+    const h = this.clock / 60, wet = this.wet;
+    const night = h > 12 ? smoothstep(18.4, 20.4, h) : 1 - smoothstep(4.8, 6.8, h);
+    // the golden hour: the game starts in it, and it lasts until the night has come
+    const warm = h > 12 ? smoothstep(15, 17.1, h) : 1 - smoothstep(6.8, 9, h);
+    // and between the two everything is blue for a while
+    const blue = night * (1 - night) * 4;
+    type Three = [number, number, number];
+    const mix3 = (day: Three, gold: Three, dark: Three) => [0, 1, 2].map((i) => lerp(lerp(day[i], gold[i], warm), dark[i], night)) as Three;
+    /** rain leaves a light cold and grey, more so by day, and lets this much of it through */
+    const rain = (c: Three, through: number) => {
+      const l = c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15, dull = wet * lerp(0.8, 0.3, night);
+      return c.map((v, i) => lerp(v, l, dull) * lerp(1, through * [0.97, 1, 1.06][i], wet)) as Three;
+    };
+    const sunDir = mix3([-0.45, 0.72, 0.52], [-0.66, 0.54, 0.5], [-0.3, 0.85, 0.42]);
     const len = Math.hypot(...sunDir);
     sunDir[0] /= len; sunDir[1] /= len; sunDir[2] /= len;
-    const dim = 1 - 0.42 * wet * (1 - night);
-    const sunCol = mix3([0.95, 0.87, 0.72], [1.04, 0.69, 0.42], [0.2, 0.26, 0.42]).map((c) => c * dim) as [number, number, number];
+    const [r, g, b] = mix3([0.55, 0.6, 0.67], [0.56, 0.6, 0.69], [0.165, 0.22, 0.35]);
     return {
       sunDir,
-      sunCol,
-      skyCol: mix3([0.46, 0.53, 0.68], [0.42, 0.42, 0.6], [0.16, 0.2, 0.34]),
-      groundCol: mix3([0.34, 0.3, 0.27], [0.3, 0.24, 0.22], [0.09, 0.09, 0.13]),
-      fogCol: mix3([0.62, 0.68, 0.78], [0.66, 0.54, 0.54], [0.05, 0.07, 0.12]),
-      tint: mix3([1.02, 1, 0.98], [1.05, 0.99, 0.94], [0.96, 0.98, 1.06]),
+      sunCol: rain(mix3([1.02, 0.97, 0.85], [1.34, 1, 0.6], [0.2, 0.25, 0.38]), lerp(0.28, 0.8, night)),
+      // (this alone lights what is in the shade)
+      skyCol: rain([r * (1 - 0.05 * blue), g * (1 + 0.03 * blue), b * (1 + 0.13 * blue)], lerp(1.15, 1.3, night)),
+      groundCol: rain(mix3([0.4, 0.36, 0.31], [0.4, 0.33, 0.27], [0.1, 0.11, 0.16]), 1),
+      // (nobody sees as far as the haze, only past the edge of the map: there should be more fields)
+      fogCol: rain(mix3([0.42, 0.53, 0.3], [0.44, 0.47, 0.24], [0.07, 0.12, 0.11]), 1),
+      tint: mix3([1, 1, 1], [1, 1, 0.99], [0.98, 1, 1.03]),
       night,
       wet,
-      sat: 1.1 - 0.16 * wet,
-      bloom: lerp(lerp(0.55, 0.7, warm), 1, night),
+      sat: lerp(1.08, 1.02, night) - 0.1 * wet,
+      bloom: lerp(lerp(0.5, 0.6, warm), 1, night),
     };
   }
 
@@ -1145,6 +1165,7 @@ export class Game {
     });
     if (this.statue) put(this.inst.statue, this.statue.x, 0, this.statue.z, Math.PI * 0.75, gold[0], gold[1], gold[2], 0);
     this.moles.draw(this.inst, put);
+    this.pigeons.draw(this.inst, put);
     const cf = this.coffin;
     if (cf) {
       put(this.inst.coffin, cf.box.x, cf.box.y, cf.box.z, cf.box.a, 1, 1, 1, 0, 0, 0, 0, cf.loaded ? cf.car.roll : 0);

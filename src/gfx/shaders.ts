@@ -35,6 +35,7 @@ void main() {
   int mat = int(aInfo.y + 0.5);
   vState = vec4(0.0);
 #ifdef STATIC
+  vState.xy = aInfo.zw / 255.0;
   if (mat == 5) {
     float k = aInfo.w / 255.0;
     p.x += sin(uTime*1.3 + aPos.x*0.45 + aPos.z*0.31) * 0.22 * k;
@@ -130,17 +131,19 @@ float noise(vec2 p) {
   f = f*f*(3.0 - 2.0*f);
   return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
 }
-vec3 lampLight(vec2 xz) { return texture(uLight, (xz - uLightArea.xy) * uLightArea.zw).rgb; }
+// rgb: the light of lamps. a: how much of the sky the ground sees, less at the foot of whatever stands on it
+vec4 lightAt(vec2 xz) { return texture(uLight, (xz - uLightArea.xy) * uLightArea.zw); }
+vec3 lampLight(vec2 xz) { return lightAt(xz).rgb; }
 float shadowAt(vec3 p) {
   vec4 sp = uShadowMat * vec4(p, 1.0);
   vec3 q = sp.xyz * 0.5 + 0.5;
   if (q.x <= 0.0 || q.x >= 1.0 || q.y <= 0.0 || q.y >= 1.0 || q.z >= 1.0) return 1.0;
   float t = uShadowTexel;
-  float s = texture(uShadow, vec3(q.xy + vec2(-0.9*t, -0.4*t), q.z))
-          + texture(uShadow, vec3(q.xy + vec2(0.4*t, -0.9*t), q.z))
-          + texture(uShadow, vec3(q.xy + vec2(0.9*t, 0.4*t), q.z))
-          + texture(uShadow, vec3(q.xy + vec2(-0.4*t, 0.9*t), q.z));
-  return s * 0.25;
+  // (three reads, each of them soft by itself: a fourth cannot be seen, and every pixel would pay for it)
+  float s = texture(uShadow, vec3(q.xy + vec2(0.1*t, -1.0*t), q.z))
+          + texture(uShadow, vec3(q.xy + vec2(0.82*t, 0.6*t), q.z))
+          + texture(uShadow, vec3(q.xy + vec2(-0.92*t, 0.4*t), q.z));
+  return s / 3.0;
 }
 `;
 
@@ -161,6 +164,10 @@ uniform float uCutR, uPlayerDist;
 out vec4 outColor;
 ` + LIGHTING + `
 void main() {
+#ifdef STATIC
+  // (asked for first, before anything may be dropped)
+  vec2 du = dFdx(vUv), dv = dFdy(vUv);
+#endif
 #ifdef OPEN
   // see through roofs and walls that hide the player. The line of sight runs from the camera's side of the
   // player, so whatever stands on the far side can never be in the way
@@ -176,20 +183,50 @@ void main() {
 #endif
   vec3 N = normalize(vNorm);
   vec4 tex;
+  bool ground = false;
+#ifdef STATIC
+  float lod = 0.0, dice = 0.5;
+  ground = vMat == 6 || vMat == 16;
+  // road, pavement and concrete are laid in squares: each is turned another way, and now and then it is another picture
+  bool squares = ground && (vLayer == ${L.ASPHALT} || vLayer == ${L.SIDEWALK} || vLayer == ${L.CONCRETE});
+  if (squares || (vMat == 14 && vLayer == ${L.GRASS})) {
+    // which of its smaller copies a picture needs here. Worked out by hand, for where a square ends and the next one is
+    // turned another way the graphics chip would take the smallest, and the edges would shine
+    lod = 8.0 + 0.25*log2(dot(du, du)*dot(dv, dv) + 1e-16);
+  }
+  if (squares) {
+    vec2 c = floor(vUv), q = vUv - c;
+    float turn = hash(c), pic = float(vLayer);
+    if (turn > 0.5) q.x = 1.0 - q.x;
+    if (fract(turn*2.0) > 0.5) q.y = 1.0 - q.y;
+    if (fract(turn*4.0) > 0.5) q = q.yx;
+    dice = fract(turn*8.0);
+    if (vLayer == ${L.ASPHALT} && dice < 0.25) pic = dice < 0.14 ? ${L.MENDED}.0 : ${L.MANHOLE}.0;
+    else if (vLayer == ${L.SIDEWALK} && dice < 0.12) pic = ${L.SLABS}.0;
+    tex = textureLod(uTex, vec3(q, pic), lod);
+  } else
+#endif
   if (vMat == 2) tex = texture(uSigns, vUv);
   else tex = texture(uTex, vec3(vUv, float(vLayer)));
   vec3 base = tex.rgb * vCol;
   float NdL = max(dot(N, uSunDir), 0.0);
   float sh = NdL > 0.0 || vMat == 5 ? shadowAt(vPos + N*(vMat == 5 ? 0.3 : 0.14)) : 0.0;
   vec3 amb = mix(uGroundCol, uSkyCol, N.y*0.5 + 0.5);
-  float ao = N.y > 0.5 ? 1.0 : mix(0.62, 1.0, smoothstep(0.0, 3.2, vPos.y));
-  vec3 lm = lampLight(vPos.xz + N.xz*1.2) * (1.0 - smoothstep(3.0, 11.0, vPos.y));
-  vec3 light = amb*ao + uSunCol*(NdL*sh) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0));
+  vec4 lamps = lightAt(vPos.xz + N.xz*1.2);
+  float ao = N.y > 0.5 ? (vMat == 4 ? 1.0 : mix(lamps.a, 1.0, smoothstep(0.16, 0.5, vPos.y))) : mix(0.62, 1.0, smoothstep(0.0, 3.2, vPos.y));
+  vec3 lm = lamps.rgb * (1.0 - smoothstep(3.0, 11.0, vPos.y));
+  // (next to a lamp the eye no longer sees how blue the night is, and its light stays warm)
+  vec3 light = (amb*ao + uSunCol*(NdL*sh))*(1.0 - uNight*min(0.6, lm.r*1.1)) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0));
   vec3 color = base * light;
-  vec3 V = normalize(uCamPos - vPos);
-  vec3 R = reflect(-V, N);
-  vec3 sky = mix(uGroundCol*1.3, uSkyCol*1.7, clamp(R.y*0.8 + 0.3, 0.0, 1.0));
-  float glint = pow(max(dot(R, uSunDir), 0.0), 40.0) * sh;
+  // what shines needs to know where it is seen from. Dry ground, lawns and roofs are most of the picture and go without
+  vec3 V = vec3(0.0), R = V, sky = V;
+  float glint = 0.0;
+  if (vMat == 1 || vMat == 4 || vMat == 11 || vMat == 12 || (ground && uWet > 0.01)) {
+    V = normalize(uCamPos - vPos);
+    R = reflect(-V, N);
+    sky = mix(uGroundCol*1.3, uSkyCol*1.7, clamp(R.y*0.8 + 0.3, 0.0, 1.0));
+    glint = pow(max(dot(R, uSunDir), 0.0), 40.0) * sh;
+  }
 
   if (vMat == 1) {
     float glass = tex.a;
@@ -222,28 +259,47 @@ void main() {
     // leaves: the sun goes some way round a crown and through it, and no leaf throws a really black shadow on another
     float w = clamp(dot(N, uSunDir)*0.64 + 0.36, 0.0, 1.0);
     w *= w * (0.3 + 0.7*sh);
-    color = base * (amb*ao + uSunCol*w*(1.25 + 0.85*uNight) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0)));
+    color = base * (amb*ao + uSunCol*w*(1.1 + uNight) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0)));
     color += base * uSunCol * vec3(0.5, 0.42, 0.05) * (w*w);
-#endif
-  } else if (vMat == 6) {
-    // large soft variation so long roads do not look tiled
-    color *= 0.9 + 0.2*noise(vPos.xz*0.11);
+  } else if (ground) {
+    // slow clouds keep a large place alive: lighter here, darker there, this way warmer and that way colder
+    vec4 n = clamp((textureLod(uTex, vec3(vPos.xz*0.0117, ${L.CLOUDS}.0), 0.0) - 0.5)*2.6 + 0.5, 0.0, 1.0);
+    float hue = (n.g - 0.6) * (vLayer == ${L.COBBLE} ? 0.09 : 0.05);
+    vec3 tone = (0.9 + 0.12*n.r + 0.08*n.a) * vec3(1.0 + hue, 1.0, 1.0 - hue);
+    if (vLayer == ${L.CONCRETE}) tone *= 0.93 + 0.14*dice;
+    base *= tone;
+    if (vMat == 16) {
+      // a line on the road is chipped, most of all along its edges and where everybody drives
+      // (the chips are not turned with the squares of road, or a stripe would be cut where two of them meet)
+      vec2 e = 1.0 - abs(vState.xy*2.0 - 1.0);
+      float chip = textureLod(uTex, vec3(vUv, ${L.ASPHALT}.0), lod).a;
+      float left = clamp((chip*0.8 + min(2.4*min(e.x, e.y), 0.6) - 0.3 - 0.36*n.a)*2.6, 0.0, 1.0);
+      base = mix(tex.rgb*tone, vCol*(0.8 + 0.1*chip), left*0.92);
+    }
+    color = base * light;
     if (uWet > 0.01 && N.y > 0.9) {
-      float pud = smoothstep(0.52, 0.82, noise(vPos.xz*0.19) * 0.65 + noise(vPos.xz*0.83) * 0.35);
-      float w = uWet * (0.65 + 0.35*pud);
-      color *= 1.0 - 0.24*w;
+      // puddles have an edge, and the more it has rained the further they spread
+      float deep = n.a*0.8 + n.b*0.3 + 0.1*uWet, pud = smoothstep(0.95, 0.99, deep), rim = smoothstep(0.86, 0.95, deep) - pud;
+      float w = uWet * (0.75 + 0.25*pud);
+      // drops make rings in them, now here and now there
+      vec2 cell = vPos.xz*1.15, c = floor(cell);
+      float beat = uTime*1.3 + 7.0*hash(c), life = fract(beat), die = hash(c + floor(beat)*0.37);
+      float ring = smoothstep(0.06, 0.0, abs(distance(cell - c, vec2(0.3 + 0.4*die, 0.3 + 0.4*fract(die*16.0))) - 0.28*life)) * (1.0 - life) * step(0.45, fract(die*4.0)) * pud;
+      color *= 1.0 - (0.3 + 0.25*pud + 0.14*rim)*w;
       vec2 dir = normalize(vPos.xz - uCamPos.xz);
       vec3 streak = vec3(0.0);
-      float j = (noise(vPos.xz*3.1) - 0.5) * 0.7;
-      for (int i = 1; i <= 5; i++) {
+      float j = (n.a - 0.5) * 0.7;
+      for (int i = 1; i <= 4; i++) {
         float fi = float(i);
-        streak += lampLight(vPos.xz + dir*(fi*1.15) + vec2(j, -j)) * (1.0 - fi/6.5);
+        streak += lampLight(vPos.xz + dir*(fi*1.3) + vec2(j, -j)) * (1.1 - fi/5.2);
       }
-      color += streak * (0.11 + 0.17*pud) * w;
-      float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.0);
-      color += uSkyCol * w * (0.07 + pud*(0.12 + fres*0.6));
+      color += streak * (0.1 + 0.16*pud + 0.15*ring) * w;
+      // the sky with its clouds lies in the puddles, and there is a little of it on the rest, more where one looks at it flat
+      float cloud = pud > 0.0 ? textureLod(uTex, vec3((vPos.xz + R.xz*24.0)*0.021 + uTime*0.004, ${L.CLOUDS}.0), 0.0).r : 0.5;
+      color += uSkyCol * w * (0.03 + 0.35*(1.0 - V.y) + pud*clamp(1.3*cloud - 0.36, 0.06, 0.6) + 0.3*ring);
       color += uSunCol * pow(max(dot(R, uSunDir), 0.0), 60.0) * w * pud * sh;
     }
+#endif
   } else if (vMat == 7) {
     color = base * (0.85 + vState.x*4.0);
   } else if (vMat == 8) {
@@ -260,7 +316,7 @@ void main() {
 #ifdef STATIC
   } else if (vMat == 14 && (vLayer == ${L.GRASS} || vLayer == ${L.RAPE} || vLayer == ${L.WHEAT})) {
     // what grows on the ground: slow clouds make it juicy here and dry there
-    vec4 n = clamp((texture(uTex, vec3(vPos.xz*0.0117, ${L.CLOUDS}.0)) - 0.5)*2.6 + 0.5, 0.0, 1.0);
+    vec4 n = clamp((textureLod(uTex, vec3(vPos.xz*0.0117, ${L.CLOUDS}.0), 0.0) - 0.5)*2.6 + 0.5, 0.0, 1.0);
     vec3 g = tex.rgb;
     if (vLayer == ${L.GRASS}) {
       // a lawn is worn through in places, tufts and flowers grow where nobody mows
@@ -271,21 +327,23 @@ void main() {
       if (h > 0.5) q.x = 1.0 - q.x;
       if (fract(h*8.0) > 0.5) q.y = 1.0 - q.y;
       if (fract(h*32.0) > 0.5) q = q.yx;
-      vec4 t = texture(uTex, vec3(q, ${L.TUFTS}.0));
-      float worn = n.g*0.7 + n.a*0.5, bare = smoothstep(1.0, 1.12, worn + (g.g - 0.48)*1.1);
-      vec3 soil = vec3(0.47, 0.41, 0.30)*(0.35 + 1.5*g.g);
+      vec4 t = textureLod(uTex, vec3(q, ${L.TUFTS}.0), lod - 0.2);
+      // (round a path it is worn by everybody who steps off it, see ground() in city.ts)
+      float worn = n.g*0.7 + n.a*0.5, bare = smoothstep(1.0, 1.12, worn + vState.y*1.05 + (g.g - 0.48)*1.1);
+      vec3 soil = vec3(0.465, 0.41, 0.31)*(0.35 + 1.5*g.g);
       g = mix(g, t.rgb, t.a*smoothstep(0.35, 0.6, n.b)*(1.0 - bare));
       g *= mix(vec3(0.84, 0.96, 0.82), vec3(1.20, 1.08, 1.0), clamp(n.r + 0.6*smoothstep(0.7, 1.0, worn), 0.0, 1.3)) * (0.93 + 0.14*n.a);
-      g = mix(g, soil, bare*(0.8 - 0.45*uNight));
+      g = mix(g, soil, bare*mix(0.8 - 0.45*uNight, 1.0, vState.y));
     } else {
       // a field has the tracks of a tractor in it, and nobody here drives straight
       float wheel = abs(abs(fract((vPos.z + n.b*2.4 + n.a*0.5)/15.0) - 0.5)*15.0 - 0.95);
       g *= (0.84 + 0.2*n.r + 0.1*n.a) * (1.0 - 0.3*smoothstep(0.5, 0.1, wheel + (g.g - 0.6)*0.5));
     }
-    color = g * vCol * light * (1.0 - 0.18*uWet);
-#endif
+    color = g * vCol * light * (0.9 - 0.16*uWet);
   } else if (vMat == 14) {
-    color *= (0.84 + 0.32*noise(vPos.xz*0.07)) * (1.0 - 0.18*uWet);
+    vec4 n = textureLod(uTex, vec3(vPos.xz*0.0117, ${L.CLOUDS}.0), 0.0);
+    color *= (0.66 + 0.24*n.r + 0.24*n.a) * (1.0 - 0.18*uWet);
+#endif
   }
   float f = smoothstep(uFog.x, uFog.y, distance(vPos.xz, uTarget.xz));
   outColor = vec4(mix(color, uFogCol, f), 1.0);
@@ -309,6 +367,12 @@ void main() {
   vC = iC;
   vKind = iA.w;
   vec2 world = iA.xy + aCorner * iA.z;
+  // kind 2 is the foot of something: iB is half its size, how round it is and how dark, iA.z how far round it the ground is darker, iC which way it faces
+  if (iA.w > 1.5) {
+    vRel = aCorner * (iB.xy + iB.z + iA.z);
+    vC.w = iA.z;
+    world = iA.xy + vec2(iC.x*vRel.x - iC.y*vRel.y, iC.y*vRel.x + iC.x*vRel.y);
+  }
   gl_Position = vec4((world - uLightArea.xy) * uLightArea.zw * 2.0 - 1.0, 0.0, 1.0);
 }
 `;
@@ -319,6 +383,11 @@ flat in vec4 vC;
 flat in float vKind;
 out vec4 o;
 void main() {
+  if (vKind > 1.5) {
+    float s = 1.0 - clamp((length(max(abs(vRel) - vB.xy, 0.0)) - vB.z) / vC.w, 0.0, 1.0);
+    o = vec4(0.0, 0.0, 0.0, 1.0 - vB.w*s*s);
+    return;
+  }
   float d = length(vRel);
   if (d >= 1.0) discard;
   float i = (1.0 - d) * (1.0 - d);
@@ -326,7 +395,7 @@ void main() {
     float a = dot(vRel / max(d, 0.001), vC.xy);
     i = smoothstep(vC.z, mix(vC.z, 1.0, 0.7), a) * (1.0 - d) * smoothstep(0.02, 0.2, d) * 1.6;
   }
-  o = vec4(vB.rgb * vB.a * i, 1.0);
+  o = vec4(vB.rgb * vB.a * i, 0.0);
 }
 `;
 
@@ -369,7 +438,8 @@ void main() {
     a *= max(smoothstep(edge + 0.05, edge - 0.05, r), drops * step(r, 1.0));
   }
   if (a < 0.01) discard;
-  vec3 light = mix(uGroundCol, uSkyCol, 1.0) + uSunCol * max(uSunDir.y, 0.0) * shadowAt(vPos + vec3(0.0, 0.1, 0.0)) + lampLight(vPos.xz);
+  vec4 lit = lightAt(vPos.xz);
+  vec3 light = uSkyCol*lit.a + uSunCol * max(uSunDir.y, 0.0) * shadowAt(vPos + vec3(0.0, 0.1, 0.0)) + lit.rgb;
   vec3 color = vColor.rgb * light;
   float f = smoothstep(uFog.x, uFog.y, distance(vPos.xz, uTarget.xz));
   o = vec4(mix(color, uFogCol, f) * a, a);
