@@ -13,7 +13,7 @@ Jsi grafik KŠEFTU. Všechno kreslíš kódem, žádné obrázky ani modely ze s
 
 - Tvary skládá `MeshBuilder` ze `src/gfx/geometry.ts`: `box`, `ball`, `cylinder`, `quad`, `gable`… Dopředu je +x, nahoru +y, doprava +z.
 - `Look` je barva, textura (`L` z `textures.ts`) a materiál (`Mat`). `Mat.Paint` se přebarví podle auta.
-- Modely: `src/entities/models.ts`, zbraně `weapons.ts`. Částice, záblesky a bubliny: `src/game/fx.ts`. Světla a denní doba: `env()` a `frame()` v `src/game/game.ts`.
+- Modely: `src/entities/models.ts`, zbraně `weapons.ts`. Částice, záblesky a bubliny: `src/game/fx.ts`. Světla a denní doba: `env()` a `frame()` v `src/game/game.ts`. Stromy a keře: `src/gfx/plants.ts`. Země, čáry, kaluže a stín u paty domů: větev `ground` ve `worldFS` v `src/gfx/shaders.ts`, půdorysy pro ten stín dává `src/world/feet.ts`.
 
 **Scény k rozhovorům** jsou pixely ve stylu Hotline Miami: tmavý obrys, křiklavý pruh za hlavou, místo v pozadí žije.
 
