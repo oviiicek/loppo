@@ -661,6 +661,40 @@ export class Audio {
     this.slide([190, 294, 294, 294, 240], 1.3, 'square', 0.05);
     this.noise(1.1, 1500, 'bandpass', 0.05);
   }
+  /** a flock goes up: wings clapping, thick and loud at first, then fewer of them and further off. One hiss makes all of it (and a short one is a single bird in a hurry) */
+  flutter(dist: number, dur = 1.8) {
+    if (dist > 50 || !this.gate(dur > 1 ? 'flutter' : 'flap', dur > 1 ? 0.6 : 0.15)) return;
+    const ctx = this.ctx!, t = ctx.currentTime, v = (dur > 1 ? 0.5 : 0.25) * (1 - dist / 56);
+    const hiss = ctx.createBufferSource(), band = ctx.createBiquadFilter(), claps = ctx.createGain();
+    hiss.buffer = this.noiseBuf;
+    hiss.loop = true;
+    band.type = 'bandpass';
+    band.Q.value = 0.9;
+    band.frequency.setValueAtTime(1500, t);
+    band.frequency.exponentialRampToValueAtTime(620, t + dur);
+    claps.gain.setValueAtTime(0, t);
+    for (let at = 0.01; at < dur; at += (0.02 + Math.random() * 0.03) * (1 + at)) {
+      claps.gain.setValueAtTime(v * (1 - at / dur) * (0.45 + Math.random() * 0.55), t + at);
+      claps.gain.setTargetAtTime(0, t + at, 0.011);
+    }
+    hiss.connect(band).connect(claps).connect(this.sfx);
+    hiss.start(t, Math.random() * 0.9);
+    hiss.stop(t + dur + 0.1);
+  }
+  /** left in peace they mutter: a rolled r, and then the coo */
+  coo(dist: number) {
+    if (dist > 14 || !this.gate('coo', 1.4)) return;
+    const v = 0.045 * (1 - dist / 16), up = 0.9 + Math.random() * 0.2;
+    for (let i = 0; i < 5; i++) this.slide([300 * up, 380 * up], 0.045, 'triangle', v * 0.8, i * 0.05);
+    this.slide([360 * up, 470 * up, 430 * up, 350 * up], 0.42, 'triangle', v, 0.27);
+  }
+  /** one of them was too slow: a cushion bursts */
+  poof(dist: number) {
+    if (dist > 40 || !this.gate('poof', 0.07)) return;
+    const v = 1 - dist / 46;
+    this.noise(0.22, 900, 'lowpass', 0.9 * v);
+    this.noise(0.35, 2600, 'bandpass', 0.16 * v, 0.04);
+  }
 
   /** a slide whistle, for things that fall off */
   fall() {
