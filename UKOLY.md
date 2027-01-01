@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-- 2027-01-01 20:00: hezčí grafika podruhé. Partu ze 13:45 usekl v 15:21 limit, teď její práci dodělává a vydává směna z hodin: stromy a tráva, silnice, světlo, stín u paty domů, náměstí s trhem a hejna holubů. Záloha je v `kseft-agenti`. Sahá na `src/gfx/`, `src/world/`, `env()` v `src/game/game.ts`, `src/game/gas.ts` a `src/audio/audio.ts`.
+nic
 
 ## Fronta
 
@@ -37,3 +37,4 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 - 2026-12-28: zákazník taxíku si může říct i o zahrádky a 19 hlášek ke krtkům má hlas (29a3017, c24d3c1). Majitel dovolil vydávat nové hlášky dřív, než mají hlas, a směna, kterou pustí ručně, si má najít práci, i když jiná ještě běží.
 - 2027-01-01: hra je v Androidu opravdová appka, ne web v krabici (dvě předchozí party u toho usnuly). Postup si ukládá sama a hned, zálohuje se s telefonem, a když jí Android sebere paměť, vrátí se do menu s POKRAČOVAT místo pádu (1d05b96). Hlasy a písničky jsou obyčejné soubory a čte se jen ta, co má zaznít: písnička v autě začne za 0,2 s místo 0,7 s a appka si vezme půlku paměti (377bbe6). Měřeno v Chromu na počítači, na skutečném telefonu to nikdo nezkoušel.
 - 2027-01-01: hlášky se přestaly tak brzo opakovat. Přibylo jich devadesát: na každé auto má Tonda aspoň šest (na hasiče měl jednu), nové mají strážníci, řidiči, chodci i zadýchaný Tonda (f663487, 2184039). Hra si teď pamatuje i to, co zaznělo v rozhovoru, takže strážník a bezďák odpovědi střídají (cf58f03). Strážník vyhozený z policejního auta už nemlčí: tři vteřiny leží vedle auta, říká svoje a nesebere tě dřív, než šlápneš na plyn (77bea4e). Hlasy dopadly dobře (průměr 0,95), poslechem je nikdo nekontroloval.
+- 2027-01-01: město vypadá líp. Stromy, tráva, silnice, dlažba, střechy, kaluže i světlo podle denní doby jsou nakreslené znovu a domy mají u paty měkký stín (164ac32, 58d2652). Náměstí už není prázdné: trh s cedulemi, záhony, kachna v kašně, pomník neznámému řidiči, hlídané parkoviště a taxíky k mání (ba47729). Na náměstí, u kostela, u nádraží a v parku chodí holubi, do kterých se dá vběhnout (cb0e62f). Policejní auta se mezi stánky naučila trefit, první verze náměstí jim to vzala (534ad22), a na světlé zemi jsou zase vidět tlačítka a návod v menu (07a5c37, c5162c6). Snímek na ulici stojí míň než dřív, na náměstí asi o 10 až 20 % víc. Na skutečném telefonu to nikdo neměřil a zvuky holubů nikdo neslyšel. Ráno u toho parta usnula, odpoledne ji usekl limit hodinu a půl po tom, co najala tři lidi naráz.
