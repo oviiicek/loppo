@@ -161,7 +161,7 @@ export class MeshBuilder {
     }
   }
 
-  /** lumpy low-poly ball (tree crowns, heads, domes) */
+  /** lumpy low-poly ball (heads, domes; for anything with leaves see plants.ts) */
   ball(cx: number, cy: number, cz: number, rx: number, ry: number, rz: number, look: Look, seg = 7, rings = 5, lump = 0) {
     const pt = (i: number, j: number): P3 => {
       const th = (j / rings) * Math.PI;
@@ -202,6 +202,34 @@ export class MeshBuilder {
     this.tri([x1, y, z1], [x1, y, z0], apex, look, [0, 0, (z1 - z0) / 2, 0, (z1 - z0) / 4, h / 2]);
     this.tri([x1, y, z0], [x0, y, z0], apex, look, [0, 0, (x1 - x0) / 2, 0, (x1 - x0) / 4, h / 2]);
     this.tri([x0, y, z0], [x0, y, z1], apex, look, [0, 0, (z1 - z0) / 2, 0, (z1 - z0) / 4, h / 2]);
+  }
+
+  /**
+   * A copy of something built round the origin, turned and sized. Its leaves take their colour from two: `deep` is the
+   * inside of the crown, `tip` the ends in the sun, and the red of a leaf says how far between them it is
+   * (a plant that is not just red keeps its own, so does everything else).
+   */
+  stamp(from: MeshBuilder, x: number, z: number, s: number, yaw: number, deep: number, tip: number) {
+    this.grow(from.count);
+    const first = this.count * STRIDE, c = Math.cos(yaw), q = Math.sin(yaw);
+    // (one more than 127 would come out as -128 and face the other way)
+    const byte = (v: number) => Math.max(-127, Math.min(127, Math.round(v)));
+    this.u.set(from.data(), first);
+    for (let o = first; o < first + from.count * STRIDE; o += STRIDE) {
+      const f = o >> 2, px = this.f[f] * s, pz = this.f[f + 2] * s, nx = this.s[o + 12], nz = this.s[o + 14];
+      this.f[f] = x + c * px - q * pz;
+      this.f[f + 1] *= s;
+      this.f[f + 2] = z + q * px + c * pz;
+      this.s[o + 12] = byte(c * nx - q * nz);
+      this.s[o + 14] = byte(q * nx + c * nz);
+      if (this.u[o + 29] !== Mat.Foliage || this.u[o + 25]) continue;
+      // (leaves are as big on a small tree as on a large one)
+      this.f[f + 4] *= s;
+      this.f[f + 5] *= s;
+      const t = this.u[o + 24] / 255;
+      for (let k = 0; k < 3; k++) this.u[o + 24 + k] = ((deep >> (16 - k * 8)) & 255) * (1 - t) + ((tip >> (16 - k * 8)) & 255) * t;
+    }
+    this.count += from.count;
   }
 
   /** (a view, not a copy: the town has tens of megabytes) */

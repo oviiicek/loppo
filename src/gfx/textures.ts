@@ -26,8 +26,11 @@ export const L = {
   CONCRETE: 21,
   BALLAST: 22,
   WOOD: 23,
+  LEAVES: 24,
+  TUFTS: 25,
+  CLOUDS: 26,
 } as const;
-const LAYERS = 24;
+const LAYERS = 27;
 export const TEX_SIZE = 256;
 
 type Ctx = CanvasRenderingContext2D;
@@ -63,6 +66,48 @@ function blotches(c: Ctx, rng: Rng, n: number, col: string, rmin: number, rmax: 
         c.fillRect(x + dx - r, y + dy - r, r * 2, r * 2);
       }
   }
+}
+
+/** tileable blades of grass: one path for each shade, or the start-up would feel it */
+function blades(c: Ctx, rng: Rng, n: number, cols: string[], min: number, max: number) {
+  c.lineWidth = 1;
+  for (const col of cols) {
+    c.strokeStyle = col;
+    c.beginPath();
+    for (let i = 0; i < n; i++) {
+      const x = rng.range(0, S), y = rng.range(0, S), a = rng.range(0, 6.283), l = rng.range(min, max), dx = Math.cos(a) * l, dy = Math.sin(a) * l;
+      for (const ox of x + dx > S ? [0, -S] : x + dx < 0 ? [0, S] : [0])
+        for (const oy of y + dy > S ? [0, -S] : y + dy < 0 ? [0, S] : [0]) {
+          c.moveTo(x + ox, y + oy);
+          c.lineTo(x + ox + dx, y + oy + dy);
+        }
+    }
+    c.stroke();
+  }
+}
+
+/** tileable clouds, 0..255: every octave has twice as many cells as the one before, and half the say */
+function clouds(rng: Rng, cells: number, octaves: number): Float32Array {
+  const out = new Float32Array(S * S), from = new Uint8Array(S), to = new Uint8Array(S), part = new Float32Array(S);
+  for (let o = 0, weight = 255 / (2 - 2 ** (1 - octaves)); o < octaves; o++, cells *= 2, weight /= 2) {
+    for (let i = 0; i < S; i++) {
+      const t = (i / S) * cells, k = Math.floor(t), f = t - k;
+      from[i] = k;
+      to[i] = (k + 1) % cells;
+      part[i] = f * f * (3 - 2 * f);
+    }
+    // first along the rows of cells, then between them
+    const rows = new Float32Array(S * cells), dot = new Float32Array(cells);
+    for (let j = 0; j < cells; j++) {
+      for (let i = 0; i < cells; i++) dot[i] = rng.next() * weight;
+      for (let x = 0; x < S; x++) rows[j * S + x] = dot[from[x]] + (dot[to[x]] - dot[from[x]]) * part[x];
+    }
+    for (let y = 0; y < S; y++) {
+      const a = from[y] * S, b = to[y] * S, f = part[y];
+      for (let x = 0; x < S; x++) out[y * S + x] += rows[a + x] + (rows[b + x] - rows[a + x]) * f;
+    }
+  }
+  return out;
 }
 
 function glassPane(c: Ctx, m: Ctx, x: number, y: number, w: number, h: number) {
@@ -135,12 +180,11 @@ const painters: Record<number, Painter> = {
         c.fillRect(x + 7, y + 5, t - 15, 4);
       }
   },
+  // a calm lawn: whatever would be seen to repeat (patches, tufts, flowers) is added by the shader out of TUFTS and CLOUDS
   [L.GRASS]: (c, _m, r) => {
-    fill(c, '#5f8f3e');
-    blotches(c, r, 24, 'rgba(46,92,34,0.55)', 18, 60);
-    blotches(c, r, 16, 'rgba(150,170,70,0.35)', 12, 44);
-    grain(c, r, 9000, ['#4c7a31', '#6c9c45', '#7aa84c', '#557f38'], 1, 3);
-    grain(c, r, 18, ['#e8e4a0', '#f2f2f2'], 2, 3);
+    fill(c, '#697b4a');
+    blades(c, r, 2000, ['#5d6e40', '#738651', '#637543', '#7d9059'], 3, 7);
+    blades(c, r, 700, ['#8a9b61', '#536434', '#a39c68'], 3, 7);
   },
   [L.DIRT]: (c, _m, r) => {
     fill(c, '#8d7153');
@@ -286,14 +330,15 @@ const painters: Record<number, Painter> = {
     grain(c, r, 5000, ['rgba(0,0,0,0.07)', 'rgba(255,255,255,0.25)'], 1, 4);
   },
   [L.RAPE]: (c, _m, r) => {
-    fill(c, '#7c9a2c');
-    grain(c, r, 2600, ['#5d7f22', '#8cab33'], 3, 6);
-    grain(c, r, 6500, ['#f4d516', '#ffe534', '#e8c70c', '#fff05a'], 2, 4.5);
+    fill(c, '#6f8a35');
+    blades(c, r, 700, ['#587329', '#86a044'], 3, 6);
+    grain(c, r, 6200, ['#dfc437', '#ecd44e', '#c9ab2a', '#f3e27a'], 1.5, 4);
   },
   [L.WHEAT]: (c, _m, r) => {
-    fill(c, '#c9a548');
-    for (let x = 0; x < S; x += 32) fill(c, 'rgba(120,88,30,0.45)', x, 0, 7, S);
-    grain(c, r, 7000, ['#d9b95a', '#b58f36', '#e6cb72', '#a6832e'], 1, 5);
+    fill(c, '#bf9d4e');
+    for (let x = 0; x < S; x += 32) fill(c, 'rgba(112,84,34,0.3)', x, 0, 9, S);
+    blades(c, r, 1700, ['#a98739', '#cfb063', '#dcc37c', '#b5934a'], 4, 8);
+    blades(c, r, 500, ['#ead79b', '#8f7030'], 4, 8);
   },
   [L.SHOP]: (c, m, r) => {
     fill(c, '#d9d3c7');
@@ -326,6 +371,73 @@ const painters: Record<number, Painter> = {
       fill(c, '#5d3f26', x + 31, 0, 1, S);
     }
     grain(c, r, 700, ['rgba(60,36,18,0.35)'], 1, 5);
+  },
+  // nearly grey, the plants bring their own greens: a dark inside and leaves over it, the later the lighter
+  [L.LEAVES]: (c, _m, r) => {
+    fill(c, '#5c6a5e');
+    const coats: [number, string, string][] = [[230, '#7d8b7c', '#8f9c8a'], [230, '#a3b09a', '#b6c2a8'], [170, '#c9d4b8', '#dde6c8'], [90, '#eff6de', '#ffffee']];
+    for (const [n, side, lit] of coats)
+      for (let i = 0; i < n; i++) {
+        const x = r.range(0, S), y = r.range(0, S), a = r.range(0, 6.283), long = r.range(15, 25), wide = long * r.range(0.26, 0.36);
+        for (const dx of x < 26 ? [0, S] : x > S - 26 ? [0, -S] : [0])
+          for (const dy of y < 26 ? [0, S] : y > S - 26 ? [0, -S] : [0]) {
+            c.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), x + dx, y + dy);
+            for (const [half, col] of [[1, side], [-1, lit]] as const) {
+              c.fillStyle = col;
+              c.beginPath();
+              c.moveTo(-long / 2, 0);
+              c.quadraticCurveTo(0, half * wide * 1.5, long / 2, 0);
+              c.fill();
+            }
+          }
+      }
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  },
+  // what grows higher than the lawn, seen from above: tufts, and flowers that keep together. The mask says where
+  [L.TUFTS]: (c, m, r) => {
+    fill(c, '#697b4a');
+    const stroke = (k: Ctx, col: string, x: number, y: number, dx: number, dy: number, w: number) => {
+      k.strokeStyle = col;
+      k.lineWidth = w;
+      k.beginPath();
+      k.moveTo(x, y);
+      k.lineTo(x + dx, y + dy);
+      k.stroke();
+    };
+    // (the shader turns every square of this another way, so nothing may cross its edge)
+    const spot = (edge: number) => r.range(edge, S - edge);
+    let near = [0, 0];
+    for (let i = 0; i < 30; i++) {
+      // (two or three together, and a bit of shade under them)
+      const mate = i % 3 ? 11 : 0, x = mate ? near[0] + r.range(-mate, mate) : spot(38), y = mate ? near[1] + r.range(-mate, mate) : spot(38), big = r.range(5, 11), n = r.int(13, 19);
+      near = [x, y];
+      stroke(c, '#45562f', x, y, big * 0.35, -big * 0.25, big * 0.8);
+      stroke(m, 'rgba(255,255,255,0.5)', x, y, big * 0.35, -big * 0.25, big * 0.8);
+      for (const [far, col, w] of [[1, '#4f6535', 2], [1, '#6c8447', 1.4], [0.9, '#8ba35a', 1]] as const)
+        for (let k = 0; k < n; k++) {
+          const a = r.range(0, 6.283), l = big * far * r.range(0.45, 1.15), ox = r.range(-2, 2), oy = r.range(-2, 2);
+          for (const [q, ink] of [[c, col], [m, '#fff']] as const) stroke(q, ink, x + ox, y + oy, Math.cos(a) * l, Math.sin(a) * l, w);
+        }
+    }
+    for (let i = 0; i < 9; i++) {
+      const x = spot(22), y = spot(22), col = r.pick(['#f6f4ea', '#f6f4ea', '#f2cf3a', '#f2cf3a', '#b78ad0']);
+      for (let k = r.int(7, 15); k > 0; k--) {
+        const a = r.range(0, 6.283), d = r.range(0, 17), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d;
+        for (const [q, ink, w] of [[c, '#4a6030', 4], [m, '#888', 4], [c, col, 2.6], [m, '#fff', 2.6]] as const) stroke(q, ink, px - w / 2, py, w, 0, w);
+      }
+    }
+  },
+  // four slow clouds in the four channels, for everything that must not look tiled
+  [L.CLOUDS]: (c, m, r) => {
+    const four = [clouds(r, 4, 4), clouds(r, 6, 4), clouds(r, 5, 3), clouds(r, 16, 3)];
+    const col = c.createImageData(S, S), mask = m.createImageData(S, S);
+    for (let i = 0, o = 0; i < S * S; i++, o += 4) {
+      for (let k = 0; k < 3; k++) col.data[o + k] = four[k][i];
+      mask.data[o] = four[3][i];
+      col.data[o + 3] = mask.data[o + 3] = 255;
+    }
+    c.putImageData(col, 0, 0);
+    m.putImageData(mask, 0, 0);
   },
 };
 

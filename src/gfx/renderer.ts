@@ -27,7 +27,7 @@ export interface Instanced {
 }
 export const INST_FLOATS = 16;
 /** a call costs more than this many vertices, so shorter gaps between the pieces of the town are drawn as well */
-const GAP = 360;
+const GAP = 720;
 const TILT = 0.4;
 export const SPRITE_FLOATS = 12;
 

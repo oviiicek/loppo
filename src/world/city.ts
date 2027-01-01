@@ -1,11 +1,12 @@
 /** builds the whole town of Vraní Brod: meshes, obstacles, roads, sidewalks and points of interest */
 import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
+import { Nursery, type Kind } from '../gfx/plants.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
 import { addHelmet, addMole } from '../entities/mole.ts';
 import { addWeapon } from '../entities/weapons.ts';
 import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
-import { BRIDGES, half, HS, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
+import { BRIDGES, half, HS, inVillage, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
 import { buildRoads, type RoadGraph } from './roads.ts';
 import { village } from './village.ts';
 
@@ -66,6 +67,9 @@ export function buildCity(christmas: boolean): City {
   const footprints: Footprint[] = [];
   const signals: City['signals'] = [];
   const roads = buildRoads();
+  const nursery = new Nursery();
+  /** everything that grows, planted last, see the end */
+  const green: [x: number, z: number, plant: (m: MeshBuilder) => void][] = [];
 
   const mb = (x: number, z: number) =>
     meshes[Math.min(NCH - 1, Math.max(0, Math.floor(z / CHUNK))) * NCH + Math.min(NCH - 1, Math.max(0, Math.floor(x / CHUNK)))];
@@ -110,28 +114,25 @@ export function buildCity(christmas: boolean): City {
   const shopDoors: Record<string, { x: number; z: number }> = {};
 
   // ---------- small props ----------
+  // (each of these asks the dice once and no more, or the whole town behind them would be built differently)
   const tree = (x: number, z: number, s = 1, solid = true) => {
-    const m = mb(x, z);
-    const green = rng.pick([0x5f9a3c, 0x72ab46, 0x4f8c38, 0x86b445, 0x5e9650]);
-    m.cylinder(x, z, 0, 2.6 * s, 0.26 * s, 0.18 * s, 6, { col: 0x6b4a32, layer: L.WOOD }, false);
-    const look: Look = { col: green, layer: L.PLASTER, mat: Mat.Foliage, extra: 180 };
-    m.ball(x, 3.9 * s, z, 2.0 * s, 1.7 * s, 2.0 * s, look, 7, 5, 0.18);
-    m.ball(x + 1.0 * s, 3.2 * s, z + 0.5 * s, 1.2 * s, 1.0 * s, 1.2 * s, look, 6, 4, 0.2);
-    m.ball(x - 0.7 * s, 4.9 * s, z - 0.4 * s, 1.1 * s, 1.0 * s, 1.1 * s, { ...look, col: green + 0x101000, extra: 255 }, 6, 4, 0.2);
+    const die = rng.next();
+    const kind: Kind = s < 0.68 ? (inVillage(x, z) || die > 0.7 ? 'plum' : 'apple')
+      : die < 0.5 && Math.abs(x - (RIVER.x0 + RIVER.x1) / 2) < 40 ? 'willow'
+      : die < 0.34 ? 'lime' : die < 0.6 ? 'maple' : die < 0.84 ? 'birch' : die < 0.93 ? 'gold' : 'copper';
+    green.push([x, z, (m) => nursery.tree(m, x, z, s, kind)]);
     if (solid) col.circle(x, z, 0.35 * s);
   };
   const spruce = (x: number, z: number, s = 1, solid = true) => {
-    const m = mb(x, z);
-    const green = rng.pick([0x35683f, 0x2e5b37, 0x3f7646, 0x366b45]);
-    m.cylinder(x, z, 0, 1.4 * s, 0.25 * s, 0.2 * s, 5, { col: 0x5a3d2a, layer: L.WOOD }, false);
-    for (let i = 0; i < 3; i++) {
-      const y = (1.0 + i * 1.6) * s, r = (2.3 - i * 0.55) * s;
-      m.cylinder(x, z, y, y + 2.4 * s, r, 0, 7, { col: green + i * 0x060a04, layer: L.PLASTER, mat: Mat.Foliage, extra: 40 + i * 40 }, false);
-    }
+    const silver = rng.next() > 0.92;
+    green.push([x, z, (m) => nursery.spruce(m, x, z, s, silver)]);
     if (solid) col.circle(x, z, 0.4 * s);
   };
-  const bush = (x: number, z: number, s = 1) =>
-    mb(x, z).ball(x, 0.45 * s, z, 0.8 * s, 0.6 * s, 0.8 * s, { col: rng.pick([0x55903a, 0x70a340, 0x46833c]), layer: L.PLASTER, mat: Mat.Foliage, extra: 80 }, 6, 4, 0.25);
+  const bush = (x: number, z: number, s = 1) => {
+    const die = rng.next();
+    green.push([x, z, (m) => nursery.bush(m, x, z, s, die)]);
+  };
+  const crop = (x: number, z: number, h: number, deep: number, tip: number) => green.push([x, z, (m) => nursery.crop(m, x, z, h * 2, deep, tip)]);
 
   const lamp = (x: number, z: number, dx: number, dz: number, old = false) => {
     const m = mb(x, z);
@@ -461,7 +462,7 @@ export function buildCity(christmas: boolean): City {
       const k = i % 6, t = (k / 6) * Math.PI * 2 + x * 7, r = 0.35 + 0.05 * Math.sin(k * 12.9 + x * 3.1 + z * 1.7);
       return [x + Math.cos(t) * r, 0.24, z + Math.sin(t) * r];
     };
-    for (let i = 0; i < 6; i++) m.tri([x, 0.42, z], leaf(i + 1), leaf(i), look);
+    for (let i = 0; i < 6; i++) m.tri([x, 0.42, z], leaf(i + 1), leaf(i), look, [x, z, x + 0.2, z, x + 0.1, z + 0.2]);
   };
   const allotments = (b: Rect) => {
     ground(b.x0, b.z0, b.x1, b.z1, Surf.Grass);
@@ -485,7 +486,7 @@ export function buildCity(christmas: boolean): City {
           if (bz > z + d - 1) break;
           ground(x + 2, bz - 0.45, x + w - 2, bz + 0.45, Surf.Dirt, 0.025, undefined, 2, false);
           for (let px = x + 2.4; px < x + w - 2.2; px += 1.1)
-            cabbage(m, px, bz, { col: rng.pick([0x5aa03a, 0x79b84a, 0x4a8a34]), layer: L.GRASS });
+            cabbage(m, px, bz, { col: rng.pick([0x5aa03a, 0x79b84a, 0x4a8a34]), layer: L.LEAVES });
         }
         if (rng.chance(0.5)) tree(x + w - 3, z + 4, 0.55);
         if (rng.chance(0.3)) m.cylinder(x + 2, z + 3, 0, 1, 0.5, 0.5, 8, { col: 0x3a6ea8, layer: L.PLASTER });
@@ -591,16 +592,9 @@ export function buildCity(christmas: boolean): City {
     if (christmas) {
       const tx = cx - 22, tz = cz + 22;
       const t = mb(tx, tz);
-      t.cylinder(tx, tz, 0, 1.6, 0.6, 0.5, 8, { col: 0x5a3d2a, layer: L.WOOD }, false);
-      for (let i = 0; i < 5; i++) {
-        const y = 1.2 + i * 2.0, r = 4.6 - i * 0.82;
-        t.cylinder(tx, tz, y, y + 2.9, r, 0, 12, { col: 0x2c6b3c, layer: L.GRASS, mat: Mat.Foliage, extra: 20 }, false);
-      }
       const bulbs = [0xff4b3e, 0xffd23e, 0x4ecbff, 0x7dff6a, 0xfff2c8];
-      for (let i = 0; i < 130; i++) {
-        const f = i / 130, y = 1.6 + f * 9.6, r = 4.3 * (1 - f) + 0.35, a = i * 2.4;
-        t.box(tx + Math.cos(a) * r, y, tz + Math.sin(a) * r, 0.2, 0.2, 0.2, 0, { col: bulbs[i % bulbs.length], layer: L.WHITE, mat: Mat.Bulb });
-      }
+      let n = 0;
+      nursery.christmasTree(t, tx, tz, (x, y, z) => t.box(x, y, z, 0.24, 0.24, 0.24, 0, { col: bulbs[n++ % bulbs.length], layer: L.WHITE, mat: Mat.Bulb }));
       for (let k = 0; k < 5; k++) t.box(tx, 12.3, tz, 1.5, 0.25, 0.25, (k / 5) * Math.PI, { col: 0xffe36a, layer: L.WHITE, mat: Mat.Bulb });
       col.circle(tx, tz, 3.2);
       lamps.push({ x: tx, z: tz, r: 14, c: [1, 0.8, 0.45], i: 0.9 });
@@ -894,12 +888,10 @@ export function buildCity(christmas: boolean): City {
     const r = inset(b, 3);
     ground(r.x0, r.z0, r.x1, r.z1, Surf.Field, 0.03, { layer, col: c, mat: Mat.Soft }, 6);
     // low crops as tufts so the field has some depth
-    const m = (x: number, z: number) => mb(x, z);
     for (let i = 0; i < ((r.x1 - r.x0) * (r.z1 - r.z0)) / 22; i++) {
-      const x = rng.range(r.x0 + 1, r.x1 - 1), z = rng.range(r.z0 + 1, r.z1 - 1);
-      const h = rng.range(0.35, 0.6);
-      const look: Look = { col: layer === L.RAPE ? 0xf6dc2a : 0xd8b85a, layer: L.GRASS, mat: Mat.Foliage, extra: 140 };
-      m(x, z).cylinder(x, z, 0, h, 0.75, 0.25, 5, look);
+      const x = rng.range(r.x0 + 1, r.x1 - 1), z = rng.range(r.z0 + 1, r.z1 - 1), h = rng.range(0.35, 0.6);
+      if (layer === L.RAPE) crop(x, z, h, 0x4f7020, 0xffe93c);
+      else crop(x, z, h, 0xa5803a, 0xffe79a);
     }
   };
 
@@ -1319,7 +1311,7 @@ export function buildCity(christmas: boolean): City {
   riverside(block(1, 0), 0);
   brewery(block(2, 0));
   cemetery(block(3, 0));
-  village({ mb, ground, house, tree, bush, bench, fence, board, foot, col, parking, walks, lamps }, block(4, 0), block(5, 0));
+  village({ mb, ground, house, tree, bush, crop, bench, fence, board, foot, col, parking, walks, lamps }, block(4, 0), block(5, 0));
   meadow(block(6, 0));
 
   familyBlock(block(0, 1));
@@ -1550,7 +1542,7 @@ export function buildCity(christmas: boolean): City {
     for (let k = 0; k < 12; k++) {
       const t = r.range(0.04, 0.96), side = k % 4;
       const x = side === 2 ? bed.x0 + 0.5 : side === 3 ? bed.x1 - 0.5 : bed.x0 + (bed.x1 - bed.x0) * t, z = side === 0 ? bed.z0 + 0.45 : side === 1 ? bed.z1 - 0.45 : bed.z0 + (bed.z1 - bed.z0) * t;
-      m.cylinder(x, z, 0.14, 0.62, 0.34, 0.04, 5, { col: 0x4f9a34, layer: L.PLASTER, mat: Mat.Foliage, extra: 60 }, false);
+      crop(x, z, 0.3, 0x2f6a22, 0x8fd04e);
     }
 
     // the hut: moles go in at one window, kebab comes out at the other
@@ -1607,6 +1599,11 @@ export function buildCity(christmas: boolean): City {
     place('krtci', 'Výkup krtků', 60, 610.6);
     place('kebab6', 'KEBAB MASO JE MÍSTNÍ', 66.7, 606);
   }
+
+  // neighbours one after another, in strips no wider than a piece of the town may be: a frame gets them in a few long runs
+  const strip = (z: number) => Math.floor(z / (CHUNK / 9));
+  green.sort((a, b) => strip(a[1]) - strip(b[1]) || a[0] - b[0]);
+  for (const [x, z, plant] of green) plant(mb(x, z));
 
   const chunks = meshes.map((m, k) => ({
     data: m.data(),

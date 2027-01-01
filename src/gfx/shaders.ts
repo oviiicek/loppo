@@ -1,3 +1,5 @@
+import { L } from './textures.ts';
+
 const HEAD = `#version 300 es
 precision highp float;
 precision highp int;
@@ -178,7 +180,7 @@ void main() {
   else tex = texture(uTex, vec3(vUv, float(vLayer)));
   vec3 base = tex.rgb * vCol;
   float NdL = max(dot(N, uSunDir), 0.0);
-  float sh = NdL > 0.0 ? shadowAt(vPos + N*0.14) : 0.0;
+  float sh = NdL > 0.0 || vMat == 5 ? shadowAt(vPos + N*(vMat == 5 ? 0.3 : 0.14)) : 0.0;
   vec3 amb = mix(uGroundCol, uSkyCol, N.y*0.5 + 0.5);
   float ao = N.y > 0.5 ? 1.0 : mix(0.62, 1.0, smoothstep(0.0, 3.2, vPos.y));
   vec3 lm = lampLight(vPos.xz + N.xz*1.2) * (1.0 - smoothstep(3.0, 11.0, vPos.y));
@@ -214,6 +216,15 @@ void main() {
     color = mix(color, mix(uGroundCol, uSkyCol*1.8, clamp(Rw.y, 0.0, 1.0)), fres);
     color += uSunCol * pow(max(dot(Rw, uSunDir), 0.0), 140.0) * 4.0 * sh;
     color += lampLight(vPos.xz + normalize(vPos.xz - uCamPos.xz)*3.0 + Nw.xz*9.0) * 0.9;
+#ifdef STATIC
+  } else if (vMat == 5) {
+    // (only the town has anything that grows, the programs of cars and people go without it)
+    // leaves: the sun goes some way round a crown and through it, and no leaf throws a really black shadow on another
+    float w = clamp(dot(N, uSunDir)*0.64 + 0.36, 0.0, 1.0);
+    w *= w * (0.3 + 0.7*sh);
+    color = base * (amb*ao + uSunCol*w*(1.25 + 0.85*uNight) + lm*(0.6 + 0.4*clamp(N.y + 0.4, 0.0, 1.0)));
+    color += base * uSunCol * vec3(0.5, 0.42, 0.05) * (w*w);
+#endif
   } else if (vMat == 6) {
     // large soft variation so long roads do not look tiled
     color *= 0.9 + 0.2*noise(vPos.xz*0.11);
@@ -246,6 +257,33 @@ void main() {
     color += sky*0.09 + uSunCol*glint*0.8 + vec3(pow(max(1.0 - V.y, 0.0), 3.0))*uSkyCol*0.3;
   } else if (vMat == 13) {
     color = base * 2.2;
+#ifdef STATIC
+  } else if (vMat == 14 && (vLayer == ${L.GRASS} || vLayer == ${L.RAPE} || vLayer == ${L.WHEAT})) {
+    // what grows on the ground: slow clouds make it juicy here and dry there
+    vec4 n = clamp((texture(uTex, vec3(vPos.xz*0.0117, ${L.CLOUDS}.0)) - 0.5)*2.6 + 0.5, 0.0, 1.0);
+    vec3 g = tex.rgb;
+    if (vLayer == ${L.GRASS}) {
+      // a lawn is worn through in places, tufts and flowers grow where nobody mows
+      // (every square of them is turned another way, or the same flowers would come round again and again)
+      vec2 q = mat2(0.8, 0.6, -0.6, 0.8)*vPos.xz*0.096, c = floor(q);
+      float h = hash(c);
+      q -= c;
+      if (h > 0.5) q.x = 1.0 - q.x;
+      if (fract(h*8.0) > 0.5) q.y = 1.0 - q.y;
+      if (fract(h*32.0) > 0.5) q = q.yx;
+      vec4 t = texture(uTex, vec3(q, ${L.TUFTS}.0));
+      float worn = n.g*0.7 + n.a*0.5, bare = smoothstep(1.0, 1.12, worn + (g.g - 0.48)*1.1);
+      vec3 soil = vec3(0.47, 0.41, 0.30)*(0.35 + 1.5*g.g);
+      g = mix(g, t.rgb, t.a*smoothstep(0.35, 0.6, n.b)*(1.0 - bare));
+      g *= mix(vec3(0.84, 0.96, 0.82), vec3(1.20, 1.08, 1.0), clamp(n.r + 0.6*smoothstep(0.7, 1.0, worn), 0.0, 1.3)) * (0.93 + 0.14*n.a);
+      g = mix(g, soil, bare*(0.8 - 0.45*uNight));
+    } else {
+      // a field has the tracks of a tractor in it, and nobody here drives straight
+      float wheel = abs(abs(fract((vPos.z + n.b*2.4 + n.a*0.5)/15.0) - 0.5)*15.0 - 0.95);
+      g *= (0.84 + 0.2*n.r + 0.1*n.a) * (1.0 - 0.3*smoothstep(0.5, 0.1, wheel + (g.g - 0.6)*0.5));
+    }
+    color = g * vCol * light * (1.0 - 0.18*uWet);
+#endif
   } else if (vMat == 14) {
     color *= (0.84 + 0.32*noise(vPos.xz*0.07)) * (1.0 - 0.18*uWet);
   }
