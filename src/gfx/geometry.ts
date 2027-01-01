@@ -23,6 +23,8 @@ export const enum Mat {
   Soft = 14,
   /** poles and the like: too thin to hide anyone, so never cut away */
   Thin = 15,
+  /** a line painted on the road; flat() tells its corners where they are, for its edges wear off first */
+  Line = 16,
 }
 
 export interface Look {
@@ -109,9 +111,16 @@ export class MeshBuilder {
     this.vertex(d[0], d[1], d[2], nx, ny, nz, u0, v1, look);
   }
 
-  /** horizontal face looking up; textures are mapped in world space */
-  flat(x0: number, z0: number, x1: number, z1: number, y: number, look: Look, tile = 4) {
+  /** horizontal face looking up; textures are mapped in world space. `tell` gives two numbers (0..1) to each corner, see vState in worldVS */
+  flat(x0: number, z0: number, x1: number, z1: number, y: number, look: Look, tile = 4, tell?: (x: number, z: number) => [number, number]) {
     this.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], look, x0 / tile, -z1 / tile, x1 / tile, -z0 / tile);
+    if (!tell) return;
+    for (let o = (this.count - 6) * STRIDE; o < this.count * STRIDE; o += STRIDE) {
+      // (the numbers of the vertex are only nearly those that were put in)
+      const [a, b] = tell(Math.abs(this.f[o >> 2] - x0) < Math.abs(this.f[o >> 2] - x1) ? x0 : x1, Math.abs(this.f[(o >> 2) + 2] - z0) < Math.abs(this.f[(o >> 2) + 2] - z1) ? z0 : z1);
+      this.u[o + 30] = Math.round(a * 255);
+      this.u[o + 31] = Math.round(b * 255);
+    }
   }
 
   /** vertical wall from a to b (a is left when seen from outside) with whole texture repeats */
@@ -177,19 +186,30 @@ export class MeshBuilder {
       }
   }
 
-  /** pitched roof over a rectangle; ridge runs along 'x' or 'z' */
+  /** pitched roof over a rectangle; ridge runs along 'x' or 'z'. Four metres of tiles to a picture */
   gable(x0: number, z0: number, x1: number, z1: number, y: number, h: number, axis: 'x' | 'z', over: number, roof: Look, gableWall: Look) {
     const X0 = x0 - over, X1 = x1 + over, Z0 = z0 - over, Z1 = z1 + over;
+    // tiles of their own go over the ridge, one after another along it
+    const cap: Look = { ...roof, col: [16, 8, 0].reduce((c, k) => c | (Math.min(255, (((roof.col ?? 0xffffff) >> k) & 255) * 1.22) << k), 0) }, top = y + h + 0.12;
+    const ridge = (a: P3, b: P3, c: P3, d: P3) => {
+      const v = Math.hypot(b[0] - a[0], b[2] - a[2]) / 4;
+      this.tri(a, b, c, cap, [0.52, 0, 0.52, v, 0.57, v]);
+      this.tri(a, c, d, cap, [0.52, 0, 0.57, v, 0.57, 0]);
+    };
     if (axis === 'x') {
       const zm = (z0 + z1) / 2, sl = Math.hypot(h, (Z1 - Z0) / 2);
-      this.quad([X0, y, Z1], [X1, y, Z1], [X1, y + h, zm], [X0, y + h, zm], roof, 0, 0, (X1 - X0) / 2, sl / 2);
-      this.quad([X1, y, Z0], [X0, y, Z0], [X0, y + h, zm], [X1, y + h, zm], roof, 0, 0, (X1 - X0) / 2, sl / 2);
+      this.quad([X0, y, Z1], [X1, y, Z1], [X1, y + h, zm], [X0, y + h, zm], roof, 0, 0, (X1 - X0) / 4, sl / 4);
+      this.quad([X1, y, Z0], [X0, y, Z0], [X0, y + h, zm], [X1, y + h, zm], roof, 0, 0, (X1 - X0) / 4, sl / 4);
+      ridge([X0, top - 0.16, zm + 0.22], [X1, top - 0.16, zm + 0.22], [X1, top, zm], [X0, top, zm]);
+      ridge([X1, top - 0.16, zm - 0.22], [X0, top - 0.16, zm - 0.22], [X0, top, zm], [X1, top, zm]);
       this.tri([x1, y, z1], [x1, y, z0], [x1, y + h, zm], gableWall);
       this.tri([x0, y, z0], [x0, y, z1], [x0, y + h, zm], gableWall);
     } else {
       const xm = (x0 + x1) / 2, sl = Math.hypot(h, (X1 - X0) / 2);
-      this.quad([X1, y, Z1], [X1, y, Z0], [xm, y + h, Z0], [xm, y + h, Z1], roof, 0, 0, (Z1 - Z0) / 2, sl / 2);
-      this.quad([X0, y, Z0], [X0, y, Z1], [xm, y + h, Z1], [xm, y + h, Z0], roof, 0, 0, (Z1 - Z0) / 2, sl / 2);
+      this.quad([X1, y, Z1], [X1, y, Z0], [xm, y + h, Z0], [xm, y + h, Z1], roof, 0, 0, (Z1 - Z0) / 4, sl / 4);
+      this.quad([X0, y, Z0], [X0, y, Z1], [xm, y + h, Z1], [xm, y + h, Z0], roof, 0, 0, (Z1 - Z0) / 4, sl / 4);
+      ridge([xm + 0.22, top - 0.16, Z1], [xm + 0.22, top - 0.16, Z0], [xm, top, Z0], [xm, top, Z1]);
+      ridge([xm - 0.22, top - 0.16, Z0], [xm - 0.22, top - 0.16, Z1], [xm, top, Z1], [xm, top, Z0]);
       this.tri([x0, y, z1], [x1, y, z1], [xm, y + h, z1], gableWall);
       this.tri([x1, y, z0], [x0, y, z0], [xm, y + h, z0], gableWall);
     }
@@ -198,10 +218,11 @@ export class MeshBuilder {
   /** four sided pointed roof */
   pyramid(x0: number, z0: number, x1: number, z1: number, y: number, h: number, look: Look) {
     const apex: P3 = [(x0 + x1) / 2, y + h, (z0 + z1) / 2];
-    this.tri([x0, y, z1], [x1, y, z1], apex, look, [0, 0, (x1 - x0) / 2, 0, (x1 - x0) / 4, h / 2]);
-    this.tri([x1, y, z1], [x1, y, z0], apex, look, [0, 0, (z1 - z0) / 2, 0, (z1 - z0) / 4, h / 2]);
-    this.tri([x1, y, z0], [x0, y, z0], apex, look, [0, 0, (x1 - x0) / 2, 0, (x1 - x0) / 4, h / 2]);
-    this.tri([x0, y, z0], [x0, y, z1], apex, look, [0, 0, (z1 - z0) / 2, 0, (z1 - z0) / 4, h / 2]);
+    const along = (x1 - x0) / 4, deep = (z1 - z0) / 4, up = (half: number) => Math.hypot(h, half) / 4;
+    this.tri([x0, y, z1], [x1, y, z1], apex, look, [0, 0, along, 0, along / 2, up(deep * 2)]);
+    this.tri([x1, y, z1], [x1, y, z0], apex, look, [0, 0, deep, 0, deep / 2, up(along * 2)]);
+    this.tri([x1, y, z0], [x0, y, z0], apex, look, [0, 0, along, 0, along / 2, up(deep * 2)]);
+    this.tri([x0, y, z0], [x0, y, z1], apex, look, [0, 0, deep, 0, deep / 2, up(along * 2)]);
   }
 
   /**

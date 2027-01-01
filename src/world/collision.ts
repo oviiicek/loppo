@@ -6,8 +6,8 @@ const CELL = 10;
 
 export class Collision {
   private n: number;
-  private boxes: Box[] = [];
-  private circles: Circle[] = [];
+  readonly boxes: Box[] = [];
+  readonly circles: Circle[] = [];
   private boxCells: number[][];
   private circleCells: number[][];
   readonly size: number;

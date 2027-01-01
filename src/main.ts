@@ -16,6 +16,7 @@ import { watchUpdates } from './ui/updates.ts';
 import { pick } from './core/rng.ts';
 import * as store from './core/store.ts';
 import { buildCity } from './world/city.ts';
+import { feet } from './world/feet.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -60,6 +61,7 @@ async function boot() {
   const canvas = $<HTMLCanvasElement>('gl');
   const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns());
   for (const c of city.chunks) renderer.addChunk(c.data, c.minX, c.minZ, c.maxX, c.maxZ);
+  renderer.feet = feet(city.col, city.surf);
   const inst: Instances = {
     vehicles: Object.fromEntries(types.map((t, i) => [t, renderer.addInstanced(meshes[i], 'vehicle', 40)])) as Record<VehicleType, Instanced>,
     person: renderer.addInstanced(buildPerson(), 'person', 96),
