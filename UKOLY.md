@@ -4,16 +4,17 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2027-01-01 08:15: majitel chce hezčí grafiku. Šéf v chatu nechává předělat stromy, keře a trávu, pak povrchy, stín u paty domů a světlo, a oživit prázdné náměstí. Sahá na `src/gfx/`, `src/world/city.ts` a `env()` v `src/game/game.ts`.
 
 ## Fronta
 
 1. **Nový úkol příběhu.** Až bude vydaná větev `kseft-napady` z jiného chatu (čtyři nové úkoly a hrob s výhledem). Do té doby přeskočit, sahalo by se na stejné soubory.
-2. **Hlášky, které se brzo opakují.** Krátké seznamy v `src/game/dialogue.ts`, na které hráč naráží často, doplnit aspoň na šest: Tonda má k hasičskému autu jednu, policajt na pozdrav dvě, řidiči při útěku z auta dvě.
-3. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
-4. **Zbytky po úklidu nápisů.** Na úplně malém displeji (568 × 320) zakrývá INTERAKCE konec dlouhého stavu úkolu a v obchodě se k tlačítku ZAVŘÍT musí posunout. (Našel tester.)
-5. **Důchodci, které nesrazil.** „Sražení důchodci“ v pauze přibývají i za cizí auta a za tramvaj. Počítat se má jen to, co srazil Tonda. (Našel programátor. `knock()` v `src/game/peds.ts` volá `runOver()` pro každé auto a `rail.ts`.)
-6. **Starý telefon visí na „Stavím Vraní Brod…“.** Když je Android System WebView starší než verze 80, hra se nenačte a nic neřekne. Má poradit aktualizaci v Obchodě Play. Musí to říct krátký skript ve starém JavaScriptu přímo v `src/index.html`, hru takový telefon ani nepřečte. (Našel programátor.)
+2. **Uplatit strážníka se nestihne.** Když po tobě jde a otevřeš INTERAKCI, máš na výběr asi vteřinu a pak tě sebere. Dokud s ním mluvíš, má čekat, ostatní smí zatýkat dál. A když stojí policejní auto levým bokem těsně u zdi nebo u kašny, vyhozený strážník leží tři vteřiny pod ním a není vidět: hodit ho na druhou stranu. (Našel tester. `grab` v `chase()` v `src/game/peds.ts`, `enter()` v `src/game/player.ts`.)
+3. **Kolemjdoucí mají na jednu otázku jedinou odpověď.** Zeptej se téhož člověka dvakrát na práci, trpaslíka, zbraně nebo mu řekni vtip a slyšíš totéž: seznamy po třech se dělí mezi tři dabéry. Doplnit aspoň na šest `WORK`, `GNOME`, `GUNS`, `GIVE`, `REFUSE`, `RAGE`, `LAUGH`, `HOW` a k tomu strážníkovo „Domluvit?“ (`COP_CLEAN`) a bezďáka, když nic nemáš (`BUM_POOR`). Hodí se udělat najednou s bodem 4, ať robot namlouvá jen jednou. (Našel tester.)
+4. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
+5. **Zbytky po úklidu nápisů.** Na úplně malém displeji (568 × 320) zakrývá INTERAKCE konec dlouhého stavu úkolu a v obchodě se k tlačítku ZAVŘÍT musí posunout. (Našel tester.)
+6. **Důchodci, které nesrazil.** „Sražení důchodci“ v pauze přibývají i za cizí auta a za tramvaj. Počítat se má jen to, co srazil Tonda. (Našel programátor. `knock()` v `src/game/peds.ts` volá `runOver()` pro každé auto a `rail.ts`.)
+7. **Starý telefon visí na „Stavím Vraní Brod…“.** Když je Android System WebView starší než verze 80, hra se nenačte a nic neřekne. Má poradit aktualizaci v Obchodě Play. Musí to říct krátký skript ve starém JavaScriptu přímo v `src/index.html`, hru takový telefon ani nepřečte. (Našel programátor.)
 
 ## Nápady
 
@@ -35,3 +36,4 @@ nic
 - 2026-12-28: naležato je v autě konečně vidět na cestu. Střed displeje je volný: nahoře jen cíl a čas, zprávy a text písničky mluví z rádia vlevo, zbraně máš v autě vedle tlačítka RÁDIO. Bublina s řečí se vlastnímu autu vyhne a velký titulek nikomu neleží přes hlavu (743dc91). Na skutečném telefonu to nikdo nezkoušel, hlavně jak padnou zbraně do palce.
 - 2026-12-28: zákazník taxíku si může říct i o zahrádky a 19 hlášek ke krtkům má hlas (29a3017, c24d3c1). Majitel dovolil vydávat nové hlášky dřív, než mají hlas, a směna, kterou pustí ručně, si má najít práci, i když jiná ještě běží.
 - 2027-01-01: hra je v Androidu opravdová appka, ne web v krabici (dvě předchozí party u toho usnuly). Postup si ukládá sama a hned, zálohuje se s telefonem, a když jí Android sebere paměť, vrátí se do menu s POKRAČOVAT místo pádu (1d05b96). Hlasy a písničky jsou obyčejné soubory a čte se jen ta, co má zaznít: písnička v autě začne za 0,2 s místo 0,7 s a appka si vezme půlku paměti (377bbe6). Měřeno v Chromu na počítači, na skutečném telefonu to nikdo nezkoušel.
+- 2027-01-01: hlášky se přestaly tak brzo opakovat. Přibylo jich devadesát: na každé auto má Tonda aspoň šest (na hasiče měl jednu), nové mají strážníci, řidiči, chodci i zadýchaný Tonda (f663487, 2184039). Hra si teď pamatuje i to, co zaznělo v rozhovoru, takže strážník a bezďák odpovědi střídají (cf58f03). Strážník vyhozený z policejního auta už nemlčí: tři vteřiny leží vedle auta, říká svoje a nesebere tě dřív, než šlápneš na plyn (77bea4e). Hlasy dopadly dobře (průměr 0,95), poslechem je nikdo nekontroloval.

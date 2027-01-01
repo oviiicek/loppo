@@ -16,6 +16,7 @@ export interface Kit {
   }) => void;
   tree: (x: number, z: number, s?: number, solid?: boolean) => void;
   bush: (x: number, z: number, s?: number) => void;
+  crop: (x: number, z: number, h: number, deep: number, tip: number) => void;
   bench: (x: number, z: number, yaw?: number) => void;
   fence: (x0: number, z0: number, x1: number, z1: number, c?: number, h?: number) => void;
   board: (x: number, y: number, z: number, w: number, h: number, text: string, bg: string, fg?: string) => void;
@@ -219,7 +220,7 @@ export function village(k: Kit, west: Rect, east: Rect) {
   ground(E + 50, 54, east.x1 - 3, 77, Surf.Field, 0.03, { layer: L.WHEAT, mat: Mat.Soft }, 6);
   for (let i = 0; i < 40; i++) {
     const x = rng.range(E + 51, east.x1 - 4), z = rng.range(55, 76);
-    mb(x, z).cylinder(x, z, 0, rng.range(0.35, 0.6), 0.75, 0.25, 5, { col: 0xf2d27a, layer: L.WHEAT, mat: Mat.Foliage, extra: 140 });
+    k.crop(x, z, rng.range(0.35, 0.6), 0xa5803a, 0xffe79a);
   }
   {
     const x = E + 72, z = 64, m = mb(x, z);

@@ -1,5 +1,13 @@
 """the street: one voice at a time, people stopping for a word, the man who needs a smoke, words that can be read, a car that can be seen on any phone"""
+import json, pathlib, subprocess
 from h import run
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TEXTS = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', """
+  const d = await import(process.argv[1]);
+  console.log(JSON.stringify({ car: d.CAR_QUIPS, regions: { CARJACK: d.CARJACK, BAIL: d.BAIL, SCARED: d.SCARED, HONKED: d.HONKED },
+    lists: { TIRED: d.TIRED, COP_HELLO: d.COP_HELLO, COP_HIT: d.COP_HIT }, carjack: d.COP_CARJACK }));""",
+  (ROOT / 'src/game/dialogue.ts').as_uri()], stderr=subprocess.DEVNULL))
 
 SETUP = """() => {
   const k = window.kseft, G = k.game, p = G.player;
@@ -53,16 +61,17 @@ def t(g):
       const a = G.peds.make(240, 244, false, 'm', 'strejc'), b = G.peds.make(241.4, 244, false, 'f', 'tetka');
       a.state = b.state = 'chat'; a.mate = b; b.mate = a; a.walk = b.walk = G.city.walks[0];
       const look = () => ({ states: [a.state, b.state], gone: [a.gone, b.gone], 'focus.ped': G.focus.ped && G.focus.ped.name, dialog: G.dialog && G.dialog.lines.map((l) => l.text), over: G.over && [G.over.kind, +G.over.t.toFixed(1)], stars: G.wanted.stars, at: +G.time.toFixed(1) });
-      window.A = a; window.BB = b; LOG.length = 0; const states = [], why = []; for (let i = 0; i < 1500; i++) { T.tick(1); if (i === 60) { states.push(a.state, b.state); why.push(look()); } }
-      states.push(a.state, b.state); why.push(look()); return [states, LOG.filter((l) => l.v.startsWith('strejc') || l.v.startsWith('tetka')).map((l) => [+l.t.toFixed(1), l.v, l.text]), why]; }""")
-    states, lines, why = r
+      window.A = a; window.BB = b; LOG.length = 0; const states = [], why = []; let meeting = null; for (let i = 0; i < 1500; i++) { T.tick(1); const m = G.street.meeting; if (!meeting && m && (m.a === a || m.b === a)) meeting = m; if (i === 60) { states.push(a.state, b.state); why.push(look()); } }
+      states.push(a.state, b.state); why.push(look()); const theirs = LOG.filter((l) => l.v.startsWith('strejc') || l.v.startsWith('tetka')).map((l) => [+l.t.toFixed(1), l.v, l.text]);
+      return [states, theirs, why, theirs.filter((l) => meeting && meeting.lines.includes(l[2]))]; }""")
+    states, lines, why, talk = r
     met = states[:2] == ['chat', 'chat'] and len(lines) >= 3
     check("two people stop for a word", met, lines[:6])
     if not met:
         print('     after a second:', why[0])
         print('     at the end:    ', why[1])
-    talk = [l for i, l in enumerate(lines) if i == 0 or l[0] - lines[i - 1][0] < 6.5]
-    check("they take turns", all(talk[i][1] != talk[i + 1][1] for i in range(len(talk) - 1)), [l[1] for l in talk])
+    # (only the lines of that one talk: what either of them says afterwards, jumping from a car or muttering, is no turn in it)
+    check("they take turns", len(talk) > 1 and all(talk[i][1] != talk[i + 1][1] for i in range(len(talk) - 1)), [l[1] for l in talk])
     check("then walk on", 'chat' not in states[2:], states)
 
     # nobody talks over anybody: a whole crowd for a minute
@@ -207,6 +216,56 @@ def words(g):
     no_errors(g)
 
 
+def repeats(g):
+    """what is heard again and again does not come round too soon"""
+    lists = {**{f'CAR_QUIPS.{car}': lines for car, lines in TEXTS['car'].items()},
+             **{f'{name}.{region}': lines for name, by in TEXTS['regions'].items() for region, lines in by.items()}, **TEXTS['lists']}
+    short = {name: len({json.dumps(line) for line in lines}) for name, lines in lists.items()}
+    short = {name: n for name, n in short.items() if n < 6}
+    check("the short lists have six lines or more", not short, short)
+    g.ev(SETUP)
+    g.ev(STAGE)
+    g.pg.tap("#new")
+    g.step(0.5)
+
+    said = g.ev("""() => { S.empty(); const G = kseft.game, p = G.player, out = []; G.street.reset();
+      for (let i = 0; i < 6; i++) { G.vehicles = []; G.spawnVehicle('hasici', p.x + 2.5, p.z, -Math.PI / 2); T.tick(1); G.toasts = []; p.toggleCar(); out.push(G.toasts.at(-1)?.text); T.tick(60); p.vehicle = null; p.place(236, 246); }
+      return out; }""")
+    check("six fire engines, six different remarks", len(said) == 6 and all(said) and len(set(said)) == 6, said)
+
+    # (a few times over, each time with nothing heard yet: one lucky round proves little)
+    rounds = g.ev("""() => { const G = kseft.game, out = [];
+      const ask = (q, id) => { G.focus.near = q; G.focus.talker = null; G.focus.openTalk(); const hello = G.fx.bubbles.at(-1)?.text; T.tick(1); G.focus.ask(id); const answer = G.dialog.lines.at(-1).text; while (G.dialog) G.advanceDialog(); T.tick(30); return [hello, answer]; };
+      for (let n = 0; n < 5; n++) { S.empty(); kseft.renderer.updateCamera(G.frame()); G.street.reset(); const q = S.man(1.5, 0, true), times = [];
+        for (let i = 0; i < 4; i++) { G.street.said = null; times.push(ask(q, 'copTime')[1]); }
+        const hellos = []; for (let i = 0; i < 6; i++) { G.street.said = null; hellos.push(ask(q, 'copHello')); }
+        out.push([times, hellos]); }
+      return out; }""")
+    times = [r[0] for r in rounds]
+    check("the time four times, four different answers", all(len(set(t)) == 4 for t in times), times[:2])
+    strip = lambda text: text.split('> ')[-1]
+    same = [h for r in rounds for h in r[1] if not h[0] or strip(h[0]) == strip(h[1])]
+    check("his good day is not answered with the greeting just said", not same, same[:3])
+
+    r = g.ev("""(lines) => { S.empty(); const G = kseft.game, p = G.player; G.wanted.clear(); G.street.reset(); const v = G.spawnVehicle('policie', p.x + 2.5, p.z, -Math.PI / 2); v.driver = 'cop';
+      // two more of them right there, with plenty to shout about
+      G.wanted.setStars(2); const others = [S.man(-5, 2, true), S.man(5, 3, true)]; T.tick(1); LOG.length = 0; G.fx.bubbles = []; G.street.reset();
+      p.toggleCar(); const q = G.peds.list.at(-1), mine = LOG.find((l) => lines.includes(l.text)); if (!mine) return [!!p.vehicle, null, LOG.map((l) => l.text)];
+      const own = mine.v === (q.actor % 2 ? 'cop2' : 'cop'), words = mine.text.replace(/<[^>]*> */g, ''), up = () => G.fx.bubbles.some((b) => b.text === words), bubble = up();
+      for (const c of others) { c.state = 'walk'; c.grab = 0; }
+      // (never mind the pause the police keep between two shouts: only the turn to talk may stop this one)
+      G.wanted.shoutAgain = 0; G.wanted.holler('Stůj!', () => ({ x: p.x + 3, y: 2.6, z: p.z })); T.tick(60);
+      return [!!p.vehicle, [q.cop, own, bubble, up()], LOG.map((l) => l.text)]; }""", TEXTS['carjack'])
+    check("an officer thrown out of his car says so in his own voice", r[0] and r[1] and r[1][:3] == [True, True, True], r)
+    check("and the others do not shout him down", r[1] and r[1][3] and len(r[2]) == 1, r[2])
+
+    # the hero sits in the stolen car and does not move: time to get a thumb on the gas
+    r = g.ev("""() => { S.empty(); const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.vehicle = null; p.place(236, 246); G.vehicles = []; G.street.reset(); const v = G.spawnVehicle('policie', p.x + 2.5, p.z, -Math.PI / 2); v.driver = 'cop';
+      p.toggleCar(); const q = G.peds.list.at(-1), first = q.state; T.tick(150); const early = !!G.over; T.tick(210); return [first, early, G.over && G.over.kind]; }""")
+    check("the officer on the ground gives a moment, then he can arrest", r == ['down', False, 'police'], r)
+    no_errors(g)
+
+
 SIDE = """() => {
   const k = window.kseft, G = k.game, p = G.player, ms = G.missions;
   window.D = {
@@ -331,6 +390,7 @@ def driving(g):
 
 
 run(t)
+run(repeats)
 run(words)
 run(words, w=390, h=844)
 for w, h in (568, 320), (640, 360), (800, 360), (844, 390), (915, 412):

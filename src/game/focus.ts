@@ -1,6 +1,5 @@
 /** tap somebody to lock on to them; walk up to somebody to have a word */
 import { angleDiff, dist } from '../core/math.ts';
-import { pick } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import {
   ASK, ASK_ALT, BUM_CALL, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_INSULTS, COP_POOR, COP_TIME, GIVE, GNOME, GREET, GUNS,
@@ -239,7 +238,7 @@ export class Focus {
     const voice = voiceOf(o);
     o.spoke = true;
     const reply = (text: string): Spoken => ({ who: o.name, text, voice, rate: o.rate });
-    const mine = (list: Reaction) => reply(g.street.fresh(part(list, persona, o.actor)));
+    const mine = (list: Reaction) => reply(g.street.next(part(list, persona, o.actor)));
     /** the nearest gnome still hiding */
     const gnomeSpot = () => {
       let near: { x: number; z: number } | null = null, best = Infinity;
@@ -263,7 +262,7 @@ export class Focus {
       o.timer = 9;
       o.cooldown = 0.6;
     };
-    const me: Spoken[] = L(ME, g.street.fresh(MUTE_ASKS.includes(id) ? ASK_ALT[id] : [ASK[id], ...ASK_ALT[id]]));
+    const me: Spoken[] = L(ME, g.street.next(MUTE_ASKS.includes(id) ? ASK_ALT[id] : [ASK[id], ...ASK_ALT[id]]));
     let lines: Spoken[];
     let after: (() => void) | undefined;
 
@@ -288,12 +287,12 @@ export class Focus {
       case 'bumCigo':
       case 'bumNo':
       case 'bumWork':
-        lines = [reply(g.street.fresh(BUM_REPLY[id]))];
+        lines = [reply(g.street.next(BUM_REPLY[id]))];
         break;
       case 'bumRohlik':
         if (pl.money < 5) lines = [reply(BUM_POOR)];
         else {
-          lines = [reply(g.street.fresh(BUM_REPLY.bumRohlik))];
+          lines = [reply(g.street.next(BUM_REPLY.bumRohlik))];
           after = () => cash(-5);
         }
         break;
@@ -302,7 +301,7 @@ export class Focus {
         else {
           // a generous sir gets a secret for it
           const at = gnomeSpot();
-          lines = [reply(g.street.fresh(BUM_REPLY.bumStovka)), reply(at ? g.street.fresh(BUM_GNOME) : BUM_NOGNOME)];
+          lines = [reply(g.street.next(BUM_REPLY.bumStovka)), reply(at ? g.street.next(BUM_GNOME) : BUM_NOGNOME)];
           after = () => {
             cash(-100);
             if (at) g.setWaypoint(at, 'Trpaslík (prý)');
@@ -342,10 +341,10 @@ export class Focus {
         };
         break;
       case 'copHello':
-        lines = [reply(pick(COP_HELLO))];
+        lines = [reply(g.street.next(COP_HELLO))];
         break;
       case 'copInsult':
-        lines = [reply(g.street.fresh(COP_INSULTS))];
+        lines = [reply(g.street.next(COP_INSULTS))];
         after = () => g.wanted.setStars(Math.min(5, g.wanted.stars + 1));
         break;
       case 'copDeal': {
@@ -369,7 +368,7 @@ export class Focus {
         break;
       }
       default:
-        lines = [reply(COP_TIME)];
+        lines = [reply(g.street.next(COP_TIME))];
         after = () => {
           const fee = Math.min(pl.money, 200);
           pl.money -= fee;

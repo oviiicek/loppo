@@ -1,7 +1,7 @@
 /** the hero: walking, getting in and out of cars */
 import { angleDiff, clamp } from '../core/math.ts';
 import { Surf } from '../world/layout.ts';
-import { CARJACK, TIRED, VEST_GONE } from './dialogue.ts';
+import { CARJACK, COP_CARJACK, TIRED, VEST_GONE } from './dialogue.ts';
 import { ALARM, YOU } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
@@ -222,6 +222,16 @@ export class Player {
       if (!cop) {
         g.peds.scare(out, v.x, v.z, 6);
         g.peds.speak(out, CARJACK, YOU);
+      } else {
+        // he stays on the ground beside the car for a while: he gets to finish his say, and the thumb gets to the gas
+        out.state = 'down';
+        out.timer = 3;
+        // (thrown well clear, or a car across the screen would hide him)
+        out.kx = s * 6;
+        out.kz = -c * 6;
+        // (aslant, or from above he would look to be standing; his feet stay clear of the car)
+        out.a = v.a - 0.8;
+        g.peds.speak(out, COP_CARJACK, YOU);
       }
       g.wanted.crime(cop ? 70 : 28, v.x, v.z, cop);
     } else if (v.type === 'policie') g.wanted.crime(55, v.x, v.z, false);

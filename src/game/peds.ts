@@ -329,7 +329,7 @@ export class Peds {
     if (vx || vz) p.a = Math.atan2(vz, vx);
     this.g.stats.killed++;
     p.quiet = 0;
-    if (p.cop) this.speak(p, [COP_DOWN], YOU);
+    if (p.cop) this.speak(p, COP_DOWN, YOU);
     else if (Math.random() < 0.65) this.speak(p, LASTWORDS, YOU);
   }
 
@@ -450,7 +450,8 @@ export class Peds {
         p.kz *= Math.exp(-5 * dt);
         p.swing = 0;
         if (p.timer <= 0) {
-          p.state = 'flee';
+          // (an officer is back on the job, and can be talked to again)
+          p.state = p.cop ? 'walk' : 'flee';
           p.fx = pl.x;
           p.fz = pl.z;
           p.timer = 5;
