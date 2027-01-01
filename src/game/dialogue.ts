@@ -239,6 +239,10 @@ export const SCARED: Reaction = {
     p('<scream> Ty píčo, málem sem chcípnul!', '<scream> Ty píčo, málem sem chcípla!'),
     p('Řidičák si koupil na tržnici, debile?!'),
     p('<scream> Do prdele! Mám čerstvě vypraný trenky!', '<scream> Do prdele! Mám čerstvě vypraný kalhotky!'),
+    p('<scream> Moje vejce! I ty v tašce!', '<scream> Moje melouny! I ty v tašce!'),
+    p('<angry> Jestli mě přejedeš, tak tě zabiju!'),
+    p('<scream> Tři centimetry, vole! A nemluvím o sobě!', '<scream> Tři centimetry, vole! Jak můj bejvalej!'),
+    p('<laugh> Vedle! Ani trefit neumíš, ty lemro!'),
   ],
   village: [
     p('<scream> Ježíšmarjá, ty cype!'),
@@ -246,6 +250,7 @@ export const SCARED: Reaction = {
     p('<scream> Nejsu kuželka, ty hovado!'),
     p('Tož toto sa nedělá ani praseti!'),
     p('<angry> Zastav, ať ti to urvu aj s volantem!'),
+    p('<fear> Kurňa, infarkt! <breath> Né, enom větry.'),
   ],
 };
 
@@ -313,12 +318,19 @@ export const CARJACK: Reaction = {
     p('<angry> Vrať mi aspoň flašku z kufru, ty hajzle!'),
     p('V kufru mám kapra a je pořádně nasranej!'),
     p('To auto je v prdeli od roku devět, hodně štěstí!'),
+    p('<angry> To auto už je kradený, ty vole! Mnou!'),
+    p('<fear> Vzadu mi spí máma! V šest jí dej prášky!'),
+    p('<angry> Auto si nech! Ale vrať mi ten benzín!'),
+    p('<angry> Stůj, zloději! <breath> Vlastně jeď. Je služební.'),
+    p('<upset> Ty hajzle! Zrovna hráli moji písničku!'),
   ],
   village: [
     p('Brzdy nefungujú! Enom abys věděl, cype!'),
     p('<angry> Eště sem za něj nezaplatil, ty kokote!', '<angry> Eště sem za něj nezaplatila, ty kokote!'),
     p('Šak tam smrdí po praseti! Protože sem ho vozil!', 'Šak tam smrdí po praseti! Protože sem ho vozila!'),
     p('<angry> Moje káro! A v ní tlačenka, ty hajzle!'),
+    p('<angry> Počkaj, cype! V popelníku mám zuby!'),
+    p('<upset> Vrať ho! Pěšky nedojdu, su ožralej!', '<upset> Vrať ho! Pěšky nedojdu, su ožralá!'),
   ],
 };
 
@@ -343,12 +355,16 @@ export const HONKED: Reaction = {
     p('<angry> Co troubíš, seš slon?!'),
     p('Jo, vidím tě. Bohužel.'),
     p('<angry> Zatrub ještě jednou a nacpu ti ten klakson do huby.'),
+    p('<happy> Ahoj! <breath> Kdo to kurva byl?'),
+    p('<angry> Jdu zprava, vole! Mám přednost!'),
   ],
   village: [
     p('Netrub, cype, spí mi noha!'),
     p('Trub si, trub. Šak sa neposunu, ani kdyby ses posral.'),
     p('To je pohřební pochod? Né? Škoda.'),
     p('<angry> Slepice mi přestanú nést, ty hovado!'),
+    p('<happy> Pojízdná prodejna? Tož šest rohlíků a rum!'),
+    p('<happy> Eště, eště! Soused je po noční!'),
   ],
 };
 
@@ -449,8 +465,20 @@ export const UNCLE: Reaction = {
 };
 
 export const BAIL: Reaction = {
-  town: [p('<angry> Moje karoserie! Já vystupuju, ty magore!'), p('<angry> Já mám jen povinný ručení, čuráku!')],
-  village: [p('Kurňa, šak to auto sa rozpadne! Idu pěšky!'), p('<angry> Do řiti s takovým řidičem!')],
+  town: [
+    p('<angry> Moje karoserie! Já vystupuju, ty magore!'), p('<angry> Já mám jen povinný ručení, čuráku!'),
+    p('<angry> Co blbneš?! Stačilo zatroubit!'),
+    p('<fear> Já vím, já vím! Příště hodím blinkr!'),
+    p('<fear> Já nejsem z Prahy! To auto je půjčený!'),
+    p('<scream> Tohle nás v autoškole neučili!'),
+  ],
+  village: [
+    p('Kurňa, šak to auto sa rozpadne! Idu pěšky!'), p('<angry> Do řiti s takovým řidičem!'),
+    p('<surprise> Berle sem nechal v autě! Kurňa, já běžím!', '<surprise> Berle sem nechala v autě! Kurňa, já běžím!'),
+    p('<fear> Co sem komu udělal?! <breath> Teda kromě té stodoly!', '<fear> Co sem komu udělala?! <breath> Teda kromě té stodoly!'),
+    p('<angry> Kurva! <breath> A zrovna jedu od zpovědi!'),
+    p('<fear> Mama říkala, ať jedu autobusem!'),
+  ],
 };
 
 // ---------------------------------------------------------------- talking to people
@@ -683,19 +711,53 @@ export const COP_GUN = [
   'Mám pistol a nebojím se ji začít hledat!',
   '<angry> Ruce vzhůru, nebo střílím! Teda zkusím to, kurva!',
 ];
-export const COP_CARP = '<angry> Kapra na zem! Pomalu, ty zvrhlíku!';
-export const COP_HIT = ['<scream> Strážník v prdeli! Pošlete posily a svačinu!', 'Au! Tohle mi nikdo nezaplatí, kurva!'];
-export const COP_DOWN = 'Já měl… za pět minut… padla…';
+export const COP_CARP = [
+  '<angry> Kapra na zem! Pomalu, ty zvrhlíku!',
+  '<angry> Ruce nahoru! A kapr ploutve!',
+  '<angry> Máš na toho kapra zbroják?!',
+];
+export const COP_HIT = [
+  '<scream> Strážník v prdeli! Pošlete posily a svačinu!', 'Au! Tohle mi nikdo nezaplatí, kurva!',
+  'Au! Mohl sem bejt kadeřník!',
+  'Au! Víš, kolik je s tím papírování?!',
+  'Au! Já tě ani pořádně nehonil!',
+  'Au! A to mám dneska svátek!',
+];
+export const COP_DOWN = [
+  'Já měl… za pět minut… padla…',
+  'Ten řízek… v lednici… je můj…',
+  'Píchněte mi… odchod… až v šest…',
+];
+/** Tonda has just thrown him out of his own patrol car */
+export const COP_CARJACK = [
+  '<angry> Zloděj! Volejte policii! <breath> Kurva, to sem já!',
+  '<angry> Ty hajzle! A v čem tě mám teď honit?!',
+  '<angry> Seš zatčenej! A teď mě odvez na služebnu!',
+  '<upset> Jen to ne! Já nechci zase na kolo!',
+];
 export const COP_FART = [
   '<angry> Kurva, to je chemická zbraň!',
   '<scream> Nemůžu dejchat, volejte hasiče!',
   'Ježíši Kriste, co ten člověk žral?!',
 ];
-export const COP_HELLO = ['Co chceš, občane? Mám za deset minut padla.', 'Neotravuj, nebo si tě zapíšu jen tak.'];
+/** to whoever walks up, and again in answer to his good day */
+export const COP_HELLO = [
+  'Co chceš, občane? Mám za deset minut padla.', 'Neotravuj, nebo si tě zapíšu jen tak.',
+  'Tak co sem dneska neviděl?',
+  'Nestůj u mě. Vypadá to, že pracuju.',
+  'Přiznání bereme jenom v úterý.',
+  'Tebe znám. Visíš nám na lednici.',
+];
 export const COP_DEAL = 'Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.';
 export const COP_POOR = 'Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!';
 export const COP_CLEAN = 'Domluvit? Máš klobásu? Od rána sem nežral.';
-export const COP_TIME = 'Je čas na tvoji pokutu, chytráku.';
+/** what the time is; a fine of two hundred follows */
+export const COP_TIME = [
+  'Je čas na tvoji pokutu, chytráku.',
+  'Čas jsou peníze. Tvoje.',
+  'Dvě stě korun. Hodinky nemám.',
+  'Za stovku je půl. Za dvě ti řeknu čeho.',
+];
 export const COP_INSULTS = ['<angry> Urážka úřední osoby! Trefná, ale urážka!', '<angry> Tak to si zapíšu. Až se naučím psát.', '<angry> Tos přehnal, chytráku. Teď budu tvůj nejhorší sen.'];
 
 // ---------------------------------------------------------------- narrator, radio
@@ -821,7 +883,13 @@ export const FART_SAY = [
   'Dejchejte z hluboka, je to zadarmo!',
   '<laugh> Chemická válka, vole!',
 ];
-export const TIRED = ['<breath> Já už nemůžu. Mám plíce jak komín.', '<breath> Počkej, já chcípnu.'];
+export const TIRED = [
+  '<breath> Já už nemůžu. Mám plíce jak komín.', '<breath> Počkej, já chcípnu.',
+  '<breath> Přesně proto kradu auta.',
+  '<breath> Jednu nohu mám v hrobě. Druhá nemůže.',
+  '<breath> Doktor říkal pohyb. Doktor je vrah.',
+  '<breath> Takže tohle je sport. Fuj.',
+];
 export const VEST_GONE = 'Vesta je v hajzlu. Zbyla mi jenom frajeřina.';
 export const NEWS_FART = 'Policie varuje před mužem, který útočí vlastním zadkem. Nepřibližujte se a nezapalujte sirky.';
 export const BARKS = [
@@ -830,17 +898,82 @@ export const BARKS = [
 ];
 
 export const CAR_QUIPS: Record<string, string[]> = {
-  kuna: ['Jede to. Většinou.', 'Kufr smrdí po babičce.', 'Klimatizace: otevři okno, vole.', 'Rádio chytá jenom sračky.'],
-  jezevec: ['Najeto šest set tisíc, na tachometru devadesát.', 'Poctivý diesel. Smrdí upřímně.', 'Pod sedačkou něco žije a sere tam.'],
-  rys: ['Na leasing. Dvě splátky v prdeli.', 'Spotřeba: ano.', 'Sedačky po někom, kdo nestihl záchod.', 'Voní to po kokosu a podvodech.'],
-  mravenec: ['Instalatéři Zeman a synovec. Synovec je asi pořád vzadu.', 'Vzadu něco cinká. Snad trubky.'],
-  bizon: ['Brzdy jsou objednaný. Dorazí na jaře, do prdele.', 'Couvat zásadně naslepo.'],
-  taxi: ['Taxametr počítá i city.', 'Voňavý stromeček z roku devadesát čtyři.', 'Zadní sedačka zažila hrozný prasárny.'],
-  policie: ['Na sedačce nedojedený párek. Důkazní materiál.', 'Majáky fungujou, motor občas, policajti vůbec.'],
-  sanitka: ['Spotřeba: dvanáct litrů a jeden pacient.', 'Siréna zdarma, lehátko za příplatek.'],
-  hasici: ['Hadice děravá, ale siréna parádní.'],
-  popelari: ['Nikdo se neptá, co vezeš.', 'Smrad, na kterej se nezapomíná.'],
-  traktor: ['Dvacet za hodinu, sto na respektu.', 'Traktor! Teď sem král Prdelic.'],
+  kuna: [
+    'Jede to. Většinou.', 'Kufr smrdí po babičce.', 'Klimatizace: otevři okno, vole.', 'Rádio chytá jenom sračky.',
+    'Tři válce. O čtvrtým se v rodině nemluví.',
+    'Stovku jela jednou. Na odtahovce.',
+    'Pedál plynu je jak novej. Babička ho nenašla.',
+    'Volant má vůli. Boží.',
+  ],
+  jezevec: [
+    'Najeto šest set tisíc, na tachometru devadesát.', 'Poctivý diesel. Smrdí upřímně.', 'Pod sedačkou něco žije a sere tam.',
+    'Technickou dostal na dva roky. Technik taky.',
+    'Jezevců sem ukrad už deset. Tohohle dvakrát.',
+    'V přihrádce druhej mobil. Volá Beruška.',
+    'Bydlel tu rozvedenej. Furt mu sem chodí pošta.',
+    'Je z Německa. Němec o tom neví.',
+  ],
+  rys: [
+    'Na leasing. Dvě splátky v prdeli.', 'Spotřeba: ano.', 'Sedačky po někom, kdo nestihl záchod.', 'Voní to po kokosu a podvodech.',
+    'Všechny tři zrcátka mířej na řidiče.',
+    'Právě sem ukrad něčí krizi středního věku.',
+  ],
+  mravenec: [
+    'Instalatéři Zeman a synovec. Synovec je asi pořád vzadu.', 'Vzadu něco cinká. Snad trubky.',
+    'Na dveřích je prstem napsáno: pomoc. Zevnitř.',
+    'Hele, můj balík. Prej sem nebyl doma.',
+    'V diáři maj u každýho dne: přijedem zejtra.',
+    'Vejde se sem celej byt. Cizí.',
+  ],
+  bizon: [
+    'Brzdy jsou objednaný. Dorazí na jaře, do prdele.', 'Couvat zásadně naslepo.',
+    'Ráno vezl cihly. Teď veze písek.',
+    'Bejval vyšší. Pak potkal viadukt.',
+    'Na nárazníku má mouchy. A jednu Kunu.',
+    'Tak vysoko se z naší rodiny nikdo nedostal.',
+  ],
+  taxi: [
+    'Taxametr počítá i city.', 'Voňavý stromeček z roku devadesát čtyři.', 'Zadní sedačka zažila hrozný prasárny.',
+    'Někdo tu zapomněl kebab. Už snědenej.',
+    'Tak von nekecal. Drobný fakt nemá.',
+    'Taxikář ti poradí se vším. Kromě cesty.',
+  ],
+  policie: [
+    'Na sedačce nedojedený párek. Důkazní materiál.', 'Majáky fungujou, motor občas, policajti vůbec.',
+    'Poprvý v životě sedím vepředu.',
+    'Vysílačka hlásí ukradený policejní auto. Hrůza.',
+    'Pokuty maj vyplněný dopředu. Na mě.',
+    'Sedačka není vyseděná. Je vyležená.',
+  ],
+  sanitka: [
+    'Spotřeba: dvanáct litrů a jeden pacient.', 'Siréna zdarma, lehátko za příplatek.',
+    'Na lehátku jsou bačkory. Natažený.',
+    'Pacient vzadu mi kecá do řízení.',
+    'V lednici ledvina. Nebo svačina.',
+    'Když chcípne, vzadu je defibrilátor.',
+  ],
+  hasici: [
+    'Hadice děravá, ale siréna parádní.',
+    'V přihrádce sirky a seznam stodol.',
+    'Hadice má deset metrů. Všem říkaj dvacet.',
+    'Hasičskej kalendář bez triček. Radši uhořím.',
+    'Vodu šetřit. Je slíbená do bazénu.',
+    'Sekera je na dveře. I na odemčený.',
+  ],
+  popelari: [
+    'Nikdo se neptá, co vezeš.', 'Smrad, na kterej se nezapomíná.',
+    'Hele, prsten. I s prstem.',
+    'V pět ráno budí sídliště. Má na to tlačítko.',
+    'Takže tady skončil můj životopis.',
+    'Vezu půlku města. Tu lepší.',
+  ],
+  traktor: [
+    'Dvacet za hodinu, sto na respektu.', 'Traktor! Teď sem král Prdelic.',
+    'Vozil hnůj i nevěsty. Bez mytí.',
+    'Z příkopu už vytáhl celou dědinu. Po jednom.',
+    'Policajti mě můžou honit pěšky.',
+    'Koupenej z dotace na motýly.',
+  ],
 };
 
 export const GNOMES = [
@@ -1106,11 +1239,11 @@ export function allSays(): Say[] {
   add('tonda', 'happy', ...KEBAB_EAT, ...FART_SAY);
   add('tonda', 'upset', KEBAB_POOR, ...TIRED, VEST_GONE);
   for (const v of ['cop', 'cop2'] as const) {
-    add(v, 'shout', ...COP_SHOUTS, ...COP_GUN, COP_CARP);
+    add(v, 'shout', ...COP_SHOUTS, ...COP_GUN, ...COP_CARP);
     add(v, 'pain', ...COP_HIT);
-    add(v, 'dying', COP_DOWN);
-    add(v, 'dry', ...COP_HELLO, COP_DEAL, COP_TIME);
-    add(v, 'angry', COP_POOR, ...COP_INSULTS);
+    add(v, 'dying', ...COP_DOWN);
+    add(v, 'dry', ...COP_HELLO, COP_DEAL, ...COP_TIME);
+    add(v, 'angry', COP_POOR, ...COP_INSULTS, ...COP_CARJACK);
     add(v, 'chat', COP_CLEAN);
     add(v, 'panic', ...COP_FART);
   }

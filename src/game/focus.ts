@@ -369,7 +369,7 @@ export class Focus {
         break;
       }
       default:
-        lines = [reply(COP_TIME)];
+        lines = [reply(g.street.fresh(COP_TIME))];
         after = () => {
           const fee = Math.min(pl.money, 200);
           pl.money -= fee;

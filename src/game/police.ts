@@ -82,7 +82,7 @@ export class Wanted {
     const g = this.g;
     const id = g.arms.active;
     if (g.player.vehicle || id === 'fists' || id === 'paint') return g.street.fresh(COP_SHOUTS);
-    if (id === 'carp') return COP_CARP;
+    if (id === 'carp') return g.street.fresh(COP_CARP);
     return g.street.fresh(WEAPONS[id].kind === 'melee' ? COP_SHOUTS : COP_GUN);
   }
 

@@ -329,7 +329,7 @@ export class Peds {
     if (vx || vz) p.a = Math.atan2(vz, vx);
     this.g.stats.killed++;
     p.quiet = 0;
-    if (p.cop) this.speak(p, [COP_DOWN], YOU);
+    if (p.cop) this.speak(p, COP_DOWN, YOU);
     else if (Math.random() < 0.65) this.speak(p, LASTWORDS, YOU);
   }
 

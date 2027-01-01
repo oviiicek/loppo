@@ -1296,6 +1296,12 @@
   "mood": "fear"
  },
  {
+  "key": "brnak-beeff1e7",
+  "v": "brnak",
+  "text": "<angry> Jestli mě přejedeš, tak tě zabiju!",
+  "mood": "fear"
+ },
+ {
   "key": "brnak2-45790863",
   "v": "brnak2",
   "text": "Naser si, formulo!",
@@ -1308,9 +1314,27 @@
   "mood": "fear"
  },
  {
+  "key": "brnak2-e7fae9be",
+  "v": "brnak2",
+  "text": "<scream> Tři centimetry, vole! A nemluvím o sobě!",
+  "mood": "fear"
+ },
+ {
   "key": "brnak3-3b547e96",
   "v": "brnak3",
   "text": "<scream> Ty píčo, málem sem chcípnul!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-cb09789a",
+  "v": "brnak3",
+  "text": "<scream> Moje vejce! I ty v tašce!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-54f07beb",
+  "v": "brnak3",
+  "text": "<laugh> Vedle! Ani trefit neumíš, ty lemro!",
   "mood": "fear"
  },
  {
@@ -1326,6 +1350,12 @@
   "mood": "fear"
  },
  {
+  "key": "mlada-adddc0e6",
+  "v": "mlada",
+  "text": "<angry> Jestli mě přejedeš, tak tě zabiju!",
+  "mood": "fear"
+ },
+ {
   "key": "mlada2-990b77f2",
   "v": "mlada2",
   "text": "Naser si, formulo!",
@@ -1338,9 +1368,27 @@
   "mood": "fear"
  },
  {
+  "key": "mlada2-b14fa2c4",
+  "v": "mlada2",
+  "text": "<scream> Tři centimetry, vole! Jak můj bejvalej!",
+  "mood": "fear"
+ },
+ {
   "key": "mlada3-e5dad9b1",
   "v": "mlada3",
   "text": "<scream> Ty píčo, málem sem chcípla!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-bf682a7d",
+  "v": "mlada3",
+  "text": "<scream> Moje melouny! I ty v tašce!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-8deca946",
+  "v": "mlada3",
+  "text": "<laugh> Vedle! Ani trefit neumíš, ty lemro!",
   "mood": "fear"
  },
  {
@@ -1374,6 +1422,12 @@
   "mood": "fear"
  },
  {
+  "key": "strejc3-be74fce8",
+  "v": "strejc3",
+  "text": "<fear> Kurňa, infarkt! <breath> Né, enom větry.",
+  "mood": "fear"
+ },
+ {
   "key": "tetka-d08cb1d0",
   "v": "tetka",
   "text": "<scream> Ježíšmarjá, ty cype!",
@@ -1401,6 +1455,12 @@
   "key": "tetka3-b5603658",
   "v": "tetka3",
   "text": "<scream> Nejsu kuželka, ty hovado!",
+  "mood": "fear"
+ },
+ {
+  "key": "tetka3-a8d14bd6",
+  "v": "tetka3",
+  "text": "<fear> Kurňa, infarkt! <breath> Né, enom větry.",
   "mood": "fear"
  },
  {
@@ -2124,9 +2184,27 @@
   "mood": "angry"
  },
  {
+  "key": "brnak-1cccee81",
+  "v": "brnak",
+  "text": "<angry> Auto si nech! Ale vrať mi ten benzín!",
+  "mood": "angry"
+ },
+ {
   "key": "brnak2-85a5916d",
   "v": "brnak2",
   "text": "<angry> Vrať mi aspoň flašku z kufru, ty hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-9258672b",
+  "v": "brnak2",
+  "text": "<angry> To auto už je kradený, ty vole! Mnou!",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak2-46499e37",
+  "v": "brnak2",
+  "text": "<angry> Stůj, zloději! <breath> Vlastně jeď. Je služební.",
   "mood": "angry"
  },
  {
@@ -2134,6 +2212,18 @@
   "v": "brnak3",
   "text": "V kufru mám kapra a je pořádně nasranej!",
   "mood": "angry"
+ },
+ {
+  "key": "brnak3-c14f1cd3",
+  "v": "brnak3",
+  "text": "<fear> Vzadu mi spí máma! V šest jí dej prášky!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-e85baeaa",
+  "v": "brnak3",
+  "text": "<upset> Ty hajzle! Zrovna hráli moji písničku!",
+  "mood": "upset"
  },
  {
   "key": "mlada-6b6545a4",
@@ -2148,9 +2238,27 @@
   "mood": "angry"
  },
  {
+  "key": "mlada-91a5911c",
+  "v": "mlada",
+  "text": "<angry> Auto si nech! Ale vrať mi ten benzín!",
+  "mood": "angry"
+ },
+ {
   "key": "mlada2-e2dd8538",
   "v": "mlada2",
   "text": "<angry> Vrať mi aspoň flašku z kufru, ty hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-1675565e",
+  "v": "mlada2",
+  "text": "<angry> To auto už je kradený, ty vole! Mnou!",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada2-a0afbb9a",
+  "v": "mlada2",
+  "text": "<angry> Stůj, zloději! <breath> Vlastně jeď. Je služební.",
   "mood": "angry"
  },
  {
@@ -2158,6 +2266,18 @@
   "v": "mlada3",
   "text": "V kufru mám kapra a je pořádně nasranej!",
   "mood": "angry"
+ },
+ {
+  "key": "mlada3-2bddb032",
+  "v": "mlada3",
+  "text": "<fear> Vzadu mi spí máma! V šest jí dej prášky!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-58cb2dbf",
+  "v": "mlada3",
+  "text": "<upset> Ty hajzle! Zrovna hráli moji písničku!",
+  "mood": "upset"
  },
  {
   "key": "strejc-02bef1e6",
@@ -2178,10 +2298,22 @@
   "mood": "angry"
  },
  {
+  "key": "strejc2-8beba4fd",
+  "v": "strejc2",
+  "text": "<angry> Počkaj, cype! V popelníku mám zuby!",
+  "mood": "angry"
+ },
+ {
   "key": "strejc3-492f67b8",
   "v": "strejc3",
   "text": "Šak tam smrdí po praseti! Protože sem ho vozil!",
   "mood": "angry"
+ },
+ {
+  "key": "strejc3-a60d32d9",
+  "v": "strejc3",
+  "text": "<upset> Vrať ho! Pěšky nedojdu, su ožralej!",
+  "mood": "upset"
  },
  {
   "key": "tetka-d3e51ba0",
@@ -2202,10 +2334,22 @@
   "mood": "angry"
  },
  {
+  "key": "tetka2-4a725687",
+  "v": "tetka2",
+  "text": "<angry> Počkaj, cype! V popelníku mám zuby!",
+  "mood": "angry"
+ },
+ {
   "key": "tetka3-8d4aa6df",
   "v": "tetka3",
   "text": "Šak tam smrdí po praseti! Protože sem ho vozila!",
   "mood": "angry"
+ },
+ {
+  "key": "tetka3-8c6e0411",
+  "v": "tetka3",
+  "text": "<upset> Vrať ho! Pěšky nedojdu, su ožralá!",
+  "mood": "upset"
  },
  {
   "key": "brnak-9c874992",
@@ -2226,9 +2370,21 @@
   "mood": "angry"
  },
  {
+  "key": "brnak2-f82c234a",
+  "v": "brnak2",
+  "text": "<happy> Ahoj! <breath> Kdo to kurva byl?",
+  "mood": "happy"
+ },
+ {
   "key": "brnak3-e0e81a54",
   "v": "brnak3",
   "text": "Jo, vidím tě. Bohužel.",
+  "mood": "angry"
+ },
+ {
+  "key": "brnak3-8fb67b0a",
+  "v": "brnak3",
+  "text": "<angry> Jdu zprava, vole! Mám přednost!",
   "mood": "angry"
  },
  {
@@ -2250,9 +2406,21 @@
   "mood": "angry"
  },
  {
+  "key": "mlada2-7da7678b",
+  "v": "mlada2",
+  "text": "<happy> Ahoj! <breath> Kdo to kurva byl?",
+  "mood": "happy"
+ },
+ {
   "key": "mlada3-cb34b3a5",
   "v": "mlada3",
   "text": "Jo, vidím tě. Bohužel.",
+  "mood": "angry"
+ },
+ {
+  "key": "mlada3-d1f576ef",
+  "v": "mlada3",
+  "text": "<angry> Jdu zprava, vole! Mám přednost!",
   "mood": "angry"
  },
  {
@@ -2274,10 +2442,22 @@
   "mood": "angry"
  },
  {
+  "key": "strejc2-71977190",
+  "v": "strejc2",
+  "text": "<happy> Pojízdná prodejna? Tož šest rohlíků a rum!",
+  "mood": "happy"
+ },
+ {
   "key": "strejc3-d9bc4262",
   "v": "strejc3",
   "text": "To je pohřební pochod? Né? Škoda.",
   "mood": "angry"
+ },
+ {
+  "key": "strejc3-c68a01ca",
+  "v": "strejc3",
+  "text": "<happy> Eště, eště! Soused je po noční!",
+  "mood": "happy"
  },
  {
   "key": "tetka-b9a7c308",
@@ -2298,10 +2478,22 @@
   "mood": "angry"
  },
  {
+  "key": "tetka2-9c5f6cea",
+  "v": "tetka2",
+  "text": "<happy> Pojízdná prodejna? Tož šest rohlíků a rum!",
+  "mood": "happy"
+ },
+ {
   "key": "tetka3-d2c8ee5c",
   "v": "tetka3",
   "text": "To je pohřební pochod? Né? Škoda.",
   "mood": "angry"
+ },
+ {
+  "key": "tetka3-eea7a958",
+  "v": "tetka3",
+  "text": "<happy> Eště, eště! Soused je po noční!",
+  "mood": "happy"
  },
  {
   "key": "brnak-83256c60",
@@ -2310,16 +2502,34 @@
   "mood": "angry"
  },
  {
+  "key": "brnak-374b9349",
+  "v": "brnak",
+  "text": "<fear> Já vím, já vím! Příště hodím blinkr!",
+  "mood": "fear"
+ },
+ {
   "key": "brnak2-2d113c84",
   "v": "brnak2",
   "text": "<angry> Já mám jen povinný ručení, čuráku!",
   "mood": "angry"
  },
  {
-  "key": "brnak3-2fef42bb",
+  "key": "brnak2-c1d96cb1",
+  "v": "brnak2",
+  "text": "<fear> Já nejsem z Prahy! To auto je půjčený!",
+  "mood": "fear"
+ },
+ {
+  "key": "brnak3-1fd1d537",
   "v": "brnak3",
-  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "text": "<angry> Co blbneš?! Stačilo zatroubit!",
   "mood": "angry"
+ },
+ {
+  "key": "brnak3-9491c136",
+  "v": "brnak3",
+  "text": "<scream> Tohle nás v autoškole neučili!",
+  "mood": "panic"
  },
  {
   "key": "mlada-f7cd3ee9",
@@ -2328,16 +2538,34 @@
   "mood": "angry"
  },
  {
+  "key": "mlada-9733fd1c",
+  "v": "mlada",
+  "text": "<fear> Já vím, já vím! Příště hodím blinkr!",
+  "mood": "fear"
+ },
+ {
   "key": "mlada2-ffdfa165",
   "v": "mlada2",
   "text": "<angry> Já mám jen povinný ručení, čuráku!",
   "mood": "angry"
  },
  {
-  "key": "mlada3-e657899a",
+  "key": "mlada2-b37ab488",
+  "v": "mlada2",
+  "text": "<fear> Já nejsem z Prahy! To auto je půjčený!",
+  "mood": "fear"
+ },
+ {
+  "key": "mlada3-e6943266",
   "v": "mlada3",
-  "text": "<angry> Moje karoserie! Já vystupuju, ty magore!",
+  "text": "<angry> Co blbneš?! Stačilo zatroubit!",
   "mood": "angry"
+ },
+ {
+  "key": "mlada3-39a1df07",
+  "v": "mlada3",
+  "text": "<scream> Tohle nás v autoškole neučili!",
+  "mood": "panic"
  },
  {
   "key": "strejc-3cafee09",
@@ -2346,16 +2574,34 @@
   "mood": "angry"
  },
  {
+  "key": "strejc-83fc54bc",
+  "v": "strejc",
+  "text": "<fear> Co sem komu udělal?! <breath> Teda kromě té stodoly!",
+  "mood": "fear"
+ },
+ {
   "key": "strejc2-98a9d003",
   "v": "strejc2",
   "text": "<angry> Do řiti s takovým řidičem!",
   "mood": "angry"
  },
  {
-  "key": "strejc3-4b4bb0e2",
-  "v": "strejc3",
-  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "key": "strejc2-9741b6f2",
+  "v": "strejc2",
+  "text": "<angry> Kurva! <breath> A zrovna jedu od zpovědi!",
   "mood": "angry"
+ },
+ {
+  "key": "strejc3-cee65eda",
+  "v": "strejc3",
+  "text": "<surprise> Berle sem nechal v autě! Kurňa, já běžím!",
+  "mood": "surprise"
+ },
+ {
+  "key": "strejc3-ba0825b2",
+  "v": "strejc3",
+  "text": "<fear> Mama říkala, ať jedu autobusem!",
+  "mood": "fear"
  },
  {
   "key": "tetka-ef5f996f",
@@ -2364,16 +2610,34 @@
   "mood": "angry"
  },
  {
+  "key": "tetka-1faf4977",
+  "v": "tetka",
+  "text": "<fear> Co sem komu udělala?! <breath> Teda kromě té stodoly!",
+  "mood": "fear"
+ },
+ {
   "key": "tetka2-6571dbd9",
   "v": "tetka2",
   "text": "<angry> Do řiti s takovým řidičem!",
   "mood": "angry"
  },
  {
-  "key": "tetka3-51e8d0e4",
-  "v": "tetka3",
-  "text": "Kurňa, šak to auto sa rozpadne! Idu pěšky!",
+  "key": "tetka2-1cefa7d8",
+  "v": "tetka2",
+  "text": "<angry> Kurva! <breath> A zrovna jedu od zpovědi!",
   "mood": "angry"
+ },
+ {
+  "key": "tetka3-5e3f2a9d",
+  "v": "tetka3",
+  "text": "<surprise> Berle sem nechala v autě! Kurňa, já běžím!",
+  "mood": "surprise"
+ },
+ {
+  "key": "tetka3-8af6e644",
+  "v": "tetka3",
+  "text": "<fear> Mama říkala, ať jedu autobusem!",
+  "mood": "fear"
  },
  {
   "key": "brnak-80df7730",
@@ -4752,6 +5016,30 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-a0cc0710",
+  "v": "tonda",
+  "text": "Tři válce. O čtvrtým se v rodině nemluví.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-dc85df7a",
+  "v": "tonda",
+  "text": "Stovku jela jednou. Na odtahovce.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-9988402c",
+  "v": "tonda",
+  "text": "Pedál plynu je jak novej. Babička ho nenašla.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-6a8fb829",
+  "v": "tonda",
+  "text": "Volant má vůli. Boží.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-e7e9b2be",
   "v": "tonda",
   "text": "Najeto šest set tisíc, na tachometru devadesát.",
@@ -4767,6 +5055,36 @@
   "key": "tonda-f9780be5",
   "v": "tonda",
   "text": "Pod sedačkou něco žije a sere tam.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-8e1c1cad",
+  "v": "tonda",
+  "text": "Technickou dostal na dva roky. Technik taky.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-d136869f",
+  "v": "tonda",
+  "text": "Jezevců sem ukrad už deset. Tohohle dvakrát.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-97e3124c",
+  "v": "tonda",
+  "text": "V přihrádce druhej mobil. Volá Beruška.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-c10087e1",
+  "v": "tonda",
+  "text": "Bydlel tu rozvedenej. Furt mu sem chodí pošta.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-d238a0e3",
+  "v": "tonda",
+  "text": "Je z Německa. Němec o tom neví.",
   "mood": "dry"
  },
  {
@@ -4794,6 +5112,18 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-bbb430f6",
+  "v": "tonda",
+  "text": "Všechny tři zrcátka mířej na řidiče.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-5e2a3f1a",
+  "v": "tonda",
+  "text": "Právě sem ukrad něčí krizi středního věku.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-28001ddb",
   "v": "tonda",
   "text": "Instalatéři Zeman a synovec. Synovec je asi pořád vzadu.",
@@ -4806,6 +5136,30 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-d7714cab",
+  "v": "tonda",
+  "text": "Na dveřích je prstem napsáno: pomoc. Zevnitř.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-2c3b53ce",
+  "v": "tonda",
+  "text": "Hele, můj balík. Prej sem nebyl doma.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-4fd3d83b",
+  "v": "tonda",
+  "text": "V diáři maj u každýho dne: přijedem zejtra.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-b41bcce3",
+  "v": "tonda",
+  "text": "Vejde se sem celej byt. Cizí.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-3317a4a6",
   "v": "tonda",
   "text": "Brzdy jsou objednaný. Dorazí na jaře, do prdele.",
@@ -4815,6 +5169,30 @@
   "key": "tonda-b59e7264",
   "v": "tonda",
   "text": "Couvat zásadně naslepo.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-0737a77c",
+  "v": "tonda",
+  "text": "Ráno vezl cihly. Teď veze písek.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-e1e4d686",
+  "v": "tonda",
+  "text": "Bejval vyšší. Pak potkal viadukt.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-02ab48a8",
+  "v": "tonda",
+  "text": "Na nárazníku má mouchy. A jednu Kunu.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-87f8136c",
+  "v": "tonda",
+  "text": "Tak vysoko se z naší rodiny nikdo nedostal.",
   "mood": "dry"
  },
  {
@@ -4836,6 +5214,24 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-3c0efc2f",
+  "v": "tonda",
+  "text": "Někdo tu zapomněl kebab. Už snědenej.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-77c28594",
+  "v": "tonda",
+  "text": "Tak von nekecal. Drobný fakt nemá.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-863df9ec",
+  "v": "tonda",
+  "text": "Taxikář ti poradí se vším. Kromě cesty.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-52b4369d",
   "v": "tonda",
   "text": "Na sedačce nedojedený párek. Důkazní materiál.",
@@ -4845,6 +5241,30 @@
   "key": "tonda-b289c88e",
   "v": "tonda",
   "text": "Majáky fungujou, motor občas, policajti vůbec.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-fe4c4849",
+  "v": "tonda",
+  "text": "Poprvý v životě sedím vepředu.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-3ed985d2",
+  "v": "tonda",
+  "text": "Vysílačka hlásí ukradený policejní auto. Hrůza.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-86d38926",
+  "v": "tonda",
+  "text": "Pokuty maj vyplněný dopředu. Na mě.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-38b9a206",
+  "v": "tonda",
+  "text": "Sedačka není vyseděná. Je vyležená.",
   "mood": "dry"
  },
  {
@@ -4860,9 +5280,63 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-0ea6c078",
+  "v": "tonda",
+  "text": "Na lehátku jsou bačkory. Natažený.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-e5c7f697",
+  "v": "tonda",
+  "text": "Pacient vzadu mi kecá do řízení.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-bea4dcc0",
+  "v": "tonda",
+  "text": "V lednici ledvina. Nebo svačina.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-c3c16432",
+  "v": "tonda",
+  "text": "Když chcípne, vzadu je defibrilátor.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-bfa95442",
   "v": "tonda",
   "text": "Hadice děravá, ale siréna parádní.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-c1fef5c5",
+  "v": "tonda",
+  "text": "V přihrádce sirky a seznam stodol.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-ff2cb8fc",
+  "v": "tonda",
+  "text": "Hadice má deset metrů. Všem říkaj dvacet.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-5bc880c3",
+  "v": "tonda",
+  "text": "Hasičskej kalendář bez triček. Radši uhořím.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-04edb1e8",
+  "v": "tonda",
+  "text": "Vodu šetřit. Je slíbená do bazénu.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-9f469337",
+  "v": "tonda",
+  "text": "Sekera je na dveře. I na odemčený.",
   "mood": "dry"
  },
  {
@@ -4878,6 +5352,30 @@
   "mood": "dry"
  },
  {
+  "key": "tonda-159c1688",
+  "v": "tonda",
+  "text": "Hele, prsten. I s prstem.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-e4c46d24",
+  "v": "tonda",
+  "text": "V pět ráno budí sídliště. Má na to tlačítko.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-ba8b59f0",
+  "v": "tonda",
+  "text": "Takže tady skončil můj životopis.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-c9dc7d4f",
+  "v": "tonda",
+  "text": "Vezu půlku města. Tu lepší.",
+  "mood": "dry"
+ },
+ {
   "key": "tonda-ed4e842c",
   "v": "tonda",
   "text": "Dvacet za hodinu, sto na respektu.",
@@ -4887,6 +5385,30 @@
   "key": "tonda-1adc047c",
   "v": "tonda",
   "text": "Traktor! Teď sem král Prdelic.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-87950181",
+  "v": "tonda",
+  "text": "Vozil hnůj i nevěsty. Bez mytí.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-601d9861",
+  "v": "tonda",
+  "text": "Z příkopu už vytáhl celou dědinu. Po jednom.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-cbcfb0e7",
+  "v": "tonda",
+  "text": "Policajti mě můžou honit pěšky.",
+  "mood": "dry"
+ },
+ {
+  "key": "tonda-39a7b789",
+  "v": "tonda",
+  "text": "Koupenej z dotace na motýly.",
   "mood": "dry"
  },
  {
@@ -4947,6 +5469,30 @@
   "key": "tonda-a24bf1a5",
   "v": "tonda",
   "text": "<breath> Počkej, já chcípnu.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-1c63e091",
+  "v": "tonda",
+  "text": "<breath> Přesně proto kradu auta.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-c2ecba33",
+  "v": "tonda",
+  "text": "<breath> Jednu nohu mám v hrobě. Druhá nemůže.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-c2b7a7e4",
+  "v": "tonda",
+  "text": "<breath> Doktor říkal pohyb. Doktor je vrah.",
+  "mood": "upset"
+ },
+ {
+  "key": "tonda-2893dbab",
+  "v": "tonda",
+  "text": "<breath> Takže tohle je sport. Fuj.",
   "mood": "upset"
  },
  {
@@ -5064,6 +5610,18 @@
   "mood": "angry"
  },
  {
+  "key": "cop-6f96132a",
+  "v": "cop",
+  "text": "<angry> Ruce nahoru! A kapr ploutve!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-bbb874a7",
+  "v": "cop",
+  "text": "<angry> Máš na toho kapra zbroják?!",
+  "mood": "angry"
+ },
+ {
   "key": "cop-26032075",
   "v": "cop",
   "text": "<scream> Strážník v prdeli! Pošlete posily a svačinu!",
@@ -5076,9 +5634,45 @@
   "mood": "pain"
  },
  {
+  "key": "cop-cd0d85e8",
+  "v": "cop",
+  "text": "Au! Mohl sem bejt kadeřník!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop-28be48d0",
+  "v": "cop",
+  "text": "Au! Víš, kolik je s tím papírování?!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop-dff16311",
+  "v": "cop",
+  "text": "Au! Já tě ani pořádně nehonil!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop-e022c742",
+  "v": "cop",
+  "text": "Au! A to mám dneska svátek!",
+  "mood": "pain"
+ },
+ {
   "key": "cop-6df62ab9",
   "v": "cop",
   "text": "Já měl… za pět minut… padla…",
+  "mood": "dying"
+ },
+ {
+  "key": "cop-9177ba21",
+  "v": "cop",
+  "text": "Ten řízek… v lednici… je můj…",
+  "mood": "dying"
+ },
+ {
+  "key": "cop-603361e3",
+  "v": "cop",
+  "text": "Píchněte mi… odchod… až v šest…",
   "mood": "dying"
  },
  {
@@ -5094,6 +5688,30 @@
   "mood": "dry"
  },
  {
+  "key": "cop-5cec2bb5",
+  "v": "cop",
+  "text": "Tak co sem dneska neviděl?",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-74f759b5",
+  "v": "cop",
+  "text": "Nestůj u mě. Vypadá to, že pracuju.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-1839f08f",
+  "v": "cop",
+  "text": "Přiznání bereme jenom v úterý.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-b8f91e49",
+  "v": "cop",
+  "text": "Tebe znám. Visíš nám na lednici.",
+  "mood": "dry"
+ },
+ {
   "key": "cop-c0801ba3",
   "v": "cop",
   "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.",
@@ -5103,6 +5721,24 @@
   "key": "cop-776bc9b6",
   "v": "cop",
   "text": "Je čas na tvoji pokutu, chytráku.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-3f09fd94",
+  "v": "cop",
+  "text": "Čas jsou peníze. Tvoje.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-274b1939",
+  "v": "cop",
+  "text": "Dvě stě korun. Hodinky nemám.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-72fe217e",
+  "v": "cop",
+  "text": "Za stovku je půl. Za dvě ti řeknu čeho.",
   "mood": "dry"
  },
  {
@@ -5128,6 +5764,30 @@
   "v": "cop",
   "text": "<angry> Tos přehnal, chytráku. Teď budu tvůj nejhorší sen.",
   "mood": "angry"
+ },
+ {
+  "key": "cop-a334e062",
+  "v": "cop",
+  "text": "<angry> Zloděj! Volejte policii! <breath> Kurva, to sem já!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-7ffabf4f",
+  "v": "cop",
+  "text": "<angry> Ty hajzle! A v čem tě mám teď honit?!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-00938522",
+  "v": "cop",
+  "text": "<angry> Seš zatčenej! A teď mě odvez na služebnu!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-bb20f105",
+  "v": "cop",
+  "text": "<upset> Jen to ne! Já nechci zase na kolo!",
+  "mood": "upset"
  },
  {
   "key": "cop-cad58099",
@@ -5262,6 +5922,18 @@
   "mood": "angry"
  },
  {
+  "key": "cop2-259e90d0",
+  "v": "cop2",
+  "text": "<angry> Ruce nahoru! A kapr ploutve!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-067efe11",
+  "v": "cop2",
+  "text": "<angry> Máš na toho kapra zbroják?!",
+  "mood": "angry"
+ },
+ {
   "key": "cop2-0bbfe4c3",
   "v": "cop2",
   "text": "<scream> Strážník v prdeli! Pošlete posily a svačinu!",
@@ -5274,9 +5946,45 @@
   "mood": "pain"
  },
  {
+  "key": "cop2-e09bc5be",
+  "v": "cop2",
+  "text": "Au! Mohl sem bejt kadeřník!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop2-a7fb10ee",
+  "v": "cop2",
+  "text": "Au! Víš, kolik je s tím papírování?!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop2-d9f7ed27",
+  "v": "cop2",
+  "text": "Au! Já tě ani pořádně nehonil!",
+  "mood": "pain"
+ },
+ {
+  "key": "cop2-63a8d578",
+  "v": "cop2",
+  "text": "Au! A to mám dneska svátek!",
+  "mood": "pain"
+ },
+ {
   "key": "cop2-7d79354b",
   "v": "cop2",
   "text": "Já měl… za pět minut… padla…",
+  "mood": "dying"
+ },
+ {
+  "key": "cop2-66069a93",
+  "v": "cop2",
+  "text": "Ten řízek… v lednici… je můj…",
+  "mood": "dying"
+ },
+ {
+  "key": "cop2-ac474bc5",
+  "v": "cop2",
+  "text": "Píchněte mi… odchod… až v šest…",
   "mood": "dying"
  },
  {
@@ -5292,6 +6000,30 @@
   "mood": "dry"
  },
  {
+  "key": "cop2-97043de3",
+  "v": "cop2",
+  "text": "Tak co sem dneska neviděl?",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-6160493b",
+  "v": "cop2",
+  "text": "Nestůj u mě. Vypadá to, že pracuju.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-7a82f8a9",
+  "v": "cop2",
+  "text": "Přiznání bereme jenom v úterý.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-bd650f77",
+  "v": "cop2",
+  "text": "Tebe znám. Visíš nám na lednici.",
+  "mood": "dry"
+ },
+ {
   "key": "cop2-ac689061",
   "v": "cop2",
   "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.",
@@ -5301,6 +6033,24 @@
   "key": "cop2-475923b8",
   "v": "cop2",
   "text": "Je čas na tvoji pokutu, chytráku.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-04e8f602",
+  "v": "cop2",
+  "text": "Čas jsou peníze. Tvoje.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-d782332b",
+  "v": "cop2",
+  "text": "Dvě stě korun. Hodinky nemám.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-321ab964",
+  "v": "cop2",
+  "text": "Za stovku je půl. Za dvě ti řeknu čeho.",
   "mood": "dry"
  },
  {
@@ -5326,6 +6076,30 @@
   "v": "cop2",
   "text": "<angry> Tos přehnal, chytráku. Teď budu tvůj nejhorší sen.",
   "mood": "angry"
+ },
+ {
+  "key": "cop2-2d17f00c",
+  "v": "cop2",
+  "text": "<angry> Zloděj! Volejte policii! <breath> Kurva, to sem já!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-3c0056c1",
+  "v": "cop2",
+  "text": "<angry> Ty hajzle! A v čem tě mám teď honit?!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-370c378c",
+  "v": "cop2",
+  "text": "<angry> Seš zatčenej! A teď mě odvez na služebnu!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-d141e18f",
+  "v": "cop2",
+  "text": "<upset> Jen to ne! Já nechci zase na kolo!",
+  "mood": "upset"
  },
  {
   "key": "cop2-e68f0afb",
