@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-- 2027-01-01 08:15: majitel chce hezčí grafiku. Šéf v chatu nechává předělat stromy, keře a trávu, pak povrchy, stín u paty domů a světlo, a oživit prázdné náměstí. Sahá na `src/gfx/`, `src/world/city.ts` a `env()` v `src/game/game.ts`.
+- 2027-01-01 13:45: majitel chce hezčí grafiku a parta, která ji začala v 8:15, usnula. Dodělává ji směna z hodin: stromy a tráva leží hotové v `kseft-agenti`, chybí povrchy, stín u paty domů, světlo a prázdné náměstí. Sahá na `src/gfx/`, `src/world/` a `env()` v `src/game/game.ts`.
 
 ## Fronta
 
