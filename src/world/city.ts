@@ -8,6 +8,7 @@ import { Rng } from '../core/rng.ts';
 import { Collision } from './collision.ts';
 import { BRIDGES, half, HS, inVillage, QUAY, RAIL_Z, RIVER, Surf, SW, VS, WORLD } from './layout.ts';
 import { buildRoads, type RoadGraph } from './roads.ts';
+import { furnishSquare, paveSquare } from './square.ts';
 import { village } from './village.ts';
 
 export const CHUNK = 96;
@@ -545,8 +546,11 @@ export function buildCity(christmas: boolean): City {
       }
   };
 
+  /** the houses, the fountain and the column; everything else there is in square.ts */
   const square = (b: Rect) => {
     ground(b.x0, b.z0, b.x1, b.z1, Surf.Cobble);
+    foot(b.x0, b.z0, b.x1, b.z1, '#a39a8c');
+    paveSquare({ mb, col, foot }, christmas);
     const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
     // town hall with its tower
     const hall: Rect = { x0: cx - 19, z0: b.z0, x1: cx + 19, z1: b.z0 + 13 };
@@ -648,21 +652,8 @@ export function buildCity(christmas: boolean): City {
       for (let k = 0; k < 5; k++) t.box(tx, 12.3, tz, 1.5, 0.25, 0.25, (k / 5) * Math.PI, { col: 0xffe36a, layer: L.WHITE, mat: Mat.Bulb });
       col.circle(tx, tz, 3.2);
       lamps.push({ x: tx, z: tz, r: 14, c: [1, 0.8, 0.45], i: 0.9 });
-      // market stalls
-      for (let i = 0; i < 4; i++) {
-        const mx = cx - 30 + i * 7, mz = b.z1 - 8;
-        const s = mb(mx, mz);
-        s.box(mx, 0.6, mz, 3.6, 1.2, 2, 0, { col: 0xb07a45, layer: L.WOOD });
-        for (const px of [-1.7, 1.7]) s.box(mx + px, 1.7, mz - 0.9, 0.14, 2.4, 0.14, 0, { col: 0x7a5232, layer: L.WOOD });
-        for (let k = 0; k < 6; k++) s.box(mx - 1.6 + k * 0.64, 2.85, mz + 0.05, 0.64, 0.14, 2.4, 0, { col: k % 2 ? 0xf4f1e8 : 0xc43a32, layer: L.PLASTER });
-        solidBox(mx - 1.8, mz - 1, mx + 1.8, mz + 1);
-        lamps.push({ x: mx, z: mz + 2, r: 4, c: [1, 0.75, 0.35], i: 0.9 });
-      }
     }
-    for (const [lx, lz] of [[-28, -18], [28, -18], [-28, 8], [28, 4], [-10, 34], [12, 34]] as const) lamp(cx + lx, cz + lz, 0, 1, true);
-    for (const [lx, lz, a] of [[-9, 6, Math.PI / 2], [9, 6, -Math.PI / 2], [0, 15, Math.PI]] as const) bench(cx + lx, cz + lz, a);
     for (let x = cx - 26; x <= cx + 40; x += 13) if (Math.abs(x - cx) > 8) tree(x, b.z1 - 2.5, 0.75);
-    walks.push({ pts: [[cx - 12, cz - 12], [cx + 12, cz - 12], [cx + 16, cz + 14], [cx - 14, cz + 16]] });
   };
 
   const church = (b: Rect) => {
@@ -1657,6 +1648,8 @@ export function buildCity(christmas: boolean): City {
     place('krtci', 'Výkup krtků', 60, 610.6);
     place('kebab6', 'KEBAB MASO JE MÍSTNÍ', 66.7, 606);
   }
+
+  furnishSquare({ late: (x, z, build) => green.push([x, z, build]), tree, bench, lamp, board, containers, foot, col, parking, walks, lamps, smoke }, christmas);
 
   // neighbours one after another, in strips no wider than a piece of the town may be: a frame gets them in a few long runs
   const strip = (z: number) => Math.floor(z / (CHUNK / 9));
