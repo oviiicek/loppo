@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2027-01-01 08:15: majitel chce hezčí grafiku. Šéf v chatu nechává předělat stromy, keře a trávu, pak povrchy, stín u paty domů a světlo, a oživit prázdné náměstí. Sahá na `src/gfx/`, `src/world/city.ts` a `env()` v `src/game/game.ts`.
 
 ## Fronta
 
