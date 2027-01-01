@@ -213,6 +213,11 @@
   #loading { background: var(--ink); z-index: 5; }
   #menu { background: radial-gradient(ellipse at center, rgba(12,9,18,0.1) 0%, rgba(12,9,18,0.7) 100%); text-shadow: 0 2px 4px #000; }
   #menu .big { text-shadow: none; }
+  /* the demo behind the menu is a light square: a soft dark veil behind the small print only, fading out without an edge.
+     The spread is a shadow, so it moves nothing and adds nothing to scroll; the text of the update keeps its own layout */
+  #menu .hint:not(#update-say) { position: relative; opacity: 1; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+  #menu .hint:not(#update-say)::before { content: ''; position: absolute; inset: 4px 12px; z-index: -1; border-radius: 40px; background: rgba(12, 9, 18, 0.56); box-shadow: 0 0 26px 22px rgba(12, 9, 18, 0.56); pointer-events: none; }
+  #menu .hint.credit:not(#update-say) { color: rgba(255, 244, 214, 0.82); }
   #pausemenu { background: rgba(12, 9, 18, 0.9); z-index: 4; }
   h1 { font-size: clamp(62px, 19vmin, 140px); line-height: 0.92; font-weight: 900; font-style: italic; color: var(--gold); letter-spacing: 2px;
     text-shadow: 3px 3px 0 var(--red), 6px 6px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; transform: rotate(-3deg); }
