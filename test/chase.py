@@ -102,6 +102,30 @@ def t(g):
         T.street(); const own = T.car(236, 310, 0, 5, 'none'); G.enterNow(own); T.tick(2); G.damageVehicle(own, 50, own.x, own.z, 5); G.player.exit(true); return [rammed, T.bang(own)]; }""")
     check("so is the one he rammed, and his own", all(x and x >= 19 for x in st), st)
 
+    # ---- the square: a stall and a fountain are no place to hide from a car ----
+    g.ev("""() => { const G = kseft.game, W = G.wanted, seek = W.hunt.seek; W.spawn = () => {};
+        T.looks = 0; W.hunt.seek = function (...a) { T.looks++; return seek.apply(this, a); };
+        // patrol cars come along the streets from every side, and nobody else is about
+        T.hunted = (x, z, stars, n) => { T.empty(); W.clear(); G.over = null; G.player.place(x, z); G.snapCamera(); W.setStars(stars);
+          return [[312, 240, 1.57], [500, 440, 3.14], [424, 240, 1.57], [240, 440, 0]].slice(0, n).map(([x, z, a]) => { const v = G.spawnVehicle('policie', x, z, a); W.enlist(v); return v; }); }; }""")
+    st = g.ev("() => { for (const [x, z] of [[316, 380], [236, 310], [333.9, 392.5]]) { T.hunted(x, z, 3, 3); T.tick(60 * 6); } return [T.looks, kseft.game.wanted.hunt.price]; }")
+    check("in the streets and under the arcades they do without the map of the square", st == [0, None], st)
+    for name, x, z in (('the market', 352, 371), ('the fountain', 368, 376)):
+        st = g.ev("""([x, z]) => { const G = kseft.game, p = G.player, cars = T.hunted(x, z, 2, 2); let near = 99, out = null, t = 0;
+            while (t < 25 && !G.over && G.wanted.stars) { T.tick(1); t += 1 / 60; p.health = 100; for (const v of cars) near = Math.min(near, Math.hypot(v.x - p.x, v.z - p.z)); if (G.peds.list.some((o) => o.cop)) out ??= +t.toFixed(1); }
+            const over = G.over?.kind; G.over = null; return [+near.toFixed(1), out, over, +t.toFixed(1)]; }""", [x, z])
+        check(f"at {name} a car drives up, an officer gets out and has him", st[0] < 15 and st[1] and st[2] == 'police', st)
+    st = g.ev("""() => { const G = kseft.game, W = G.wanted, I = kseft.input, cars = T.hunted(368, 412, 3, 4), v = G.spawnVehicle('jezevec', 368, 412, -1.57); G.enterNow(v); const poll = I.poll; I.poll = () => {}; T.looks = 0;
+        let i = 0, worst = 0, near = 0, n = 0; const since = new Map();
+        for (let s = 0; s < 60 * 30; s++) { const q = ((2 - i) * Math.PI) / 4, x = 368 + Math.cos(q) * 13.4, z = 387 + Math.sin(q) * 13.4; if (Math.hypot(x - v.x, z - v.z) < 4) i++;
+          const e = Math.atan2(z - v.z, x - v.x) - v.a; I.steer = Math.max(-1, Math.min(1, Math.atan2(Math.sin(e), Math.cos(e)) * 2.4)); I.gas = v.forwardSpeed < 13 ? 1 : 0; I.brake = 0; T.tick(1); v.health = 100; v.burn = -1; G.over = null; W.unseen = 0;
+          for (const c of cars) { if (c.dead || c.wreck) continue; n++; if (Math.hypot(c.x - v.x, c.z - v.z) < 12) near++; const was = since.get(c);
+            if (!was || v.speed < 2 || W.chases.get(c).waits || Math.hypot(c.x - was[0], c.z - was[1]) > 2) since.set(c, [c.x, c.z, s]); else worst = Math.max(worst, (s - was[2]) / 60); } }
+        I.poll = poll; G.player.exit(true); const looks = T.looks; const t = performance.now(); for (let k = 0; k < 300; k++) W.hunt.seek(340 + (k % 7) * 9, 371 + (k % 5) * 10);
+        return { laps: i / 8, near: +(near / n).toFixed(2), stuck: +worst.toFixed(1), looks, ms: +((performance.now() - t) / 300).toFixed(2) }; }""")
+    check("round the fountain they keep after him and do not get stuck", st['laps'] > 3 and st['near'] > 0.05 and st['stuck'] < 6, st)
+    check("and one look at the map for all of them twice a second costs next to nothing", 55 <= st['looks'] <= 65 and st['ms'] < 1, [st['looks'], st['ms']])
+
     # ---- out of sight, out of mind ----
     g.ev("() => { const G = kseft.game, p = G.player; T.empty(); G.wanted.clear(); G.wanted.setStars(2); G.wanted.spawn = () => {}; p.place(236, 310); }")
     st = g.ev("() => { T.tick(60 * 11); const a = kseft.game.wanted.stars; T.tick(60 * 2); return [a, kseft.game.wanted.stars]; }")

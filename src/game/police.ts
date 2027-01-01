@@ -6,12 +6,17 @@ import { COP_CARP, COP_GUN, COP_SHOUTS, NARR, type VoiceId } from './dialogue.ts
 import { voiceOf } from './peds.ts';
 import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
+import { Hunt } from './hunt.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
 const LEVELS = [20, 60, 125, 220, 350];
+/** on the square so many at once go after him, the others wait at its corners: all of them in there would be too much */
+const HEELS = 2;
+/** metres a second: how fast they dare to go between the stalls */
+const CAREFUL = 12;
 
-interface Chase { nodes: { x: number; z: number }[]; repath: number; stuck: number; reverse: number; deployed: boolean; shot: number }
+interface Chase { nodes: { x: number; z: number }[]; repath: number; stuck: number; reverse: number; deployed: boolean; shot: number; waits: boolean }
 
 export class Wanted {
   heat = 0;
@@ -20,9 +25,14 @@ export class Wanted {
   private timer = 0;
   private bustTimer = 0;
   private chases = new WeakMap<Vehicle, Chase>();
+  /** the way across the square, one for all of them, and only while he is out there */
+  private hunt: Hunt;
+  private hunting = false;
+  private look = 0;
 
   constructor(g: Game) {
     this.g = g;
+    this.hunt = new Hunt(g.city);
   }
 
   get stars(): number {
@@ -60,6 +70,7 @@ export class Wanted {
     this.heat = 0;
     this.unseen = 0;
     this.bustTimer = 0;
+    this.hunting = false;
     for (const v of this.cops()) this.standDown(v);
   }
 
@@ -128,7 +139,7 @@ export class Wanted {
     v.driver = 'cop';
     v.siren = true;
     v.ai = newAi('chase', 0, 0);
-    this.chases.set(v, { nodes: [], repath: 0, stuck: 0, reverse: 0, deployed: false, shot: 2.5 });
+    this.chases.set(v, { nodes: [], repath: 0, stuck: 0, reverse: 0, deployed: false, shot: 2.5, waits: false });
   }
 
   update(dt: number) {
@@ -178,6 +189,10 @@ export class Wanted {
       for (const v of cops) if (dist(v.x, v.z, p.x, p.z) > 170 && !g.visible(v.x, v.z, 10)) g.removeVehicle(v);
     }
 
+    this.look -= dt;
+    if (!Hunt.open(p.x, p.z)) this.hunting = false;
+    else if (!this.hunting || this.look <= 0) this.search();
+
     let nearest = Infinity;
     for (const v of this.cops()) {
       nearest = Math.min(nearest, v.distanceTo(p.x, p.z));
@@ -186,6 +201,21 @@ export class Wanted {
     if (p.vehicle && p.vehicle.speed < 2 && nearest < 3.6) this.bustTimer += dt;
     else this.bustTimer = Math.max(0, this.bustTimer - dt * 1.5);
     if (this.bustTimer > 2.2) this.bust();
+  }
+
+  /** he is on the square: which way is it to him, and who goes in? */
+  private search() {
+    const p = this.g.player, pv = p.vehicle;
+    this.look = 0.5;
+    this.hunting = this.hunt.seek(p.x + (pv ? pv.vx * 0.4 : 0), p.z + (pv ? pv.vz * 0.4 : 0));
+    if (!this.hunting) return;
+    const far = (v: Vehicle) => (Hunt.outside(v.x, v.z) ? this.hunt.far(v) : 0);
+    let sent = 0;
+    for (const v of this.cops().sort((a, b) => far(a) - far(b))) {
+      const ch = this.chases.get(v);
+      // (after a man on foot one that has let its officer out does not count any more)
+      if (ch) ch.waits = (!!pv || !ch.deployed) && sent++ >= HEELS && far(v) > 0;
+    }
   }
 
   private drive(v: Vehicle, dt: number, stars: number) {
@@ -209,11 +239,23 @@ export class Wanted {
     let speed: number;
     const direct = d < 55 && g.city.col.clear(v.x, v.z, p.x, p.z, 1.1);
     const top = v.spec.top * (0.72 + stars * 0.055);
-    if (direct) {
+    // on the square there is always something in between: a car goes round it, and is there as soon as its officer can walk the rest
+    const map = this.hunting && !direct ? this.hunt : null;
+    const there = !!map && !pv && d < 14 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.45);
+    const on = there ? null : map?.ahead(v.x, v.z);
+    if (on) {
+      ch.nodes = [];
+      ch.repath = 0;
+      tx = on.x;
+      tz = on.z;
+      const out = Hunt.outside(v.x, v.z);
+      speed = clamp(3 + dist(v.x, v.z, tx, tz) * 0.8, 6, out ? top * 0.85 : CAREFUL);
+      if (ch.waits) speed = Math.min(speed, Math.max(0, out - 2));
+    } else if (direct || there) {
       ch.nodes = [];
       ch.repath = 0;
       if (!pv) {
-        speed = d < 9 ? 0 : Math.min(16, (d - 7) * 0.9 + 3);
+        speed = d < 9 || there ? 0 : Math.min(16, (d - 7) * 0.9 + 3);
         if (d < 14 && v.speed < 3 && !ch.deployed) {
           ch.deployed = true;
           const c = Math.cos(v.a), s = Math.sin(v.a);
@@ -231,7 +273,7 @@ export class Wanted {
       const roads = g.city.roads;
       if (ch.repath <= 0 || !ch.nodes.length) {
         ch.repath = 1.4;
-        const from = roads.nearest(v.x, v.z), to = roads.nearest(p.x, p.z);
+        const from = roads.nearest(v.x, v.z), to = map ? map.gate(v).id : roads.nearest(p.x, p.z);
         ch.nodes = roads.path(from, to).map((id) => roads.nodes[id]);
         // do not turn back to a crossroads we have already passed
         if (ch.nodes.length > 1) {
@@ -264,9 +306,9 @@ export class Wanted {
       return;
     }
     steerTo(v, tx, tz, speed);
-    // feel for walls ahead
+    // feel for walls ahead (the way across the square keeps clear of them)
     const look = 4 + v.speed * 0.32;
-    const probe = (off: number) => g.city.col.solid(v.x + Math.cos(v.a + off) * look, v.z + Math.sin(v.a + off) * look, 0.9);
+    const probe = (off: number) => !on && g.city.col.solid(v.x + Math.cos(v.a + off) * look, v.z + Math.sin(v.a + off) * look, 0.9);
     const L = probe(-0.45), R = probe(0.45);
     if (L && !R) v.steer = clamp(v.steer + 0.8, -1, 1);
     else if (R && !L) v.steer = clamp(v.steer - 0.8, -1, 1);
