@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXTS = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', """
   const d = await import(process.argv[1]);
   console.log(JSON.stringify({ car: d.CAR_QUIPS, regions: { CARJACK: d.CARJACK, BAIL: d.BAIL, SCARED: d.SCARED, HONKED: d.HONKED },
-    lists: { TIRED: d.TIRED, COP_HELLO: d.COP_HELLO, COP_HIT: d.COP_HIT } }));""",
+    lists: { TIRED: d.TIRED, COP_HELLO: d.COP_HELLO, COP_HIT: d.COP_HIT }, carjack: d.COP_CARJACK }));""",
   (ROOT / 'src/game/dialogue.ts').as_uri()], stderr=subprocess.DEVNULL))
 
 SETUP = """() => {
@@ -246,6 +246,23 @@ def repeats(g):
     strip = lambda text: text.split('> ')[-1]
     same = [h for r in rounds for h in r[1] if not h[0] or strip(h[0]) == strip(h[1])]
     check("his good day is not answered with the greeting just said", not same, same[:3])
+
+    r = g.ev("""(lines) => { S.empty(); const G = kseft.game, p = G.player; G.wanted.clear(); G.street.reset(); const v = G.spawnVehicle('policie', p.x + 2.5, p.z, -Math.PI / 2); v.driver = 'cop';
+      // two more of them right there, with plenty to shout about
+      G.wanted.setStars(2); const others = [S.man(-5, 2, true), S.man(5, 3, true)]; T.tick(1); LOG.length = 0; G.fx.bubbles = []; G.street.reset();
+      p.toggleCar(); const q = G.peds.list.at(-1), mine = LOG.find((l) => lines.includes(l.text)); if (!mine) return [!!p.vehicle, null, LOG.map((l) => l.text)];
+      const own = mine.v === (q.actor % 2 ? 'cop2' : 'cop'), words = mine.text.replace(/<[^>]*> */g, ''), up = () => G.fx.bubbles.some((b) => b.text === words), bubble = up();
+      for (const c of others) { c.state = 'walk'; c.grab = 0; }
+      // (never mind the pause the police keep between two shouts: only the turn to talk may stop this one)
+      G.wanted.shoutAgain = 0; G.wanted.holler('Stůj!', () => ({ x: p.x + 3, y: 2.6, z: p.z })); T.tick(60);
+      return [!!p.vehicle, [q.cop, own, bubble, up()], LOG.map((l) => l.text)]; }""", TEXTS['carjack'])
+    check("an officer thrown out of his car says so in his own voice", r[0] and r[1] and r[1][:3] == [True, True, True], r)
+    check("and the others do not shout him down", r[1] and r[1][3] and len(r[2]) == 1, r[2])
+
+    # the hero sits in the stolen car and does not move: time to get a thumb on the gas
+    r = g.ev("""() => { S.empty(); const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.vehicle = null; p.place(236, 246); G.vehicles = []; G.street.reset(); const v = G.spawnVehicle('policie', p.x + 2.5, p.z, -Math.PI / 2); v.driver = 'cop';
+      p.toggleCar(); const q = G.peds.list.at(-1), first = q.state; T.tick(150); const early = !!G.over; T.tick(210); return [first, early, G.over && G.over.kind]; }""")
+    check("the officer on the ground gives a moment, then he can arrest", r == ['down', False, 'police'], r)
     no_errors(g)
 
 
