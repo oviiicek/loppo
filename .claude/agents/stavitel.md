@@ -21,13 +21,14 @@ Svět je čtverec 800 × 800 metrů. `x` roste doprava, `z` dolů. Ulice jsou v 
 | 5 | zahrádky | řeka | domky | domky | domky | garáže | továrna |
 | 6 | les | řeka | pole | pole | nádraží | pole | les |
 
-Město staví `buildCity()` v `src/world/city.ts`, dědinu `village.ts`. Každý druh bloku má svou funkci (`park`, `square`, `sidliste`…).
+Město staví `buildCity()` v `src/world/city.ts`, dědinu `village.ts`, všechno na náměstí `square.ts`. Každý druh bloku má svou funkci (`park`, `square`, `sidliste`…).
 
 ## Na co si dát pozor
 
 - **Náhoda je napevno.** Celé město vzniká z jednoho `rng`. Nové `rng` volání uprostřed přehází všechno za ním. Novou věc proto stav s vlastním `new Rng(číslo)` nebo až na konci, jako stánek U Reza.
 - **Nakreslit nestačí.** Co má být pevné, potřebuje `solidBox(…)` nebo `col.circle(…)`. Kresli přes `mb(x, z)` podle místa, kde věc stojí.
 - `ground(…)` dělá i povrch: po trávě se jezdí hůř, přes vodu se neprojde.
+- Náměstí musí zůstat průjezdné: pruhy aspoň 6 m. Policejní auta si mapu průjezdů spočítají sama (`src/game/hunt.ts`), ale co je pevné a široké, to jim bere výhled. Nízké věci (živý plot, lavička, obrubník) jsou proto schválně bez kolize. Po přestavbě pusť `test/chase.py`.
 - Lidi chodí po `walks`, auta stojí na `parking`, světla jsou `lamps`, obrys na mapě dělá `foot(…)`.
 - Cedule (`awningSign`, `board`): jeden nebo dva řádky, vtip na pár slov. Do hry se jich vejde 96 různých, dnes je jich přes 60.
 - Trpaslíky přidávej jen na konec seznamu, uložená hra si pamatuje jejich pořadí. Jejich počet je napsaný i v textech (`grep -rn "12" src/main.ts src/game/missions.ts README.md`).

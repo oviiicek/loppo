@@ -651,25 +651,54 @@ export function paintSigns(): HTMLCanvasElement {
   cv.height = SIGN_ROWS * 64;
   const c = cv.getContext('2d')!;
   const w = 1024 / SIGN_COLS, h = 64;
+  const font = (size: number) => `900 ${size}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+  /** as large as fits the width, starting at the given size */
+  const fit = (line: string, size: number) => {
+    for (; ; size--) {
+      c.font = font(size);
+      if (c.measureText(line).width <= w - 24 || size <= 12) return size;
+    }
+  };
   signList.forEach((s, i) => {
     const x = (i % SIGN_COLS) * w, y = Math.floor(i / SIGN_COLS) * h;
+    const lines = s.text.split('\n'), two = lines.length > 1;
     c.fillStyle = s.bg;
     c.fillRect(x, y, w, h);
     c.strokeStyle = s.fg;
-    c.lineWidth = 4;
-    c.strokeRect(x + 6, y + 6, w - 12, h - 12);
+    // two lines need the height: a thinner frame, closer to the edge
+    c.lineWidth = two ? 3 : 4;
+    const inset = two ? 2.5 : 6;
+    c.strokeRect(x + inset, y + inset, w - inset * 2, h - inset * 2);
     c.fillStyle = s.fg;
     c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    // one or two lines, each as large as fits
-    const lines = s.text.split('\n');
-    lines.forEach((line, k) => {
-      let size = lines.length > 1 ? 28 : 38;
-      do {
-        c.font = `900 ${size}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
-        size -= 1;
-      } while (c.measureText(line).width > w - 24 && size > 12);
-      c.fillText(line, x + w / 2, y + (h * (k + 0.5)) / lines.length + (lines.length > 1 ? (k ? -1 : 3) : 2));
+    if (!two) {
+      c.textBaseline = 'middle';
+      c.font = font(fit(s.text, 38));
+      c.fillText(s.text, x + w / 2, y + h / 2 + 2);
+      return;
+    }
+    // two lines are set by their real ink, so that no háček or čárka runs into the frame or the other line
+    c.textBaseline = 'alphabetic';
+    const sizes = lines.map((line) => fit(line, 28));
+    const ink = () => lines.map((line, k) => {
+      c.font = font(sizes[k]);
+      const m = c.measureText(line);
+      return { up: Math.ceil(m.actualBoundingBoxAscent), down: Math.ceil(m.actualBoundingBoxDescent) };
+    });
+    const edge = 6, gap = 3; // from the edge of the sign to the letters, and the least space between the lines
+    let [a, b] = ink();
+    const height = () => a.up + a.down + b.up + b.down;
+    while (height() + gap > h - edge * 2 && Math.max(...sizes) > 12) {
+      const top = Math.max(...sizes);
+      sizes.forEach((size, k) => { if (size === top) sizes[k]--; });
+      [a, b] = ink();
+    }
+    const between = Math.max(gap, Math.min(h - edge * 2 - height(), Math.round((h - height()) / 3)));
+    let base = y + Math.floor((h - height() - between) / 2) + a.up;
+    [a, b].forEach((m, k) => {
+      c.font = font(sizes[k]);
+      c.fillText(lines[k], x + w / 2, base);
+      base += m.down + between + b.up;
     });
   });
   return cv;

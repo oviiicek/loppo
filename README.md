@@ -39,6 +39,7 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
 - když tě honí policie, běž a zmiz jim z očí za roh
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
+- náměstí s trhem, pomníkem NEZNÁMÉMU ŘIDIČI, hlídaným parkovištěm a taxíky, které si můžeš vzít
 - hejna holubů na náměstí, u kostela, u nádraží a v parku: chodce nechají projít, ale když se k nim rozeběhneš, vletíš do nich autem, vystřelíš, zatroubíš nebo si prdneš, zvednou se všichni naráz a občas ti to některý vrátí shora
 - lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku
 - český dabing postav, vypravěče a rádia (dá se vypnout v menu)

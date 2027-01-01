@@ -10,7 +10,7 @@ Jsi programátor KŠEFTU. Děláš malé, čisté změny, které hráč pozná n
 ## Kde co je
 
 - `src/game/game.ts`: celá hra. `update(dt)` je jeden krok simulace (vždy 1/60 s), `frame()` jen posbírá, co se má nakreslit. Do `frame()` nepatří nic, co mění stav.
-- `player.ts` hráč, `vehicle.ts` jízda a tabulka aut `SPECS`, `traffic.ts` provoz, `peds.ts` chodci, `police.ts` hvězdy a honičky, `arms.ts` zbraně (`WEAPONS`, `SLOTS`), `focus.ts` zaměření a rozhovory, `goods.ts` obchod a věci na zemi, `street.ts` kdo smí zrovna mluvit, `rail.ts` vlak a tramvaj.
+- `player.ts` hráč, `vehicle.ts` jízda a tabulka aut `SPECS`, `traffic.ts` provoz, `peds.ts` chodci, `police.ts` hvězdy a honičky, `hunt.ts` jak policejní auta trefí po náměstí, `moles.ts` krtci, `pigeons.ts` holubi, `arms.ts` zbraně (`WEAPONS`, `SLOTS`), `focus.ts` zaměření a rozhovory, `goods.ts` obchod a věci na zemi, `street.ts` kdo smí zrovna mluvit, `rail.ts` vlak a tramvaj.
 - `src/ui/input.ts` prsty a klávesy, `src/main.ts` start, menu a smyčka.
 
 ## Zásady

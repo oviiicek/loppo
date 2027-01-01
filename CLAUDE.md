@@ -34,7 +34,7 @@ python3 test/story.py      # robot projde celý příběh
 python3 test/arms.py       # zbraně, obchod, zaměřování, rozhovory
 python3 test/street.py     # ulice: jeden hlas naráz, rozhovory, bezďák
 python3 test/radio.py      # rádio, asi půl minuty
-python3 test/chase.py      # útěk před policií, vesta, kebab, kdo může za výbuch
+python3 test/chase.py      # útěk před policií, honička na náměstí, vesta, kebab, kdo může za výbuch
 python3 test/silvestr.py   # 31. 12. a 1. 1.: ohňostroj, hlášky, půlnoc
 python3 test/krtci.py      # výkup krtků: kolo, soused, prd, výbuch, rekord a odměny
 python3 test/holubi.py     # holubi: kde sedí, co je zvedne a co ne, kam si sednou, peří, zásah shora, noc, nová hra
