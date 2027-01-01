@@ -5352,9 +5352,9 @@
   "mood": "dry"
  },
  {
-  "key": "tonda-159c1688",
+  "key": "tonda-ead98eda",
   "v": "tonda",
-  "text": "Hele, prsten. I s prstem.",
+  "text": "Lis spolkne gauč nebo dva svědky.",
   "mood": "dry"
  },
  {
@@ -5634,9 +5634,9 @@
   "mood": "pain"
  },
  {
-  "key": "cop-cd0d85e8",
+  "key": "cop-2a0f0f51",
   "v": "cop",
-  "text": "Au! Mohl sem bejt kadeřník!",
+  "text": "Au! Přesně tam, co včera!",
   "mood": "pain"
  },
  {
@@ -5946,9 +5946,9 @@
   "mood": "pain"
  },
  {
-  "key": "cop2-e09bc5be",
+  "key": "cop2-42dd3fef",
   "v": "cop2",
-  "text": "Au! Mohl sem bejt kadeřník!",
+  "text": "Au! Přesně tam, co včera!",
   "mood": "pain"
  },
  {

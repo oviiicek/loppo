@@ -718,7 +718,7 @@ export const COP_CARP = [
 ];
 export const COP_HIT = [
   '<scream> Strážník v prdeli! Pošlete posily a svačinu!', 'Au! Tohle mi nikdo nezaplatí, kurva!',
-  'Au! Mohl sem bejt kadeřník!',
+  'Au! Přesně tam, co včera!',
   'Au! Víš, kolik je s tím papírování?!',
   'Au! Já tě ani pořádně nehonil!',
   'Au! A to mám dneska svátek!',
@@ -962,7 +962,7 @@ export const CAR_QUIPS: Record<string, string[]> = {
   ],
   popelari: [
     'Nikdo se neptá, co vezeš.', 'Smrad, na kterej se nezapomíná.',
-    'Hele, prsten. I s prstem.',
+    'Lis spolkne gauč nebo dva svědky.',
     'V pět ráno budí sídliště. Má na to tlačítko.',
     'Takže tady skončil můj životopis.',
     'Vezu půlku města. Tu lepší.',
