@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2027-01-01 05:45: směna doplňuje hlášky, které se brzo opakují (Fronta 2): co říká Tonda k autům a když nemůže, policajti, řidiči, kterým někdo bere auto. Sahá na `src/game/dialogue.ts` a na výběr hlášek ve `focus.ts` a `peds.ts`.
 
 ## Fronta
 
