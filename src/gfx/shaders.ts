@@ -1,4 +1,3 @@
-import { BONES } from '../entities/people.ts';
 import { L } from './textures.ts';
 
 const HEAD = `#version 300 es
@@ -21,9 +20,6 @@ layout(location=8) in vec4 iC;
 #endif
 uniform mat4 uViewProj;
 uniform float uTime;
-#ifdef PERSON
-uniform highp sampler2D uCrowd;
-#endif
 out vec3 vPos;
 out vec3 vNorm;
 out vec2 vUv;
@@ -63,26 +59,46 @@ void main() {
   vState = iB;
 #endif
 #ifdef PERSON
-  // iPos: x, y, z, row in uCrowd | iA.xy: what he has on, sixteen pieces in each
-  // aUv: the piece this corner belongs to and which of his colours it takes | aInfo.zw: the bones it hangs on | aNormal.w: how much of the second
-  int row = int(iPos.w + 0.5), piece = int(aUv.x + 0.5), slot = int(aUv.y + 0.5);
-  int on = int((piece < 16 ? iA.x : iA.y) + 0.5);
-  if (piece > 0 && ((on >> (piece & 15)) & 1) == 0) {
-    // (not his: out of the picture with it)
-    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-    return;
+  // iPos: x,y,z,angle | iA: shirt rgb, walk phase | iB: trousers rgb, lying | iC: hair rgb, swing
+  int part = int(aInfo.z + 0.5);
+  float sw = sin(iA.a) * iC.a;
+  float ang = 0.0, pivot = 0.0;
+  if (part == 1) { ang = sw; pivot = 0.92; }
+  else if (part == 2) { ang = -sw; pivot = 0.92; }
+  else if (part == 3 || part == 9) { ang = -sw*0.85; pivot = 1.48; }
+  else if (part == 4 || part == 10) { ang = sw*0.85; pivot = 1.48; }
+  // iB.a below zero is a pose: -1 aim right, -2 aim both, -3..-4 a swing, -5 hands up
+  float pose = iB.a;
+  bool arm = part == 3 || part == 4 || part == 9 || part == 10;
+  bool right = part == 4 || part == 10;
+  if (pose < -0.5 && arm) {
+    if (pose > -1.5) { if (right) { ang = 1.52; pivot = 1.74; } }
+    else if (pose > -2.5) { ang = right ? 1.5 : 1.36; pivot = 1.74; }
+    else if (pose > -4.5) { if (right) { ang = mix(3.0, 0.5, clamp(-pose - 3.0, 0.0, 1.0)); pivot = 1.74; } }
+    else { ang = 2.9; pivot = 1.74; }
   }
-  int b = int(aInfo.z + 0.5) * 3;
-  vec4 m0 = texelFetch(uCrowd, ivec2(b, row), 0), m1 = texelFetch(uCrowd, ivec2(b + 1, row), 0), m2 = texelFetch(uCrowd, ivec2(b + 2, row), 0);
-  if (aNormal.w > 0.0) {
-    b = int(aInfo.w + 0.5) * 3;
-    m0 = mix(m0, texelFetch(uCrowd, ivec2(b, row), 0), aNormal.w);
-    m1 = mix(m1, texelFetch(uCrowd, ivec2(b + 1, row), 0), aNormal.w);
-    m2 = mix(m2, texelFetch(uCrowd, ivec2(b + 2, row), 0), aNormal.w);
+  if (pivot > 0.0) {
+    float ca = cos(ang), sa = sin(ang);
+    vec2 r = vec2(p.x, p.y - pivot);
+    p.x = r.x*ca - r.y*sa;
+    p.y = pivot + r.x*sa + r.y*ca;
   }
-  p = vec3(dot(m0, vec4(aPos, 1.0)), dot(m1, vec4(aPos, 1.0)), dot(m2, vec4(aPos, 1.0)));
-  n = vec3(dot(m0.xyz, n), dot(m1.xyz, n), dot(m2.xyz, n));
-  if (slot > 0) col *= texelFetch(uCrowd, ivec2(${BONES} * 3 + slot - 1, row), 0).rgb;
+  p.y += abs(cos(iA.a)) * 0.05 * min(1.0, iC.a*2.0);
+  // a shirt more than two red means a vest over it: the chest goes navy, the sleeves stay
+  vec3 shirt = iA.rgb;
+  bool vest = shirt.r > 1.5;
+  if (vest) shirt.r -= 2.0;
+  if (part == 0 && vest) col *= vec3(0.08, 0.11, 0.2);
+  else if (part == 0 || part == 3 || part == 4) col *= shirt;
+  else if (part == 1 || part == 2) col *= iB.rgb;
+  else if (part == 6) col *= iC.rgb;
+  if (iB.a > 0.5) {
+    p = vec3(p.y - 0.9, 0.18 + max(p.x, -0.15)*0.7, -p.z);
+    n = vec3(n.y, n.x, -n.z);
+  }
+  float c = cos(iPos.w), s = sin(iPos.w);
+  p = vec3(iPos.x + c*p.x - s*p.z, iPos.y + p.y, iPos.z + s*p.x + c*p.z);
+  n = vec3(c*n.x - s*n.z, n.y, s*n.x + c*n.z);
 #endif
   vPos = p;
   vNorm = n;
