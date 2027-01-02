@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-- 2027-01-02 09:45: majitel si v chatu řekl o tři věci (Fronta 1 až 3) a parta je dělá po jedné, každá jde ven zvlášť. Policajti sahají na `src/game/police.ts`, honičku v `src/game/peds.ts` a `src/ui/map.ts`, lidi a dveře na `src/entities/`, `src/gfx/`, `frame()` v `src/game/game.ts`, `src/game/arms.ts` a `src/game/player.ts`. Záloha je v `kseft-agenti`.
+- 2027-01-02 12:55: směna, kterou majitel pustil v chatu v 9:45, pořád jede a nespí. Dělá jeho tři věci (Fronta 1 až 3): policajti a lidi jsou hotoví, teď se kontrolují a vydávají, dveře u aut se staví po nich. Sahá skoro na celou hru: `src/game/`, `src/entities/`, `src/gfx/`, `src/ui/` a testy. Průběžná záloha je v `kseft-agenti`.
 
 ## Fronta
 
