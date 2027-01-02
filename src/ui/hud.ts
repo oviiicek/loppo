@@ -126,9 +126,9 @@ export class Hud {
       $('btn-run').classList.toggle('dim', p.winded);
     });
     const stars = g.wanted.stars;
-    this.set('stars', `${stars}${g.wanted.evading ? 'e' : ''}`, (el) => {
+    this.set('stars', `${stars}${g.wanted.lost ? 'e' : ''}`, (el) => {
       el.querySelectorAll('i').forEach((s, i) => s.classList.toggle('lit', i < stars));
-      el.classList.toggle('evading', g.wanted.evading);
+      el.classList.toggle('evading', g.wanted.lost);
       el.hidden = stars === 0;
     });
     const h = Math.floor(g.clock / 60), m = Math.floor(g.clock % 60);
