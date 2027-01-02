@@ -19,7 +19,7 @@ export const YOU = 3;
 export const sayTime = (text: string) => 1 + text.length * 0.065;
 
 /** where somebody's bubble and voice come from */
-export const mouth = (p: Ped) => () => (p.gone ? null : { x: p.x, y: p.state === 'dead' || p.state === 'down' ? 1.2 : 2.6, z: p.z });
+export const mouth = (p: Ped) => () => (p.gone ? null : { x: p.x, y: Math.max(1.2, p.body.tall * p.look.tall + 0.45), z: p.z });
 
 interface Meeting {
   a: Ped;
@@ -161,7 +161,7 @@ export class Street {
     }
     who.spoke = true;
     m.speech = said === true ? null : said;
-    m.until = g.time + sayTime(line);
+    m.until = who.talks = g.time + sayTime(line);
     m.i++;
     m.wait = m.i < m.lines.length ? rnd(0.2, 0.5) : 1.4;
   }

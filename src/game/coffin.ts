@@ -1,5 +1,7 @@
 /** uncle Lojza, strapped to the roof of a small car */
 import { pick, rnd } from '../core/rng.ts';
+import { uncle } from '../entities/outfits.ts';
+import { Body as Bones } from './body.ts';
 import { UNCLE } from './dialogue.ts';
 import type { Game } from './game.ts';
 import type { Vehicle } from './vehicle.ts';
@@ -27,6 +29,8 @@ export class Coffin {
   loading = 0;
   box = body();
   uncle = body();
+  readonly suit = uncle();
+  readonly corpse = new Bones(0, 0.5).laid(0);
   private lastVx = 0;
   private lastVz = 0;
   private grace = 1.5;
@@ -64,6 +68,7 @@ export class Coffin {
     }
     this.slide(this.box, dt, g, 0.62, 7.5);
     this.slide(this.uncle, dt, g, 0.45, 9);
+    this.corpse.laid(this.uncle.a);
     const near = v.distanceTo(this.box.x, this.box.z) < 3.4 && v.speed < 1.2 && g.player.vehicle === v && !v.wreck;
     this.loading = near ? this.loading + dt : 0;
     if (this.loading > 1.6) {
