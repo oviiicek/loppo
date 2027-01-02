@@ -2,7 +2,6 @@ import { lookAt, mul, ortho, perspective, project, type Mat4 } from '../core/mat
 import { STRIDE, type Vertices } from './geometry.ts';
 import { cutUp, HEAD, HIDES, pyramid, reaches, SHADES, sunward, type Pieces, type Planes } from './pieces.ts';
 import * as SH from './shaders.ts';
-import type { Skin } from './skin.ts';
 
 export interface Mesh {
   vao: WebGLVertexArrayObject;
@@ -16,12 +15,7 @@ export type InstKind = 'vehicle' | 'person';
 export interface Instanced {
   kind: InstKind;
   vao: WebGLVertexArrayObject;
-  /** how many corners to draw, and how many of them are enough for a shadow */
   count: number;
-  solid: number;
-  /** people share their corners: then those two are counted in here, and this is how many the phone really has to work out */
-  index: WebGLBuffer | null;
-  corners: [all: number, solid: number];
   inst: WebGLBuffer;
   data: Float32Array;
   n: number;
@@ -38,8 +32,6 @@ export const INST_FLOATS = 16;
 const GAP = 720;
 const TILT = 0.4;
 export const SPRITE_FLOATS = 12;
-/** how many people fit into one picture */
-const CROWD = 160;
 
 /** a growable list of fixed-size float records, refilled every frame */
 export class Batch {
@@ -150,8 +142,6 @@ export class Renderer {
   /** the instances of one kind that this frame needs */
   private picked = new Float32Array(0);
   private around = new Float32Array(6);
-  /** the bones and the colours of everybody in the picture, a row for each: see PERSON in worldVS, and bones() in bones.ts */
-  readonly crowd: { row: number; data: Float32Array; n: number; tex: WebGLTexture };
   /** the lowest spot of the town, where the last shadow can fall */
   private floor = 0;
   chunks: Chunk[] = [];
@@ -167,8 +157,7 @@ export class Renderer {
   static readonly DECAL_QUADS = 2500;
   private static readonly DECAL_FLOATS = 11;
 
-  /** `row`: how many numbers the shader needs for one person */
-  constructor(canvas: HTMLCanvasElement, quality: Quality, layers: { size: number; layers: number; data: Uint8Array }, signs: HTMLCanvasElement, row: number) {
+  constructor(canvas: HTMLCanvasElement, quality: Quality, layers: { size: number; layers: number; data: Uint8Array }, signs: HTMLCanvasElement) {
     this.canvas = canvas;
     this.quality = quality;
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' });
@@ -181,7 +170,6 @@ export class Renderer {
     });
     canvas.addEventListener('webglcontextrestored', () => location.reload());
     this.decalData = new Float32Array(Renderer.DECAL_QUADS * 6 * Renderer.DECAL_FLOATS);
-    this.crowd = { row, data: new Float32Array(row * CROWD), n: 0, tex: gl.createTexture()! };
     this.initPrograms();
     this.initTextures(layers, signs);
     this.initBuffers();
@@ -255,11 +243,6 @@ export class Renderer {
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-
-    gl.bindTexture(gl.TEXTURE_2D, this.crowd.tex);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, this.crowd.row / 4, CROWD);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   }
 
   private instanceAttribs(buf: WebGLBuffer, first: number, count: number, stride: number) {
@@ -458,20 +441,6 @@ export class Renderer {
     this.chunks.push({ ...this.meshVao(data), ...pieces, count: data.byteLength / STRIDE, minX, minZ, maxX, maxZ });
   }
 
-  /** people: soft skins on bones */
-  addPeople({ data, index, solid }: Skin, capacity: number): Instanced {
-    const gl = this.gl, it = this.addInstanced(data, 'person', capacity);
-    it.index = gl.createBuffer()!;
-    it.count = index.length;
-    it.solid = solid;
-    it.corners = [data.byteLength / STRIDE, new Set(index.subarray(0, solid)).size];
-    gl.bindVertexArray(it.vao);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, it.index);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
-    gl.bindVertexArray(null);
-    return it;
-  }
-
   addInstanced(data: Vertices, kind: InstKind, capacity: number): Instanced {
     const gl = this.gl;
     const m = this.meshVao(data);
@@ -490,10 +459,9 @@ export class Renderer {
       wide = Math.max(wide, Math.abs(v[o + 2]));
     }
     const foot: Instanced['foot'] = long > 0.8 && kind === 'vehicle' ? [long, wide] : null;
-    // (people lift their arms over the head and lose their hats, cars lean in a bend)
+    // (people lift their arms over the head, cars lean in a bend)
     reach += kind === 'person' ? 1 : 0.5;
-    const count = data.byteLength / STRIDE;
-    const it: Instanced = { kind, vao: m.vao, count, solid: count, index: null, corners: [count, count], inst, data: arr, n: 0, reach, foot, seen: 0, shading: 0 };
+    const it: Instanced = { kind, vao: m.vao, count: data.byteLength / STRIDE, inst, data: arr, n: 0, reach, foot, seen: 0, shading: 0 };
     this.instanced.push(it);
     if (arr.length > this.picked.length) this.picked = new Float32Array(arr.length);
     return it;
@@ -653,8 +621,7 @@ export class Renderer {
         // (what is held in a hand or rides on a roof is not on the ground)
         if (d[o + 1] > 0.3 || !near(d[o], d[o + 2], foot ? foot[0] + 1 : 1)) continue;
         if (foot) out.push(d[o], d[o + 2], 0.8, 2, foot[0] - 0.4, foot[1] - 0.4, 0.35, 0.62, Math.cos(d[o + 3]), Math.sin(d[o + 3]), 0, 0);
-        // (somebody lying down darkens as much of it as he is long)
-        else out.push(d[o], d[o + 2], 0.6, 2, d[o + 6], 0, 0.2, 0.45, Math.cos(d[o + 7]), Math.sin(d[o + 7]), 0, 0);
+        else out.push(d[o], d[o + 2], 0.6, 2, 0, 0, 0.2, 0.45, 1, 0, 0, 0);
       }
     }
   }
@@ -723,15 +690,6 @@ export class Renderer {
     // (a shadow has soft edges a few texels wide)
     const shading = sunward(seen, sd, this.floor, 0.3 + 2.5 * half * texel);
     this.pickInstances(seen, shading);
-    const { crowd } = this;
-    gl.activeTexture(gl.TEXTURE4);
-    gl.bindTexture(gl.TEXTURE_2D, crowd.tex);
-    if (crowd.n) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, crowd.row / 4, crowd.n, gl.RGBA, gl.FLOAT, crowd.data);
-    const draw = (it: Instanced, corners: number, n: number) => {
-      gl.bindVertexArray(it.vao);
-      if (it.index) gl.drawElementsInstanced(gl.TRIANGLES, corners, gl.UNSIGNED_SHORT, 0, n);
-      else gl.drawArraysInstanced(gl.TRIANGLES, 0, corners, n);
-    };
 
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -753,8 +711,11 @@ export class Renderer {
     for (const kind of ['vehicle', 'person'] as const) {
       u = this.use(kind + 'Depth');
       gl.uniformMatrix4fv(u.uViewProj, false, shadowMat);
-      gl.uniform1i(u.uCrowd, 4);
-      for (const it of this.instanced) if (it.kind === kind && it.shading) draw(it, it.solid, it.shading);
+      for (const it of this.instanced) {
+        if (it.kind !== kind || !it.shading) continue;
+        gl.bindVertexArray(it.vao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.shading);
+      }
     }
     gl.disable(gl.POLYGON_OFFSET_FILL);
 
@@ -830,8 +791,11 @@ export class Renderer {
     for (const kind of ['vehicle', 'person'] as const) {
       u = this.use(kind);
       this.sharedUniforms(u, f, shadowMat, lightArea);
-      gl.uniform1i(u.uCrowd, 4);
-      for (const it of this.instanced) if (it.kind === kind && it.seen) draw(it, it.count, it.seen);
+      for (const it of this.instanced) {
+        if (it.kind !== kind || !it.seen) continue;
+        gl.bindVertexArray(it.vao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, it.count, it.seen);
+      }
     }
 
     // ---- transparent things ----
