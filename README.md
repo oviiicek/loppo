@@ -40,7 +40,7 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
 - když tě honí policie, zmiz jim z očí za roh: pak už tě jen hledají v kruhu kolem místa, kde tě viděli naposled, a stačí z něj utéct nebo se v něm schovat
 - strážníka, co tě dohání, jde oslovit a uplatit: po INTERAKCI se zastaví a čeká, hvězdička stojí tisícovku (kolegové ale běží dál)
-- klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
+- klepnutím si člověka zaměříš a Tonda na něj míří tím, co drží, i když jde jinam: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
 - náměstí s trhem, pomníkem NEZNÁMÉMU ŘIDIČI, hlídaným parkovištěm a taxíky, které si můžeš vzít
 - hejna holubů na náměstí, u kostela, u nádraží a v parku: chodce nechají projít, ale když se k nim rozeběhneš, vletíš do nich autem, vystřelíš, zatroubíš nebo si prdneš, zvednou se všichni naráz a občas ti to některý vrátí shora
 - lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku

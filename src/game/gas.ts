@@ -43,6 +43,7 @@ export class Gas {
     const v = p.vehicle;
     const back = v ? v.spec.len / 2 + 0.6 : 0.7;
     this.clouds.push({ x: p.x - Math.cos(p.a) * back, z: p.z - Math.sin(p.a) * back, t: LASTS, hit: new Set() });
+    p.relief = 0.7;
     g.audio.fart();
     g.pigeons.scare(p.x, p.z, 16);
     if (!g.moles.smoke(p.x, p.z)) g.tonda(g.street.fresh(FART_SAY), ALARM);
