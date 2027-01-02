@@ -5,6 +5,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 ## Rozdělané
 
 - 2027-01-02 14:05: směna, kterou majitel pustil v chatu, píše plán velkého příběhu do `PRIBEH.md` (Fronta 1). Do hry zatím nesahá.
+- 2027-01-02 14:35: druhá směna, kterou majitel pustil ručně vedle té první. Lidi na ulici dostanou na každou otázku víc odpovědí (Fronta 3) a po finále poradí krtky, taxík a trpaslíky místo „už jednu práci máš“ (Fronta 4). Sahá na odpovědi lidí a bezďáka v `src/game/dialogue.ts`, na `src/game/focus.ts`, `voice/lines.json` a testy `arms.py` a `street.py`. Na `SCRIPT` ani `missions.ts` nesahá.
 
 ## Fronta
 
