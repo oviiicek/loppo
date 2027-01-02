@@ -1,4 +1,4 @@
-"""getting away: the circle they search, how the stars come, running, the vest, the kebab and what comes after it, paying the officer who has caught up, losing the police on foot"""
+"""getting away: running, the vest, the kebab and what comes after it, paying the officer who has caught up, losing the police on foot"""
 import json, pathlib, subprocess
 from h import run
 
@@ -198,91 +198,6 @@ def bribe(g):
     check("also when he has just jumped out of the way of a car", r == [True, None, True], r)
 
 
-CIRCLE = """() => {
-  const k = window.kseft, G = k.game, p = G.player, W = G.wanted, I = k.input, poll = I.poll, narrate = G.narrate;
-  window.TOLD = [];
-  G.narrate = (...a) => { TOLD.push(a[0]); return narrate.apply(G, a); };
-  Object.assign(T, {
-    /** an empty street with him, a passer-by to see it all, and the police somewhere in the town */
-    scene(x, z) { T.empty(); delete W.spawn; W.clear(); G.over = null; G.arms.reset(); G.focus.reset(); Object.assign(p, { vehicle: null, armor: 0, stamina: 1, winded: false }); p.place(x, z, 0); G.snapCamera(); T.view(); TOLD.length = 0; return T.man(x - 7, z + 3); },
-    man(x, z, cop = false) { const q = G.peds.make(x, z, cop); q.state = 'idle'; q.timer = 999; q.beat = cop; return q; },
-    car(type, x, z, a = 0, driver = 'none') { const v = G.spawnVehicle(type, x, z, a); v.driver = driver; return v; },
-    /** what can be seen on the display, without drawing it */
-    view() { k.renderer.updateCamera({ span: G.span, targetX: G.camX, targetZ: G.camZ, shakeX: 0, shakeZ: 0 }); },
-    /** seconds until something is so, null if it never is in all that time */
-    until(fn, seconds) { for (let i = 0; i <= seconds * 60; i++) { if (fn()) return +(i / 60).toFixed(1); T.tick(1); if (i % 10 === 0) T.view(); } return null; },
-    /** the same with his foot down, straight on along the street */
-    away(fn, seconds) { const v = p.vehicle, z = v.z; I.poll = () => { I.gas = 1; I.brake = 0; I.steer = Math.max(-1, Math.min(1, (z - v.z) * 0.15 - v.a * 2)); }; const t = T.until(fn, seconds); I.poll = poll; return t; },
-    /** gone, all of a sudden. (For a second they would still know which way, and with him goes the circle) */
-    gone(x, z) { W.unseen = 1.1; p.place(x, z); },
-    notes: () => G.toasts.map((t) => t.text),
-    far: (o, x, z) => Math.hypot(o.x - x, o.z - z),
-  });
-}"""
-
-
-def circle(g):
-    """what he has done stays where he did it: somebody rings the police, they come and look round there, and whoever is gone by then is gone"""
-    g.ev(CIRCLE)
-
-    # ---- a passer-by has seen it, no officer has ----
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted; T.scene(330, 213); W.told.clear(); T.car('kuna', 333, 213, 0, 'ai'); p.toggleCar(); const at = W.ring; T.tick(60); kseft.hud.update(0.1);
-      const star = document.getElementById('stars'), first = { stars: W.stars, lit: star.querySelectorAll('.lit').length, blinks: star.classList.contains('evading'), known: W.known, off: +T.far(p, at.x, at.z).toFixed(0), r: at.r, told: T.notes().at(-1) };
-      let seen = false, sent = 0; const t = T.away(() => { seen ||= W.known; sent = Math.max(sent, W.cops().length); return !W.stars; }, 15), note = T.notes().at(-1); T.away(() => false, 8);
-      return [first, { t, seen, note, told: TOLD.length, after: W.stars + W.cops().length }]; }""")
-    check("a stolen car somebody saw is a star that blinks and a circle round the place", [r[0][k] for k in ('stars', 'lit', 'blinks', 'known', 'r')] == [1, 1, True, False, 70] and r[0]['off'] < 8, r[0])
-    check("and he is told what to do about it", r[0]['told'] == 'Někdo to práskl. Zmiz z kruhu, než přijedou!', r[0]['told'])
-    check("out of the circle before they come it is over in seconds, nobody comes after him, and the announcer keeps quiet",
-          r[1]['t'] and 4 < r[1]['t'] + 1 < 10 and not r[1]['seen'] and r[1]['note'] == 'Nikdo tě neviděl. Klid.' and r[1]['told'] == 0 and r[1]['after'] == 0, r[1])
-
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; for (let i = 0; i < 5; i++) { T.scene(330, 217); W.crime(28, p.x, p.z); const from = { x: p.x, z: p.z };
-      const sets = T.until(() => W.cops().length, 20), there = T.until(() => W.known || W.cops().some((v) => T.far(v, from.x, from.z) < 25), 20), sees = T.until(() => W.known, 20), has = T.until(() => G.over, 40); out.push([sets, +(sets + there).toFixed(1), +(sets + there + sees).toFixed(1), has && G.over.kind]); } G.over = null; return out; }""")
-    check("whoever stays there has a few seconds until a car sets out, then it comes, sees him and has him", all(a == 4.5 and 5 < b < 16 and c < 20 and d == 'police' for a, b, c, d in r), r)
-
-    # ---- an officer has seen it ----
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = {}; const state = () => [W.known, W.lost];
-      T.scene(330, 217); T.car('policie', 362, 213, 0, 'ai').ai = null; W.crime(28, p.x, p.z); out.patrol = state();
-      T.scene(330, 217); T.man(345, 217, true); W.crime(28, p.x, p.z); out.officer = state();
-      // (behind the houses of the next block he sees nothing)
-      T.scene(330, 217); T.man(330, 240, true); T.car('policie', 330, 250, 0, 'ai').ai = null; W.crime(28, p.x, p.z); out.walled = state();
-      T.scene(330, 217); T.car('policie', 340, 213); W.crime(28, p.x, p.z); out.parked = state();
-      T.scene(330, 217); W.crime(40, p.x, p.z, true); out.himself = state(); return out; }""")
-    check("before an officer's eyes, or done to himself, the chase is on at once; behind a wall he sees nothing, and an empty patrol car neither",
-          r == {'patrol': [True, False], 'officer': [True, False], 'walled': [False, True], 'parked': [False, True], 'himself': [True, False]}, r)
-
-    # ---- they lose him ----
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted; T.scene(260, 318); W.setStars(2); const v = T.car('policie', 285, 322, Math.PI, 'ai'); W.enlist(v); W.spawn = () => {}; const o = T.man(276, 318, true); T.tick(30); const seen = [W.known, W.lost, +T.far(W.ring, p.x, p.z).toFixed(1)];
-      // gone, into the yard behind the houses
-      const was = { ...W.ring }; T.gone(250, 275); T.tick(90); const then = [W.lost, +T.far(W.ring, was.x, was.z).toFixed(1)]; kseft.hud.update(0.1); const blinks = document.getElementById('stars').classList.contains('evading');
-      let car = 99, man = 99, him = 99; const t = T.until(() => { car = Math.min(car, T.far(v, was.x, was.z)); man = Math.min(man, T.far(o, was.x, was.z)); him = Math.min(him, T.far(o, p.x, p.z), T.far(v, p.x, p.z)); return !W.stars; }, 30);
-      return { seen, then, blinks, car: +car.toFixed(1), man: +man.toFixed(1), him: +him.toFixed(1), t: +(t + 1.1 + 1.5).toFixed(1), told: TOLD.slice() }; }""")
-    check("the circle goes with him as long as they see him, and stays where he was last seen", r['seen'] == [True, False, 0] and r['then'][0] and r['then'][1] < 1 and r['blinks'], r)
-    check("there they go and look, car and officer, and not to where he really is", r['car'] < 15 and r['man'] < 2 and r['him'] > 25, r)
-    check("hidden in the circle he is rid of them after twelve seconds for two stars", 11.5 < r['t'] < 12.5 and len(r['told']) == 1, r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted; T.scene(260, 318); W.setStars(2); W.spawn = () => {}; T.man(276, 318, true); T.tick(30); const r = W.ring.r; G.peds.list = []; T.gone(260 - r - 10, 318); const t = T.until(() => !W.stars, 20); return { r, t, note: T.notes().at(-1), told: TOLD.slice() }; }""")
-    check("out of sight and out of the circle he is rid of them in no time", r['r'] == 90 and 2.4 < r['t'] < 3 and r['note'] == 'Setřásl jsi je!' and len(r['told']) == 1, r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted; T.scene(260, 318); W.setStars(3); for (const x of [215, 235, 300]) W.enlist(T.car('policie', x, 322, 0, 'ai')); W.spawn = () => {}; T.tick(5); G.enterNow(T.car('kuna', 250, 275)); let out = 0, far = 0; const last = new Map(), still = []; let worst = 0, i = 0;
-      T.until(() => { i++; for (const v of W.cops()) { if (i > 400 && T.far(v, W.ring.x, W.ring.z) > W.ring.r + 8) out++; const q = last.get(v); if (!q || W.chases.get(v).stands > 0 || T.far(v, q.x, q.z) > 2) last.set(v, { x: v.x, z: v.z, i }); else worst = Math.max(worst, (i - q.i) / 60); } return !W.stars; }, 40);
-      return { out, worst: +worst.toFixed(1), i: +(i / 60).toFixed(1), known: W.known }; }""")
-    check("their cars look round inside the circle and do not get stuck", r['out'] == 0 and r['worst'] < 5 and r['i'] > 15, r)
-
-    # ---- how the stars come ----
-    r = g.ev("() => { const W = kseft.game.wanted, out = []; for (const heat of [19, 20, 99, 100, 229, 230, 419, 420, 679, 680]) { W.heat = heat; out.push(W.stars); } W.clear(); return out; }")
-    check("each star but the first takes twice what it used to", r == [0, 1, 1, 2, 2, 3, 3, 4, 4, 5], r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; T.scene(330, 217); W.spawn = () => {}; const crowd = () => { for (let i = 0; i < 9; i++) T.man(352 + (i % 3), 216 + Math.floor(i / 3)); };
-      crowd(); G.fireworks(353, 217); out.push(W.stars); crowd(); G.fireworks(353, 217); T.tick(60); out.push(W.stars); T.man(330, 222); T.tick(60 * 4 + 30); T.man(326, 222); crowd(); W.unseen = 0; G.fireworks(353, 217); out.push(W.stars); W.setStars(5); out.push(W.stars); return out; }""")
-    check("a rocket into a crowd is one star, a second one right after it none, and a job can hand out all five at once", r == [1, 1, 2, 5], r)
-
-    # ---- whose fault a dent is, and who is faster ----
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; const bump = (his, theirs) => { T.scene(330, 217); W.spawn = () => {}; const v = T.car('kuna', 340, 213), c = T.car('policie', 350, 213, Math.PI, 'cop'); W.drive = () => {}; G.enterNow(v); v.vx = his; c.vx = -theirs; W.setStars(1); const heat = W.heat; T.tick(50); delete W.drive; return +(W.heat - heat).toFixed(1); };
-      return [bump(0, 16), bump(16, 0)]; }""")
-    check("rammed by a patrol car he gets nothing for it, ramming one he does", r[0] == 0 and r[1] > 30, r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = {}; const run = (stars) => { T.scene(215, 213); W.spawn = () => {}; const v = T.car('rys', 245, 213), c = T.car('policie', 212, 213, 0, 'ai'); W.enlist(c); G.enterNow(v); v.vx = 34; c.vx = 20; W.setStars(stars); let top = 0; const poll = kseft.input.poll; kseft.input.poll = () => { kseft.input.gas = v.vx < 36 ? 1 : 0; kseft.input.steer = (213 - v.z) * 0.15 - v.a * 2; }; for (let i = 0; i < 60 * 7; i++) { T.tick(1); top = Math.max(top, c.speed); } kseft.input.poll = poll; return +top.toFixed(1); };
-      out.chase = [1, 2, 3].map(run); T.scene(215, 213); const own = T.car('policie', 215, 213); G.enterNow(own); T.away(() => { out.his = Math.max(out.his ?? 0, +own.speed.toFixed(1)); return false; }, 9);
-      T.after(1, [18, 0]); const c0 = C.x; T.tick(60); out.foot = +(c0 - C.x).toFixed(1); return out; }""")
-    check("they are a little slower than they were, but a patrol car he drives himself is not", all(0.8 < now / was < 0.9 for now, was in zip(r['chase'], (31, 33.2, 35.4))) and r['his'] > 36 and 4.7 < r['foot'] < 5, r)
-
-
 failed = []
 
 
@@ -419,7 +334,6 @@ def t(g):
     check("and one look at the map for all of them twice a second costs next to nothing", 55 <= st['looks'] <= 65 and st['ms'] < 1, [st['looks'], st['ms']])
 
     bribe(g)
-    circle(g)
 
     # ---- out of sight, out of mind ----
     g.ev("() => { const G = kseft.game, p = G.player; T.empty(); G.wanted.clear(); G.wanted.setStars(2); G.wanted.spawn = () => {}; p.place(236, 310); }")

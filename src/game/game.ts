@@ -2,6 +2,8 @@
 import { Audio } from '../audio/audio.ts';
 import { Voices, type Speech, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
+import { paint, type Outfit } from '../entities/outfits.ts';
+import { Piece, Slot } from '../entities/people.ts';
 import type { PigeonPose } from '../entities/pigeon.ts';
 import { HELD, type WeaponId } from '../entities/weapons.ts';
 import { Batch, type Env, type Frame, type Instanced, type Marker, type Renderer } from '../gfx/renderer.ts';
@@ -13,7 +15,9 @@ import { inVillage, RAIL_Z, Surf } from '../world/layout.ts';
 import type { Coffin } from './coffin.ts';
 import { Fx } from './fx.ts';
 import { Fireworks } from './fireworks.ts';
-import { Arms, handAt, SLOTS } from './arms.ts';
+import { Arms, SLOTS } from './arms.ts';
+import { Act, type Body } from './body.ts';
+import { bones, hand, pose } from './bones.ts';
 import type { PlaceId } from '../ui/places.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type Party, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
@@ -21,7 +25,7 @@ import { Gas } from './gas.ts';
 import { Goods, type PickupId } from './goods.ts';
 import { Missions } from './missions.ts';
 import { Moles } from './moles.ts';
-import { Peds } from './peds.ts';
+import { Peds, type Ped } from './peds.ts';
 import { Pigeons } from './pigeons.ts';
 import { Player } from './player.ts';
 import { Wanted } from './police.ts';
@@ -48,7 +52,7 @@ export interface Controls {
 
 export interface Instances {
   vehicles: Record<VehicleType, Instanced>;
-  person: Instanced;
+  man: Instanced;
   woman: Instanced;
   /** in a hand, and lying about town */
   held: Record<WeaponId, Instanced | null>;
@@ -60,6 +64,9 @@ export interface Instances {
   helmet: Instanced;
   pigeon: Record<PigeonPose, Instanced>;
 }
+
+/** puts somebody into the picture, with what he holds in his right hand */
+export type DrawPerson = (b: Body, look: Outfit, x: number, y: number, z: number, held?: WeaponId | null, glow?: number) => void;
 
 export interface Toast { text: string; kind: 'good' | 'bad' | 'info'; t: number }
 export interface Banner { title: string; sub: string; kind: 'good' | 'bad' | 'info'; t: number }
@@ -116,9 +123,13 @@ export class Game {
   clock = 17 * 60 + 5;
   wet = 0;
   private rain = false;
+  /** it rains so much that whoever has an umbrella puts it up */
+  get pours() {
+    return this.rain && this.wet > 0.12;
+  }
   private weatherTimer = 100;
 
-  dialog: { lines: Spoken[]; i: number; done?: () => void; scene?: PlaceId } | null = null;
+  dialog: { lines: Spoken[]; i: number; done?: () => void; scene?: PlaceId; with?: Ped } | null = null;
   narration: ReturnType<Voices['say']> = null;
   toasts: Toast[] = [];
   banner: Banner | null = null;
@@ -360,10 +371,10 @@ export class Game {
     if (text) this.newsQueue.push({ text, delay });
   }
 
-  /** scene: the picture to talk in front of; street talk has none */
-  talk(lines: Spoken[], done?: () => void, scene?: PlaceId) {
+  /** scene: the picture to talk in front of; street talk has none, but there is somebody he talks with */
+  talk(lines: Spoken[], done?: () => void, scene?: PlaceId, other?: Ped) {
     this.focus.talker = null;
-    this.dialog = lines.length ? { lines, i: 0, done, scene } : null;
+    this.dialog = lines.length ? { lines, i: 0, done, scene, with: other } : null;
     if (!this.dialog) done?.();
   }
 
@@ -638,14 +649,14 @@ export class Game {
         this.wanted.crime(28, v.x, v.z, true);
       } else {
         if (v.driver === 'ai') v.horn = 0.5;
-        this.wanted.crime(v.type === 'policie' ? 30 : 4, v.x, v.z, v.type === 'policie' && v.driver === 'ai');
+        this.wanted.crime(v.type === 'policie' ? 30 : 4, v.x, v.z, v.type === 'policie');
       }
       return true;
     }
     for (const p of this.peds.list) {
       if (p.state === 'down' || p.state === 'dead' || Math.abs(p.x - s.x) > 1 || dist(p.x, p.z, s.x, s.z) > 0.55) continue;
       burst(1.3);
-      p.shirt = [...s.color];
+      paint(p.look, s.color, Slot.Shirt, Slot.Arm, Slot.Sleeve, Slot.Extra);
       if (p.cop) this.wanted.crime(35, p.x, p.z, true);
       else {
         this.peds.scare(p, this.player.x, this.player.z, 4);
@@ -727,6 +738,7 @@ export class Game {
     this.toasts = this.toasts.filter((t) => t.t > 0);
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
     if (this.dialog || this.shop) {
+      this.mime(dt);
       input.pressed.clear();
       this.audio.update({ speed: null, throttle: 0, heavy: false, slide: 0, siren: Infinity });
       return;
@@ -786,6 +798,21 @@ export class Game {
     this.updateAudio();
   }
 
+  /** the town holds its breath while the two of them talk. They do not: whoever has the word waves his hands about */
+  private mime(dt: number) {
+    const d = this.dialog, o = d?.with, p = this.player;
+    if (!d || !o) return;
+    const his = d.lines[d.i].voice === 'tonda', a = Math.atan2(o.z - p.z, o.x - p.x);
+    const act = (b: Body, x: number, z: number, to: number, does: Act) => {
+      b.act = does;
+      b.aim = NaN;
+      b.eyes = to;
+      b.step(dt, x, z, to);
+    };
+    act(p.body, p.x, p.z, a, his ? Act.Talk : Act.Rest);
+    act(o.body, o.x, o.z, a + Math.PI, o.state === 'hands' ? Act.HandsUp : o.bum ? Act.Rest : his ? o.habit : Act.Talk);
+  }
+
   private weather(dt: number) {
     this.weatherTimer -= dt;
     if (this.weatherTimer <= 0) {
@@ -842,18 +869,16 @@ export class Game {
       for (let j = i + 1; j < list.length; j++) {
         const b = list[j];
         if (a.asleep && b.asleep) continue;
-        const mine = a === this.player.vehicle ? b : b === this.player.vehicle ? a : null;
-        // who runs into whom? Nobody blames the hero for being rammed
-        const his = !!mine && this.player.vehicle!.towards(mine) >= mine.towards(this.player.vehicle!);
         const hit = collideCars(a, b);
         if (hit.impact <= 0) continue;
+        const mine = a === this.player.vehicle ? b : b === this.player.vehicle ? a : null;
         if (hit.impact > 4) {
           const total = a.spec.mass + b.spec.mass;
           this.crashDamage(a, (hit.impact - 4) * 3.4 * (b.spec.mass / total), hit.x, hit.z, hit.impact);
           this.crashDamage(b, (hit.impact - 4) * 3.4 * (a.spec.mass / total), hit.x, hit.z, hit.impact);
           if (mine) {
             mine.blame = this.time;
-            if (his) this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
+            this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
           }
         }
         if (mine && mine.driver === 'ai' && hit.impact > 2.5) {
@@ -926,7 +951,7 @@ export class Game {
         this.audio.thud();
         if (v === this.player.vehicle) {
           this.fx.shake = Math.min(1, this.fx.shake + 0.18);
-          this.wanted.crime(p.cop ? 55 : 20, p.x, p.z, p.cop);
+          this.wanted.crime(p.cop ? 55 : 17, p.x, p.z, p.cop);
         }
       }
     }
@@ -1078,7 +1103,7 @@ export class Game {
     lights.clear();
     parts.clear();
     for (const m of Object.values(this.inst.vehicles)) m.n = 0;
-    this.inst.person.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
+    this.inst.man.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
     this.inst.mole.n = this.inst.helmet.n = 0;
     for (const set of [this.inst.held, this.inst.loose]) for (const it of Object.values(set)) if (it) it.n = 0;
 
@@ -1123,30 +1148,30 @@ export class Game {
       }
       if (lightsOn && c.type !== 'wagon') point(c.x, c.z, 5.5, [1, 0.85, 0.55], 0.55 * night);
     }
-    // a held thing: (x, y, z, angle), paint untouched, "lights" -1 and the tip angle
-    const hold = (id: WeaponId, x: number, z: number, a: number, pose: number) => {
-      const it = this.inst.held[id];
-      if (!it) return;
-      const h = handAt(x, z, a, pose, id);
-      put(it, h.x, h.y, h.z, a, 1, 1, 1, 0, -1, h.pitch, 0, 0);
+    const { crowd } = this.renderer;
+    crowd.n = this.inst.man.top = this.inst.woman.top = 0;
+    const person: DrawPerson = (b, look, x, y, z, held = null, glow) => {
+      const it = look.female ? this.inst.woman : this.inst.man, thing = held && this.inst.held[held];
+      if ((crowd.n + 1) * crowd.row > crowd.data.length || (it.n + 1) * 16 > it.data.length) return;
+      pose(b, look, x, y, z, held);
+      bones(look, x, y, z, crowd.data, crowd.n * crowd.row, glow);
+      // (the last two are for the dark spot under him: how long he lies and which way)
+      const worn = look.worn | (look.prop === 'seat' && b.mix[Act.Sit] > 0.5 ? 1 << Piece.Seat : 0) | (look.prop === 'umbrella' && b.mix[Act.Umbrella] > 0.5 ? 1 << Piece.Umbrella : 0);
+      it.top = Math.max(it.top, 31 - Math.clz32(worn));
+      put(it, x, y, z, crowd.n++, worn & 0xffff, worn >>> 16, b.flat * 0.75, b.fell);
+      // a held thing: paint untouched, "lights" -1 and the tip angle
+      if (thing) put(thing, hand.x, hand.y, hand.z, hand.a, 1, 1, 1, 0, -1, hand.tip, 0, 0);
     };
+    // (of the people only those in the picture, and those a step away whose shadow may fall into it)
+    const wide = this.renderer.canvas.clientWidth / Math.max(1, this.renderer.canvas.clientHeight), high = (this.span / Math.min(1, wide)) * 0.72;
     for (const o of this.peds.list) {
-      if (!near(o.x, o.z)) continue;
-      let pose = 0;
-      if (o.state === 'down' || o.state === 'dead') pose = 1;
-      else if (o.state === 'hands') pose = -5;
-      else if (o.aim > 0) pose = o.cop && o.state !== 'attack' ? -1 : -3 - clamp(1 - o.aim / 0.3, 0, 1);
-      put(o.gender === 'f' ? this.inst.woman : this.inst.person, o.x, 0, o.z, o.a, o.shirt[0], o.shirt[1], o.shirt[2], o.phase, o.trousers[0], o.trousers[1], o.trousers[2], pose, o.hair[0], o.hair[1], o.hair[2], o.swing);
-      if (pose === -1 && o.cop) hold('pistol', o.x, o.z, o.a, pose);
+      if (Math.abs(o.z - cz) > high + 6 || Math.abs(o.x - cx) > high * wide + 6) continue;
       // the man with nothing to eat is never without a bottle
-      if (o.bum && pose === 0) hold('molotov', o.x, o.z, o.a, pose);
+      person(o.body, o.look, o.x, 0, o.z, o.cop && o.aim > 0 && o.state !== 'attack' ? 'pistol' : o.bum && o.body.flat < 0.5 && o.state !== 'hands' ? 'molotov' : null);
     }
     if (!v && !this.attracting) {
-      const downed = p.down > 0 || !!this.over;
-      const pose = downed ? 1 : this.arms.pose();
-      // (two over the top in the red tells the shader he has the vest on)
-      put(this.inst.person, p.x, 0, p.z, p.a, p.armor > 0 ? 2.86 : 0.86, 0.13, 0.1, p.phase, 0.14, 0.19, 0.34, pose, 0.3, 0.18, 0.08, p.swing);
-      if (!downed && this.arms.current !== 'fists') hold(this.arms.current, p.x, p.z, p.a, pose);
+      // (in the dark it is the red of him that one looks for)
+      person(p.body, p.look, p.x, 0, p.z, p.down > 0 || this.over ? null : this.arms.inHand, 1 + 0.5 * night);
       if (night > 0.2) point(p.x, p.z, 5.5, [0.8, 0.85, 1], 0.4 * night);
     }
     for (const b of this.arms.bottles) {
@@ -1166,15 +1191,12 @@ export class Game {
       if (!this.missions.gnomes.has(i) && near(g.x, g.z)) put(this.inst.gnome, g.x, Math.abs(Math.sin(this.time * 2 + i)) * 0.12, g.z, this.time * 1.4 + i, gold[0], gold[1], gold[2], 0);
     });
     if (this.statue) put(this.inst.statue, this.statue.x, 0, this.statue.z, Math.PI * 0.75, gold[0], gold[1], gold[2], 0);
-    this.moles.draw(this.inst, put);
+    this.moles.draw(this.inst, put, person);
     this.pigeons.draw(this.inst, put);
     const cf = this.coffin;
     if (cf) {
       put(this.inst.coffin, cf.box.x, cf.box.y, cf.box.z, cf.box.a, 1, 1, 1, 0, 0, 0, 0, cf.loaded ? cf.car.roll : 0);
-      if (!cf.loaded) {
-        const u = cf.uncle;
-        put(this.inst.person, u.x, u.y, u.z, u.a, 0.07, 0.07, 0.09, 0, 0.07, 0.07, 0.09, 1, 0.82, 0.82, 0.84, 0);
-      }
+      if (!cf.loaded) person(cf.corpse, cf.suit, cf.uncle.x, cf.uncle.y, cf.uncle.z);
     }
 
     for (const f of this.fx.flashes) point(f.x, f.z, f.r, f.c, (f.i * f.life) / f.max);
