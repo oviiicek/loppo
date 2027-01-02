@@ -774,7 +774,7 @@ export const COP_DEAL = [
 /** Tonda cannot afford the bribe: one more star, and the chase goes on */
 export const COP_POOR = [
   'Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!',
-  'S penězma seš podnikatel. Bez nich seš zatčenej!',
+  'Za peníze seš podnikatel. Bez nich seš zatčenej!',
   'Nemáš na to, ty nulo?! A já ti málem začal vykat!',
   'To je všechno?! A z čeho mám žít? Z platu?!',
 ];
