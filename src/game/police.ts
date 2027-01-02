@@ -21,7 +21,7 @@ const WORTH = 12;
 /** metres round the place where he was last seen that they search, for each star */
 const CIRCLE = [70, 90, 110, 140, 190];
 /** how often the next car may come from where he is heading and cut him off, and not only from behind */
-const AHEAD = [0, 0.35, 0.5, 1, 1];
+const AHEAD = [0, 0.15, 0.5, 1, 1];
 /** seconds: from the call until the first car sets out (the way takes it about as long again), until they have lost him once nobody sees him, and out of the circle until they give up */
 const CALL = 4.5, MEMORY = 1, GONE = 2.5;
 /** on the square so many at once go after him, the others wait at its corners: all of them in there would be too much */
@@ -481,11 +481,10 @@ export class Wanted {
         ch.repath = 1.4;
         const from = roads.nearest(v.x, v.z), to = map ? map.gate(v).id : roads.nearest(at.x, at.z);
         ch.nodes = roads.path(from, to).map((id) => roads.nodes[id]);
-        // do not turn back to a crossroads we have already passed (only in the street that leads on from there: in any other one it is still ahead)
-        if (ch.nodes.length > 1) {
-          const a = ch.nodes[0], b = ch.nodes[1], l = dist(a.x, a.z, b.x, b.z), ux = (b.x - a.x) / l, uz = (b.z - a.z) / l;
-          if ((v.x - a.x) * ux + (v.z - a.z) * uz > 0 && Math.abs((v.x - a.x) * uz - (v.z - a.z) * ux) < 12) ch.nodes.shift();
-        }
+        // do not turn back to a crossroads we have already passed on the way to the next one, or from the last one to him
+        // (only in the street that leads on from there: in any other one it is still ahead)
+        const a = ch.nodes[0], b = ch.nodes[1] ?? at, l = dist(a.x, a.z, b.x, b.z) || 1, ux = (b.x - a.x) / l, uz = (b.z - a.z) / l;
+        if ((v.x - a.x) * ux + (v.z - a.z) * uz > 0 && Math.abs((v.x - a.x) * uz - (v.z - a.z) * ux) < 12) ch.nodes.shift();
       }
       while (ch.nodes.length && dist(v.x, v.z, ch.nodes[0].x, ch.nodes[0].z) < 9) ch.nodes.shift();
       const wp = ch.nodes[0] ?? at;
