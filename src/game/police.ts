@@ -445,6 +445,7 @@ export class Wanted {
     let tx = at.x + (pv ? pv.vx * lead : 0), tz = at.z + (pv ? pv.vz * lead : 0);
     let speed: number;
     const direct = d < 55 && g.city.col.clear(v.x, v.z, at.x, at.z, 1.1);
+    // (well below what the car can do: with five stars a little faster than an ordinary one, with one a little slower)
     const top = v.spec.top * (0.62 + stars * 0.045);
     // on the square there is always something in between: a car goes round it, and is there as soon as its officer can walk the rest
     const map = this.hunting && !direct && (!lost || ch.hurry) ? this.hunt : null;
@@ -514,6 +515,7 @@ export class Wanted {
       return;
     }
     steerTo(v, tx, tz, speed);
+    // and the fewer stars, the lighter their foot
     v.throttle *= 0.8 + stars * 0.04;
     // feel for walls ahead (the way across the square keeps clear of them)
     const look = 4 + v.speed * 0.32;
