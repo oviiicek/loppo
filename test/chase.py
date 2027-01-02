@@ -267,6 +267,9 @@ def circle(g):
     check("their cars look round inside the circle and do not get stuck", r['out'] == 0 and r['worst'] < 5 and r['i'] > 15, r)
 
     # ---- how the stars come ----
+    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = {}; T.scene(330, 213); const v = T.car('kuna', 330, 213); G.enterNow(v); T.man(333, 213); v.vx = 12; T.tick(40); out.pensioner = [W.stars, W.known];
+      T.scene(330, 217); W.crime(20, 330, 217); out.near = W.stars; T.scene(330, 217); T.man(450, 217); W.crime(20, 450, 213); out.streetsAway = W.stars; return out; }""")
+    check("a pensioner run over is a star as well, a fire streets behind him is not", r == {'pensioner': [1, False], 'near': 1, 'streetsAway': 0}, r)
     r = g.ev("() => { const W = kseft.game.wanted, out = []; for (const heat of [19, 20, 99, 100, 229, 230, 419, 420, 679, 680]) { W.heat = heat; out.push(W.stars); } W.clear(); return out; }")
     check("each star but the first takes twice what it used to", r == [0, 1, 1, 2, 2, 3, 3, 4, 4, 5], r)
     r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; T.scene(330, 217); W.spawn = () => {}; const crowd = () => { for (let i = 0; i < 9; i++) T.man(352 + (i % 3), 216 + Math.floor(i / 3)); };

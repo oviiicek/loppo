@@ -109,7 +109,8 @@ export class Wanted {
     const g = this.g;
     const cop = this.cops().some((v) => dist(v.x, v.z, x, z) < 50);
     const seen = witnessed || cop || g.peds.list.some((p) => p.state !== 'down' && dist(p.x, p.z, x, z) < 30) || g.vehicles.some((v) => v.driver === 'ai' && dist(v.x, v.z, x, z) < 30);
-    if (!seen) return;
+    // (and what burns down or blows up when he is streets away by then is no longer put down to him)
+    if (!seen || (!witnessed && !this.known && dist(g.player.x, g.player.z, x, z) > CIRCLE[0])) return;
     const before = this.stars, most = g.time - this.rose < PAUSE ? before : before + 1;
     const cap = most < LEVELS.length ? LEVELS[most] - 1 : HOTTEST;
     this.heat = Math.max(this.heat, Math.min(cap, this.heat + amount * (cop ? 1.5 : 1)));
@@ -137,7 +138,7 @@ export class Wanted {
       this.heat = LEVELS[n - 1] + 8;
       this.star();
     }
-    this.sighted();
+    if (this.stars) this.sighted();
   }
 
   private place(x: number, z: number) {
@@ -232,7 +233,7 @@ export class Wanted {
     for (const [a, b] of this.pieces())
       for (let k = 0.05; k < 1; k += 0.1) {
         const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k, d = dist(x, z, sx, sz);
-        if (d < from || d > from + 50 || dist(x, z, p.x, p.z) < (this.known ? from : d) || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
+        if (d < from || d > 100 || dist(x, z, p.x, p.z) < (this.known ? from : d) || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
         if ((this.stars < 3 && (x - p.x) * p.vx + (z - p.z) * p.vz > 0) || g.vehicles.some((v) => dist(v.x, v.z, x, z) < 8)) continue;
         // facing whichever way along the street leads there
         const towards = (b.x - a.x) * (sx - x) + (b.z - a.z) * (sz - z) > 0 ? 1 : -1;
@@ -302,13 +303,14 @@ export class Wanted {
 
     if ((this.known || this.called > CALL) && (this.timer -= dt) <= 0) {
       this.timer = 3 - stars * 0.3;
+      // (one that waits for its officer somewhere behind a man on foot does not count any more)
+      const behind = (v: Vehicle) => (afoot && this.chases.get(v)?.deployed ? dist(v.x, v.z, this.spot.x, this.spot.z) : 0);
+      const short = () => this.cops().filter((v) => behind(v) < 65).length < stars;
       // patrol cars in traffic join in, others arrive from further away
-      // (one that is waiting for its officer somewhere behind a man on foot does not count any more)
-      const short = () => this.cops().filter((v) => !(afoot && this.chases.get(v)?.deployed && dist(v.x, v.z, this.spot.x, this.spot.z) > 65)).length < stars;
       for (const v of g.vehicles) if (v.type === 'policie' && v.driver === 'ai' && !v.wreck && dist(v.x, v.z, this.spot.x, this.spot.z) < 60 && short()) this.enlist(v);
       if (this.unseen < 6 && short()) this.spawn();
       // drop cars that were left hopelessly behind
-      for (const v of cops) if (dist(v.x, v.z, p.x, p.z) > 170 && !g.visible(v.x, v.z, 10)) g.removeVehicle(v);
+      for (const v of cops) if ((behind(v) > 90 || dist(v.x, v.z, p.x, p.z) > 170) && !g.visible(v.x, v.z, 10)) g.removeVehicle(v);
     }
 
     this.look -= dt;

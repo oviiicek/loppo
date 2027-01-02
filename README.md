@@ -31,13 +31,14 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 
 - 8 úkolů příběhu, od nákupu pro babku po Velký kšeft
 - poslední jízda strejdy Lojzy (rakev na střeše, pozor do zatáček)
-- policie s hvězdičkami (od tří hvězd střílí), lakovna, špitál, služebna
+- policie s hvězdičkami (od tří hvězd střílí a najíždí do tebe), lakovna, špitál, služebna; jeden průšvih přidá nejvýš jednu hvězdičku
+- co provedeš, zůstane v okolí: když to viděl jen kolemjdoucí, hvězdička bliká a na radaru i na velké mapě je kolem toho místa kruh. Za chvíli tam přijedou policajti a hledají tě. Kdo je do té doby z kruhu pryč, má klid
 - zbraně: pěsti, vánoční kapr, lopata po hrobníkovi, barvička, dědova pistole, samopal, myslivecká dvojka, slivovice a silvestrovská rachejtle
 - Železářství U Reza (na mapě „Zbraně“) prodává, něco se taky válí po městě
 - neprůstřelná vesta (u Reza, nebo ji „vypůjčit“ strážníkům před služebnou)
 - výkup krtků na zahrádkách na západním kraji (na mapě „Krtci“): 45 vteřin je mlátíš po hlavě za dvacku kus, za 10, 20 a 30 v jednom kole jsou odměny; v červené helmě je soused
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
-- když tě honí policie, běž a zmiz jim z očí za roh
+- když tě honí policie, zmiz jim z očí za roh: pak už tě jen hledají v kruhu kolem místa, kde tě viděli naposled, a stačí z něj utéct nebo se v něm schovat
 - strážníka, co tě dohání, jde oslovit a uplatit: po INTERAKCI se zastaví a čeká, hvězdička stojí tisícovku (kolegové ale běží dál)
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
 - náměstí s trhem, pomníkem NEZNÁMÉMU ŘIDIČI, hlídaným parkovištěm a taxíky, které si můžeš vzít
