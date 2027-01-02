@@ -149,7 +149,7 @@ def t(g):
     check("all questions", not bad, bad)
 
     # shoot the targeted person with the fire button
-    g.ev("() => { const G = kseft.game, p = G.player; G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('pistol'); window.V = T.victim(6, 0); G.focus.clear(); G.focus.ped = V; T.tick(3); kseft.panels.update(); }")
+    g.ev("() => { const G = kseft.game, p = G.player; G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('pistol'); window.V = T.victim(6, 0); const q = G.peds.make(p.x, p.z + 12, false, 'f'); q.state = 'idle'; q.timer = 60; G.focus.clear(); G.focus.ped = V; T.tick(3); kseft.panels.update(); }")
     ammo0 = g.ev("() => kseft.game.arms.ammoOf('pistol')")
     check("a gun pointed at someone raises their hands", g.ev("() => V.state === 'hands'"), g.ev("() => V.state"))
     g.shot("a6b-handsup")
@@ -162,6 +162,15 @@ def t(g):
     check("police take note", g.ev("() => kseft.game.wanted.stars") >= 1, g.ev("() => kseft.game.wanted.stars"))
     g.ev("() => T.tick(80)")
     g.shot("a8-soul")
+
+    # who is dead or out cold rings nobody up
+    r = g.ev("""() => { const G = kseft.game, p = G.player, max = G.peds.max; G.wanted.clear(); G.focus.reset(); G.peds.list = []; G.peds.max = 0; p.place(236, 244); G.snapCamera();
+      G.vehicles = G.vehicles.filter((v) => Math.hypot(v.x - p.x, v.z - p.z) > 70); G.arms.select('pistol');
+      const lies = T.victim(3, 3); G.peds.knock(lies, 0, 1); lies.timer = 60; const q = G.peds.make(p.x + 6, p.z, false, 'm'); q.state = 'idle'; q.timer = 60; q.hp = 1; G.focus.ped = q;
+      G.arms.cooldown = 0; G.arms.fire(); T.tick(30); const alone = [q.state, lies.state, G.wanted.stars];
+      const w = G.peds.make(p.x, p.z + 12, false, 'f'); w.state = 'idle'; w.timer = 60; G.wanted.crime(30, q.x, q.z); const seen = G.wanted.stars; G.peds.max = max; G.wanted.clear(); return [alone, seen]; }""")
+    check("a murder that only the dead and the knocked out saw brings no star", r[0] == ['dead', 'down', 0], r)
+    check("with somebody on his feet nearby it does", r[1] == 1, r)
 
     # shotgun, smg, carp and shovel
     for wid, n in (('shotgun', 3), ('smg', 30), ('carp', 8), ('shovel', 8), ('fists', 10)):
@@ -243,6 +252,36 @@ def t(g):
       const q = T.victim(-3, 0.5); T.tick(1); G.renderer.render(G.frame()); const s = G.renderer.toScreen(q.x, 1.3, q.z); const z0 = p.z;
       ev('pointerdown', 12, s.x, s.y, layer); T.tick(3); const walking = Math.abs(G.player.z - z0) > 0.05; ev('pointerup', 12, s.x, s.y); T.tick(2); const got = G.focus.ped === q; ev('pointerup', 11, 100, 240); return [walking, got, s.x]; }""")
     check("tapping with a second finger keeps the hero walking", r[0] and r[1], r)
+
+    # the pause button under the right thumb while the left one stays on the stick (the browser makes no click of that)
+    cdp = g.pg.context.new_cdp_session(g.pg)
+    def touch(kind, *fingers):
+        """every finger that is down, and for touchEnd the one that goes up"""
+        cdp.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'id': i, 'x': x, 'y': y} for i, x, y in fingers]})
+    def state():
+        g.pg.wait_for_timeout(400)
+        return g.ev("() => kseft.state")
+    at = g.ev("() => { const r = document.getElementById('pause').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }")
+    touch('touchStart', (1, 130, 310))
+    touch('touchMove', (1, 175, 310))
+    touch('touchStart', (1, 175, 310), (2, *at))
+    touch('touchEnd', (2, *at))
+    r = [state()]
+    touch('touchEnd', (1, 175, 310))
+    r.append(state())
+    check("PAUZA works while the other thumb holds the stick, and stays", r == ['pause', 'pause'], r)
+    g.pg.tap('#resume')
+    r = [state()]
+    g.pg.touchscreen.tap(*at)
+    r.append(state())
+    g.pg.tap('#resume')
+    g.pg.mouse.click(*at)
+    r.append(state())
+    g.pg.tap('#resume')
+    for key in ('p', 'p', 'Escape', 'Escape'):
+        g.pg.keyboard.press(key)
+        r.append(state())
+    check("one finger, the mouse, P and Escape pause as before", r == ['play', 'pause', 'pause', 'pause', 'play', 'pause', 'play'], r)
 
     errs = [e for e in g.errors if e.startswith('PAGEERROR') or 'Uncaught' in e]
     check("no page errors", not errs, errs[:3])

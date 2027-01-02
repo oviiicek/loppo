@@ -110,7 +110,7 @@ export class Wanted {
   crime(amount: number, x: number, z: number, witnessed = false) {
     const g = this.g;
     const cop = this.cops().some((v) => dist(v.x, v.z, x, z) < 50);
-    const seen = witnessed || cop || g.peds.list.some((p) => p.state !== 'down' && dist(p.x, p.z, x, z) < 30) || g.vehicles.some((v) => v.driver === 'ai' && dist(v.x, v.z, x, z) < 30);
+    const seen = witnessed || cop || g.peds.list.some((p) => p.state !== 'down' && p.state !== 'dead' && dist(p.x, p.z, x, z) < 30) || g.vehicles.some((v) => v.driver === 'ai' && dist(v.x, v.z, x, z) < 30);
     // (and what burns down or blows up when he is streets away by then is no longer put down to him)
     if (!seen || (!witnessed && !this.known && dist(g.player.x, g.player.z, x, z) > CIRCLE[0])) return;
     const before = this.stars, most = g.time - this.rose < PAUSE ? before : before + 1;

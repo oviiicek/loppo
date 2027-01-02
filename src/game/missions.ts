@@ -105,8 +105,9 @@ function* yellowLynx(m: Missions): Script {
   m.check(() => (rys.wreck ? 'Ze starostova Rysa zbyl jen ohořelý vrak.' : null));
   for (;;) {
     if (g.wanted.stars > 0) {
-      m.objective = 'Setřes policajty – ujeď z dohledu, nebo zajeď do Lakovny';
-      m.target = g.city.places.lakovna;
+      m.objective = 'Setřes policajty – zmiz z kruhu na radaru, nebo se v něm schovej';
+      // no marker: the paint shop will not take the mayor's car
+      m.target = null;
     } else if (g.player.vehicle !== rys) {
       m.objective = 'Vrať se do Rysa';
       m.target = rys;
@@ -643,7 +644,6 @@ export class Missions {
         f.ped = null;
         f.state = 'drive';
         f.time = 0;
-        g.audio.door();
         const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
         const hello = pick(part(HELLO, f.voice, f.actor));
         const actor = actorOf(f.voice, f.actor);

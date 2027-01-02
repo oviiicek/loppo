@@ -32,7 +32,7 @@ const press = (el: HTMLElement, fn: () => void) =>
   });
 
 /** acts when a finger is lifted where it was put down, so that a list can be scrolled. No click will do: with another finger on the stick there is none */
-const lift = (el: HTMLElement, fn: () => void) => {
+export const lift = (el: HTMLElement, fn: () => void) => {
   let finger = -1;
   el.addEventListener('pointerdown', (e) => (finger = e.pointerId));
   el.addEventListener('pointercancel', () => (finger = -1));
