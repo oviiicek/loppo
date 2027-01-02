@@ -161,7 +161,7 @@ export class Street {
     }
     who.spoke = true;
     m.speech = said === true ? null : said;
-    m.until = g.time + sayTime(line);
+    m.until = who.talks = g.time + sayTime(line);
     m.i++;
     m.wait = m.i < m.lines.length ? rnd(0.2, 0.5) : 1.4;
   }
