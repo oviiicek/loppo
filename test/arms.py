@@ -244,6 +244,36 @@ def t(g):
       ev('pointerdown', 12, s.x, s.y, layer); T.tick(3); const walking = Math.abs(G.player.z - z0) > 0.05; ev('pointerup', 12, s.x, s.y); T.tick(2); const got = G.focus.ped === q; ev('pointerup', 11, 100, 240); return [walking, got, s.x]; }""")
     check("tapping with a second finger keeps the hero walking", r[0] and r[1], r)
 
+    # the pause button under the right thumb while the left one stays on the stick (the browser makes no click of that)
+    cdp = g.pg.context.new_cdp_session(g.pg)
+    def touch(kind, *fingers):
+        """every finger that is down, and for touchEnd the one that goes up"""
+        cdp.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'id': i, 'x': x, 'y': y} for i, x, y in fingers]})
+    def state():
+        g.pg.wait_for_timeout(400)
+        return g.ev("() => kseft.state")
+    at = g.ev("() => { const r = document.getElementById('pause').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }")
+    touch('touchStart', (1, 130, 310))
+    touch('touchMove', (1, 175, 310))
+    touch('touchStart', (1, 175, 310), (2, *at))
+    touch('touchEnd', (2, *at))
+    r = [state()]
+    touch('touchEnd', (1, 175, 310))
+    r.append(state())
+    check("PAUZA works while the other thumb holds the stick, and stays", r == ['pause', 'pause'], r)
+    g.pg.tap('#resume')
+    r = [state()]
+    g.pg.touchscreen.tap(*at)
+    r.append(state())
+    g.pg.tap('#resume')
+    g.pg.mouse.click(*at)
+    r.append(state())
+    g.pg.tap('#resume')
+    for key in ('p', 'p', 'Escape', 'Escape'):
+        g.pg.keyboard.press(key)
+        r.append(state())
+    check("one finger, the mouse, P and Escape pause as before", r == ['play', 'pause', 'pause', 'pause', 'play', 'pause', 'play'], r)
+
     errs = [e for e in g.errors if e.startswith('PAGEERROR') or 'Uncaught' in e]
     check("no page errors", not errs, errs[:3])
     failed = [n for n, ok in checks if not ok]

@@ -14,7 +14,7 @@ import { Hud } from './ui/hud.ts';
 import { Input } from './ui/input.ts';
 import { Jukebox } from './ui/jukebox.ts';
 import { TownMap } from './ui/map.ts';
-import { Panels } from './ui/panels.ts';
+import { lift, Panels } from './ui/panels.ts';
 import { watchUpdates } from './ui/updates.ts';
 import { pick } from './core/rng.ts';
 import * as store from './core/store.ts';
@@ -237,7 +237,8 @@ async function boot() {
   input.onTap = (x, y) => {
     if (state === 'play') game.focus.tapAt(x, y);
   };
-  $('pause').addEventListener('click', pause);
+  // (not a click: the other thumb may be on the stick)
+  lift($('pause'), pause);
   $('resume').addEventListener('click', resume);
   $('quit').addEventListener('click', () => {
     game.save();
