@@ -4,7 +4,7 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2027-01-02 05:45: směna z hodin dělá strážníky (Fronta 2): dokud s nějakým mluvíš, počká, takže jde uplatit, a ten vyhozený z policejního auta neleží pod ním. Sahá na `src/game/peds.ts`, `src/game/player.ts`, `src/game/focus.ts` a `test/street.py`.
 
 ## Fronta
 
