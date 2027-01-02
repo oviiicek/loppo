@@ -333,7 +333,8 @@ function* bigJob(m: Missions): Script {
   const station = g.city.places.nadrazi;
   m.status = () => `Dodávka: ${Math.max(0, Math.round(van.health))} %`;
   for (;;) {
-    if (g.wanted.stars < 3 && dist(van.x, van.z, station.x, station.z) > 120) g.wanted.setStars(3);
+    m.hunted = dist(van.x, van.z, station.x, station.z) > 120;
+    if (g.wanted.stars < 3 && m.hunted) g.wanted.setStars(3);
     if (g.player.vehicle !== van) {
       m.objective = 'Vrať se do dodávky';
       m.target = van;
@@ -378,6 +379,8 @@ export class Missions {
   status: (() => string) | null = null;
   /** overrides the reward when the job went badly */
   payout: number | null = null;
+  /** the whole town is after him: shaken off, they have him again at once, and nobody is to tell him otherwise */
+  hunted = false;
   dt = 0;
   private gen: Script | null = null;
   private checks: (() => string | null)[] = [];
@@ -492,6 +495,7 @@ export class Missions {
     this.timer = null;
     this.status = null;
     this.payout = null;
+    this.hunted = false;
     this.objective = '';
     this.target = null;
     this.ring = 3.2;
