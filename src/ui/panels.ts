@@ -148,9 +148,9 @@ export class Panels {
     }
     const p = f.ped, v = f.vehicle;
     const at = f.point()!;
-    const top = p ? p.body.tall * p.look.tall : 2;
-    const head = g.renderer.toScreen(at.x, top + 0.4, at.z);
-    const body = g.renderer.toScreen(at.x, top / 2, at.z);
+    const low = p?.state === 'down' || p?.state === 'dead';
+    const head = g.renderer.toScreen(at.x, v ? 2.4 : low ? 1.0 : 2.55, at.z);
+    const body = g.renderer.toScreen(at.x, v ? 1 : low ? 0.4 : 1.2, at.z);
     $('mark').style.transform = `translate(${head.x}px, ${head.y}px)`;
     $('cross').style.transform = `translate(${body.x}px, ${body.y}px)`;
     const hp = f.health();

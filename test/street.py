@@ -39,20 +39,14 @@ def t(g):
     # the man with no food: two of them, at the pub and at the station
     bums = g.ev("() => kseft.game.peds.list.filter((q) => q.bum).map((q) => [q.name, q.x, q.z, q.state])")
     check("two beggars sit in town", len(bums) == 2 and all(b[3] == 'beg' for b in bums), bums)
-    # (how high his head is)
-    HEAD = "() => +(B.body.tall * B.look.tall).toFixed(2)"
     g.ev("() => { const G = kseft.game, p = G.player, b = G.peds.list.find((q) => q.bum); window.B = b; p.place(b.x + 5, b.z); G.snapCamera(); T.clean(); LOG.length = 0; T.tick(420); }")
     said = g.ev("() => LOG.filter((l) => l.v === 'bezdak').map((l) => l.text)")
     check("he asks when you come by", said, said[:2])
-    sits = g.ev(HEAD)
     g.ev("() => { kseft.game.peds.list = kseft.game.peds.list.filter((q) => q.bum || Math.hypot(q.x - B.x, q.z - B.z) > 8); }")
     g.shot("s1-beggar")
     g.ev("() => { const G = kseft.game, p = G.player; p.x = B.x + 2; p.z = B.z; G.focus.clear(); T.tick(2); G.focus.openTalk(); T.tick(1); kseft.panels.update(); }")
     opts = g.ev("() => [...document.querySelectorAll('#t-asks button')].map((b) => b.textContent)")
     check("five things to say to him", len(opts) == 5, opts)
-    g.ev("() => T.tick(40)")
-    stands = g.ev(HEAD)
-    check("he really sits on the ground, and stands up when he is spoken to", sits < 1.4 and stands > 2, [sits, stands])
     g.shot("s2-beggar-asks")
     r = g.ev("""() => { const G = kseft.game, p = G.player; p.money = 500; G.focus.ask('bumStovka'); const lines = G.dialog ? G.dialog.lines.map((l) => [l.voice, l.text]) : null;
       let n = 0; while (G.dialog && n++ < 9) G.advanceDialog(); return [lines, p.money, !!G.waypoint]; }""")

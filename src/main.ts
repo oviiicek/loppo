@@ -1,11 +1,9 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
-import { buildCoffin, buildGnome, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
+import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
 import { buildHelmet, buildMole } from './entities/mole.ts';
-import { buildPerson } from './entities/people.ts';
 import { buildPigeon, type PigeonPose } from './entities/pigeon.ts';
-import { buildLoot, buildWeapon, HELD, inHand, type WeaponId } from './entities/weapons.ts';
-import { ROW } from './game/bones.ts';
+import { buildLoot, buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
 import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
@@ -43,8 +41,8 @@ const loadSettings = (): Settings => {
 const paintFrame = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
 /** one mesh for every kind of weapon; bare hands need none */
-const weapons = (renderer: Renderer, scale: (id: WeaponId) => number, cap: number) =>
-  ({ fists: null, ...Object.fromEntries(HELD.map((id) => [id, renderer.addInstanced(buildWeapon(id, scale(id)), 'vehicle', cap)])) }) as Record<WeaponId, Instanced | null>;
+const weapons = (renderer: Renderer, scale: number, cap: number, grow: Partial<Record<WeaponId, number>> = {}) =>
+  ({ fists: null, ...Object.fromEntries(HELD.map((id) => [id, renderer.addInstanced(buildWeapon(id, scale * (grow[id] ?? 1)), 'vehicle', cap)])) }) as Record<WeaponId, Instanced | null>;
 
 async function boot() {
   $('tip').textContent = pick(LOADING_TIPS);
@@ -62,16 +60,16 @@ async function boot() {
   const meshes = types.map((t) => buildVehicle(t));
   await paintFrame();
   const canvas = $<HTMLCanvasElement>('gl');
-  const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns(), ROW);
+  const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns());
   for (const c of city.chunks) renderer.addChunk(c.data, c.minX, c.minZ, c.maxX, c.maxZ);
   renderer.feet = feet(city.col, city.surf);
   const inst: Instances = {
     vehicles: Object.fromEntries(types.map((t, i) => [t, renderer.addInstanced(meshes[i], 'vehicle', 40)])) as Record<VehicleType, Instanced>,
-    man: renderer.addPeople(buildPerson(false), 96),
-    woman: renderer.addPeople(buildPerson(true), 64),
-    held: weapons(renderer, inHand, 14),
+    person: renderer.addInstanced(buildPerson(), 'person', 96),
+    woman: renderer.addInstanced(buildPerson(true), 'person', 64),
+    held: weapons(renderer, 1.45, 14, IN_HAND),
     loose: {
-      ...weapons(renderer, () => 2.3, 4),
+      ...weapons(renderer, 2.3, 4),
       vest: renderer.addInstanced(buildLoot('vest', 1.7), 'vehicle', 2),
       kebab: renderer.addInstanced(buildLoot('kebab', 1.9), 'vehicle', 8),
     },
