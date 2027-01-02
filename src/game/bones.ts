@@ -25,8 +25,13 @@ export const hand = { x: 0, y: 0, z: 0, a: 0, tip: 0 };
 /** and where a hat sits on him */
 export const crown = { x: 0, y: 0, z: 0 };
 
+/** how many times bigger than the skin the last one is. (Everybody is too tall for a car: in a seat he is only as tall as in life) */
+let size = 1;
 /** the last one worked out. Of every bone: which way its front, its top and its right side point, and where it begins; he himself stands at 0, 0, 0 */
 const B = new Float64Array(BONES * 12);
+/** how much of every act there is in him. Somebody half in a car is that much in its seat */
+let mix = new Float32Array(ACTS);
+const seated = new Float32Array(ACTS);
 /** what everything he is busy with comes to */
 const sum = { lean: 0, blade: 0, drop: 0, nod: 0, aside: 0, tip: 0, aims: 0, right: 0, left: 0, lies: 0, tuck: 0 };
 /** forward, up and right of the point between the shoulders: the right hand, the left hand, where the right elbow points, where the left one does */
@@ -82,7 +87,7 @@ function bend(first: Bone, l0: number, l1: number, tx: number, ty: number, tz: n
 }
 
 /** a bit of this and a bit of that: everything he is busy with just now, added up */
-function busy({ mix, age, run }: Body) {
+function busy({ age, run }: Body) {
   hands.fill(0);
   feet.fill(0);
   // (the old ones stoop, and hold their heads up all the same)
@@ -111,7 +116,7 @@ function busy({ mix, age, run }: Body) {
 }
 
 /** what moves while he is at it */
-function fidget({ mix, t, seed, go, prone, fell }: Body) {
+function fidget({ t, seed, go, prone, fell }: Body) {
   const panic = mix[Act.Panic], talk = mix[Act.Talk], hail = mix[Act.Hail], sit = mix[Act.Sit], guard = mix[Act.Guard], lies = (sum.lies = mix[Act.Lie] + mix[Act.Fall] * 0.5);
   if (panic > 0.01) {
     const wave = Math.sin(t * 13 + seed * 9) * panic;
@@ -167,9 +172,9 @@ const sprint = (run: number) => smoothstep(0.55, 1, run);
 
 /** a foot on the ground stays where it is while he passes over it; the other one swings to the front */
 function legs(b: Body, look: Outfit) {
-  const { mix, go, run, duty, reach, flat } = b, { drop, aims, lies, tuck, blade } = sum;
+  const { go, run, duty, reach, flat } = b, { drop, aims, lies, tuck, blade } = sum;
   const phase = fract(b.phase), ahead = Math.cos(phase * TAU) * go, over = Math.cos(TAU * (phase - duty / 2)), fast = sprint(run);
-  const cw = Math.cos(b.way), sw = Math.sin(b.way), ch = Math.cos(b.hips), sh = Math.sin(b.hips), puff = mix[Act.Puff] + mix[Act.Relief], sit = mix[Act.Sit];
+  const cw = Math.cos(b.way), sw = Math.sin(b.way), ch = Math.cos(b.hips), sh = Math.sin(b.hips), puff = mix[Act.Puff] + mix[Act.Relief], sit = mix[Act.Sit] + mix[Act.Drive];
   // the hips: lowest over both feet when he walks and over one when he runs, and always over the foot that carries him
   const bob = lerp(0.02, -0.05, run) * (2 * over * over - 1) * go, idle = Math.sin(b.t * 1.7 + b.seed * 20);
   const shift = -over * (1 - run) * (look.female ? 0.035 : 0.024) * go + clamp(idle * 2.5, -1, 1) * 0.03 * (1 - go) * (1 - drop) * (1 - aims);
@@ -207,7 +212,15 @@ function legs(b: Body, look: Outfit) {
 /** where a fist, or whatever is in it, is after the share t of a blow */
 function blow(move: Move, t: number) {
   const s = smoothstep(0, 1, t);
-  if (move === Move.Sweep || move === Move.Slap) {
+  if (move === Move.Shut) {
+    // the edge of the door is ahead of him, and off it goes past him to the car on his right (or on his left, see `fist`)
+    path[0] = lerp(0.66, 0.3, s);
+    path[1] = -0.42;
+    path[2] = lerp(-0.2, 0.66, s);
+    path[3] = 0;
+    path[4] = -0.6;
+    path[5] = lerp(-0.3, 0.45, s);
+  } else if (move === Move.Sweep || move === Move.Slap) {
     // round from behind on the right to the front on the left
     const fish = move === Move.Slap, a = lerp(1.9, fish ? -0.5 : -0.9, s), far = fish ? 0.58 : 0.5;
     path[0] = Math.cos(a) * far;
@@ -238,7 +251,7 @@ function trunk(b: Body) {
     if (move === Move.Jab) yaw -= b.fist * 0.5 * jab(b) * swing;
     else {
       blow(move, b.blown);
-      yaw += (path[5] - sum.blade) * swing;
+      yaw += (path[5] * (move === Move.Shut ? b.fist : 1) - sum.blade) * swing;
       sum.aside = lerp(sum.aside, path[3], swing);
       sum.tip = lerp(sum.tip, path[4], swing);
     }
@@ -256,7 +269,7 @@ const jab = (b: Body) => Math.sin(Math.PI * Math.min(1, b.blown * 1.15)) ** 0.8;
 
 /** hands that hold or do something are where they have to be, the others swing */
 function arms(b: Body, look: Outfit, yaw: number, held: WeaponId | null) {
-  const { mix, go, run, age, swing, move, kick } = b, fast = sprint(run), ahead = Math.cos(b.phase * TAU) * go, runs = run * (1 - 0.6 * sum.aims);
+  const { go, run, age, swing, move, kick } = b, fast = sprint(run), ahead = Math.cos(b.phase * TAU) * go, runs = run * (1 - 0.6 * sum.aims);
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cf = Math.cos(b.chest), sf = Math.sin(b.chest), c = Bone.Chest * 12, breath = Math.sin(b.t * (2 + run * 4)) * 0.012;
   const mx = B[c + 9] + B[c + 3] * SPINE, my = B[c + 10] + B[c + 4] * SPINE, mz = B[c + 11] + B[c + 5] * SPINE;
   const bent = (0.28 + 0.9 * smoothstep(0.1, 0.6, run) + 0.45 * fast) * go + 0.16, far = (0.42 + 0.1 * run + 0.22 * fast) * (1 - 0.55 * age * (1 - run)), two = held === 'shovel';
@@ -283,6 +296,8 @@ function arms(b: Body, look: Outfit, yaw: number, held: WeaponId | null) {
       const out = jab(b), ct = Math.cos(path[4]);
       if (move === Move.Jab) {
         if (side === b.fist) put(lerp(0.27, 0.78, out), 0.06, side * lerp(0.12, 0.02, out), swing);
+      } else if (move === Move.Shut) {
+        if (side === b.fist) put(path[0], path[1], path[2] * side, swing);
       } else if (i) put(path[0], path[1], path[2], swing);
       // (a shovel takes both hands)
       else if (two) put(path[0] - ct * Math.cos(path[3]) * SPAN, path[1] - Math.sin(path[4]) * SPAN, path[2] - ct * Math.sin(path[3]) * SPAN, swing);
@@ -342,6 +357,11 @@ function things(b: Body, look: Outfit) {
 
 /** work out how all the bones lie of somebody who stands at (x, y, z) dressed like this, with that in his right hand. See `hand` and `crown`, and bones() for the rest */
 export function pose(b: Body, look: Outfit, x: number, y: number, z: number, held: WeaponId | null = null) {
+  mix = b.mix;
+  if (b.inside) {
+    mix = seated;
+    for (let i = 0; i < ACTS; i++) mix[i] = b.mix[i] * (1 - b.inside) + (i === Act.Drive ? b.inside : 0);
+  }
   busy(b);
   fidget(b);
   gather(b);
@@ -350,11 +370,12 @@ export function pose(b: Body, look: Outfit, x: number, y: number, z: number, hel
   topple(b);
   things(b, look);
   palm(Bone.ForeR, right, 0);
-  const size = look.tall, still = Math.min(1, sum.right);
+  const still = Math.min(1, sum.right);
+  size = look.tall * (1 - 0.16 * b.inside);
   hand.x = x + right[0] * size; hand.y = y + right[1] * size; hand.z = z + right[2] * size;
   crown.x = x + crown.x * size; crown.y = y + crown.y * size; crown.z = z + crown.z * size;
   hand.a = b.chest + sum.aside;
-  hand.tip = hand.tip * (1 - Math.max(still, b.swing)) + sum.tip + b.kick * (b.mix[Act.Rifle] > 0.5 ? 0.12 : 0.3) * sum.aims;
+  hand.tip = hand.tip * (1 - Math.max(still, b.swing)) + sum.tip + b.kick * (mix[Act.Rifle] > 0.5 ? 0.12 : 0.3) * sum.aims;
 }
 
 /** where each bone begins on the skin, see REST */
@@ -374,7 +395,7 @@ export const ROW = (BONES * 3 + SLOTS) * 4;
 
 /** the last one worked out, as the shader wants him. `glow`: his clothes are so many times lighter than they really are */
 export function bones(look: Outfit, x: number, y: number, z: number, out: Float32Array, o: number, glow = 1) {
-  const size = look.tall, at = [x, y, z];
+  const at = [x, y, z];
   for (let i = 0; i < BONES; i++) {
     const q = i * 12, [jx, jy, jz] = JOINTS[i], skull = i === Bone.Head || i === Bone.Hat;
     const wide = size * (i <= Bone.Chest ? look.wide * TRUNK : skull ? HEAD : i === Bone.Prop ? 1 : look.limbs * (i < Bone.ThighL ? ARMS : LEGS)), long = skull ? size * HEAD : size;

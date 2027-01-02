@@ -644,7 +644,6 @@ export class Missions {
         f.ped = null;
         f.state = 'drive';
         f.time = 0;
-        g.audio.door();
         const where = TO[f.to.id] ?? `Na místo: ${f.to.name}.`;
         const hello = pick(part(HELLO, f.voice, f.actor));
         const actor = actorOf(f.voice, f.actor);

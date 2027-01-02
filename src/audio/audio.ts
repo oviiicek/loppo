@@ -369,10 +369,19 @@ export class Audio {
     this.kick(this.ctx!.currentTime, 0.5, this.sfx);
     this.noise(0.1, 500, 'lowpass', 0.25);
   }
-  door() {
-    if (!this.gate('door', 0.15)) return;
-    this.noise(0.07, 600, 'lowpass', 0.4);
-    this.noise(0.04, 2200, 'bandpass', 0.15, 0.09);
+  /** a car door bangs shut */
+  door(dist = 0) {
+    if (dist > 40 || !this.gate('door', 0.08)) return;
+    const v = 1 - dist / 45;
+    this.noise(0.07, 600, 'lowpass', 0.4 * v);
+    this.noise(0.04, 2200, 'bandpass', 0.15 * v, 0.02);
+  }
+  /** and the click when somebody opens it */
+  latch(dist = 0) {
+    if (dist > 25 || !this.gate('latch', 0.08)) return;
+    const v = 1 - dist / 30;
+    this.noise(0.02, 2600, 'bandpass', 0.16 * v);
+    this.noise(0.05, 900, 'lowpass', 0.1 * v, 0.03);
   }
   horn(heavy = false) {
     if (!this.gate('horn', 0.3)) return;

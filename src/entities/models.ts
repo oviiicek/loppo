@@ -2,11 +2,13 @@
 import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
 
-const paint: Look = { col: 0xffffff, layer: L.WHITE, mat: Mat.Paint };
+export const paint: Look = { col: 0xffffff, layer: L.WHITE, mat: Mat.Paint };
 const trim: Look = { col: 0x23242a, layer: L.WHITE };
 const glass: Look = { col: 0x2b3a4c, layer: L.WHITE, mat: Mat.Glass };
-const tyre: Look = { col: 0x17171b, layer: L.WHITE };
-const hub: Look = { col: 0xb9bec6, layer: L.WHITE };
+/** (`extra` is for doors.ts: a wheel stays where it is when a door opens, a mirror goes with it) */
+export const enum With { Body = 1, Door = 2 }
+const tyre: Look = { col: 0x17171b, layer: L.WHITE, extra: With.Body };
+const hub: Look = { col: 0xb9bec6, layer: L.WHITE, extra: With.Body };
 const headlight: Look = { col: 0xfff3cc, layer: L.WHITE, mat: Mat.Headlight };
 const taillight: Look = { col: 0xc8201a, layer: L.WHITE, mat: Mat.Taillight };
 const solid = (col: number): Look => ({ col, layer: L.WHITE });
@@ -100,7 +102,7 @@ function car(m: MeshBuilder, c: CarShape) {
   const mid = (c.cab[1] + c.cab[2]) / 2;
   for (const s of [-1, 1]) {
     m.box(mid, (c.belt + c.roof) / 2, s * (rw / 2 + gw / 2) / 2, 0.1, c.roof - c.belt, 0.05, 0, paint);
-    m.box(c.cab[3] - 0.12, c.belt + 0.1, s * (w / 2 + 0.09), 0.16, 0.14, 0.22, 0, paint);
+    m.box(c.cab[3] - 0.12, c.belt + 0.1, s * (w / 2 + 0.09), 0.16, 0.14, 0.22, 0, { ...paint, extra: With.Door });
   }
   // bumpers, sills, grille
   m.box(h - 0.04, low + 0.1, 0, 0.14, 0.2, w - 0.35, 0, trim);
@@ -115,9 +117,50 @@ export type VehicleType =
   | 'kuna' | 'jezevec' | 'rys' | 'mravenec' | 'bizon' | 'policie' | 'taxi' | 'sanitka' | 'hasici' | 'popelari' | 'traktor'
   | 'tram' | 'tramMid' | 'loco' | 'wagon';
 
+/** the front doors of a car: the driver's, and just the same one on the other side. See doors.ts */
+export interface DoorShape {
+  /** along the car: where it ends and where it hangs. Above `knee` its front edge leans back, by `rake` for every metre */
+  back: number;
+  front: number;
+  knee: number;
+  rake: number;
+  /** its lower edge, where the window begins, and its top */
+  low: number;
+  belt: number;
+  top: number;
+  /** from the middle of the car: its inside, its outside, and the window, which is further out at the front by `flare` */
+  inner: number;
+  outer: number;
+  pane: number;
+  flare: number;
+}
+
+const carDoor = (c: CarShape): DoorShape => {
+  const [, back, top, front] = c.cab, pane = c.wid / 2 - 0.18;
+  return {
+    back: (back + top) / 2 + 0.06, front: front - 0.03, knee: c.belt, rake: (front - top) / (c.roof - c.belt - 0.03),
+    low: c.wheelR * 0.85 + 0.09, belt: c.belt, top: c.roof - 0.03, inner: pane - 0.07, outer: c.wid / 2, pane, flare: 0.12,
+  };
+};
+const vanDoor = (len: number, wid: number): DoorShape => {
+  const h = len / 2, side = wid / 2;
+  return { back: h - 2.12, front: h - 1.06, knee: 1.72, rake: 0.83, low: 0.52, belt: 1.26, top: 2.24, inner: side - 0.2, outer: side, pane: side, flare: 0 };
+};
+/** (over the wheel) */
+const truckDoor = (x: number, wid: number): DoorShape => {
+  const side = wid / 2 - 0.05;
+  return { back: x + 0.42, front: x + 1.44, knee: 2.64, rake: 0, low: 1.06, belt: 1.72, top: 2.64, inner: side - 0.2, outer: side, pane: side, flare: 0 };
+};
+
 const sedan: CarShape = { len: 4.5, wid: 1.86, wheelR: 0.35, cab: [-1.45, -0.85, 0.35, 1.05], belt: 0.95, roof: 1.48, nose: 0.82, tail: 0.92 };
 const hatch: CarShape = { len: 3.8, wid: 1.78, wheelR: 0.33, cab: [-1.85, -1.6, 0.25, 0.9], belt: 0.96, roof: 1.55, nose: 0.84, tail: 0.98 };
 const sports: CarShape = { len: 4.4, wid: 1.98, wheelR: 0.37, cab: [-1.45, -0.75, 0.05, 0.85], belt: 0.82, roof: 1.2, nose: 0.62, tail: 0.86 };
+
+/** who has doors that open. (A tractor has none to speak of) */
+export const DOORS: Partial<Record<VehicleType, DoorShape>> = {
+  kuna: carDoor(hatch), jezevec: carDoor(sedan), rys: carDoor(sports), taxi: carDoor(sedan), policie: carDoor(sedan),
+  mravenec: vanDoor(5, 2.06), sanitka: vanDoor(5.2, 2.1), bizon: truckDoor(1.85, 2.45), hasici: truckDoor(2.05, 2.45), popelari: truckDoor(1.85, 2.45),
+};
 
 function van(m: MeshBuilder, len: number, wid: number) {
   const h = len / 2;
@@ -129,7 +172,7 @@ function van(m: MeshBuilder, len: number, wid: number) {
     { x: h - 0.1, y0: 0.38, y1: 1.12, w: wid - 0.12 },
     { x: h, y0: 0.44, y1: 0.8, w: wid - 0.3 },
   ], paint, [paint, paint, glass, paint, paint], [paint, paint]);
-  for (const s of [-1, 1]) m.box(h - 1.45, 1.6, s * (wid / 2 + 0.005), 0.75, 0.62, 0.02, 0, glass);
+  for (const s of [-1, 1]) m.box(h - 1.49, 1.6, s * (wid / 2 + 0.005), 0.7, 0.62, 0.02, 0, glass);
   for (const s of [-1, 1]) m.box(h - 0.85, 1.5, s * (wid / 2 + 0.1), 0.16, 0.26, 0.18, 0, trim);
   m.box(h - 0.04, 0.5, 0, 0.14, 0.24, wid - 0.3, 0, trim);
   m.box(-h + 0.04, 0.5, 0, 0.14, 0.24, wid - 0.2, 0, trim);

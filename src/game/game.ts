@@ -2,6 +2,7 @@
 import { Audio } from '../audio/audio.ts';
 import { Voices, type Speech, type VoiceOpts } from '../audio/voice.ts';
 import type { VehicleType } from '../entities/models.ts';
+import { WIDE } from '../entities/doors.ts';
 import { paint, type Outfit } from '../entities/outfits.ts';
 import { Piece, Slot } from '../entities/people.ts';
 import type { PigeonPose } from '../entities/pigeon.ts';
@@ -18,6 +19,7 @@ import { Fireworks } from './fireworks.ts';
 import { Arms, SLOTS } from './arms.ts';
 import { Act, type Body } from './body.ts';
 import { bones, hand, pose } from './bones.ts';
+import { Doors } from './doors.ts';
 import type { PlaceId } from '../ui/places.ts';
 import { BAIL, BUSTED, CAR_QUIPS, clean, NARR, NEWS_RAIN, NEWS_SHOOTING, NEWS_STARS, PAINTED, STATION_LINES, WASTED, type Line, type Party, type VoiceId } from './dialogue.ts';
 import { Focus } from './focus.ts';
@@ -90,6 +92,7 @@ export class Game {
   private inst: Instances;
   vehicles: Vehicle[] = [];
   readonly player: Player;
+  readonly doors: Doors;
   readonly peds: Peds;
   readonly street: Street;
   readonly traffic: Traffic;
@@ -161,6 +164,7 @@ export class Game {
     this.audio = audio;
     this.input = input;
     this.player = new Player(this);
+    this.doors = new Doors(this);
     this.peds = new Peds(this);
     this.street = new Street(this);
     this.traffic = new Traffic(this);
@@ -190,6 +194,7 @@ export class Game {
     this.coffin = null;
     this.statue = null;
     this.vehicles = [];
+    this.doors.reset();
     this.peds.reset();
     this.street.reset();
     this.traffic.reset();
@@ -344,6 +349,7 @@ export class Game {
 
   /** put the player straight behind the wheel */
   enterNow(v: Vehicle) {
+    this.doors.forget(this.player);
     v.driver = 'player';
     v.ai = null;
     v.parkSpot = -1;
@@ -579,9 +585,9 @@ export class Game {
 
   /** the driver has had enough and gets out */
   private bail(v: Vehicle) {
-    const c = Math.cos(v.a), s = Math.sin(v.a);
-    const side = v.spec.wid / 2 + 0.7;
-    const out = this.peds.make(v.x + s * side, v.z - c * side);
+    const { x, z, door } = this.doors.wayOut(v, 0);
+    const out = this.peds.make(x, z);
+    this.doors.leave(out, v, door);
     this.peds.scare(out, this.player.x, this.player.z, 7);
     this.peds.speak(out, BAIL, YOU);
     v.driver = 'none';
@@ -739,6 +745,7 @@ export class Game {
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
     if (this.dialog || this.shop) {
       this.mime(dt);
+      this.doors.update(dt);
       input.pressed.clear();
       this.audio.update({ speed: null, throttle: 0, heavy: false, slide: 0, siren: Infinity });
       return;
@@ -787,6 +794,7 @@ export class Game {
     this.coffin?.update(dt, this);
     this.lakovna();
     if (!this.over) this.missions.update(dt);
+    this.doors.update(dt);
     this.moles.update(dt);
     this.pigeons.update(dt);
     this.stats.km += (p.speed * dt) / 1000;
@@ -981,6 +989,7 @@ export class Game {
     v!.burn = -1;
     v!.paint = 0;
     v!.color = pick(v!.spec.colors).slice() as [number, number, number];
+    v!.shut();
     this.wanted.clear();
     this.audio.coin();
     this.message('Přelakováno za 300 Kč. Teď jsi úplně jinej člověk.', 'good');
@@ -1104,7 +1113,7 @@ export class Game {
     const parts = this.particles;
     lights.clear();
     parts.clear();
-    for (const m of Object.values(this.inst.vehicles)) m.n = 0;
+    for (const m of [...Object.values(this.inst.vehicles), ...Object.values(this.doors.meshes)]) m.n = 0;
     this.inst.man.n = this.inst.woman.n = this.inst.gnome.n = this.inst.statue.n = this.inst.coffin.n = 0;
     this.inst.mole.n = this.inst.helmet.n = 0;
     for (const set of [this.inst.held, this.inst.loose]) for (const it of Object.values(set)) if (it) it.n = 0;
@@ -1126,9 +1135,12 @@ export class Game {
       if (!near(c.x, c.z)) continue;
       const on = lightsOn && c.driver !== 'none' && !c.wreck ? 1 : 0;
       const beacon = c.siren ? 1 : 0;
-      put(this.inst.vehicles[c.type], c.x, 0, c.z, c.a, c.color[0], c.color[1], c.color[2], c.wreck ? 0.95 : (100 - c.health) * 0.0032,
-        on, c.braking, beacon, c.roll);
+      const [left, right] = c.doors, open = this.doors.mesh(c);
+      put(open ?? this.inst.vehicles[c.type], c.x, 0, c.z, c.a, c.color[0], c.color[1], c.color[2], c.wreck ? 0.95 : (100 - c.health) * 0.0032,
+        on, c.braking, beacon, c.roll, left.open * WIDE, right.open * WIDE);
       const fx = Math.cos(c.a), fz = Math.sin(c.a);
+      // (a little light comes on over the seats, and falls out through the door)
+      if (open && night > 0.1 && !c.wreck) for (const side of [0, 1] as const) if (c.doors[side].open > 0) point(...this.doors.sill(c, side), 3.2, [1, 0.74, 0.4], 1.5 * night * c.doors[side].open);
       if (on) {
         cone(c.x + fx * (c.spec.len / 2), c.z + fz * (c.spec.len / 2), 17, [1, 0.92, 0.76], 0.5 + 0.75 * night, fx, fz, 0.86);
         if (night > 0.3) point(c.x - fx * (c.spec.len / 2 + 0.5), c.z - fz * (c.spec.len / 2 + 0.5), 3.2, [1, 0.1, 0.05], c.braking ? 0.9 : 0.4);
@@ -1154,7 +1166,11 @@ export class Game {
     crowd.n = this.inst.man.top = this.inst.woman.top = 0;
     const person: DrawPerson = (b, look, x, y, z, held = null, glow) => {
       const it = look.female ? this.inst.woman : this.inst.man, thing = held && this.inst.held[held];
-      if ((crowd.n + 1) * crowd.row > crowd.data.length || (it.n + 1) * 16 > it.data.length) return;
+      if (b.hidden || (crowd.n + 1) * crowd.row > crowd.data.length || (it.n + 1) * 16 > it.data.length) return;
+      // (who is getting in or out of a car is seen on his way)
+      x += b.dx;
+      y += b.dy;
+      z += b.dz;
       pose(b, look, x, y, z, held);
       bones(look, x, y, z, crowd.data, crowd.n * crowd.row, glow);
       // (the last two are for the dark spot under him: how long he lies and which way)
@@ -1173,9 +1189,10 @@ export class Game {
     }
     if (!v && !this.attracting) {
       // (in the dark it is the red of him that one looks for)
-      person(p.body, p.look, p.x, 0, p.z, p.down > 0 || this.over ? null : this.arms.inHand, 1 + 0.5 * night);
+      person(p.body, p.look, p.x, 0, p.z, p.down > 0 || this.over || p.body.inside > 0.3 ? null : this.arms.inHand, 1 + 0.5 * night);
       if (night > 0.2) point(p.x, p.z, 5.5, [0.8, 0.85, 1], 0.4 * night);
     }
+    for (const { who, x, z } of this.doors.boarding) person(who.body, who.look, x, 0, z, null, who === p ? 1 + 0.5 * night : 1);
     for (const b of this.arms.bottles) {
       const it = this.inst.held.molotov;
       if (it) put(it, b.x, b.y, b.z, Math.atan2(b.vz, b.vx), 1, 1, 1, 0, -1, this.time * 14, 0, 0);

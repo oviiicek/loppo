@@ -51,6 +51,9 @@ export interface Ai {
 
 export type Driver = 'none' | 'ai' | 'player' | 'cop';
 
+/** a front door: 0 shut .. 1 wide open, how far it can go before it hits something, and for how many seconds more nobody shuts it. See doors.ts */
+export interface Door { open: number; room: number; stays: number }
+
 let nextId = 1;
 
 export class Vehicle {
@@ -91,6 +94,8 @@ export class Vehicle {
   skidL: [number, number] | null = null;
   skidR: [number, number] | null = null;
   slide = 0;
+  /** the driver's and the other one */
+  readonly doors: [Door, Door] = [{ open: 0, room: 1, stays: 0 }, { open: 0, room: 1, stays: 0 }];
 
   constructor(type: CarType, x: number, z: number, a: number, color?: [number, number, number]) {
     this.type = type;
@@ -103,6 +108,14 @@ export class Vehicle {
 
   get speed() {
     return Math.hypot(this.vx, this.vz);
+  }
+  /** is any of its doors open? */
+  get ajar() {
+    return this.doors[0].open > 0 || this.doors[1].open > 0;
+  }
+  /** both doors, at once and without a sound */
+  shut() {
+    for (const d of this.doors) d.open = d.stays = 0;
   }
   get forwardSpeed() {
     return this.vx * Math.cos(this.a) + this.vz * Math.sin(this.a);
