@@ -310,7 +310,7 @@ export class Hud {
     const g = this.g, patch = this.patch();
     // (hidden just now, and what is hidden has no size to measure)
     if (g.dialog || g.over) return;
-    const talk: Words[] = [], fresh = new Set<Words>();
+    const talk: Words[] = [], fresh = new Set<Words>(), flat: Spot[] = [];
     for (const b of g.fx.bubbles) {
       const at = b.follow();
       const s = at && b.life > 0 && g.renderer.toScreen(at.x, at.y, at.z);
@@ -327,6 +327,8 @@ export class Hud {
       words.ax = s.x;
       words.ay = s.y;
       talk.push(words);
+      // (a mouth this low is that of somebody on the ground)
+      if (at.y < 1.5) flat.push(this.lying(at));
     }
     if (!talk.length && !this.bubbles.size) return;
     for (const { el } of fresh) $('bubbles').appendChild(el);
@@ -363,7 +365,8 @@ export class Hud {
     talk.sort((p, q) => Number(q.b.spoken) - Number(p.b.spoken) || q.b.id - p.b.id);
     const feet = g.renderer.toScreen(g.player.x, 0, g.player.z);
     const hero = { x: feet.x, y: feet.y, w: 24, h: 30 };
-    const [car, road] = this.ride(), fixed = [...car, ...this.sheets], poor = [...road, ...this.wheel];
+    // in a car words end up under it as well, and there lies the one he has just thrown out
+    const [car, road] = this.ride(), fixed = [...car, ...(car[0] ? flat : []), ...this.sheets], poor = [...road, ...this.wheel];
     const live = new Set<Words>();
     for (const words of talk) {
       const toll = this.settle(words, [...fixed, ...(words.b.spoken ? patch : []), ...live], poor, car[0] ? null : hero);
@@ -435,6 +438,12 @@ export class Hud {
     if (v.speed < 3) return [[car], []];
     const far = innerWidth, [i, j] = Math.abs(v.vx) > Math.abs(v.vz) ? [Math.sign(v.vx), 0] : [0, Math.sign(v.vz)];
     return [[car], [{ x: car.x + (i * far) / 2, y: car.y + Math.max(0, j) * far, w: car.w + Math.abs(i) * far, h: car.h + Math.abs(j) * far }]];
+  }
+
+  /** somebody lying there, from head to toe */
+  private lying(at: { x: number; z: number }): Spot {
+    const r = this.g.renderer, a = r.toScreen(at.x - 1.3, 0, at.z + 1.1), b = r.toScreen(at.x + 1.3, 0, at.z - 1.1);
+    return { x: (a.x + b.x) / 2, y: a.y, w: b.x - a.x, h: a.y - b.y };
   }
 
   /** how high words this wide may go. It slopes up past the end of a bar, so that nothing jumps when somebody walks by */

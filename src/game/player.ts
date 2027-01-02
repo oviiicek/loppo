@@ -7,6 +7,9 @@ import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
+/** an officer thrown out of his car: metres a second, and how far that takes him before the ground stops him */
+const THROWN = 6, FLIGHT = 1.25;
+
 export class Player {
   x = 0;
   z = 0;
@@ -217,8 +220,8 @@ export class Player {
     if (v.driver !== 'none' && v.speed > 7) return;
     if (v.driver === 'ai' || v.driver === 'cop') {
       const cop = v.driver === 'cop' || v.type === 'policie';
-      const c = Math.cos(v.a), s = Math.sin(v.a);
-      const out = g.peds.make(v.x + s * (v.spec.wid / 2 + 0.7), v.z - c * (v.spec.wid / 2 + 0.7), cop);
+      const way = this.wayOut(v);
+      const out = g.peds.make(way.x, way.z, cop);
       if (!cop) {
         g.peds.scare(out, v.x, v.z, 6);
         g.peds.speak(out, CARJACK, YOU);
@@ -227,10 +230,9 @@ export class Player {
         out.state = 'down';
         out.timer = 3;
         // (thrown well clear, or a car across the screen would hide him)
-        out.kx = s * 6;
-        out.kz = -c * 6;
-        // (aslant, or from above he would look to be standing; his feet stay clear of the car)
-        out.a = v.a - 0.8;
+        out.kx = Math.cos(way.to) * THROWN;
+        out.kz = Math.sin(way.to) * THROWN;
+        out.a = way.a;
         g.peds.speak(out, COP_CARJACK, YOU);
       }
       g.wanted.crime(cop ? 70 : 28, v.x, v.z, cop);
@@ -251,6 +253,30 @@ export class Player {
     g.audio.door();
     g.carEntered(v);
     g.missions.onEnter(v);
+  }
+
+  /**
+   * Where somebody thrown out of a car has room to fly and to lie: by the driver's door, the other one, over the boot or
+   * over the bonnet, whichever comes first with no wall, no water and no other car there, or else with the least of them.
+   */
+  private wayOut(v: Vehicle) {
+    const g = this.g;
+    const side = v.spec.wid / 2 + 0.7, end = v.spec.len / 2 + 0.7;
+    const ways = [[-Math.PI / 2, side], [Math.PI / 2, side], [Math.PI, end], [0, end]].map(([turn, off]) => {
+      const to = v.a + turn, c = Math.cos(to), s = Math.sin(to);
+      // (aslant, or from above he would look to be standing; his feet stay clear of the car)
+      const a = to + (turn > 0 ? -0.77 : 0.77);
+      const x = v.x + c * off, z = v.z + s * off, lx = x + c * FLIGHT, lz = z + s * FLIGHT;
+      const spots = [
+        ...[0, 0.5, 1].map((k) => [x + (lx - x) * k, z + (lz - z) * k, 0.4]),
+        // his feet, his chest and his head
+        ...[[-0.9, 0.3], [0.7, 0.4], [1.35, 0.3]].map(([l, r]) => [lx + Math.cos(a) * l, lz + Math.sin(a) * l, r]),
+      ];
+      const taken = spots.filter(([px, pz, r]) =>
+        g.city.col.solid(px, pz, r) || this.surfaceAt(px, pz) === Surf.Water || g.vehicles.some((o) => o !== v && o.distanceTo(px, pz) < r)).length;
+      return { x, z, to, a, taken };
+    });
+    return ways.reduce((best, w) => (w.taken < best.taken ? w : best));
   }
 
   exit(force = false) {
