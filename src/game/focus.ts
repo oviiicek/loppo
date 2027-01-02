@@ -125,7 +125,7 @@ export class Focus {
     let ped: Ped | null = null, car: Vehicle | null = null, best = 46;
     for (const p of g.peds.list) {
       if (p.state === 'dead' || dist(p.x, p.z, pl.x, pl.z) > 40) continue;
-      const s = g.renderer.toScreen(p.x, p.state === 'down' ? 0.4 : 1.3, p.z);
+      const s = g.renderer.toScreen(p.x, p.body.tall * 0.57, p.z);
       const d = Math.hypot(s.x - sx, s.y - sy);
       if (s.visible && d < best) {
         best = d;
@@ -434,6 +434,6 @@ export class Focus {
           }
         };
     }
-    g.talk([...me, ...lines], after);
+    g.talk([...me, ...lines], after, undefined, o);
   }
 }
