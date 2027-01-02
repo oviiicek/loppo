@@ -112,6 +112,16 @@ export class Street {
     return prio > CHAT || flowing || g.time >= this.restUntil;
   }
 
+  /** what is being said just now: whoever says it can cut it short */
+  get turn(): object | null {
+    return this.speaking ? this.said : null;
+  }
+  cut(turn: object | null) {
+    if (!turn || turn !== this.said) return;
+    this.said.speech?.stop();
+    this.said = null;
+  }
+
   /** somebody has the floor now */
   take(prio: number, speech: Speech | null, seconds: number) {
     if (this.speaking) this.said!.speech?.stop();
