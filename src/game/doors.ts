@@ -141,7 +141,8 @@ export class Doors {
 
   /** he has got out by that door (or flown), and is already where he wants to be */
   leave(who: Someone, v: Vehicle, side: Side, { stays = Infinity, flies = false, long = OUT } = {}) {
-    this.forget(who);
+    // (by the very door he was getting in by: getting out decides about that one)
+    this.forget(who, v, side);
     this.open(v, side, stays);
     const way: Way = { who, v, side, t: 0, long: flies ? THROWN : long, over: false, x: 0, z: 0 };
     way.over = Math.abs(seen(v, who.x, who.z)[1]) < v.spec.wid / 2;
@@ -177,8 +178,9 @@ export class Doors {
     this.ways.push({ who, v, side, t: 0, long: clamp(path[path.length - 1][2] / DASH, 0.28, 0.6), over: false, path, shuts: side !== gapes, x: who.x, z: who.z });
   }
 
-  /** whatever he was up to with a door, he is somewhere else now */
-  forget(who: Someone) {
+  /** whatever he was up to with a door, he is somewhere else now; one he was going to shut behind him shuts, unless it is the one kept */
+  forget(who: Someone, kept?: Vehicle, side?: Side) {
+    for (const w of this.ways) if (w.who === who && w.shuts && !(w.v === kept && w.side === side)) w.v.doors[w.side].stays = 0;
     this.ways = this.ways.filter((w) => w.who !== who);
     Object.assign(who.body, { dx: 0, dy: 0, dz: 0, inside: 0, hidden: false });
   }

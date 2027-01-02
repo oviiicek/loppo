@@ -369,6 +369,8 @@ def doors(g):
     check("a foot on the gas works from the first moment, as if there were no doors", r[0][0] == r[0][1] and r[0][0][0] > 2 and r[1] is not None, r)
     r = g.ev("""() => { const G = kseft.game, p = G.player; C.car(); C.hold({ moveZ: -1, run: true }); p.exit(); T.tick(60); C.hold({}); p.place(V.x, V.z + 2, 0); p.toggleCar(); T.tick(120); const waits = C.open(); C.hold({ gas: 1 }); const t = C.shut(); return [waits, t, +V.speed.toFixed(1)]; }""")
     check("a door left open bangs shut as the car drives off", r[0] == [1, 0] and r[1] and r[1] < 1 and 2 < r[2] < 8, r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = []; for (const stars of [0, 1]) for (const after of [1, 3, 8, 15]) { C.car(); p.vehicle = null; V.driver = 'none'; p.place(V.x, V.z + 1.6, 0); G.wanted.setStars(stars); p.toggleCar(); T.tick(after); const got_in = !!p.vehicle; p.exit(); T.tick(90); out.push([got_in, ...C.open()]); G.wanted.clear(); } return out; }""")
+    check("in by the right-hand door and straight out again: that one shuts too, and in a hurry only the one he left by stays open", r == [[True, 0, 0]] * 4 + [[True, 1, 0]] * 4, r)
 
     # ---- where there is no room ----
     r = g.ev("""() => { const G = kseft.game, p = G.player, out = [], at = O.at; for (const type of ['kuna', 'jezevec']) for (const gap of [0.1, 0.3, 0.6, 0.9, 1.3]) { C.car(type, at.x, at.z + gap + (type === 'kuna' ? 0.89 : 0.93)); G.doors.open(V, 0); let pokes = false, most = 0; for (let i = 0; i < 40; i++) { T.tick(1); pokes ||= C.pokes(); most = Math.max(most, V.doors[0].open); }
