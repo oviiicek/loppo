@@ -34,6 +34,8 @@ export interface Ped {
   cop: boolean;
   /** an officer on an ordinary walk, not one sent after somebody */
   beat?: boolean;
+  /** while they have to look for somebody: where he goes, on what clue, for how long yet, and whether he runs */
+  look?: { x: number; z: number; clue: number; t: number; runs: boolean };
   grab: number;
   painted: number;
   gone: boolean;
@@ -86,6 +88,8 @@ const BIOS: Record<Region, string[]> = {
     'ví o každým, kdo si prdne', 'mistr dědiny v hodu hnojem', 'sklep plný, hlava prázdná', 'byl jednou v Praze, nelíbilo se mu',
   ],
 };
+/** metres a second an officer runs, and how fast he walks when he looks round */
+const RUN = 4.9, STROLL = 2.4;
 const COPS = ['Strážmistr Bouček', 'Strážník Kulhánek', 'Nadstrážmistr Šebek', 'Strážmistr Vonásek'];
 
 const BUM_SAYS = new Map<Reaction | string[], string[]>([
@@ -457,7 +461,7 @@ export class Peds {
           p.timer = 5;
           if (!p.cop) this.speak(p, ANGRY, REACT);
         }
-      } else if (p.cop && !(p.beat && g.wanted.stars === 0)) {
+      } else if (p.cop && !(p.beat && !g.wanted.calls(p))) {
         this.chase(p, dt);
         continue;
       } else if (p.state === 'flee') {
@@ -570,11 +574,28 @@ export class Peds {
     }
   }
 
+  /** he has lost him: to where he was last seen first, then he looks round wherever he can walk to from there */
+  private prowl(p: Ped, dt: number) {
+    const { ring, clue } = this.g.wanted, { col } = this.g.city, { x, z, r } = ring!;
+    const q = p.look;
+    if (!q || q.clue !== clue) return (p.look = { x, z, clue, t: 2 + dist(p.x, p.z, x, z) / RUN, runs: true });
+    if ((q.t -= dt) > 0 && dist(p.x, p.z, q.x, q.z) > 1) return q;
+    Object.assign(q, { x: p.x, z: p.z, t: 1, runs: false });
+    for (let i = 0; i < 8; i++) {
+      const a = Math.random() * 6.28, d = rnd(6, 18), qx = p.x + Math.cos(a) * d, qz = p.z + Math.sin(a) * d;
+      if (dist(qx, qz, x, z) > r || col.solid(qx, qz, 0.5) || !col.clear(p.x, p.z, qx, qz, 0.45)) continue;
+      Object.assign(q, { x: qx, z: qz, t: d / STROLL + 1 });
+      break;
+    }
+    return q;
+  }
+
   private chase(p: Ped, dt: number) {
     const g = this.g;
     const pl = g.player;
-    const stars = g.wanted.stars;
-    const tx = pl.vehicle ? pl.vehicle.x : pl.x, tz = pl.vehicle ? pl.vehicle.z : pl.z;
+    const { stars, lost } = g.wanted;
+    const at = lost ? this.prowl(p, dt) : pl.vehicle ?? pl;
+    const tx = at.x, tz = at.z;
     const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1;
     let sp = 0;
     // whoever he is talking to stands and waits for an offer, the others do not
@@ -588,13 +609,13 @@ export class Peds {
       p.swing *= 0.9;
       return;
     }
-    if (p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
+    if (!lost && p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
       p.quiet = 2;
       g.wanted.holler(g.wanted.shout(), () => (p.gone || p.state === 'dead' ? null : { x: p.x, y: 2.6, z: p.z }));
     }
-    const reach = pl.vehicle ? 2.4 : 1.15;
+    const reach = lost ? 0.5 : pl.vehicle ? 2.4 : 1.15;
     // from three stars up, or when you are waving a gun about, they shoot
-    const shooting = (stars >= 3 || (stars >= 1 && g.arms.threatening)) && d < 17 && d > 3.5 && !g.over && g.city.col.clear(p.x, p.z, tx, tz, 0.15);
+    const shooting = !lost && (stars >= 3 || (stars >= 1 && g.arms.threatening)) && d < 17 && d > 3.5 && !g.over && g.city.col.clear(p.x, p.z, tx, tz, 0.15);
     if (shooting) {
       p.aim = 0.5;
       if (p.cooldown <= 0) {
@@ -602,17 +623,17 @@ export class Peds {
         g.copShot(p.x, p.z, stars);
       }
     } else if (d > reach - 0.2) {
-      sp = 5.6;
+      sp = lost && !p.look!.runs ? STROLL : RUN;
       p.x += (dx / d) * sp * dt;
       p.z += (dz / d) * sp * dt;
     }
     p.a = Math.atan2(dz, dx);
     p.phase += sp * dt * 3.4;
-    p.swing += ((sp ? 0.8 : 0) - p.swing) * Math.min(1, 10 * dt);
+    p.swing += ((sp ? (sp < RUN ? 0.5 : 0.8) : 0) - p.swing) * Math.min(1, 10 * dt);
     const r = g.city.col.resolve(p.x, p.z, 0.4, () => {});
     p.x = r.x;
     p.z = r.z;
-    const canArrest = d < reach + 0.2 && (!pl.vehicle || pl.vehicle.speed < 2.5);
+    const canArrest = !lost && d < reach + 0.2 && (!pl.vehicle || pl.vehicle.speed < 2.5);
     p.grab = canArrest ? p.grab + dt : Math.max(0, p.grab - dt);
     if (p.grab > 0.8) g.wanted.bust();
   }
