@@ -240,8 +240,10 @@ export class Player {
       g.wanted.crime(cop ? 70 : 28, v.x, v.z, cop);
     } else if (v.type === 'policie') g.wanted.crime(55, v.x, v.z, false);
     else if (!v.keep && v.parkSpot >= 0 && Math.random() < 0.6) {
-      g.wanted.crime(12, v.x, v.z, false);
-      if (Math.random() < 0.5) g.audio.alarm();
+      // (the alarm makes somebody ring the police)
+      const alarm = Math.random() < 0.5;
+      g.wanted.crime(alarm ? 20 : 12, v.x, v.z, false);
+      if (alarm) g.audio.alarm();
     }
     if (v.driver !== 'none' || (!v.keep && v.parkSpot >= 0)) g.stats.stolen++;
     v.driver = 'player';
