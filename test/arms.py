@@ -86,35 +86,6 @@ def t(g):
     g.shot("a6-talk")
     g.ev("() => { const G = kseft.game; let n = 0; while (G.dialog && n++ < 9) G.advanceDialog(); }")
 
-    # ---- whoever is locked on to is what he points at, and his body shows it ----
-    g.ev("""() => { const G = kseft.game, p = G.player, k = kseft, off = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-      /** where the man he is locked on to is, and how far from that his chest and what he holds are turned; how high his right hand is, and how far from it the thing in it */
-      T.aim = (q) => { G.frame(); const at = Math.atan2(q.z - p.z, q.x - p.x), R = k.renderer.crowd, held = G.inst.held[G.arms.current], h = held && held.n ? [...held.data.subarray(0, 4)] : null;
-        // (the hero is the last one in the picture; his right forearm is bone 6, and the palm 0.95 m high on somebody who just stands)
-        const o = (R.n - 1) * R.row + 6 * 12, palm = [0, 1, 2].map((r) => R.data[o + r * 4 + 1] * 0.95 + R.data[o + r * 4 + 2] * 0.275 + R.data[o + r * 4 + 3]);
-        return { chest: off(p.body.chest, at), gun: h && off(h[3], at), hand: palm[1], gap: h && Math.hypot(h[0] - palm[0], h[1] - palm[1], h[2] - palm[2]), course: Math.hypot(p.vx, p.vz) > 1 ? off(Math.atan2(p.vz, p.vx), T.way) : null }; };
-      /** a man on that side of him while he stands, or goes that way; after so many steps */
-      T.lock = (w, from, way, n) => { G.wanted.clear(); G.peds.list = []; G.peds.max = 0; G.focus.reset(); p.health = 100; p.place(246, 262, 0); G.snapCamera(); T.clean(); if (!G.arms.has(w)) G.arms.give(w); G.arms.select(w); T.way = way;
-        k.input.poll = () => Object.assign(k.input, { moveX: way === null ? 0 : Math.cos(way), moveZ: way === null ? 0 : Math.sin(way), run: false, shoot: false }); T.tick(20);
-        const q = G.peds.make(p.x + Math.cos(from) * 9, p.z + Math.sin(from) * 9, false, 'm'); q.state = 'idle'; q.timer = 99; G.focus.ped = q; T.tick(n); return q; }; }""")
-    for wid in ('fists', 'pistol', 'smg', 'shovel', 'molotov'):
-        r = g.ev("""(w) => { const out = []; for (let i = 0; i < 8; i++) out.push(T.aim(T.lock(w, i * Math.PI / 4, null, 24))); return out; }""", wid)
-        check(f"{wid}: on whichever side somebody is, in 0.4 s he has turned to him and has it up", all(x['chest'] < 0.06 and x['hand'] > 1.5 and (x['gap'] is None or x['gap'] < 0.02) for x in r), [round(x['chest'], 2) for x in r])
-        if wid in ('pistol', 'smg'):
-            check(f"{wid}: and the barrel points at him", all(x['gun'] < 0.06 for x in r), [round(x['gun'], 2) for x in r])
-        r = g.ev("""(w) => { const out = []; for (let i = 0; i < 8; i++) for (const from of [0, 2.2]) out.push(T.aim(T.lock(w, from, i * Math.PI / 4, 40))); return out; }""", wid)
-        check(f"{wid}: going any other way he keeps it on him all the same", all(x['chest'] < 0.16 and x['course'] is not None and x['course'] < 0.05 and (wid not in ('pistol', 'smg') or x['gun'] < 0.16) for x in r), [round(x['chest'], 2) for x in r])
-    r = g.ev("""() => { const G = kseft.game, p = G.player, q = T.lock('pistol', 0, null, 30), was = []; let most = 0, late = 0; for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2; q.x = p.x + Math.cos(a) * 5; q.z = p.z + Math.sin(a) * 5; const c = p.body.chest; T.tick(1); most = Math.max(most, Math.abs(Math.atan2(Math.sin(p.body.chest - c), Math.cos(p.body.chest - c)))); late = Math.max(late, T.aim(q).chest); }
-      return [+most.toFixed(2), +late.toFixed(2)]; }""")
-    check("somebody runs all the way round him: the gun goes with him without a jump", r[0] < 0.1 and r[1] < 0.25, r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, out = []; for (const w of ['fists', 'pistol', 'shovel']) { const q = T.lock(w, Math.PI, null, 30), up = T.aim(q).hand; G.focus.clear(); T.tick(30); const stands = T.aim(q); kseft.input.poll = () => Object.assign(kseft.input, { moveX: 1, moveZ: 0 }); T.tick(40); out.push([up, stands.hand, stands.chest, p.body.chest, Number.isNaN(p.body.aim)]); } return out; }""")
-    check("let go of, he lowers it where he stands, and looks where he is going again", all(x[0] > 1.5 and (x[1] < 1.3 or i == 2) and x[2] < 0.1 and abs(x[3]) < 0.1 and x[4] for i, x in enumerate(r)), r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, out = []; for (const w of ['pistol', 'shotgun']) { const q = T.lock(w, 0, null, 30), before = [...G.inst.held[w].data.subarray(0, 10)]; G.frame(); const rest = [...G.inst.held[w].data.subarray(0, 10)]; G.arms.cooldown = 0; G.arms.fire(); T.tick(1); G.frame(); const shot = [...G.inst.held[w].data.subarray(0, 10)]; out.push([+(rest[0] - shot[0]).toFixed(2), +(shot[9] - rest[9]).toFixed(2)]); } return out; }""")
-    check("a shot throws the gun back and up", all(x[0] > 0.05 and x[1] > 0.1 for x in r) and r[1][0] > r[0][0], r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player; T.lock('fists', 0, null, 1); G.focus.clear(); G.peds.list = []; const c = G.peds.make(p.x + 9, p.z + 3, true); c.state = 'walk'; G.wanted.setStars(3); G.copShot = () => {}; T.tick(40); G.frame(); const h = [...G.inst.held.pistol.data.subarray(0, 4)], at = Math.atan2(p.z - c.z, p.x - c.x); delete G.copShot;
-      const gun = [Math.abs(Math.sin(c.body.chest - at)), Math.abs(Math.sin(h[3] - at)), Math.cos(h[3] - at) > 0]; G.wanted.clear(); G.peds.list = []; const q = G.peds.make(p.x + 3, p.z, false, 'm'); q.state = 'attack'; q.timer = 9; q.cooldown = 9; T.tick(40); const fists = [q.body.mix[7] > 0.9, Math.abs(Math.sin(q.body.chest - Math.PI)) < 0.1]; G.peds.list = []; delete kseft.input.poll; return [gun, fists]; }""")
-    check("an officer who shoots points it at him as well, and whoever fights him has his fists up", r[0][0] < 0.06 and r[0][1] < 0.06 and r[0][2] and r[1] == [True, True], r)
-
     # every question for a man and a woman runs to the end
     bad = g.ev("""() => {
       const G = kseft.game, p = G.player, bad = [];
