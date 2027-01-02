@@ -7,10 +7,7 @@ export type WeaponId = 'fists' | 'carp' | 'shovel' | 'paint' | 'pistol' | 'smg' 
 export const HELD: WeaponId[] = ['carp', 'shovel', 'paint', 'pistol', 'smg', 'shotgun', 'molotov', 'rocket'];
 
 /** in the hand the small ones are drawn oversized, or nobody can tell what he is holding */
-const OVERSIZED: Partial<Record<WeaponId, number>> = { carp: 1.5, pistol: 1.3, paint: 1.1, smg: 1.1, molotov: 1.2, rocket: 0.95 };
-export const inHand = (id: WeaponId) => 1.45 * (OVERSIZED[id] ?? 1);
-/** how far in front of the palm the barrel ends, as long as it is in the hand */
-export const muzzle = (id: WeaponId) => inHand(id) * ({ pistol: 0.37, paint: 0.63, smg: 0.62, shotgun: 0.94, rocket: 0.9 } as Partial<Record<WeaponId, number>>)[id]! || 0;
+export const IN_HAND: Partial<Record<WeaponId, number>> = { carp: 1.7, pistol: 1.7, paint: 1.35, smg: 1.35, molotov: 1.45, shotgun: 1.15 };
 
 const c = (col: number): Look => ({ col, layer: L.WHITE });
 

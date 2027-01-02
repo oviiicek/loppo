@@ -1,8 +1,7 @@
 /** what the hero carries and what happens when it goes off */
 import { angleDiff, clamp, dist, lerp } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
-import { muzzle, type WeaponId } from '../entities/weapons.ts';
-import { Act, hand, Move, pose, type Body } from './body.ts';
+import type { WeaponId } from '../entities/weapons.ts';
 import { PK } from './fx.ts';
 import type { Game } from './game.ts';
 import { BARKS } from './dialogue.ts';
@@ -49,32 +48,47 @@ export const SLOTS: WeaponId[][] = [['fists'], ['carp', 'shovel'], ['pistol', 'p
 export const ORDER: WeaponId[] = SLOTS.flat();
 const ALWAYS: WeaponId[] = ['fists', 'paint'];
 const SWING = 0.26;
-/** how he stands with each of them when there is somebody to use it on, and how he carries it about */
-const READY: Record<WeaponId, Act> = { fists: Act.Guard, carp: Act.Club, shovel: Act.Bat, paint: Act.Pistol, pistol: Act.Pistol, smg: Act.Rifle, shotgun: Act.Rifle, molotov: Act.Bottle, rocket: Act.Rocket };
-const CARRIED: Record<WeaponId, Act> = { fists: Act.Rest, carp: Act.Rest, shovel: Act.Shoulder, paint: Act.Rest, pistol: Act.Rest, smg: Act.Carry, shotgun: Act.Carry, molotov: Act.Hold, rocket: Act.Rocket };
-const BLOWS: Partial<Record<WeaponId, Move>> = { fists: Move.Jab, carp: Move.Slap, shovel: Move.Sweep, molotov: Move.Throw };
-/** how hard a shot pushes back */
-const KICK: Partial<Record<WeaponId, number>> = { paint: 0.4, pistol: 1, smg: 0.5, shotgun: 1.7, rocket: 1.3 };
 
 interface Projectile { kind: 'molotov' | 'rocket'; x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; owner: Vehicle | null }
 interface Fire { x: number; z: number; t: number; tick: number }
 interface Ray { x: number; z: number; d: number; ped?: Ped; veh?: Vehicle; wall?: boolean }
+export interface Hand { x: number; y: number; z: number; pitch: number }
+
+/** where the right hand is for a pose of the person shader */
+export function handAt(x: number, z: number, a: number, pose: number, id: WeaponId): Hand {
+  let lx = 0.12, ly = 1.06, lz = 0.43, pitch = id === 'shovel' ? -0.3 : id === 'carp' ? -1.25 : id === 'molotov' ? 0 : -0.55;
+  if (pose <= -3 && pose >= -4.5) {
+    const th = lerp(3.0, 0.5, clamp(-pose - 3, 0, 1));
+    lx = Math.sin(th) * 0.72;
+    ly = 1.74 - Math.cos(th) * 0.72;
+    lz = 0.39;
+    pitch = th - Math.PI / 2;
+  } else if (pose < -1.5 && pose > -2.5) {
+    lx = 0.66;
+    ly = 1.66;
+    lz = 0.2;
+    pitch = 0;
+  } else if (pose < -0.5 && pose >= -1.5) {
+    lx = 0.76;
+    ly = 1.7;
+    lz = 0.39;
+    pitch = 0;
+  }
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x: x + c * lx - s * lz, y: ly, z: z + s * lx + c * lz, pitch };
+}
+
 export class Arms {
   private g: Game;
   private own = new Map<WeaponId, number>();
   /** what a place with two things in it was last used for */
-  private latest = new Map<number, WeaponId>();
+  private used = new Map<number, WeaponId>();
   current: WeaponId = 'fists';
   private carChoice: WeaponId = 'paint';
   cooldown = 0;
   /** seconds since a real weapon was last used */
   since = 99;
-  /** the blow on its way: what kind it is and how far it has got, in seconds */
   private swing = -1;
-  private move = Move.None;
-  /** which way he last shot or hit, and how long ago */
-  private line = 0;
-  private used = 99;
   private flying: Projectile[] = [];
   fires: Fire[] = [];
   private barkWait = 0;
@@ -87,7 +101,7 @@ export class Arms {
 
   reset() {
     this.own.clear();
-    this.latest.clear();
+    this.used.clear();
     for (const id of ALWAYS) this.own.set(id, 0);
     this.current = 'fists';
     this.carChoice = 'paint';
@@ -139,7 +153,7 @@ export class Arms {
   select(id: WeaponId) {
     if (!this.own.has(id)) return;
     this.current = id;
-    this.latest.set(SLOTS.findIndex((s) => s.includes(id)), id);
+    this.used.set(SLOTS.findIndex((s) => s.includes(id)), id);
     if (WEAPONS[id].car) this.carChoice = id;
     this.swing = -1;
     this.g.audio.reload();
@@ -157,7 +171,7 @@ export class Arms {
     if (!have.length) return null;
     if (have.includes(this.active)) return this.active;
     const usable = this.usable(i);
-    const last = this.latest.get(i);
+    const last = this.used.get(i);
     return last && usable.includes(last) ? last : usable[usable.length - 1] ?? have[0];
   }
 
@@ -199,31 +213,19 @@ export class Arms {
     return this.since < 6 || (this.g.focus.active && (kind === 'gun' || kind === 'rocket' || kind === 'lob'));
   }
 
-  /** what the hero's body has to do about what he holds: whom he points it at, how he stands with it, and how far a blow has got */
-  handle(b: Body) {
-    const { focus, player: p } = this.g, lock = focus.dead || focus.asking ? null : focus.point();
-    // (with nobody in his sights he stays for a moment the way he fired)
-    const busy = !!lock || this.used < (WEAPONS[this.current].kind === 'melee' ? 0.5 : 1.3);
-    b.aim = lock ? Math.atan2(lock.z - p.z, lock.x - p.x) : busy ? this.line : NaN;
-    b.act = (busy ? READY : CARRIED)[this.current];
-    if (this.swing >= 0) b.strike(this.move, this.swing / SWING);
-    else b.blow = -1;
-  }
-
-  /** is he hitting out, or throwing something? */
-  get swings() {
-    return this.swing >= 0;
-  }
-
-  /** a bottle is out of the hand as soon as it is thrown */
-  get inHand(): WeaponId | null {
-    return this.current === 'fists' || (this.swing >= 0 && this.move === Move.Throw) ? null : this.current;
+  /** what the person shader should do with the hero's arms */
+  pose(): number {
+    if (this.g.player.vehicle) return 0;
+    if (this.swing >= 0) return -3 - this.swing / SWING;
+    const def = WEAPONS[this.current];
+    if (def.kind === 'melee') return 0;
+    if (this.since > 1.3 && !this.g.focus.active) return 0;
+    return def.heavy ? -2 : -1;
   }
 
   update(dt: number) {
     this.cooldown -= dt;
     this.since += dt;
-    this.used += dt;
     this.barkWait -= dt;
     this.dryWait -= dt;
     if (this.swing >= 0 && (this.swing += dt) > SWING) this.swing = -1;
@@ -244,22 +246,13 @@ export class Arms {
     if (!v && g.moles.strike(id)) {
       this.cooldown = WEAPONS.fists.cooldown;
       this.swing = 0;
-      this.move = Move.Smash;
-      this.used = 99;
       return;
     }
     if (def.ammo && this.ammoOf(id) <= 0) return;
     const ox = v ? v.x : p.x, oz = v ? v.z : p.z;
     const aim = this.aim(ox, oz, v, def);
     this.cooldown = def.cooldown;
-    if (!v) {
-      p.a = this.line = aim;
-      this.used = 0;
-      const b = p.body, act = READY[id];
-      // (the shot is out at once, so he has to have it up at once)
-      if (Math.abs(angleDiff(b.chest, aim)) > 0.2 || b.mix[act] < 0.7) b.snap(act, aim);
-      b.kick = KICK[id] ?? 0;
-    }
+    if (!v) p.a = aim;
     const cos = Math.cos(aim), sin = Math.sin(aim);
     const fwd = v ? v.spec.len / 2 + 0.3 : 0.95, side = v ? 0 : 0.39;
     const mx = ox + cos * fwd - sin * side, mz = oz + sin * fwd + cos * side;
@@ -276,7 +269,6 @@ export class Arms {
       const t = 0.45 + d * 0.022;
       this.flying.push({ kind: 'molotov', x: mx, y: 1.85, z: mz, vx: (tx - mx) / t, vy: (0.15 - 1.85) / t + 0.5 * 14 * t, vz: (tz - mz) / t, life: t + 1, owner: v });
       this.swing = v ? -1 : 0;
-      this.move = Move.Throw;
       g.audio.swing();
       this.spend(id);
     } else {
@@ -326,21 +318,12 @@ export class Arms {
 
   private volley(id: WeaponId, def: WeaponDef, ox: number, oz: number, mx: number, mz: number, aim: number, v: Vehicle | null) {
     const g = this.g;
-    let my = 1.68;
-    if (!v) {
-      // (what is seen of a shot comes out of the barrel, wherever he holds it)
-      const { body, look, x, z } = g.player, l = muzzle(id);
-      pose(body, look, x, 0, z, id);
-      mx = hand.x + Math.cos(aim) * l;
-      mz = hand.z + Math.sin(aim) * l;
-      my = hand.y + 0.12;
-    }
     const people = new Map<Ped, 'dead' | 'hurt'>();
     const cars = new Map<Vehicle, { n: number; x: number; z: number }>();
     for (let i = 0; i < def.pellets; i++) {
       const a = aim + (def.spread ? rnd(-def.spread, def.spread) : 0);
       const hit = this.march(ox, oz, a, def.range, v);
-      this.tracer(mx, mz, hit.x, hit.z, my);
+      this.tracer(mx, mz, hit.x, hit.z, 1.68);
       if (hit.ped) {
         const push = id === 'shotgun' ? (hit.d < 8 ? 5 : 2) : 1.5;
         const r = g.peds.damage(hit.ped, def.damage, Math.cos(a) * push, Math.sin(a) * push, 'shot');
@@ -357,7 +340,7 @@ export class Arms {
     const d = dist(ox, oz, g.camX, g.camZ);
     g.audio.gun(id === 'smg' ? 'smg' : id === 'shotgun' ? 'shotgun' : 'pistol', d);
     g.fx.flash(mx, mz, id === 'shotgun' ? 9 : 6, [1, 0.8, 0.4], id === 'shotgun' ? 2.4 : 1.6, 0.07);
-    g.fx.add({ x: mx, y: my, z: mz, life: 0.06, size: id === 'shotgun' ? 0.55 : 0.34, r: 3.4, g: 2.4, b: 0.8, a: 1, kind: PK.Glow });
+    g.fx.add({ x: mx, y: 1.68, z: mz, life: 0.06, size: id === 'shotgun' ? 0.55 : 0.34, r: 3.4, g: 2.4, b: 0.8, a: 1, kind: PK.Glow });
     // the empty casing hops out to the side
     g.fx.add({ x: mx - Math.cos(aim) * 0.4, y: 1.6, z: mz - Math.sin(aim) * 0.4, vx: -Math.sin(aim) * rnd(2, 3), vy: rnd(2, 3), vz: Math.cos(aim) * rnd(2, 3), life: 0.7, size: 0.07, r: 0.95, g: 0.72, b: 0.25, a: 1, kind: PK.Bit, gravity: 14 });
     if (id === 'shotgun') g.fx.shake = Math.min(1, g.fx.shake + 0.22);
@@ -369,7 +352,6 @@ export class Arms {
   private strike(id: WeaponId, def: WeaponDef, ox: number, oz: number, aim: number) {
     const g = this.g;
     this.swing = 0;
-    this.move = BLOWS[id] ?? Move.Jab;
     const cos = Math.cos(aim), sin = Math.sin(aim);
     const push = id === 'shovel' ? 7 : id === 'carp' ? 4 : 2.5;
     const near = g.peds.list
