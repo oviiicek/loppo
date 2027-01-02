@@ -217,7 +217,7 @@ async function boot() {
   const pause = () => {
     if (state !== 'play') return;
     state = 'pause';
-    input.clear();
+    input.clear(true);
     audio.suspend();
     $('pausemenu').hidden = false;
     $('controls').hidden = true;
@@ -231,7 +231,7 @@ async function boot() {
     $('pausemenu').hidden = true;
     $('controls').hidden = false;
     audio.resume();
-    input.clear();
+    input.clear(true);
   };
   input.onPause = () => (jukebox.shown ? jukebox.close() : state === 'pause' ? resume() : game.shop ? game.goods.close() : pause());
   input.onTap = (x, y) => {
@@ -239,7 +239,9 @@ async function boot() {
   };
   // (not a click: the other thumb may be on the stick)
   lift($('pause'), pause);
-  $('resume').addEventListener('click', resume);
+  lift($('resume'), resume);
+  // (Enter or Space on the button: a click no pointer has made)
+  $('resume').addEventListener('click', (e) => e.detail || resume());
   $('quit').addEventListener('click', () => {
     game.save();
     audio.resume();
@@ -251,6 +253,8 @@ async function boot() {
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      // (a finger may never be heard of again)
+      input.clear();
       audio.radio.stop();
       if (state === 'play') pause();
       else audio.suspend();

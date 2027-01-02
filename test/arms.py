@@ -270,6 +270,22 @@ def t(g):
     touch('touchEnd', (1, 175, 310))
     r.append(state())
     check("PAUZA works while the other thumb holds the stick, and stays", r == ['pause', 'pause'], r)
+    # and back into the game by the second finger, the first one never leaving the stick
+    back = g.ev("() => { const r = document.getElementById('resume').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }")
+    g.pg.tap('#resume')
+    g.ev("() => { const G = kseft.game; G.player.place(236, 244, 0); T.tick(1); }")
+    touch('touchStart', (1, 130, 310))
+    touch('touchMove', (1, 175, 310))
+    touch('touchStart', (1, 175, 310), (2, *at))
+    touch('touchEnd', (2, *at))
+    r = [state()]
+    touch('touchStart', (1, 175, 310), (2, *back))
+    touch('touchEnd', (2, *back))
+    r.append(state())
+    walked = g.ev("() => { const p = kseft.game.player, x = p.x; T.tick(20); return p.x - x; }")
+    touch('touchEnd', (1, 175, 310))
+    check("ZPĚT DO HRY works while the other thumb holds the stick, and he walks on", r == ['pause', 'play'] and walked > 0.3, [r, walked])
+    g.pg.touchscreen.tap(*at)
     g.pg.tap('#resume')
     r = [state()]
     g.pg.touchscreen.tap(*at)

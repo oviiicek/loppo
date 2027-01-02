@@ -101,8 +101,9 @@ export class Input implements Controls {
     if (p && e.type === 'pointerup' && !p.btn && !p.wandered && e.timeStamp - p.at < 320) this.onTap(e.clientX, e.clientY);
   }
 
-  clear() {
-    this.pointers.clear();
+  /** lets go of everything; with `held`, fingers still down stay where they are (a pause is no reason to lift them) */
+  clear(held = false) {
+    if (!held) this.pointers.clear();
     this.keys.clear();
     this.pressed.clear();
     this.poll(0.016);
