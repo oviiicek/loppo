@@ -108,12 +108,6 @@ export class Vehicle {
     return this.vx * Math.cos(this.a) + this.vz * Math.sin(this.a);
   }
 
-  /** how fast it is coming at another one, in metres a second */
-  towards(o: Vehicle): number {
-    const dx = o.x - this.x, dz = o.z - this.z;
-    return (this.vx * dx + this.vz * dz) / (Math.hypot(dx, dz) || 1);
-  }
-
   /** collision circles along the body: [x, z, radius] */
   circles(): [number, number, number][] {
     const r = this.spec.wid / 2;

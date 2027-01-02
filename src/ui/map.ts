@@ -13,8 +13,6 @@ const LABELS: [string, string, number, number][] = [
 export class TownMap {
   private base: HTMLCanvasElement;
   private g: Game;
-  /** how many metres the radar reaches */
-  private range = 75;
 
   constructor(g: Game) {
     this.g = g;
@@ -98,32 +96,11 @@ export class TownMap {
     c.restore();
   }
 
-  /**
-   * Where the police look for him: a flat tint and a broad rim with a dark edge, so that it shows on grass and on asphalt alike
-   * and is not taken for the mark of a job. Blue while nobody sees him, red when they are after him.
-   */
-  private circle(c: CanvasRenderingContext2D, x: number, y: number, r: number, line: number) {
-    const lost = this.g.wanted.lost;
-    c.beginPath();
-    c.arc(x, y, r, 0, Math.PI * 2);
-    c.fillStyle = lost ? 'rgba(60, 120, 255, 0.3)' : 'rgba(255, 50, 40, 0.24)';
-    c.fill();
-    c.lineWidth = line * 2;
-    c.strokeStyle = 'rgba(10, 10, 20, 0.75)';
-    c.stroke();
-    c.lineWidth = line;
-    c.strokeStyle = lost ? '#a9ccff' : '#ff6a58';
-    c.stroke();
-  }
-
   /** the little round map that turns with nothing: north stays up */
   radar(c: CanvasRenderingContext2D, size: number) {
     const g = this.g;
     const p = g.player;
-    const ring = g.wanted.ring;
-    // it always reaches as far as the nearest way out of the circle
-    const want = Math.max(p.vehicle ? 105 : 75, ring ? ring.r - Math.hypot(p.x - ring.x, p.z - ring.z) + 12 : 0);
-    const range = (this.range += (want - this.range) * 0.2);
+    const range = p.vehicle ? 105 : 75;
     const k = size / (range * 2);
     c.clearRect(0, 0, size, size);
     c.save();
@@ -134,7 +111,6 @@ export class TownMap {
     c.fillRect(0, 0, size, size);
     c.imageSmoothingEnabled = true;
     c.drawImage(this.base, p.x - range, p.z - range, range * 2, range * 2, 0, 0, size, size);
-    if (ring) this.circle(c, size / 2 + (ring.x - p.x) * k, size / 2 + (ring.z - p.z) * k, ring.r * k, size * 0.022);
     for (const v of g.vehicles) {
       if (!v.siren) continue;
       this.dot(c, size / 2 + (v.x - p.x) * k, size / 2 + (v.z - p.z) * k, size * 0.035, (g.time * 3) % 1 < 0.5 ? '#2f6bff' : '#ff3b30');
@@ -163,8 +139,6 @@ export class TownMap {
     const k = size / WORLD;
     c.clearRect(0, 0, size, size);
     c.drawImage(this.base, 0, 0, size, size);
-    const ring = g.wanted.ring;
-    if (ring) this.circle(c, ring.x * k, ring.z * k, ring.r * k, size * 0.007);
     const font = Math.max(10, size * 0.03);
     c.font = `700 ${font}px system-ui, sans-serif`;
     c.textAlign = 'center';

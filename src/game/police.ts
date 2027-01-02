@@ -3,63 +3,24 @@ import { angleDiff, clamp, dist } from '../core/math.ts';
 import { pick, rnd } from '../core/rng.ts';
 import { WEAPONS } from './arms.ts';
 import { COP_CARP, COP_GUN, COP_SHOUTS, NARR, type VoiceId } from './dialogue.ts';
-import { voiceOf, type Ped } from './peds.ts';
+import { voiceOf } from './peds.ts';
 import { ALARM } from './street.ts';
 import type { Game } from './game.ts';
 import { Hunt } from './hunt.ts';
 import { newAi, steerTo } from './traffic.ts';
 import type { Vehicle } from './vehicle.ts';
 
-/** the heat each star takes. The first comes soon, or nobody would drive out for a stolen car */
-const LEVELS = [20, 100, 230, 420, 680];
-const HOTTEST = 820;
-/** one act brings one star at most, and the next star has to wait so many seconds */
-const PAUSE = 5;
-/** for less heat than this nobody rings them up: a dent makes them angrier, but it does not tell them where he is */
-const WORTH = 12;
-/** metres round the place where he was last seen that they search, for each star */
-const CIRCLE = [70, 90, 110, 135, 160];
-/** seconds: from the call until the first car sets out (the way takes it about as long again), until they have lost him once nobody sees him, and out of the circle until they give up */
-const CALL = 4, MEMORY = 1, GONE = 2.5;
+const LEVELS = [20, 60, 125, 220, 350];
 /** on the square so many at once go after him, the others wait at its corners: all of them in there would be too much */
 const HEELS = 2;
 /** metres a second: how fast they dare to go between the stalls */
 const CAREFUL = 12;
 
-interface Place { x: number; z: number }
-interface Chase {
-  nodes: Place[];
-  repath: number;
-  stuck: number;
-  reverse: number;
-  deployed: boolean;
-  shot: number;
-  waits: boolean;
-  /** while they have to look for him: where this one looks, and the clue that sent it out; on its way to the place itself it hurries */
-  goal: Place;
-  clue: number;
-  hurry: boolean;
-  /** seconds until it gives that up, and how long it stands there and looks round */
-  patience: number;
-  stands: number;
-}
+interface Chase { nodes: { x: number; z: number }[]; repath: number; stuck: number; reverse: number; deployed: boolean; shot: number; waits: boolean }
 
 export class Wanted {
   heat = 0;
-  /** seconds since an officer saw him. While they only know that something has happened, it starts once somebody has come there */
   unseen = 0;
-  /** an officer has seen him; before that it was only a passer-by who rang them up */
-  known = false;
-  /** the middle of the circle: where he was last seen, by an officer or by whoever rang */
-  private spot: Place = { x: 0, z: 0 };
-  /** goes up whenever that changes, so that everybody notices */
-  clue = 0;
-  /** seconds since the call, whether anybody has come, and how long he has been out of the circle */
-  private called = 0;
-  private arrived = false;
-  private away = 0;
-  /** when the last star came */
-  private rose = -999;
   private g: Game;
   private timer = 0;
   private bustTimer = 0;
@@ -79,78 +40,30 @@ export class Wanted {
     for (const l of LEVELS) if (this.heat >= l) s++;
     return s;
   }
-  /** nobody has him in sight, so they have to look for him: the stars blink */
-  get lost() {
-    return this.stars > 0 && !this.after;
-  }
-  /** they are at his heels (and for a moment longer they know which way he went) */
-  private get after() {
-    return this.known && this.unseen <= MEMORY;
-  }
-  /** where they look for him, null when nobody does */
-  get ring(): (Place & { r: number }) | null {
-    const stars = this.stars;
-    return stars ? { x: this.spot.x, z: this.spot.z, r: CIRCLE[stars - 1] } : null;
+  get evading() {
+    return this.stars > 0 && this.unseen > 2;
   }
   get pressure() {
     return this.bustTimer / 2.2;
   }
 
-  /** does an officer on his ordinary walk leave it for this? Not for something that happened streets away */
-  calls(o: Place): boolean {
-    const ring = this.ring;
-    return !!ring && dist(o.x, o.z, ring.x, ring.z) < ring.r;
-  }
-
-  /** something illegal happened; it only counts if somebody saw it. `witnessed`: it was done to an officer, and he knows by whom */
+  /** something illegal happened; it only counts if somebody saw it */
   crime(amount: number, x: number, z: number, witnessed = false) {
     const g = this.g;
     const cop = this.cops().some((v) => dist(v.x, v.z, x, z) < 50);
     const seen = witnessed || cop || g.peds.list.some((p) => p.state !== 'down' && dist(p.x, p.z, x, z) < 30) || g.vehicles.some((v) => v.driver === 'ai' && dist(v.x, v.z, x, z) < 30);
     if (!seen) return;
-    const before = this.stars, most = g.time - this.rose < PAUSE ? before : before + 1;
-    const cap = most < LEVELS.length ? LEVELS[most] - 1 : HOTTEST;
-    this.heat = Math.max(this.heat, Math.min(cap, this.heat + amount * (cop ? 1.5 : 1)));
-    const stars = this.stars, more = stars > before;
-    if (!stars) return;
-    if (more) this.star();
-    if (witnessed || this.sees()) this.sighted();
-    else if (more || amount >= WORTH) {
-      // a passer-by has rung them up: this is where they will go and look, all over again
-      if (!before) this.called = this.timer = 0;
-      this.arrived = false;
-      this.unseen = Math.min(this.unseen, MEMORY + 0.01);
-      this.place(x, z);
-    }
-  }
-
-  private star() {
-    this.rose = this.g.time;
-    this.g.audio.wanted();
-  }
-
-  /** they know about him at once, whoever saw it */
-  setStars(n: number) {
-    if (n > this.stars) {
-      this.heat = LEVELS[n - 1] + 8;
-      this.star();
-    }
-    this.sighted();
-  }
-
-  private place(x: number, z: number) {
-    this.spot.x = x;
-    this.spot.z = z;
-    this.clue++;
-    this.away = 0;
-  }
-
-  /** an officer has him in sight, and the radio tells the others */
-  private sighted() {
-    const { x, z } = this.g.player;
-    this.known = true;
+    const before = this.stars;
+    this.heat = Math.min(420, this.heat + amount * (cop ? 1.5 : 1));
     this.unseen = 0;
-    this.place(x, z);
+    if (this.stars > before) g.audio.wanted();
+  }
+
+  setStars(n: number) {
+    if (n <= this.stars) return;
+    this.heat = LEVELS[n - 1] + 8;
+    this.unseen = 0;
+    this.g.audio.wanted();
   }
 
   clear() {
@@ -158,19 +71,7 @@ export class Wanted {
     this.unseen = 0;
     this.bustTimer = 0;
     this.hunting = false;
-    this.known = this.arrived = false;
-    this.called = this.away = 0;
-    this.rose = -999;
     for (const v of this.cops()) this.standDown(v);
-  }
-
-  /** he is out of the circle, or they have looked for him long enough */
-  private shake() {
-    const g = this.g, known = this.known;
-    this.clear();
-    g.message(known ? 'Setřásl jsi je!' : 'Nikdo tě neviděl. Klid.', 'good');
-    if (known) g.narrate(NARR.escaped);
-    g.missions.onEscaped();
   }
 
   private standDown(v: Vehicle) {
@@ -199,7 +100,6 @@ export class Wanted {
 
   private shoutAgain = 0;
   private hinted = false;
-  private warned = false;
 
   /** one officer at a time, and not all the time */
   holler(text: string, follow: () => { x: number; y: number; z: number } | null, megaphone = false, voice: VoiceId = pick<VoiceId>(['cop', 'cop2'])) {
@@ -213,21 +113,20 @@ export class Wanted {
     this.g.arrest();
   }
 
-  /** a patrol car turns up just out of sight, somewhere along a street near the place. Whoever only got a call comes from the side where he is not */
+  /** a patrol car turns up just out of sight, somewhere along a nearby street */
   private spawn() {
     const g = this.g;
     const p = g.player;
-    const { x: sx, z: sz } = this.spot;
     const roads = g.city.roads;
     for (let t = 0; t < 40; t++) {
       const a = pick(roads.nodes), b = roads.nodes[pick(a.links)];
       const k = Math.random();
       const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k;
-      const d = dist(x, z, sx, sz);
-      if (d < 50 || d > 100 || dist(x, z, p.x, p.z) < (this.known ? 50 : d) || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
+      const d = dist(x, z, p.x, p.z);
+      if (d < 50 || d > 100 || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
       if (g.vehicles.some((v) => dist(v.x, v.z, x, z) < 8)) continue;
-      // facing whichever way along the street leads there
-      const towards = (b.x - a.x) * (sx - x) + (b.z - a.z) * (sz - z) > 0 ? 1 : -1;
+      // facing whichever way along the street leads towards the culprit
+      const towards = (b.x - a.x) * (p.x - x) + (b.z - a.z) * (p.z - z) > 0 ? 1 : -1;
       const v = g.spawnVehicle('policie', x, z, Math.atan2((b.z - a.z) * towards, (b.x - a.x) * towards));
       v.vx = Math.cos(v.a) * 10;
       v.vz = Math.sin(v.a) * 10;
@@ -240,26 +139,7 @@ export class Wanted {
     v.driver = 'cop';
     v.siren = true;
     v.ai = newAi('chase', 0, 0);
-    this.chases.set(v, { nodes: [], repath: 0, stuck: 0, reverse: 0, deployed: false, shot: 2.5, waits: false, goal: this.spot, clue: -1, hurry: true, patience: 0, stands: 0 });
-  }
-
-  /**
-   * Does any officer see him? As long as they are at his heels his steps give him away round a corner, and his engine a
-   * street further. Once they have to look for him a wall is a wall, unless he drives by right behind it.
-   */
-  private sees(): boolean {
-    const g = this.g, p = g.player, pv = p.vehicle, { col } = g.city, after = this.after;
-    const near = after ? (pv ? 26 : 14) : pv && pv.speed > 4 ? 16 : 4, far = after ? 60 : 45;
-    for (const v of g.vehicles) {
-      if (v.type !== 'policie' || (v.driver !== 'cop' && v.driver !== 'ai') || v.wreck || v.blind > 0) continue;
-      const d = dist(v.x, v.z, p.x, p.z);
-      if (d < near || (d < far && col.clear(v.x, v.z, p.x, p.z, 0.2))) return true;
-    }
-    return g.peds.list.some((o) => {
-      if (!o.cop || o.state === 'down' || o.state === 'dead') return false;
-      const d = dist(o.x, o.z, p.x, p.z);
-      return d < 24 && (d < (after ? (pv ? 24 : 10) : 3) || col.clear(o.x, o.z, p.x, p.z, 0.15));
-    });
+    this.chases.set(v, { nodes: [], repath: 0, stuck: 0, reverse: 0, deployed: false, shot: 2.5, waits: false });
   }
 
   update(dt: number) {
@@ -275,39 +155,42 @@ export class Wanted {
     const cops = this.cops();
     // a man on foot can slip round a corner; a car is heard a street away
     const afoot = !p.vehicle;
-    if (this.sees()) this.sighted();
-    else {
-      this.called += dt;
-      // (should nobody get there, they give it up as well)
-      if (this.known || this.arrived || this.called > 20) this.unseen += dt;
-      if (this.after) this.place(p.x, p.z);
-      const { x, z, r } = this.ring!;
-      this.away = dist(p.x, p.z, x, z) > r ? this.away + dt : 0;
-      if (this.away > GONE || this.unseen > (afoot ? 7 + stars * 2.5 : 10 + stars * 3.5)) return this.shake();
-    }
-    if (afoot && this.known && !this.hinted) {
+    if (afoot && !this.hinted && !g.dialog) {
       this.hinted = true;
       g.message('Drž BĚH a zmiz jim z očí!', 'info');
     }
-    // (a moment later: on the road only the latest notice is shown, and a car he gets into has its own)
-    if (!this.known && !this.warned && this.called > 0.7) {
-      this.warned = true;
-      g.message('Někdo to práskl. Zmiz z kruhu, než přijedou!', 'bad');
+    let seen = false;
+    for (const v of cops) {
+      if (v.blind > 0) continue;
+      const d = dist(v.x, v.z, p.x, p.z);
+      if (d < (afoot ? 14 : 26) || (d < 60 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.2))) seen = true;
+    }
+    const spots = (o: { x: number; z: number }) => {
+      const d = dist(o.x, o.z, p.x, p.z);
+      return d < 24 && (!afoot || d < 10 || g.city.col.clear(o.x, o.z, p.x, p.z, 0.15));
+    };
+    if (g.peds.list.some((o) => o.cop && o.state !== 'down' && o.state !== 'dead' && spots(o))) seen = true;
+    this.unseen = seen ? 0 : this.unseen + dt;
+    if (this.unseen > (afoot ? 7 + stars * 2.5 : 10 + stars * 3.5)) {
+      this.clear();
+      g.message('Setřásl jsi je!', 'good');
+      g.narrate(NARR.escaped);
+      g.missions.onEscaped();
+      return;
     }
 
-    if ((this.known || this.called > CALL) && (this.timer -= dt) <= 0) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
       this.timer = 2.2 - stars * 0.22;
       // patrol cars in traffic join in, others arrive from further away
-      // (one that is waiting for its officer somewhere behind a man on foot does not count any more)
-      const short = () => this.cops().filter((v) => !(afoot && this.chases.get(v)?.deployed && dist(v.x, v.z, this.spot.x, this.spot.z) > 65)).length < stars;
-      for (const v of g.vehicles) if (v.type === 'policie' && v.driver === 'ai' && !v.wreck && dist(v.x, v.z, this.spot.x, this.spot.z) < 60 && short()) this.enlist(v);
-      if (this.unseen < 6 && short()) this.spawn();
+      for (const v of g.vehicles) if (v.type === 'policie' && v.driver === 'ai' && !v.wreck && dist(v.x, v.z, p.x, p.z) < 60 && this.cops().length < stars) this.enlist(v);
+      if (this.cops().length < stars && this.unseen < 6) this.spawn();
       // drop cars that were left hopelessly behind
       for (const v of cops) if (dist(v.x, v.z, p.x, p.z) > 170 && !g.visible(v.x, v.z, 10)) g.removeVehicle(v);
     }
 
     this.look -= dt;
-    if (!Hunt.open(this.spot.x, this.spot.z)) this.hunting = false;
+    if (!Hunt.open(p.x, p.z)) this.hunting = false;
     else if (!this.hunting || this.look <= 0) this.search();
 
     let nearest = Infinity;
@@ -315,16 +198,16 @@ export class Wanted {
       nearest = Math.min(nearest, v.distanceTo(p.x, p.z));
       this.drive(v, dt, stars);
     }
-    if (p.vehicle && p.vehicle.speed < 2 && nearest < 3.6 && this.after) this.bustTimer += dt;
+    if (p.vehicle && p.vehicle.speed < 2 && nearest < 3.6) this.bustTimer += dt;
     else this.bustTimer = Math.max(0, this.bustTimer - dt * 1.5);
     if (this.bustTimer > 2.2) this.bust();
   }
 
   /** he is on the square: which way is it to him, and who goes in? */
   private search() {
-    const pv = this.g.player.vehicle, { x, z } = this.spot, lead = pv && this.after ? 0.4 : 0;
+    const p = this.g.player, pv = p.vehicle;
     this.look = 0.5;
-    this.hunting = this.hunt.seek(x + (pv?.vx ?? 0) * lead, z + (pv?.vz ?? 0) * lead);
+    this.hunting = this.hunt.seek(p.x + (pv ? pv.vx * 0.4 : 0), p.z + (pv ? pv.vz * 0.4 : 0));
     if (!this.hunting) return;
     const far = (v: Vehicle) => (Hunt.outside(v.x, v.z) ? this.hunt.far(v) : 0);
     let sent = 0;
@@ -333,69 +216,6 @@ export class Wanted {
       // (after a man on foot one that has let its officer out does not count any more)
       if (ch) ch.waits = (!!pv || !ch.deployed) && sent++ >= HEELS && far(v) > 0;
     }
-  }
-
-  /** nobody sees him: where does this one look? At the place itself first, then in one street of the circle after another */
-  private lookout(v: Vehicle, ch: Chase, dt: number): Place {
-    const send = (goal: Place, hurry: boolean) => Object.assign(ch, { goal, hurry, nodes: [], patience: hurry ? 14 : 10 });
-    if (ch.clue !== this.clue) {
-      ch.clue = this.clue;
-      ch.stands = 0;
-      send(this.hunting ? { ...this.spot } : this.kerb(), true);
-    }
-    ch.patience -= dt;
-    const { x, z } = ch.goal, waits = ch.waits && this.hunting;
-    const here = dist(v.x, v.z, x, z) < 12 && this.g.city.col.clear(v.x, v.z, x, z, 0.45);
-    if (!here && ch.patience > 0 && !(ch.hurry && waits)) return ch.goal;
-    if (ch.hurry && !waits) {
-      // this is it, or as near to it as a car gets. On the square it stays: there is enough to be seen from there
-      this.arrived = true;
-      ch.stands = Hunt.outside(v.x, v.z) ? rnd(1.5, 2.5) : 99;
-    }
-    send(this.anywhere(v), false);
-    return ch.goal;
-  }
-
-  /** the streets, a piece at a time */
-  private *pieces(): Generator<[a: Place, b: Place]> {
-    const { nodes } = this.g.city.roads;
-    for (const a of nodes) for (const id of a.links) if (id > a.id) yield [a, nodes[id]];
-  }
-
-  /** the place in a street that is nearest to where he was seen: no car gets any nearer */
-  private kerb(): Place {
-    const { x, z } = this.spot;
-    let best = Infinity, at = { x, z };
-    for (const [a, b] of this.pieces()) {
-      const dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1);
-      const d = dist(x, z, a.x + dx * t, a.z + dz * t);
-      if (d >= best) continue;
-      best = d;
-      at = { x: a.x + dx * t, z: a.z + dz * t };
-    }
-    return at;
-  }
-
-  /** some place in the streets of the circle, not right here, and not where somebody else is going */
-  private anywhere(v: Vehicle): Place {
-    const { x, z, r } = this.ring!;
-    const others = this.cops().filter((o) => o !== v).map((o) => this.chases.get(o)?.goal);
-    const free: Place[] = [];
-    for (const [a, b] of this.pieces())
-      for (const k of [0, 0.25, 0.5, 0.75, 1]) {
-        const q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
-        if (dist(q.x, q.z, x, z) < r * 0.9 && dist(q.x, q.z, v.x, v.z) > 25 && !others.some((o) => o && dist(o.x, o.z, q.x, q.z) < 30)) free.push(q);
-      }
-    return free.length ? pick(free) : this.kerb();
-  }
-
-  /** one of the two gets out and goes on by foot */
-  private letOut(v: Vehicle, ch: Chase): Ped | null {
-    if (ch.deployed) return null;
-    ch.deployed = true;
-    const cop = this.g.peds.make(v.x + Math.sin(v.a) * 1.8, v.z - Math.cos(v.a) * 1.8, true);
-    cop.state = 'walk';
-    return cop;
   }
 
   private drive(v: Vehicle, dt: number, stars: number) {
@@ -412,24 +232,16 @@ export class Wanted {
       v.steer = Math.sin(g.time * 3 + v.id);
       return;
     }
-    // to the man himself while anybody sees him, else to wherever this one looks for him
-    const lost = this.lost, at = lost ? this.lookout(v, ch, dt) : p;
-    if (lost && ch.stands > 0) {
-      ch.stands -= dt;
-      steerTo(v, at.x, at.z, 0);
-      if (!p.vehicle && v.speed < 3) this.letOut(v, ch);
-      return;
-    }
-    const pv = lost ? null : p.vehicle;
-    const d = dist(v.x, v.z, at.x, at.z);
+    const pv = p.vehicle;
+    const d = dist(v.x, v.z, p.x, p.z);
     const lead = clamp(d / 35, 0, 0.7);
-    let tx = at.x + (pv ? pv.vx * lead : 0), tz = at.z + (pv ? pv.vz * lead : 0);
+    let tx = p.x + (pv ? pv.vx * lead : 0), tz = p.z + (pv ? pv.vz * lead : 0);
     let speed: number;
-    const direct = d < 55 && g.city.col.clear(v.x, v.z, at.x, at.z, 1.1);
-    const top = v.spec.top * (0.62 + stars * 0.05);
+    const direct = d < 55 && g.city.col.clear(v.x, v.z, p.x, p.z, 1.1);
+    const top = v.spec.top * (0.72 + stars * 0.055);
     // on the square there is always something in between: a car goes round it, and is there as soon as its officer can walk the rest
-    const map = this.hunting && !direct && (!lost || ch.hurry) ? this.hunt : null;
-    const there = !!map && !pv && d < 14 && g.city.col.clear(v.x, v.z, at.x, at.z, 0.45);
+    const map = this.hunting && !direct ? this.hunt : null;
+    const there = !!map && !pv && d < 14 && g.city.col.clear(v.x, v.z, p.x, p.z, 0.45);
     const on = there ? null : map?.ahead(v.x, v.z);
     if (on) {
       ch.nodes = [];
@@ -442,33 +254,35 @@ export class Wanted {
     } else if (direct || there) {
       ch.nodes = [];
       ch.repath = 0;
-      if (lost) speed = clamp((d - 4) * 1.2, 4, top);
-      else if (!pv) {
-        // (it pulls up as soon as it is near: behind a man who runs it would roll for ever)
-        speed = d < (ch.deployed ? 9 : 16) || there ? 0 : 14;
-        const cop = d < 20 && v.speed < 3 ? this.letOut(v, ch) : null;
-        if (cop) this.holler(this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }), false, voiceOf(cop));
+      if (!pv) {
+        speed = d < 9 || there ? 0 : Math.min(16, (d - 7) * 0.9 + 3);
+        if (d < 14 && v.speed < 3 && !ch.deployed) {
+          ch.deployed = true;
+          const c = Math.cos(v.a), s = Math.sin(v.a);
+          const cop = g.peds.make(v.x + s * 1.8, v.z - c * 1.8, true);
+          cop.state = 'walk';
+          this.holler(this.shout(), () => (cop.gone ? null : { x: cop.x, y: 2.6, z: cop.z }), false, voiceOf(cop));
+        }
       } else {
-        // right up to him once he has stopped; and for one star they only keep behind him, they do not ram him yet
         const ps = pv.speed;
-        if (ps < 3) speed = clamp((d - 5.3) * 1.2, 0, top);
-        else speed = stars >= 2 ? top : clamp(ps + (d - 13) * 0.5, 6, top);
+        if (d < 8 && ps < 3) speed = 0;
+        else speed = stars >= 2 ? top : Math.min(top, ps + 4 + Math.max(0, d - 9) * 0.6);
       }
     } else {
       ch.repath -= dt;
       const roads = g.city.roads;
       if (ch.repath <= 0 || !ch.nodes.length) {
         ch.repath = 1.4;
-        const from = roads.nearest(v.x, v.z), to = map ? map.gate(v).id : roads.nearest(at.x, at.z);
+        const from = roads.nearest(v.x, v.z), to = map ? map.gate(v).id : roads.nearest(p.x, p.z);
         ch.nodes = roads.path(from, to).map((id) => roads.nodes[id]);
-        // do not turn back to a crossroads we have already passed (only in the street that leads on from there: in any other one it is still ahead)
+        // do not turn back to a crossroads we have already passed
         if (ch.nodes.length > 1) {
-          const a = ch.nodes[0], b = ch.nodes[1], l = dist(a.x, a.z, b.x, b.z), ux = (b.x - a.x) / l, uz = (b.z - a.z) / l;
-          if ((v.x - a.x) * ux + (v.z - a.z) * uz > 0 && Math.abs((v.x - a.x) * uz - (v.z - a.z) * ux) < 12) ch.nodes.shift();
+          const a = ch.nodes[0], b = ch.nodes[1];
+          if ((v.x - a.x) * (b.x - a.x) + (v.z - a.z) * (b.z - a.z) > 0) ch.nodes.shift();
         }
       }
       while (ch.nodes.length && dist(v.x, v.z, ch.nodes[0].x, ch.nodes[0].z) < 9) ch.nodes.shift();
-      const wp = ch.nodes[0] ?? at;
+      const wp = ch.nodes[0] ?? { x: p.x, z: p.z };
       tx = wp.x;
       tz = wp.z;
       const turning = Math.abs(angleDiff(v.a, Math.atan2(tz - v.z, tx - v.x)));
@@ -476,14 +290,10 @@ export class Wanted {
       speed = turning > 0.5 ? 9 : near < 22 && ch.nodes.length > 1 ? 13 : top * 0.85;
     }
 
-    // whoever looks for somebody does not race; and while his mate runs after a man on foot, the driver keeps to their pace
-    if (!p.vehicle && ch.deployed) speed = Math.min(speed, 6);
-    else if (lost && !ch.hurry) speed = Math.min(speed, 12);
-
     // the loudspeaker, and from four stars up a sidearm out of the window
-    if (!lost && d < 24 && Math.random() < dt * 0.09) this.holler(this.shout(), () => (v.dead ? null : { x: v.x, y: 3.2, z: v.z }), true);
+    if (d < 24 && Math.random() < dt * 0.09) this.holler(this.shout(), () => (v.dead ? null : { x: v.x, y: 3.2, z: v.z }), true);
     ch.shot -= dt;
-    if (!lost && stars >= 4 && ch.shot <= 0 && d < 20 && !g.over && g.city.col.clear(v.x, v.z, p.x, p.z, 0.15)) {
+    if (stars >= 4 && ch.shot <= 0 && d < 20 && !g.over && g.city.col.clear(v.x, v.z, p.x, p.z, 0.15)) {
       ch.shot = 2 + Math.random() * 2;
       g.copShot(v.x, v.z, stars - 3);
     }
@@ -496,7 +306,6 @@ export class Wanted {
       return;
     }
     steerTo(v, tx, tz, speed);
-    v.throttle *= 0.8 + stars * 0.04;
     // feel for walls ahead (the way across the square keeps clear of them)
     const look = 4 + v.speed * 0.32;
     const probe = (off: number) => !on && g.city.col.solid(v.x + Math.cos(v.a + off) * look, v.z + Math.sin(v.a + off) * look, 0.9);

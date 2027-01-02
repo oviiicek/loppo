@@ -4,9 +4,11 @@ import { pick, rnd } from '../core/rng.ts';
 import { HAT_ON } from '../entities/mole.ts';
 import type { WeaponId } from '../entities/weapons.ts';
 import type { Instanced } from '../gfx/renderer.ts';
-import { handAt } from './arms.ts';
+import { neighbour } from '../entities/outfits.ts';
+import { Act, Body, Move } from './body.ts';
+import { crown } from './bones.ts';
 import { MOLE_BAD, MOLE_CALL, MOLE_GOOD, MOLE_KEBAB, MOLE_NEIGHBOUR, MOLE_TONDA, NEWS_MOLES } from './dialogue.ts';
-import type { Game, Instances } from './game.ts';
+import type { DrawPerson, Game, Instances } from './game.ts';
 import { ALARM, REACT, YOU } from './street.ts';
 import type { Vehicle } from './vehicle.ts';
 
@@ -122,12 +124,20 @@ export class Moles {
   /** what else there is to say about it, one thing after another */
   private notes: string[] = [];
   private noteWait = 0;
+  /** the man next door, digging away */
+  private digger = new Body(0.3, 0.3);
+  private vest = neighbour();
 
   constructor(g: Game) {
     this.g = g;
     const { bed, holes } = g.city.moles;
     this.mid = { x: (bed.x0 + bed.x1) / 2, z: (bed.z0 + bed.z1) / 2 };
     this.holes = holes.map(({ x, z }) => ({ x, z, who: 'mole', hat: false, h: 0, stay: 0, wait: 0, down: -9, sick: 0 }));
+    const d = this.digger;
+    d.act = Act.Bat;
+    d.place(0, 0, SOUTH);
+    d.move = Move.Smash;
+    d.swing = 1;
   }
 
   reset() {
@@ -418,6 +428,7 @@ export class Moles {
     this.awake = awake;
     this.busy = awake && (this.left > 0 || (x > bed.x0 - 1.5 && x < bed.x1 + 1.5 && z > bed.z0 - 1.5 && z < bed.z1 + 1.5));
     for (const q of this.holes) this.move(q, dt);
+    this.digger.blown = 0.5 + 0.5 * Math.sin(g.time * 9);
     this.fly(dt);
     this.announce(dt);
     this.explain(car);
@@ -524,7 +535,7 @@ export class Moles {
 
   // ---------- drawing ----------
 
-  draw(inst: Instances, put: (it: Instanced, ...f: number[]) => void) {
+  draw(inst: Instances, put: (it: Instanced, ...f: number[]) => void, person: DrawPerson) {
     const { time } = this.g;
     // x y z angle, colour, damage, and then as for something held in a hand: tipped by so much and leaning to the side
     const one = (it: Instanced, x: number, y: number, z: number, a: number, c: number[], tip = 0, lean = 0) => put(it, x, y, z, a, c[0], c[1], c[2], 0, -1, tip, 0, lean);
@@ -532,10 +543,8 @@ export class Moles {
       if (q.h <= 0) continue;
       if (q.who === 'neighbour') {
         // down to his waist in the hole, in his vest, digging away
-        const y = -2.5 + q.h * 1.75, pose = -3.5 - 0.5 * Math.sin(time * 9), hand = handAt(q.x, q.z, SOUTH, pose, 'shovel');
-        put(inst.person, q.x, y, q.z, SOUTH, 1, 1, 1, 0, 0.3, 0.3, 0.35, pose, 0.75, 0.75, 0.75, 0);
-        if (inst.held.shovel) one(inst.held.shovel, hand.x, y + hand.y, hand.z, SOUTH, WHITE, hand.pitch);
-        one(inst.helmet, q.x, y + 2.08, q.z, SOUTH, RED);
+        person(this.digger, this.vest, q.x, -2.5 + q.h * 1.75, q.z, 'shovel');
+        one(inst.helmet, crown.x, crown.y, crown.z, SOUTH, RED);
         continue;
       }
       const sick = q.sick > 0, y = -1.75 + q.h * 1.85;

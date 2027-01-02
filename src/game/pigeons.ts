@@ -396,7 +396,7 @@ export class Pigeons {
     // (those in the air look where they are going to come down)
     const at = (b: Bird) => (w ? b.to : b), mid = w ? w.to : f;
     const near = (x: number, z: number, r: number) => dist(x, z, mid.x, mid.z) < r + 12 && f.birds.some((b) => dist(at(b).x, at(b).z, x, z) < r);
-    const swings = g.arms.pose() <= -3;
+    const swings = g.arms.swings;
     if (!g.attracting && !p.vehicle && near(p.x, p.z, p.speed > RUNS ? 4.2 : swings ? 3 : w ? 2 : 0)) return this.startle(f, p.x, p.z);
     for (const v of g.vehicles) {
       const s = v.speed;
