@@ -102,10 +102,10 @@ export class Collision {
     return found;
   }
 
-  /** straight line free of obstacles? */
-  clear(ax: number, az: number, bx: number, bz: number, r = 0.6): boolean {
+  /** straight line free of obstacles? It is tried every `step` metres: something thinner can slip between */
+  clear(ax: number, az: number, bx: number, bz: number, r = 0.6, step = 1.6): boolean {
     const d = Math.hypot(bx - ax, bz - az);
-    const n = Math.ceil(d / 1.6);
+    const n = Math.ceil(d / step);
     for (let i = 1; i < n; i++) {
       const t = i / n;
       if (this.solid(ax + (bx - ax) * t, az + (bz - az) * t, r)) return false;
