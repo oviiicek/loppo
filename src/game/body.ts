@@ -19,13 +19,15 @@ export const enum Act {
   /** ways to stand about */
   Pockets, Akimbo, Crossed, Behind, Phone, Cane, Umbrella,
   Sit, Kneel, Puff, Relief,
+  /** folded up behind a wheel. Only for those who are just getting in or out, see doors.ts */
+  Drive,
   /** on the way down, on the ground, and laid out by the undertaker */
   Fall, Lie, Corpse,
 }
-export const ACTS = 30;
+export const ACTS = 31;
 
-/** a blow or a throw, over in a quarter of a second */
-export const enum Move { None, Jab, Slap, Sweep, Throw, Smash }
+/** a blow or a throw, over in a quarter of a second. Or a car door pulled shut */
+export const enum Move { None, Jab, Slap, Sweep, Throw, Smash, Shut }
 
 export interface Stance {
   /** the hands: so far forward, up and to the right of the point between the shoulders. Without one the arm hangs down and swings */
@@ -67,8 +69,9 @@ const ALL: Record<Act, Stance> = {
   [Act.Umbrella]: { r: [0.2, -0.14, 0.14], er: [-0.3, -1, 0.5] },
   [Act.Sit]: { r: [0.37, -0.33, 0.22], l: [0.5, -0.2, -0.17], er: [-0.3, -0.7, 0.7], el: [-0.2, -0.8, -0.6], drop: 0.89, lean: 0.1, feet: [0.6, -0.06, 0.66, 0.07] },
   [Act.Kneel]: { r: [-0.07, 0.29, 0.13], l: [-0.07, 0.29, -0.13], er: [0.2, 0.15, 1], el: [0.2, 0.15, -1], drop: 0.5, lean: 0.05, nod: 0.35, feet: [-0.44, 0, -0.44, 0] },
-  [Act.Puff]: { r: [0.05, -0.71, 0.15], l: [0.05, -0.71, -0.15], er: [-0.6, 0, 0.8], el: [-0.6, 0, -0.8], drop: 0.13, lean: 0.8, nod: -0.25 },
-  [Act.Relief]: { r: [0.16, -0.62, 0.22], l: [0.16, -0.62, -0.22], er: [-0.5, 0, 1], el: [-0.5, 0, -1], drop: 0.2, lean: 0.55, nod: -0.35, feet: [0.05, -0.1, 0.05, 0.1] },
+  [Act.Puff]: { r: [0.05, -0.71, 0.15], l: [0.05, -0.71, -0.15], er: [-0.6, 0, 0.8], el: [-0.6, 0, -0.8], aside: -1.45, drop: 0.13, lean: 0.8, nod: -0.25 },
+  [Act.Relief]: { r: [0.16, -0.62, 0.22], l: [0.16, -0.62, -0.22], er: [-0.5, 0, 1], el: [-0.5, 0, -1], aside: -1.45, drop: 0.2, lean: 0.55, nod: -0.35, feet: [0.05, -0.1, 0.05, 0.1] },
+  [Act.Drive]: { r: [0.44, -0.26, 0.15], l: [0.44, -0.26, -0.15], er: [-0.2, -0.9, 0.5], el: [-0.2, -0.9, -0.5], drop: 0.8, lean: 0.1, feet: [0.5, -0.03, 0.5, 0.03] },
   [Act.Fall]: { r: [0.3, 0.38, 0.42], l: [0.2, 0.45, -0.4], er: [-0.3, -0.2, 1], el: [-0.3, -0.2, -1] },
   [Act.Lie]: { r: [0, 0.3, 0.6], l: [0, -0.15, -0.66], er: [0, -1, 0.4], el: [0, 1, -0.4] },
   [Act.Corpse]: { r: [0.21, -0.3, -0.07], l: [0.23, -0.35, 0.09], er: [-0.2, -0.5, 1], el: [-0.2, -0.5, -1] },
@@ -122,6 +125,12 @@ export class Body {
   rise = 0;
   /** somebody hit by a car goes over his own head */
   flip = 0;
+  /** on his way into a car or out of it: so far from where he really is he can be seen, so much folded up, or not at all */
+  dx = 0;
+  dy = 0;
+  dz = 0;
+  inside = 0;
+  hidden = false;
   /** seconds since he went down, and how high the top of him is */
   since = 99;
   tall: number = REST.top;
@@ -163,6 +172,8 @@ export class Body {
     this.z = z;
     this.hips = this.chest = this.face = a;
     this.vx = this.vz = this.leadX = this.leadZ = this.go = this.run = this.flat = this.flip = this.rise = this.kick = this.swing = this.stir = 0;
+    this.dx = this.dy = this.dz = this.inside = 0;
+    this.hidden = false;
     this.down = 0;
     this.since = 99;
     this.mix.fill(0);
@@ -200,6 +211,8 @@ export class Body {
   /** one step of the game: he is at (x, z) now and means to go towards a */
   step(dt: number, x: number, z: number, a: number) {
     if (Number.isNaN(this.x)) this.place(x, z, a);
+    x += this.dx;
+    z += this.dz;
     // how he has really moved, whoever moved him. (A tow truck does not count)
     let vx = (x - this.x) / dt, vz = (z - this.z) / dt;
     if (vx * vx + vz * vz > 900) vx = vz = 0;
@@ -227,7 +240,7 @@ export class Body {
     this.walk(dt, lying);
     this.turn(dt, a, aims, lying);
     const m = this.mix;
-    this.tall = lerp(REST.top - 0.95 * m[Act.Sit] - 0.5 * m[Act.Kneel] - 0.45 * m[Act.Puff], 0.5, this.flat);
+    this.tall = lerp(REST.top - 0.95 * m[Act.Sit] - 0.5 * m[Act.Kneel] - 0.45 * m[Act.Puff] - 0.9 * this.inside, 0.5, this.flat);
   }
 
   private fall(dt: number, a: number, fast: number) {

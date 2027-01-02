@@ -28,8 +28,6 @@ export interface Ped {
   fz: number;
   kx: number;
   kz: number;
-  phase: number;
-  swing: number;
   /** what he has on, what his bones do, and how he stands when there is nothing to do */
   look: Outfit;
   body: Body;
@@ -136,7 +134,7 @@ export class Peds {
     const age = voice ? Math.floor(rnd(...AGES[voice])) : 40, look = voice ? passerby(voice, age) : officer();
     const p: Ped = {
       x, z, a: Math.random() * 6.28, state: 'walk', walk: null, idx: 0, dir: 1, pace: rnd(1.1, 1.9), timer: 0,
-      fx: x, fz: z, kx: 0, kz: 0, phase: Math.random() * 6.28, swing: 0, cop, grab: 0, painted: 0, gone: false,
+      fx: x, fz: z, kx: 0, kz: 0, cop, grab: 0, painted: 0, gone: false,
       look, body: new Body(clamp((age - 56) / 22, 0, 1)), habit: HOLDS[look.prop ?? 'umbrella'] ?? pick(HABITS[voice ?? 'cop']), talks: -1,
       gender, name: voice ? this.freeName(voice) : pick(COPS),
       bio: voice ? `${age} let · ${pick(BIOS[regionOf(voice)])}` : 'padla mu za deset minut',
@@ -667,13 +665,9 @@ export class Peds {
     if (g.focus.talker === p) {
       p.grab = 0;
       p.a = Math.atan2(dz, dx);
-      p.swing *= Math.exp(-10 * dt);
       return;
     }
-    if (stars === 0) {
-      p.swing *= 0.9;
-      return;
-    }
+    if (stars === 0) return;
     if (!lost && p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
       p.quiet = 2;
       g.wanted.holler(g.wanted.shout(), () => (p.gone || p.state === 'dead' ? null : { x: p.x, y: 2.6, z: p.z }));
@@ -693,8 +687,6 @@ export class Peds {
       p.z += (dz / d) * sp * dt;
     }
     p.a = Math.atan2(dz, dx);
-    p.phase += sp * dt * 3.4;
-    p.swing += ((sp ? (sp < RUN ? 0.5 : 0.8) : 0) - p.swing) * Math.min(1, 10 * dt);
     const r = g.city.col.resolve(p.x, p.z, 0.4, () => {});
     p.x = r.x;
     p.z = r.z;

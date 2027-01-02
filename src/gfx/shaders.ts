@@ -47,7 +47,15 @@ void main() {
   }
 #endif
 #ifdef VEHICLE
-  // iPos: x,y,z,angle | iA: paint rgb, damage | iB: lights, brake, beacon, roll
+  // iPos: x,y,z,angle | iA: paint rgb, damage | iB: lights, brake, beacon, roll | iC.xy: how far the left and the right door are turned out
+  // a part of a door (see doors.ts) has in aUv the place where it hangs
+  int door = int(aInfo.z + 0.5);
+  if (door > 0) {
+    float t = door == 1 ? iC.x : -iC.y, ct = cos(t), st = sin(t);
+    vec2 q = p.xz - aUv;
+    p.xz = aUv + vec2(q.x*ct - q.y*st, q.x*st + q.y*ct);
+    n.xz = vec2(n.x*ct - n.z*st, n.x*st + n.z*ct);
+  }
   // a negative "lights" marks something held in a hand: iB.y is how far it is tipped
   if (iB.x < -0.5) {
     float cp = cos(iB.y), sp = sin(iB.y);

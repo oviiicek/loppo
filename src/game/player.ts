@@ -2,8 +2,9 @@
 import { angleDiff } from '../core/math.ts';
 import { tonda, vest } from '../entities/outfits.ts';
 import { Surf } from '../world/layout.ts';
-import { Act, Body } from './body.ts';
+import { Act, Body, Move } from './body.ts';
 import { CARJACK, COP_CARJACK, TIRED, VEST_GONE } from './dialogue.ts';
+import type { Side } from './doors.ts';
 import { ALARM, YOU } from './street.ts';
 import type { Game } from './game.ts';
 import { newAi } from './traffic.ts';
@@ -57,6 +58,7 @@ export class Player {
     this.sinceHurt = 99;
     this.running = false;
     this.body.place(x, z, a);
+    this.g.doors.forget(this);
   }
 
   update(dt: number) {
@@ -82,6 +84,11 @@ export class Player {
       if (t) b.eyes = Math.atan2(t.z - this.z, t.x - this.x);
       else if (Number.isNaN(b.aim) && this.relief > 0) b.act = Act.Relief;
       else if (Number.isNaN(b.aim) && this.winded && still) b.act = Act.Puff;
+      const door = g.doors.pulls;
+      if (door && Number.isNaN(b.aim) && b.blow < 0) {
+        b.strike(Move.Shut, door.far);
+        b.fist = door.fist;
+      }
     }
     // when he lets go of a target he stays turned the way he stood
     const aims = !Number.isNaN(b.aim);
@@ -258,10 +265,12 @@ export class Player {
     const v = this.nearCar();
     if (!v) return;
     if (v.driver !== 'none' && v.speed > 7) return;
+    let gapes: Side | undefined;
     if (v.driver === 'ai' || v.driver === 'cop') {
       const cop = v.driver === 'cop' || v.type === 'policie';
-      const way = this.wayOut(v);
+      const way = g.doors.wayOut(v, FLIGHT);
       const out = g.peds.make(way.x, way.z, cop);
+      g.doors.leave(out, v, (gapes = way.door), { flies: cop });
       if (!cop) {
         g.peds.scare(out, v.x, v.z, 6);
         g.peds.speak(out, CARJACK, YOU);
@@ -289,54 +298,24 @@ export class Player {
     v.siren = false;
     v.handbrake = false;
     v.parkSpot = -1;
+    g.doors.board(this, v, undefined, gapes);
     this.vehicle = v;
     this.x = v.x;
     this.z = v.z;
-    g.audio.door();
     g.carEntered(v);
     g.missions.onEnter(v);
-  }
-
-  /**
-   * Where somebody thrown out of a car has room to fly and to lie: by the driver's door, the other one, over the boot or
-   * over the bonnet, whichever comes first with no wall, no water and no other car there, or else with the least of them.
-   */
-  private wayOut(v: Vehicle) {
-    const g = this.g;
-    const side = v.spec.wid / 2 + 0.7, end = v.spec.len / 2 + 0.7;
-    const ways = [[-Math.PI / 2, side], [Math.PI / 2, side], [Math.PI, end], [0, end]].map(([turn, off]) => {
-      const to = v.a + turn, c = Math.cos(to), s = Math.sin(to);
-      // (aslant, or from above he would look to be standing; his feet stay clear of the car)
-      const a = to + (turn > 0 ? -0.77 : 0.77);
-      const x = v.x + c * off, z = v.z + s * off, lx = x + c * FLIGHT, lz = z + s * FLIGHT;
-      const spots = [
-        ...[0, 0.5, 1].map((k) => [x + (lx - x) * k, z + (lz - z) * k, 0.4]),
-        // his feet, his chest and his head
-        ...[[-0.9, 0.3], [0.7, 0.4], [1.35, 0.3]].map(([l, r]) => [lx + Math.cos(a) * l, lz + Math.sin(a) * l, r]),
-      ];
-      const taken = spots.filter(([px, pz, r]) =>
-        g.city.col.solid(px, pz, r) || this.surfaceAt(px, pz) === Surf.Water || g.vehicles.some((o) => o !== v && o.distanceTo(px, pz) < r)).length;
-      return { x, z, to, a, taken };
-    });
-    return ways.reduce((best, w) => (w.taken < best.taken ? w : best));
   }
 
   exit(force = false) {
     const g = this.g;
     const v = this.vehicle;
     if (!v) return;
-    const c = Math.cos(v.a), s = Math.sin(v.a);
-    const side = v.spec.wid / 2 + 0.65;
-    // driver sits on the left
-    const options: [number, number][] = [
-      [v.x + s * side, v.z - c * side],
-      [v.x - s * side, v.z + c * side],
-      [v.x - c * (v.spec.len / 2 + 0.8), v.z - s * (v.spec.len / 2 + 0.8)],
-      [v.x + c * (v.spec.len / 2 + 0.8), v.z + s * (v.spec.len / 2 + 0.8)],
-    ];
-    const free = options.find(([x, z]) => !g.city.col.solid(x, z, 0.35) && this.surfaceAt(x, z) !== Surf.Water);
-    if (!free && !force) return;
-    const [x, z] = free ?? options[0];
+    const ahead = (d: number): [number, number] => [v.x + Math.cos(v.a) * d, v.z + Math.sin(v.a) * d], end = v.spec.len / 2 + 0.8;
+    // by his own door, by the other one, over the boot or over the bonnet; and rather not into another car
+    const ways: [Side, [number, number]][] = [[0, g.doors.beside(v, 0)], [1, g.doors.beside(v, 1)], [0, ahead(-end)], [0, ahead(end)]];
+    const way = ways.find(([, at]) => g.doors.clear(v, at)) ?? ways.find(([, at]) => g.doors.clear(v, at, false));
+    if (!way && !force) return;
+    const [side, [x, z]] = way ?? ways[0];
     const speed = v.speed;
     this.vehicle = null;
     this.x = x;
@@ -349,7 +328,7 @@ export class Player {
     v.throttle = v.brake = v.steer = 0;
     v.handbrake = false;
     v.idle = 0;
-    g.audio.door();
+    g.doors.hop(v, side, speed > 3 || v.burn >= 0 || v.wreck || g.wanted.stars > 0 || g.input.run);
     if (speed > 8) this.hurt((speed - 7) * 1.6, v.vx, v.vz);
   }
 
