@@ -263,7 +263,47 @@ def repeats(g):
     r = g.ev("""() => { S.empty(); const G = kseft.game, p = G.player; G.wanted.clear(); G.over = null; p.vehicle = null; p.place(236, 246); G.vehicles = []; G.street.reset(); const v = G.spawnVehicle('policie', p.x + 2.5, p.z, -Math.PI / 2); v.driver = 'cop';
       p.toggleCar(); const q = G.peds.list.at(-1), first = q.state; T.tick(150); const early = !!G.over; T.tick(210); return [first, early, G.over && G.over.kind]; }""")
     check("the officer on the ground gives a moment, then he can arrest", r == ['down', False, 'police'], r)
+    thrown(g)
     no_errors(g)
+
+
+THROWN = """() => {
+  const k = window.kseft, G = k.game, p = G.player, { col, surf } = G.city;
+  // the south wall of a house with a yard as good as empty in front of it
+  const yard = (x, z) => { for (let d = 0.6; d < 9; d += 0.4) for (let e = -7; e <= 7; e += 0.5) if (col.solid(x + e, z + d, 0.3)) return false; return true; };
+  const wall = col.boxes.map((b) => ({ x: (b.x0 + b.x1) / 2, z: b.z1, wide: b.x1 - b.x0, deep: b.z1 - b.z0 })).find((b) => b.wide > 9 && b.deep > 9 && b.z > 100 && b.z < 700 && surf[Math.floor(b.z - 2) * 800 + Math.floor(b.x)] !== 5 && yard(b.x, b.z));
+  const [fx, , fz] = G.city.fountains[0];
+  window.O = {
+    /** the car stands so many metres from the wall, its nose to the east (the wall on its left) or to the west */
+    wall: (gap, a, type = 'policie', others = []) => O.out(type, wall.x, wall.z + gap + 0.93, a, others),
+    fountain: (gap) => O.out('policie', fx, fz + 5.35 + gap + 0.93, 0),
+    /** he takes the car from whoever sits in it; what is under that one a moment later: his feet, his belly, his chest and his head */
+    out(type, x, z, a, others = []) { S.empty(); Object.assign(G, { vehicles: [], over: null, dialog: null }); G.wanted.clear(); G.street.reset(); p.vehicle = null; p.place(x, z); G.snapCamera();
+      const v = G.spawnVehicle(type, x, z, a), turn = a ? -1 : 1; v.driver = type === 'policie' ? 'cop' : 'ai'; const rest = others.map(([dx, dz]) => G.spawnVehicle('kuna', x + dx * turn, z + dz, a));
+      p.toggleCar(); const q = G.peds.list.at(-1); T.tick(type === 'policie' ? 70 : 60); O.q = q;
+      const on = [-0.9, 0, 0.7, 1.35].map((l) => [q.x + Math.cos(q.a) * l, q.z + Math.sin(q.a) * l]).slice(0, q.state === 'down' ? 4 : 2).map(([x, z]) => (v.distanceTo(x, z) < 0.2 ? 'his car' : rest.some((o) => o.distanceTo(x, z) < 0.2) ? 'a car' : surf[Math.floor(z) * 800 + Math.floor(x)] === 5 ? 'water' : col.solid(x, z, 0.1) ? 'a wall' : ''));
+      const dx = (q.x - x) * turn, dz = (q.z - z) * turn; return [q.state, Math.abs(dz) > Math.abs(dx) ? (dz < 0 ? 'left' : 'right') : dx < 0 ? 'back' : 'front', on.filter(Boolean).join()]; },
+    /** how much of him lies under words */
+    under() { k.renderer.render(G.frame()); for (let i = 0; i < 20; i++) k.hud.update(1 / 60); const said = S.boxes('.bubble'); return [said.length, [-0.9, 0, 0.7, 1.35].map((l) => k.renderer.toScreen(O.q.x + Math.cos(O.q.a) * l, 0.3, O.q.z + Math.sin(O.q.a) * l)).filter((e) => said.some((r) => e.x > r.l && e.x < r.r && e.y > r.t && e.y < r.b)).length]; },
+  };
+}"""
+
+
+def thrown(g):
+    """whoever is thrown out of his car lies where he can be seen: not in a wall, not in the water and not under a car"""
+    g.ev(THROWN)
+    r = g.ev("() => [3.5, 0.1, 0.4, 0.8, 1.5].map((gap) => O.wall(gap, 0))")
+    check("out of the driver's door, and with a wall there out of the other one", r == [['down', 'left', '']] + [['down', 'right', '']] * 4, r)
+    r = g.ev("() => [0.1, 0.4, 0.8, 1.5].map((gap) => O.wall(gap, Math.PI))")
+    check("a wall on the other side is no matter", r == [['down', 'left', '']] * 4, r)
+    r = g.ev("() => [0.1, 0.6].map((gap) => O.fountain(gap))")
+    check("by the fountain he stays dry", r == [['down', 'right', '']] * 2, r)
+    r = g.ev("() => [[[0, -2.6], [0, 2.6]], [[0, -2.6], [0, 2.6], [-5, 0]]].map((others) => O.wall(4, 0, 'policie', others))")
+    check("between two cars he flies over the boot, with a third one behind over the bonnet", r == [['down', 'back', ''], ['down', 'front', '']], r)
+    r = g.ev("() => [O.wall(3.5, 0, 'kuna'), O.wall(0.3, 0, 'kuna'), O.wall(0.3, Math.PI, 'kuna')]")
+    check("any other driver runs away from a wall as well", r == [['flee', 'left', ''], ['flee', 'right', ''], ['flee', 'left', '']], r)
+    r = g.ev("() => [[3.5, 0], [0.4, 0], [3.5, Math.PI]].map(([gap, a]) => { O.wall(gap, a); return O.under(); })")
+    check("and does not lie under his own words", r == [[1, 0]] * 3, r)
 
 
 SIDE = """() => {

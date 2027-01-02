@@ -577,6 +577,13 @@ export class Peds {
     const tx = pl.vehicle ? pl.vehicle.x : pl.x, tz = pl.vehicle ? pl.vehicle.z : pl.z;
     const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1;
     let sp = 0;
+    // whoever he is talking to stands and waits for an offer, the others do not
+    if (g.focus.talker === p) {
+      p.grab = 0;
+      p.a = Math.atan2(dz, dx);
+      p.swing *= Math.exp(-10 * dt);
+      return;
+    }
     if (stars === 0) {
       p.swing *= 0.9;
       return;

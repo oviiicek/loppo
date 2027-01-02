@@ -188,4 +188,5 @@ export const LOADING_TIPS = [
   'Tip: Vesta nezastaví všechno. Hlavně ne tchyni.',
   'Tip: Na zahrádkách na západním kraji vykupují krtky. Hned vedle mají kebab.',
   'Tip: Do holubů na náměstí se dá vběhnout. Oni ti to vrátí shora.',
+  'Tip: Dohání tě strážník? Zmáčkni INTERAKCI a uplať ho. Kvůli tomu přece běží.',
 ];

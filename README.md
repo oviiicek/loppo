@@ -38,6 +38,7 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 - výkup krtků na zahrádkách na západním kraji (na mapě „Krtci“): 45 vteřin je mlátíš po hlavě za dvacku kus, za 10, 20 a 30 v jednom kole jsou odměny; v červené helmě je soused
 - kebab ve všech kebabárnách (na mapě zelené K): léčí a po něm umíš prdem sejmout policajty; první je zdarma
 - když tě honí policie, běž a zmiz jim z očí za roh
+- strážníka, co tě dohání, jde oslovit a uplatit: po INTERAKCI se zastaví a čeká, hvězdička stojí tisícovku (kolegové ale běží dál)
 - klepnutím si člověka zaměříš: buď do něj, nebo se ho zeptej (na práci, na trpaslíka, na drobný…)
 - náměstí s trhem, pomníkem NEZNÁMÉMU ŘIDIČI, hlídaným parkovištěm a taxíky, které si můžeš vzít
 - hejna holubů na náměstí, u kostela, u nádraží a v parku: chodce nechají projít, ale když se k nim rozeběhneš, vletíš do nich autem, vystřelíš, zatroubíš nebo si prdneš, zvednou se všichni naráz a občas ti to některý vrátí shora
