@@ -281,7 +281,8 @@ def circle(g):
     check("a pensioner run over is a star as well, a fire streets behind him is not", r == {'pensioner': [1, False], 'near': 1, 'streetsAway': 0}, r)
     r = g.ev("() => { const W = kseft.game.wanted, out = []; for (const heat of [19, 20, 99, 100, 229, 230, 419, 420, 679, 680]) { W.heat = heat; out.push(W.stars); } W.clear(); return out; }")
     check("each star but the first takes twice what it used to", r == [0, 1, 1, 2, 2, 3, 3, 4, 4, 5], r)
-    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; T.scene(330, 217); W.spawn = () => {}; const crowd = () => { for (let i = 0; i < 9; i++) T.man(352 + (i % 3), 216 + Math.floor(i / 3)); };
+    r = g.ev("""() => { const G = kseft.game, p = G.player, W = G.wanted, out = []; T.scene(330, 217); W.spawn = () => {}; // (and one who sees it from far enough off to live through it)
+      const crowd = () => { T.man(353, 238); for (let i = 0; i < 9; i++) T.man(352 + (i % 3), 216 + Math.floor(i / 3)); };
       crowd(); G.fireworks(353, 217); out.push(W.stars); crowd(); G.fireworks(353, 217); T.tick(60); out.push(W.stars); T.man(330, 222); T.tick(60 * 4 + 30); T.man(326, 222); crowd(); W.unseen = 0; G.fireworks(353, 217); out.push(W.stars); W.setStars(5); out.push(W.stars); return out; }""")
     check("a rocket into a crowd is one star, a second one right after it none, and a job can hand out all five at once", r == [1, 1, 2, 5], r)
 

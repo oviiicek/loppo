@@ -149,7 +149,7 @@ def t(g):
     check("all questions", not bad, bad)
 
     # shoot the targeted person with the fire button
-    g.ev("() => { const G = kseft.game, p = G.player; G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('pistol'); window.V = T.victim(6, 0); G.focus.clear(); G.focus.ped = V; T.tick(3); kseft.panels.update(); }")
+    g.ev("() => { const G = kseft.game, p = G.player; G.peds.list.length = 0; p.place(236, 244); G.snapCamera(); G.arms.select('pistol'); window.V = T.victim(6, 0); const q = G.peds.make(p.x, p.z + 12, false, 'f'); q.state = 'idle'; q.timer = 60; G.focus.clear(); G.focus.ped = V; T.tick(3); kseft.panels.update(); }")
     ammo0 = g.ev("() => kseft.game.arms.ammoOf('pistol')")
     check("a gun pointed at someone raises their hands", g.ev("() => V.state === 'hands'"), g.ev("() => V.state"))
     g.shot("a6b-handsup")
@@ -162,6 +162,15 @@ def t(g):
     check("police take note", g.ev("() => kseft.game.wanted.stars") >= 1, g.ev("() => kseft.game.wanted.stars"))
     g.ev("() => T.tick(80)")
     g.shot("a8-soul")
+
+    # who is dead or out cold rings nobody up
+    r = g.ev("""() => { const G = kseft.game, p = G.player, max = G.peds.max; G.wanted.clear(); G.focus.reset(); G.peds.list = []; G.peds.max = 0; p.place(236, 244); G.snapCamera();
+      G.vehicles = G.vehicles.filter((v) => Math.hypot(v.x - p.x, v.z - p.z) > 70); G.arms.select('pistol');
+      const lies = T.victim(3, 3); G.peds.knock(lies, 0, 1); lies.timer = 60; const q = G.peds.make(p.x + 6, p.z, false, 'm'); q.state = 'idle'; q.timer = 60; q.hp = 1; G.focus.ped = q;
+      G.arms.cooldown = 0; G.arms.fire(); T.tick(30); const alone = [q.state, lies.state, G.wanted.stars];
+      const w = G.peds.make(p.x, p.z + 12, false, 'f'); w.state = 'idle'; w.timer = 60; G.wanted.crime(30, q.x, q.z); const seen = G.wanted.stars; G.peds.max = max; G.wanted.clear(); return [alone, seen]; }""")
+    check("a murder that only the dead and the knocked out saw brings no star", r[0] == ['dead', 'down', 0], r)
+    check("with somebody on his feet nearby it does", r[1] == 1, r)
 
     # shotgun, smg, carp and shovel
     for wid, n in (('shotgun', 3), ('smg', 30), ('carp', 8), ('shovel', 8), ('fists', 10)):
