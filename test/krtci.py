@@ -39,10 +39,12 @@ SETUP = """() => {
     /** what a frame costs him in a car at that place and at full speed: calls and vertices, the shadows as well */
     cost(x, z) {
       k.play(false); G.dialog = null; p.place(x, z); G.snapCamera(); G.enterNow(G.spawnVehicle('kuna', x, z, Math.PI / 2)); T.tick(20); G.span = 50;
-      const gl = k.renderer.gl, n = [0, 0], one = gl.drawArrays, many = gl.drawArraysInstanced;
+      const R = k.renderer, gl = R.gl, n = [0, 0], one = gl.drawArrays, many = gl.drawArraysInstanced, shared = gl.drawElementsInstanced;
       gl.drawArrays = (m, from, count) => { n[0]++; n[1] += count; one.call(gl, m, from, count); };
       gl.drawArraysInstanced = (m, from, count, times) => { n[0]++; n[1] += count * times; many.call(gl, m, from, count, times); };
-      k.renderer.render(G.frame()); delete gl.drawArrays; delete gl.drawArraysInstanced; return n;
+      // (people: every corner of theirs is worked out once, see kresleni.py)
+      gl.drawElementsInstanced = (m, count, type, from, times) => { const it = R.instanced.find((q) => q.index && (q.count === count || q.solid === count)); n[0]++; n[1] += it.corners[it.count === count ? 0 : 1] * times; shared.call(gl, m, count, type, from, times); };
+      R.render(G.frame()); delete gl.drawArrays; delete gl.drawArraysInstanced; delete gl.drawElementsInstanced; return n;
     },
     /** what the save says about it */
     saved() { const s = JSON.parse(localStorage.getItem('kseft.save') ?? '{}'); return [s.moles?.best, s.moles?.got, s.arms?.have.map((h) => h[0])]; },

@@ -4,10 +4,12 @@ from h import run
 SETUP = """() => {
   const k = window.kseft, G = k.game, R = k.renderer, p = G.player, gl = R.gl;
   let n = null;
-  const count = (v) => { if (n) { n.calls++; n.verts += v; } };
-  const one = gl.drawArrays.bind(gl), many = gl.drawArraysInstanced.bind(gl);
-  gl.drawArrays = (mode, first, c) => { count(c); one(mode, first, c); };
-  gl.drawArraysInstanced = (mode, first, c, i) => { count(c * i); many(mode, first, c, i); };
+  const count = (v, drawn) => { if (n) { n.calls++; n.verts += v; n.tris += drawn / 3; } };
+  const one = gl.drawArrays.bind(gl), many = gl.drawArraysInstanced.bind(gl), shared = gl.drawElementsInstanced.bind(gl);
+  gl.drawArrays = (mode, first, c) => { count(c, c); one(mode, first, c); };
+  gl.drawArraysInstanced = (mode, first, c, i) => { count(c * i, c * i); many(mode, first, c, i); };
+  // (people share their corners: each of them is worked out once, however many triangles meet there)
+  gl.drawElementsInstanced = (mode, c, type, at, i) => { const it = R.instanced.find((q) => q.index && (q.count === c || q.solid === c)); count(it.corners[it.count === c ? 0 : 1] * i, c * i); shared(mode, c, type, at, i); };
   const picture = () => {
     const b = new Uint8Array(R.width * R.height * 4);
     gl.readPixels(0, 0, R.width, R.height, gl.RGBA, gl.UNSIGNED_BYTE, b);
@@ -32,10 +34,10 @@ SETUP = """() => {
       if (moles) G.moles.holes.forEach((q, i) => Object.assign(q, { who: i ? 'miner' : 'neighbour', hat: i > 0, stay: 9, h: 1 }));
       G.span = span;
     },
-    /** [calls, vertices, pixels that differ when nothing is left out, WebGL error] */
+    /** [calls, vertices, pixels that differ when nothing is left out, WebGL error, triangles] */
     frame() {
       const f = G.frame();
-      n = { calls: 0, verts: 0 };
+      n = { calls: 0, verts: 0, tris: 0 };
       R.render(f);
       const cost = n;
       n = null;
@@ -44,7 +46,7 @@ SETUP = """() => {
       const b = picture();
       let off = 0;
       for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) off++;
-      return [cost.calls, cost.verts, off, gl.getError()];
+      return [cost.calls, cost.verts, off, gl.getError(), Math.round(cost.tris)];
     },
   };
 }"""
@@ -78,15 +80,15 @@ def t(g):
 
     for name, *spot in PLACES:
         g.ev("(a) => T.go(...a)", spot)
-        calls, verts, off, err = g.ev("() => T.frame()")
-        check(f"{name}: cheap", calls <= CALLS and verts <= VERTS, f'{calls} calls, {verts} vertices')
+        calls, verts, off, err, tris = g.ev("() => T.frame()")
+        check(f"{name}: cheap", calls <= CALLS and verts <= VERTS, f'{calls} calls, {verts} vertices, {tris} triangles')
         check(f"{name}: nothing is missing", off == 0 and err == 0, [off, err])
 
     # the other qualities draw through other buffers
     for clicks in (1, 2):
         g.ev("(n) => { for (let i = 0; i < n; i++) document.querySelector('[data-quality]').click(); }", clicks)
         name = g.ev("() => document.querySelector('[data-quality]').textContent")
-        calls, verts, off, err = g.ev("() => T.frame()")
+        calls, verts, off, err, tris = g.ev("() => T.frame()")
         check(f"{name}: nothing is missing", off == 0 and err == 0, [off, err])
 
     print('FAILED:' if failed else 'all passed', failed or '')
