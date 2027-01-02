@@ -350,9 +350,9 @@ export class Focus {
       case 'copDeal': {
         const stars = g.wanted.stars;
         const price = stars * 1000;
-        if (!stars) lines = [reply(COP_CLEAN)];
+        if (!stars) lines = [reply(g.street.next(COP_CLEAN))];
         else if (pl.money >= price) {
-          lines = [reply(COP_DEAL)];
+          lines = [reply(g.street.next(COP_DEAL))];
           after = () => {
             pl.money -= price;
             g.stats.fines += price;
@@ -362,7 +362,7 @@ export class Focus {
             g.message('Domluveno. Žádný hvězdičky, žádná paměť.', 'good');
           };
         } else {
-          lines = [reply(COP_POOR)];
+          lines = [reply(g.street.next(COP_POOR))];
           after = () => g.wanted.setStars(Math.min(5, stars + 1));
         }
         break;
