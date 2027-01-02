@@ -5712,9 +5712,63 @@
   "mood": "dry"
  },
  {
+  "key": "cop-ab13df7d",
+  "v": "cop",
+  "text": "Zaplatím ti, když už nepoběžíš. <breath> Teda naopak.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-f947f016",
+  "v": "cop",
+  "text": "Vydrž, vole. <breath> Ceník mám v čepici.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-bd656db9",
+  "v": "cop",
+  "text": "Ani krok, hajzle! <breath> Tím myslím sebe.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-cb11452f",
+  "v": "cop",
+  "text": "Klidně si to rozmysli. <breath> Já si zatím lehnu.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-5e1055c4",
+  "v": "cop",
+  "text": "Nabízej, než doběhne kolega. Ten chce vždycky půlku.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-bb32ec00",
+  "v": "cop",
+  "text": "Dej mi peníze. <breath> Nebo umělý dejchání.",
+  "mood": "dry"
+ },
+ {
   "key": "cop-c0801ba3",
   "v": "cop",
   "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-f9709394",
+  "v": "cop",
+  "text": "Tisíc za hvězdičku. A já jenom dobíhal tramvaj.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-a22dc537",
+  "v": "cop",
+  "text": "Za každou hvězdičku tisíc a v hlášení tě sežral sumec.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop-6ab6063d",
+  "v": "cop",
+  "text": "Hvězdička je za tisíc. Byla levnější, ale zdražily energie.",
   "mood": "dry"
  },
  {
@@ -5742,9 +5796,51 @@
   "mood": "dry"
  },
  {
+  "key": "cop-38f8f333",
+  "v": "cop",
+  "text": "To tě mám jako chytat zadarmo?!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-fcead9d2",
+  "v": "cop",
+  "text": "<upset> Vrať se! Já už si v duchu vybíral gril!",
+  "mood": "upset"
+ },
+ {
+  "key": "cop-a270ce4d",
+  "v": "cop",
+  "text": "Nic? <sigh> Tak kde sme přestali? Stůj, hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-2b4c4748",
+  "v": "cop",
+  "text": "Zase běhat?! <breath> Jestli chcípnu, napíšu ti vraždu!",
+  "mood": "angry"
+ },
+ {
   "key": "cop-c8cd551d",
   "v": "cop",
   "text": "Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-91617e23",
+  "v": "cop",
+  "text": "S penězma seš podnikatel. Bez nich seš zatčenej!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-8d663900",
+  "v": "cop",
+  "text": "Nemáš na to, ty nulo?! A já ti málem začal vykat!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop-de403cd1",
+  "v": "cop",
+  "text": "To je všechno?! A z čeho mám žít? Z platu?!",
   "mood": "angry"
  },
  {
@@ -5793,6 +5889,24 @@
   "key": "cop-cad58099",
   "v": "cop",
   "text": "Domluvit? Máš klobásu? Od rána sem nežral.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop-2f5293d8",
+  "v": "cop",
+  "text": "Tebe přece nikdo nehledá. <sigh> Ani rodina.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop-a91d990c",
+  "v": "cop",
+  "text": "Nemáš ani hvězdičku. Předem neberu, to by byla korupce.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop-8020a084",
+  "v": "cop",
+  "text": "Ty seš nevinnej. S tím ti bohužel nepomůžu.",
   "mood": "chat"
  },
  {
@@ -6024,9 +6138,63 @@
   "mood": "dry"
  },
  {
+  "key": "cop2-fe75c073",
+  "v": "cop2",
+  "text": "Zaplatím ti, když už nepoběžíš. <breath> Teda naopak.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-15e53964",
+  "v": "cop2",
+  "text": "Vydrž, vole. <breath> Ceník mám v čepici.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-b8d4a983",
+  "v": "cop2",
+  "text": "Ani krok, hajzle! <breath> Tím myslím sebe.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-7871b691",
+  "v": "cop2",
+  "text": "Klidně si to rozmysli. <breath> Já si zatím lehnu.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-05fa2f8e",
+  "v": "cop2",
+  "text": "Nabízej, než doběhne kolega. Ten chce vždycky půlku.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-54d7bf3e",
+  "v": "cop2",
+  "text": "Dej mi peníze. <breath> Nebo umělý dejchání.",
+  "mood": "dry"
+ },
+ {
   "key": "cop2-ac689061",
   "v": "cop2",
   "text": "Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-58c8bf96",
+  "v": "cop2",
+  "text": "Tisíc za hvězdičku. A já jenom dobíhal tramvaj.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-02bc07bd",
+  "v": "cop2",
+  "text": "Za každou hvězdičku tisíc a v hlášení tě sežral sumec.",
+  "mood": "dry"
+ },
+ {
+  "key": "cop2-84a01c2b",
+  "v": "cop2",
+  "text": "Hvězdička je za tisíc. Byla levnější, ale zdražily energie.",
   "mood": "dry"
  },
  {
@@ -6054,9 +6222,51 @@
   "mood": "dry"
  },
  {
+  "key": "cop2-bb41d035",
+  "v": "cop2",
+  "text": "To tě mám jako chytat zadarmo?!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-a8533b18",
+  "v": "cop2",
+  "text": "<upset> Vrať se! Já už si v duchu vybíral gril!",
+  "mood": "upset"
+ },
+ {
+  "key": "cop2-15cc8117",
+  "v": "cop2",
+  "text": "Nic? <sigh> Tak kde sme přestali? Stůj, hajzle!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-a08f8c46",
+  "v": "cop2",
+  "text": "Zase běhat?! <breath> Jestli chcípnu, napíšu ti vraždu!",
+  "mood": "angry"
+ },
+ {
   "key": "cop2-c088f743",
   "v": "cop2",
   "text": "Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-495768b1",
+  "v": "cop2",
+  "text": "S penězma seš podnikatel. Bez nich seš zatčenej!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-eddbd052",
+  "v": "cop2",
+  "text": "Nemáš na to, ty nulo?! A já ti málem začal vykat!",
+  "mood": "angry"
+ },
+ {
+  "key": "cop2-e5c87537",
+  "v": "cop2",
+  "text": "To je všechno?! A z čeho mám žít? Z platu?!",
   "mood": "angry"
  },
  {
@@ -6105,6 +6315,24 @@
   "key": "cop2-e68f0afb",
   "v": "cop2",
   "text": "Domluvit? Máš klobásu? Od rána sem nežral.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop2-ed09e036",
+  "v": "cop2",
+  "text": "Tebe přece nikdo nehledá. <sigh> Ani rodina.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop2-e6d8411e",
+  "v": "cop2",
+  "text": "Nemáš ani hvězdičku. Předem neberu, to by byla korupce.",
+  "mood": "chat"
+ },
+ {
+  "key": "cop2-0a6817de",
+  "v": "cop2",
+  "text": "Ty seš nevinnej. S tím ti bohužel nepomůžu.",
   "mood": "chat"
  },
  {

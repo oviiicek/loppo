@@ -748,9 +748,43 @@ export const COP_HELLO = [
   'Přiznání bereme jenom v úterý.',
   'Tebe znám. Visíš nám na lednici.',
 ];
-export const COP_DEAL = 'Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.';
-export const COP_POOR = 'Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!';
-export const COP_CLEAN = 'Domluvit? Máš klobásu? Od rána sem nežral.';
+/** Tonda speaks to the one who is chasing him: he pulls up, out of breath, and waits for an offer */
+export const COP_WAIT = [
+  'Zaplatím ti, když už nepoběžíš. <breath> Teda naopak.',
+  'Vydrž, vole. <breath> Ceník mám v čepici.',
+  'Ani krok, hajzle! <breath> Tím myslím sebe.',
+  'Klidně si to rozmysli. <breath> Já si zatím lehnu.',
+  'Nabízej, než doběhne kolega. Ten chce vždycky půlku.',
+  'Dej mi peníze. <breath> Nebo umělý dejchání.',
+];
+/** Tonda ends that talk or walks away from it and has offered nothing: he has to run after him again */
+export const COP_RESUME = [
+  'To tě mám jako chytat zadarmo?!',
+  '<upset> Vrať se! Já už si v duchu vybíral gril!',
+  'Nic? <sigh> Tak kde sme přestali? Stůj, hajzle!',
+  'Zase běhat?! <breath> Jestli chcípnu, napíšu ti vraždu!',
+];
+/** he takes the bribe: always a thousand for each star */
+export const COP_DEAL = [
+  'Tisícovka za hvězdičku a nepamatuju si ani vlastní jméno.',
+  'Tisíc za hvězdičku. A já jenom dobíhal tramvaj.',
+  'Za každou hvězdičku tisíc a v hlášení tě sežral sumec.',
+  'Hvězdička je za tisíc. Byla levnější, ale zdražily energie.',
+];
+/** Tonda cannot afford the bribe: one more star, and the chase goes on */
+export const COP_POOR = [
+  'Bez peněz si pamatuju všechno. Ruce za hlavu, šmejde!',
+  'S penězma seš podnikatel. Bez nich seš zatčenej!',
+  'Nemáš na to, ty nulo?! A já ti málem začal vykat!',
+  'To je všechno?! A z čeho mám žít? Z platu?!',
+];
+/** Tonda wants to settle it, but nobody is after him */
+export const COP_CLEAN = [
+  'Domluvit? Máš klobásu? Od rána sem nežral.',
+  'Tebe přece nikdo nehledá. <sigh> Ani rodina.',
+  'Nemáš ani hvězdičku. Předem neberu, to by byla korupce.',
+  'Ty seš nevinnej. S tím ti bohužel nepomůžu.',
+];
 /** what the time is; a fine of two hundred follows */
 export const COP_TIME = [
   'Je čas na tvoji pokutu, chytráku.',
@@ -1242,9 +1276,9 @@ export function allSays(): Say[] {
     add(v, 'shout', ...COP_SHOUTS, ...COP_GUN, ...COP_CARP);
     add(v, 'pain', ...COP_HIT);
     add(v, 'dying', ...COP_DOWN);
-    add(v, 'dry', ...COP_HELLO, COP_DEAL, ...COP_TIME);
-    add(v, 'angry', COP_POOR, ...COP_INSULTS, ...COP_CARJACK);
-    add(v, 'chat', COP_CLEAN);
+    add(v, 'dry', ...COP_HELLO, ...COP_WAIT, ...COP_DEAL, ...COP_TIME);
+    add(v, 'angry', ...COP_RESUME, ...COP_POOR, ...COP_INSULTS, ...COP_CARJACK);
+    add(v, 'chat', ...COP_CLEAN);
     add(v, 'panic', ...COP_FART);
   }
   add('narr', 'announce', ...Object.values(NARR), ...Object.values(TITLES));

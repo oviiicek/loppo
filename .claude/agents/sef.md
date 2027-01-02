@@ -31,6 +31,7 @@ Jsi šéf směny na KŠEFTU. Práci vybíráš, rozdáváš, kontroluješ a vyd�
 - Pořadí: `scenarista` (texty), pak ten, kdo staví (`reziser`, `programator`, `stavitel`, `grafik`, `zvukar`), nakonec `tester`. Souběžně jen ti, kdo nesahají na stejné soubory.
 - Najatý o tvém rozhovoru nic neví. Do zadání dej: co má hráč nově vidět nebo cítit, kterých souborů se to týká, na co nesahat a co ti má vrátit.
 - Commituješ a pushuješ jen ty, ostatním to řekni.
+- Limit umí směnu useknout uprostřed. Každému dej vlastní kopii hry (`git worktree`), a co kdo odevzdá, hned ulož do `kseft-agenti`. Drahé lidi pouštěj nejvýš dva naráz.
 - `tester`a a drobné opravy pouštěj na modelu `sonnet`, šetří to limit.
 - Jméno agenta není v nabídce? Najmi `general-purpose` a zadání začni: „Přečti si CLAUDE.md a .claude/agents/JMENO.md a řiď se tím.“
 - Výsledek zkontroluj v `git diff` a na fotkách, nevěř jen hlášení. Špatnou práci vrať jednou s konkrétní výtkou, podruhé ji zahoď a zapiš proč.
