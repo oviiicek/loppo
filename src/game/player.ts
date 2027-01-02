@@ -1,6 +1,8 @@
 /** the hero: walking, getting in and out of cars */
-import { angleDiff, clamp } from '../core/math.ts';
+import { angleDiff } from '../core/math.ts';
+import { tonda, vest } from '../entities/outfits.ts';
 import { Surf } from '../world/layout.ts';
+import { Act, Body } from './body.ts';
 import { CARJACK, COP_CARJACK, TIRED, VEST_GONE } from './dialogue.ts';
 import { ALARM, YOU } from './street.ts';
 import type { Game } from './game.ts';
@@ -19,8 +21,13 @@ export class Player {
   health = 100;
   money = 0;
   vehicle: Vehicle | null = null;
-  phase = 0;
-  swing = 0;
+  readonly look = tonda();
+  /** (tired, so he stoops a little) */
+  readonly body = new Body(0.16, 0.4);
+  /** he has just had somebody in his sights */
+  private aimed = false;
+  /** seconds for which he has to stand like that to let one go */
+  relief = 0;
   down = 0;
   sinceHurt = 99;
   /** what is left of the vest, 0..100 */
@@ -49,9 +56,42 @@ export class Player {
     this.down = 0;
     this.sinceHurt = 99;
     this.running = false;
+    this.body.place(x, z, a);
   }
 
   update(dt: number) {
+    this.move(dt);
+    if (!this.vehicle) this.embody(dt);
+  }
+
+  /** what his body makes of it */
+  private embody(dt: number) {
+    const g = this.g, b = this.body, still = Math.hypot(this.vx, this.vz) < 0.5;
+    this.relief -= dt;
+    b.down = 0;
+    b.eyes = NaN;
+    if (g.over || this.down > 0) {
+      b.aim = NaN;
+      b.blow = -1;
+      // (the police want him on his knees, the hospital takes him lying down)
+      if (g.over?.kind === 'police' && this.down <= 0) b.act = Act.Kneel;
+      else b.down = g.over ? Infinity : this.down;
+    } else {
+      g.arms.handle(b);
+      const t = g.focus.talker;
+      if (t) b.eyes = Math.atan2(t.z - this.z, t.x - this.x);
+      else if (Number.isNaN(b.aim) && this.relief > 0) b.act = Act.Relief;
+      else if (Number.isNaN(b.aim) && this.winded && still) b.act = Act.Puff;
+    }
+    // when he lets go of a target he stays turned the way he stood
+    const aims = !Number.isNaN(b.aim);
+    if (this.aimed && !aims && still) this.a = b.chest;
+    this.aimed = aims;
+    vest(this.look, this.armor > 0);
+    b.step(dt, this.x, this.z, this.a);
+  }
+
+  private move(dt: number) {
     const g = this.g;
     const input = g.input;
     this.sinceHurt += dt;
@@ -109,7 +149,6 @@ export class Player {
     const k = Math.min(1, 12 * dt);
     this.vx += (mx * speed - this.vx) * k;
     this.vz += (mz * speed - this.vz) * k;
-    const sp = Math.hypot(this.vx, this.vz);
     const ox = this.x, oz = this.z;
     this.x += this.vx * dt;
     this.z += this.vz * dt;
@@ -118,9 +157,7 @@ export class Player {
       this.x = ox;
       this.z = oz;
     }
-    this.phase += sp * dt * 3.2;
     if (this.running && Math.random() < dt * 14) g.fx.dust(this.x - this.vx * 0.08, this.z - this.vz * 0.08, 0.6, 0.55, 0.48);
-    this.swing += ((sp > 0.3 ? clamp(0.2 + sp * 0.11, 0, 0.95) : 0) - this.swing) * Math.min(1, 12 * dt);
   }
 
   private breathe(dt: number, moving: boolean) {
@@ -181,6 +218,7 @@ export class Player {
       }
     }
     this.health -= amount;
+    this.body.kick = Math.max(this.body.kick, 0.8);
     this.sinceHurt = 0;
     g.damageFlash = Math.min(1, g.damageFlash + amount / 40);
     if (!this.vehicle && Math.hypot(vx, vz) > 3) {
@@ -306,6 +344,7 @@ export class Player {
     this.a = v.a;
     this.vx = 0;
     this.vz = 0;
+    this.body.place(x, z, v.a);
     v.driver = 'none';
     v.throttle = v.brake = v.steer = 0;
     v.handbrake = false;
