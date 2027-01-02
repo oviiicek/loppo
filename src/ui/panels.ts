@@ -31,6 +31,18 @@ const press = (el: HTMLElement, fn: () => void) =>
     fn();
   });
 
+/** acts when a finger is lifted where it was put down, so that a list can be scrolled. No click will do: with another finger on the stick there is none */
+const lift = (el: HTMLElement, fn: () => void) => {
+  let finger = -1;
+  el.addEventListener('pointerdown', (e) => (finger = e.pointerId));
+  el.addEventListener('pointercancel', () => (finger = -1));
+  el.addEventListener('pointerup', (e) => {
+    const same = e.pointerId === finger && el.contains(document.elementFromPoint(e.clientX, e.clientY));
+    finger = -1;
+    if (same) fn();
+  });
+};
+
 export class Panels {
   private g: Game;
   private cache = new Map<string, string>();
@@ -168,18 +180,26 @@ export class Panels {
     }
     const f = this.g.focus;
     const options = f.options();
-    if (!this.changed('asks', options.join())) return;
     const box = $('t-asks');
-    box.textContent = '';
-    for (const id of options) {
-      const b = document.createElement('button');
-      b.dataset.ask = id;
-      b.className = id === 'rob' || id === 'insult' || id === 'copInsult' ? 'rude' : '';
-      b.textContent = clean(ASK[id as AskId]);
-      // on lifting the finger, so that the list can be scrolled
-      b.addEventListener('click', () => f.ask(id));
-      box.appendChild(b);
+    if (this.changed('asks', options.join())) {
+      this.cache.delete('bribe');
+      box.textContent = '';
+      for (const id of options) {
+        const b = document.createElement('button');
+        b.dataset.ask = id;
+        b.className = id === 'rob' || id === 'insult' || id === 'copInsult' ? 'rude' : '';
+        b.textContent = clean(ASK[id as AskId]);
+        lift(b, () => f.ask(id));
+        box.appendChild(b);
+      }
+      box.querySelector('[data-ask=copDeal]')?.append(document.createElement('em'));
     }
+    // what an officer wants goes up with every star, and the same button has to stay under the finger
+    const deal = box.querySelector('[data-ask=copDeal]');
+    const price = f.bribe, poor = this.g.player.money < price;
+    if (!deal || !this.changed('bribe', `${price}|${poor}`)) return;
+    deal.querySelector('em')!.textContent = price ? `${price.toLocaleString('cs-CZ')} Kč` : '';
+    deal.classList.toggle('poor', poor);
   }
 
   private counter() {

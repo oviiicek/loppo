@@ -2,7 +2,7 @@
 import { angleDiff, dist } from '../core/math.ts';
 import { WEAPONS } from './arms.ts';
 import {
-  ASK, ASK_ALT, BUM_CALL, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_INSULTS, COP_POOR, COP_TIME, GIVE, GNOME, GREET, GUNS,
+  ASK, ASK_ALT, BUM_CALL, BUM_GNOME, BUM_NOGNOME, BUM_POOR, BUM_REPLY, COP_CLEAN, COP_DEAL, COP_HELLO, COP_INSULTS, COP_POOR, COP_RESUME, COP_TIME, COP_WAIT, GIVE, GNOME, GREET, GUNS,
   HOW, INSULTED, JOKES, L, LAUGH, ME, MUTE_ASKS, NOGNOME, NOWORK, part, RAGE, REFUSE, ROBBED, share, WORK, type AskId, type Reaction,
 } from './dialogue.ts';
 import { voiceOf } from './peds.ts';
@@ -13,8 +13,12 @@ import type { Vehicle } from './vehicle.ts';
 
 /** how close a word can be had */
 export const TALK_RANGE = 3.4;
+/** an officer who is after him can be hailed from further off: he comes at a run, and the thumb needs a second and a half */
+const HAIL_RANGE = 5.5;
 /** walking away further than this ends it */
 const TALK_LEASH = 6;
+/** an officer waits, but nobody walks off on him: this many metres further away than he was and the chase goes on */
+const HAIL_LEASH = 1.5;
 
 export class Focus {
   /** who the hero is locked on to */
@@ -26,6 +30,12 @@ export class Focus {
   talker: Ped | null = null;
   private aimed = false;
   private diedAt = 0;
+  /** when the talk began, how far off the talker was then, and how well */
+  private met = { at: 0, d: 0, hp: 0 };
+  /** the stick has not been let go of since then */
+  private planted = false;
+  /** what somebody said last when he was spoken to */
+  private words: { who: Ped; turn: object | null } | null = null;
   private g: Game;
 
   constructor(g: Game) {
@@ -55,7 +65,26 @@ export class Focus {
 
   reset() {
     this.clear();
-    this.near = this.talker = null;
+    this.near = this.talker = this.words = null;
+    this.met = { at: 0, d: 0, hp: 0 };
+    this.planted = false;
+  }
+
+  /** an officer on his feet who is after the hero */
+  private hunts(p: Ped) {
+    return p.cop && this.g.wanted.stars > 0 && p.state !== 'down' && p.state !== 'dead';
+  }
+
+  /** what it costs to be forgotten: a thousand for each star */
+  get bribe() {
+    return this.g.wanted.stars * 1000;
+  }
+
+  /** whoever talks stands still, however hard he is still pushed on: the stick has to be let go of and pushed anew */
+  stands(pushed: boolean): boolean {
+    if (!this.talker) return false;
+    if (!pushed) this.planted = false;
+    return this.planted || !pushed;
   }
 
   /** where the target is and how fast it moves */
@@ -87,7 +116,11 @@ export class Focus {
   tapAt(sx: number, sy: number) {
     const g = this.g;
     if (g.dialog || g.over || g.shop || g.attracting) return;
-    if (this.talker) return this.closeTalk();
+    if (this.talker) {
+      // (a thumb in a hurry hits the button twice, and the second time there is only the town under it)
+      if (g.time - this.met.at > 0.4) this.closeTalk();
+      return;
+    }
     const pl = g.player;
     let ped: Ped | null = null, car: Vehicle | null = null, best = 46;
     for (const p of g.peds.list) {
@@ -124,7 +157,9 @@ export class Focus {
     const pl = g.player;
     const t = this.talker;
     if (t) {
-      const busy = g.over || pl.vehicle || t.gone || (t.state !== 'talk' && t.state !== 'hands') || dist(t.x, t.z, pl.x, pl.z) > TALK_LEASH;
+      const leash = this.hunts(t) ? this.met.d + HAIL_LEASH : TALK_LEASH;
+      // (nobody stands there to be shot at either)
+      const busy = g.over || pl.vehicle || t.gone || (t.state !== 'talk' && t.state !== 'hands') || t.hp < this.met.hp || dist(t.x, t.z, pl.x, pl.z) > leash;
       if (busy) this.closeTalk();
       else t.timer = Math.max(t.timer, 2);
     }
@@ -143,17 +178,21 @@ export class Focus {
     }
   }
 
-  /** whoever is near enough for a word: the target first, else the one in front */
+  /** whoever is near enough for a word: the target first, then the officer who is about to have him, else the one in front */
   private closest(): Ped | null {
     const g = this.g;
     const pl = g.player;
     if (pl.vehicle || g.over || g.shop || pl.down > 0) return null;
     let best: Ped | null = null, score = Infinity;
     for (const p of g.peds.list) {
-      if (p.gone || p.state === 'dead' || p.state === 'down' || p.state === 'attack' || p.state === 'flee') continue;
+      const hunter = this.hunts(p);
+      if (p.gone || p.state === 'dead' || p.state === 'down' || (!hunter && (p.state === 'attack' || p.state === 'flee'))) continue;
       const d = dist(p.x, p.z, pl.x, pl.z);
-      if (d > TALK_RANGE) continue;
-      const s = d + Math.abs(angleDiff(pl.a, Math.atan2(p.z - pl.z, p.x - pl.x))) * 0.6 - (p === this.ped ? 2 : 0);
+      if (d > (hunter ? HAIL_RANGE : TALK_RANGE)) continue;
+      // (from further off than a word carries only with nothing in the way; he is 0.4 wide)
+      if (d > TALK_RANGE && !g.city.col.clear(p.x, p.z, pl.x, pl.z, 0.4, 0.8)) continue;
+      // (an officer is mostly behind him; and two abreast must not take turns on the button)
+      const s = d + (hunter ? -10 : Math.abs(angleDiff(pl.a, Math.atan2(p.z - pl.z, p.x - pl.x))) * 0.6) - (p === this.ped ? 20 : p === this.near ? 0.5 : 0);
       if (s < score) {
         score = s;
         best = p;
@@ -182,10 +221,13 @@ export class Focus {
     const g = this.g;
     const o = this.near;
     if (!o || g.dialog || g.over || g.player.vehicle) return;
-    if (this.talker === o) return this.closeTalk();
-    this.closeTalk();
+    const was = this.talker;
+    if (was === o) return this.closeTalk();
+    if (was?.state === 'talk') was.timer = 1.2;
     this.talker = o;
     const pl = g.player;
+    this.met = { at: g.time, d: dist(o.x, o.z, pl.x, pl.z), hp: o.hp };
+    this.planted = true;
     pl.a = Math.atan2(o.z - pl.z, o.x - pl.x);
     if (o.state !== 'hands') o.state = 'talk';
     o.timer = 4;
@@ -195,18 +237,28 @@ export class Focus {
       o.bum.next = g.time + 25;
     }
     const festive = o.cop || o.bum ? null : g.street.festive(o.persona!);
-    const hello = g.street.fresh(o.cop ? COP_HELLO : o.bum ? BUM_CALL : festive ? share(festive, o.actor) : part(GREET, o.persona!, o.actor));
+    this.say(o, g.street.fresh(this.hunts(o) ? COP_WAIT : o.cop ? COP_HELLO : o.bum ? BUM_CALL : festive ? share(festive, o.actor) : part(GREET, o.persona!, o.actor)));
     o.spoke = true;
-    g.bark(voiceOf(o), hello, mouth(o), { rate: o.rate, prio: YOU });
     g.audio.blipUi();
+  }
+
+  /** he breaks off his own words for it if need be, never anybody else's */
+  private say(who: Ped, text: string) {
+    const { street } = this.g;
+    if (this.words?.who === who) street.cut(this.words.turn);
+    const said = this.g.bark(voiceOf(who), text, mouth(who), { rate: who.rate, prio: YOU });
+    this.words = said === false ? null : { who, turn: street.turn };
   }
 
   /** never mind */
   closeTalk() {
+    const g = this.g;
     const t = this.talker;
     if (!t) return;
     this.talker = null;
     if (t.state === 'talk') t.timer = 1.2;
+    // (he got nothing, and now he has to run again)
+    if (this.hunts(t) && !g.over && !g.player.vehicle) this.say(t, g.street.fresh(COP_RESUME));
   }
 
   /** what can be said to this one */
@@ -349,7 +401,7 @@ export class Focus {
         break;
       case 'copDeal': {
         const stars = g.wanted.stars;
-        const price = stars * 1000;
+        const price = this.bribe;
         if (!stars) lines = [reply(g.street.next(COP_CLEAN))];
         else if (pl.money >= price) {
           lines = [reply(g.street.next(COP_DEAL))];
@@ -359,6 +411,9 @@ export class Focus {
             g.fx.money(pl.x, pl.z, -price);
             g.audio.coin();
             g.wanted.clear();
+            // and he goes his way
+            o.beat = true;
+            o.timer = 1.2;
             g.message('Domluveno. Žádný hvězdičky, žádná paměť.', 'good');
           };
         } else {

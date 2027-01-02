@@ -81,6 +81,8 @@ export class Player {
       return;
     }
     let mx = input.moveX, mz = input.moveZ;
+    const stands = g.focus.stands(Math.hypot(mx, mz) > 0.12);
+    if (stands) mx = mz = 0;
     if (Math.hypot(mx, mz) <= 0.12) {
       const at = g.focus.approach();
       if (at) {
@@ -90,7 +92,7 @@ export class Player {
     }
     let m = Math.hypot(mx, mz);
     // the run button on its own carries him on the way he is facing
-    if (input.run && !this.winded && m <= 0.12) {
+    if (input.run && !this.winded && m <= 0.12 && !stands) {
       mx = Math.cos(this.a);
       mz = Math.sin(this.a);
       m = 1;
