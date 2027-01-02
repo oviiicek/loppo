@@ -4,17 +4,18 @@ Agenti berou práci z Fronty odshora. Chceš něco přidat? Napiš řádek do Fr
 
 ## Rozdělané
 
-nic
+- 2027-01-02 14:05: směna, kterou majitel pustil v chatu, píše plán velkého příběhu do `PRIBEH.md` (Fronta 1). Do hry zatím nesahá.
 
 ## Fronta
 
-1. **Nový úkol příběhu.** Až bude vydaná větev `kseft-napady` z jiného chatu (čtyři nové úkoly a hrob s výhledem). Do té doby přeskočit, sahalo by se na stejné soubory.
-2. **Kolemjdoucí mají na jednu otázku jedinou odpověď.** Zeptej se téhož člověka dvakrát na práci, trpaslíka, zbraně nebo mu řekni vtip a slyšíš totéž: seznamy po třech se dělí mezi tři dabéry. Doplnit aspoň na šest `WORK`, `GNOME`, `GUNS`, `GIVE`, `REFUSE`, `RAGE`, `LAUGH`, `HOW` a k tomu bezďáka, když nic nemáš (`BUM_POOR`). Hodí se udělat najednou s bodem 3, ať robot namlouvá jen jednou. (Našel tester.)
-3. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
-4. **Zbytky po úklidu nápisů.** Na úplně malém displeji (568 × 320) zakrývá INTERAKCE konec dlouhého stavu úkolu, v obchodě se k tlačítku ZAVŘÍT musí posunout, bublina při rozhovoru leží na obou, co spolu mluví, a delší seznam otázek nejde posunout druhým prstem, když první drží páčku. (Našel tester.)
-5. **Důchodci, které nesrazil.** „Sražení důchodci“ v pauze přibývají i za cizí auta a za tramvaj. Počítat se má jen to, co srazil Tonda. (Našel programátor. `knock()` v `src/game/peds.ts` volá `runOver()` pro každé auto a `rail.ts`.)
-6. **Starý telefon visí na „Stavím Vraní Brod…“.** Když je Android System WebView starší než verze 80, hra se nenačte a nic neřekne. Má poradit aktualizaci v Obchodě Play. Musí to říct krátký skript ve starém JavaScriptu přímo v `src/index.html`, hru takový telefon ani nepřečte. (Našel programátor.)
-7. **Robot čte samotné „K“ a „S“ na začátku hlášky jako písmeno.** Zákazník taxíku řekne „kej paneláku na sídlišti“. Zkusit ve `words()` v `tools/hlasy.py` malé písmeno nebo spojení s dalším slovem a těch deset hlášek přemluvit přes `voice/again.json`. Do té doby tak novou hlášku nezačínat. (Našel šéf ve `voice/report.json`.)
+1. **Velký příběh na pět hodin** (objednal majitel, má na to být asi čtrnáct dní). Srandovní, akční, hodně černého humoru, místy opravdu temný, a víc měst. Děj a rozpis na směny bude v `PRIBEH.md`, každá směna z něj udělá a vydá jeden kousek.
+2. **Nový úkol příběhu.** Až bude vydaná větev `kseft-napady` z jiného chatu (čtyři nové úkoly a hrob s výhledem). Do té doby přeskočit, sahalo by se na stejné soubory.
+3. **Kolemjdoucí mají na jednu otázku jedinou odpověď.** Zeptej se téhož člověka dvakrát na práci, trpaslíka, zbraně nebo mu řekni vtip a slyšíš totéž: seznamy po třech se dělí mezi tři dabéry. Doplnit aspoň na šest `WORK`, `GNOME`, `GUNS`, `GIVE`, `REFUSE`, `RAGE`, `LAUGH`, `HOW` a k tomu bezďáka, když nic nemáš (`BUM_POOR`). Hodí se udělat najednou s bodem 4, ať robot namlouvá jen jednou. (Našel tester.)
+4. **Po finále tě lidi odbydou.** Kdo má příběh hotový a zeptá se „Nevíš o kšeftu?“, slyší, že jednu práci už má. Mají ho poslat za něčím, co jde dělat pořád: krtci, taxík, trpaslíci. (Našel kritik. `NOWORK` v `src/game/focus.ts`.)
+5. **Zbytky po úklidu nápisů.** Na úplně malém displeji (568 × 320) zakrývá INTERAKCE konec dlouhého stavu úkolu, v obchodě se k tlačítku ZAVŘÍT musí posunout, bublina při rozhovoru leží na obou, co spolu mluví, a delší seznam otázek nejde posunout druhým prstem, když první drží páčku. (Našel tester.)
+6. **Důchodci, které nesrazil.** „Sražení důchodci“ v pauze přibývají i za cizí auta a za tramvaj. Počítat se má jen to, co srazil Tonda. (Našel programátor. `knock()` v `src/game/peds.ts` volá `runOver()` pro každé auto a `rail.ts`.)
+7. **Starý telefon visí na „Stavím Vraní Brod…“.** Když je Android System WebView starší než verze 80, hra se nenačte a nic neřekne. Má poradit aktualizaci v Obchodě Play. Musí to říct krátký skript ve starém JavaScriptu přímo v `src/index.html`, hru takový telefon ani nepřečte. (Našel programátor.)
+8. **Robot čte samotné „K“ a „S“ na začátku hlášky jako písmeno.** Zákazník taxíku řekne „kej paneláku na sídlišti“. Zkusit ve `words()` v `tools/hlasy.py` malé písmeno nebo spojení s dalším slovem a těch deset hlášek přemluvit přes `voice/again.json`. Do té doby tak novou hlášku nezačínat. (Našel šéf ve `voice/report.json`.)
 
 ## Nápady
 
