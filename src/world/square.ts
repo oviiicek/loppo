@@ -427,15 +427,11 @@ export function furnishSquare(k: SquareKit, christmas: boolean) {
   const DESK = 1.14, WIDE = 4.3;
   const bulb = (m: MeshBuilder, x: number, y: number, z: number) => tile(m, x, y, z, 0.17, 0.17, plain(0xffcf8a, Mat.Lamp));
 
-  /** whoever sells it: cap, head, and two arms with their hands on the counter */
+  /** whoever sells it: cap, head, and two arms on the counter */
   const seller = (m: MeshBuilder, x: number, z: number, coat: number, cap: number) => {
-    const skin = plain(0xe6ab8a);
     m.box(x, 1.5, z, 0.62, 0.66, 0.4, 0, plain(coat));
-    for (const s of [-1, 1]) {
-      m.box(x + s * 0.36, 1.32, z + 0.34, 0.17, 0.17, 0.62, s * 0.25, plain(coat));
-      m.box(x + s * 0.26, 1.27, z + 0.72, 0.16, 0.13, 0.2, s * 0.25, skin);
-    }
-    bead(m, x, 2.02, z + 0.06, 0.24, skin);
+    for (const s of [-1, 1]) m.box(x + s * 0.36, 1.32, z + 0.34, 0.17, 0.17, 0.62, s * 0.25, plain(coat));
+    bead(m, x, 2.02, z + 0.06, 0.24, plain(0xe6ab8a));
     m.cylinder(x, z + 0.02, 2.1, 2.3, 0.26, 0.19, 6, plain(cap));
   };
 
