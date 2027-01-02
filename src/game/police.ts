@@ -21,7 +21,7 @@ const WORTH = 12;
 /** metres round the place where he was last seen that they search, for each star */
 const CIRCLE = [70, 90, 110, 140, 190];
 /** how often the next car may come from where he is heading and cut him off, and not only from behind */
-const AHEAD = [0, 0.2, 0.5, 1, 1];
+const AHEAD = [0, 0.35, 0.5, 1, 1];
 /** seconds: from the call until the first car sets out (the way takes it about as long again), until they have lost him once nobody sees him, and out of the circle until they give up */
 const CALL = 4.5, MEMORY = 1, GONE = 2.5;
 /** on the square so many at once go after him, the others wait at its corners: all of them in there would be too much */
@@ -173,6 +173,7 @@ export class Wanted {
   private shake() {
     const g = this.g, known = this.known;
     this.clear();
+    if (g.missions.hunted) return;
     g.message(known ? 'Setřásl jsi je!' : 'Nikdo tě neviděl. Klid.', 'good');
     if (known) g.narrate(NARR.escaped);
     g.missions.onEscaped();
@@ -230,13 +231,13 @@ export class Wanted {
   private spawn() {
     const g = this.g;
     const p = g.player;
-    const { x: sx, z: sz } = this.spot, from = this.known ? 50 : 65, anywhere = Math.random() < AHEAD[this.stars - 1];
+    const { x: sx, z: sz } = this.spot, from = this.known ? 50 : 65, ahead = Math.random() < AHEAD[this.stars - 1];
     const free: (Place & { a: number })[] = [];
     for (const [a, b] of this.pieces())
       for (let k = 0.05; k < 1; k += 0.1) {
         const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k, d = dist(x, z, sx, sz);
         if (d < from || d > 100 || dist(x, z, p.x, p.z) < (this.known ? from : d) || g.visible(x, z, 5) || g.city.col.solid(x, z, 1.4)) continue;
-        if ((!anywhere && (x - p.x) * p.vx + (z - p.z) * p.vz > 0) || g.vehicles.some((v) => dist(v.x, v.z, x, z) < 8)) continue;
+        if ((!ahead && (x - p.x) * p.vx + (z - p.z) * p.vz > 0) || g.vehicles.some((v) => dist(v.x, v.z, x, z) < 8)) continue;
         // facing whichever way along the street leads there
         const towards = (b.x - a.x) * (sx - x) + (b.z - a.z) * (sz - z) > 0 ? 1 : -1;
         free.push({ x, z, a: Math.atan2((b.z - a.z) * towards, (b.x - a.x) * towards) });
