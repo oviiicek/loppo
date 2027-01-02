@@ -1,9 +1,11 @@
 /** start-up, menus and the frame loop */
 import { Audio } from './audio/audio.ts';
-import { buildCoffin, buildGnome, buildPerson, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
+import { buildCoffin, buildGnome, buildStatue, buildVehicle, type VehicleType } from './entities/models.ts';
 import { buildHelmet, buildMole } from './entities/mole.ts';
+import { buildPerson } from './entities/people.ts';
 import { buildPigeon, type PigeonPose } from './entities/pigeon.ts';
 import { buildLoot, buildWeapon, HELD, IN_HAND, type WeaponId } from './entities/weapons.ts';
+import { ROW } from './game/body.ts';
 import { Game, type Instances } from './game/game.ts';
 import { LOADING_TIPS } from './game/lines.ts';
 import { Renderer, type Instanced, type Quality } from './gfx/renderer.ts';
@@ -60,13 +62,13 @@ async function boot() {
   const meshes = types.map((t) => buildVehicle(t));
   await paintFrame();
   const canvas = $<HTMLCanvasElement>('gl');
-  const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns());
+  const renderer = new Renderer(canvas, quality(), paintLayers(), paintSigns(), ROW);
   for (const c of city.chunks) renderer.addChunk(c.data, c.minX, c.minZ, c.maxX, c.maxZ);
   renderer.feet = feet(city.col, city.surf);
   const inst: Instances = {
     vehicles: Object.fromEntries(types.map((t, i) => [t, renderer.addInstanced(meshes[i], 'vehicle', 40)])) as Record<VehicleType, Instanced>,
-    person: renderer.addInstanced(buildPerson(), 'person', 96),
-    woman: renderer.addInstanced(buildPerson(true), 'person', 64),
+    man: renderer.addPeople(buildPerson(false), 96),
+    woman: renderer.addPeople(buildPerson(true), 64),
     held: weapons(renderer, 1.45, 14, IN_HAND),
     loose: {
       ...weapons(renderer, 2.3, 4),
