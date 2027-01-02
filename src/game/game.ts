@@ -638,7 +638,7 @@ export class Game {
         this.wanted.crime(28, v.x, v.z, true);
       } else {
         if (v.driver === 'ai') v.horn = 0.5;
-        this.wanted.crime(v.type === 'policie' ? 30 : 4, v.x, v.z, v.type === 'policie');
+        this.wanted.crime(v.type === 'policie' ? 30 : 4, v.x, v.z, v.type === 'policie' && v.driver === 'ai');
       }
       return true;
     }
@@ -842,16 +842,18 @@ export class Game {
       for (let j = i + 1; j < list.length; j++) {
         const b = list[j];
         if (a.asleep && b.asleep) continue;
+        const mine = a === this.player.vehicle ? b : b === this.player.vehicle ? a : null;
+        // who runs into whom? Nobody blames the hero for being rammed
+        const his = !!mine && this.player.vehicle!.towards(mine) >= mine.towards(this.player.vehicle!);
         const hit = collideCars(a, b);
         if (hit.impact <= 0) continue;
-        const mine = a === this.player.vehicle ? b : b === this.player.vehicle ? a : null;
         if (hit.impact > 4) {
           const total = a.spec.mass + b.spec.mass;
           this.crashDamage(a, (hit.impact - 4) * 3.4 * (b.spec.mass / total), hit.x, hit.z, hit.impact);
           this.crashDamage(b, (hit.impact - 4) * 3.4 * (a.spec.mass / total), hit.x, hit.z, hit.impact);
           if (mine) {
             mine.blame = this.time;
-            this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
+            if (his) this.wanted.crime(mine.type === 'policie' ? 25 : Math.min(9, hit.impact), hit.x, hit.z, mine.driver === 'cop');
           }
         }
         if (mine && mine.driver === 'ai' && hit.impact > 2.5) {
