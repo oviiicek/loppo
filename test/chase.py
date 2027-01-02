@@ -185,6 +185,14 @@ def bribe(g):
       // (right behind him, and as far as he can be spoken to)
       out.push(meet(1, -3), meet(1, -5.4)); G.focus.ped = Q; out.push(who()); G.focus.ped = null; out.push(meet(1, -7)); G.wanted.clear(); C.beat = true; C.x = p.x - 3; out.push(who()); return out; }""")
     check("in a chase it belongs to the officer, whoever stands by, unless he picked somebody himself", r == [0, 0, 1, 1, 1], r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, { col } = G.city;
+      // a thin wall with six metres of room on either side of its middle: where that is, and which way is across
+      const free = (w) => [-1, 1].every((side) => { for (let d = w.half + 0.5; d < w.half + 6; d += 0.4) for (let e = -2; e <= 2; e += 0.5) if (col.solid(w.x + w.nx * d * side - w.nz * e, w.z + w.nz * d * side + w.nx * e, 0.4)) return false; return true; });
+      const wall = col.boxes.map((b) => { const wide = b.x1 - b.x0, deep = b.z1 - b.z0, across = wide < deep; return { x: (b.x0 + b.x1) / 2, z: (b.z0 + b.z1) / 2, nx: across ? 1 : 0, nz: across ? 0 : 1, half: Math.min(wide, deep) / 2, long: Math.max(wide, deep) }; }).find((w) => w.half <= 0.5 && w.long >= 8 && free(w));
+      const meet = (far, walled) => { T.after(1, [-far, 0]); if (walled) { p.place(wall.x - wall.nx * far / 2, wall.z - wall.nz * far / 2, 0); C.x = wall.x + wall.nx * far / 2; C.z = wall.z + wall.nz * far / 2; }
+        const Q = G.peds.make(p.x + (walled ? wall.nz : 0) * 1.5 + (walled ? 0 : 1.5), p.z + (walled ? wall.nx * 1.5 : 0), false, 'f'); Q.state = 'idle'; Q.timer = 99; T.tick(1); return [C, Q].indexOf(G.focus.near); };
+      return [meet(5, true), meet(5, false), meet(3, true)]; }""")
+    check("from further off than a word carries not through a wall, close by through it all the same", r == [1, 0, 0], r)
     # (jumping out of the way of a car is a state he stays in once he is after somebody)
     r = g.ev("() => { T.after(1, [-4, 0]); C.state = 'flee'; T.tick(1); const near = kseft.game.focus.near === C; kseft.game.focus.openTalk(); return [near, T.caught(3), kseft.game.focus.talker === C]; }")
     check("also when he has just jumped out of the way of a car", r == [True, None, True], r)

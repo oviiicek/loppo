@@ -189,6 +189,8 @@ export class Focus {
       if (p.gone || p.state === 'dead' || p.state === 'down' || (!hunter && (p.state === 'attack' || p.state === 'flee'))) continue;
       const d = dist(p.x, p.z, pl.x, pl.z);
       if (d > (hunter ? HAIL_RANGE : TALK_RANGE)) continue;
+      // (from further off than a word carries only with nothing in the way; he is 0.4 wide)
+      if (d > TALK_RANGE && !g.city.col.clear(p.x, p.z, pl.x, pl.z, 0.4, 0.8)) continue;
       // (an officer is mostly behind him; and two abreast must not take turns on the button)
       const s = d + (hunter ? -10 : Math.abs(angleDiff(pl.a, Math.atan2(p.z - pl.z, p.x - pl.x))) * 0.6) - (p === this.ped ? 20 : p === this.near ? 0.5 : 0);
       if (s < score) {
