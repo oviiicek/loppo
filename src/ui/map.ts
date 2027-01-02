@@ -121,8 +121,9 @@ export class TownMap {
     const g = this.g;
     const p = g.player;
     const ring = g.wanted.ring;
-    // it always reaches as far as the nearest way out of the circle
-    const want = Math.max(p.vehicle ? 105 : 75, ring ? ring.r - Math.hypot(p.x - ring.x, p.z - ring.z) + 12 : 0);
+    // it always reaches past the nearest way out of the circle: the last fifth of the radar is what lies beyond it
+    const out = ring ? ring.r - Math.hypot(p.x - ring.x, p.z - ring.z) : 0;
+    const want = Math.max(p.vehicle ? 105 : 75, out * 1.25);
     const range = (this.range += (want - this.range) * 0.2);
     const k = size / (range * 2);
     c.clearRect(0, 0, size, size);
