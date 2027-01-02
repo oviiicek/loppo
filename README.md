@@ -46,6 +46,7 @@ Postup a nastavení si appka pamatuje sama a hned (`android/java/cz/kseft/app/Pr
 - lidi se na ulici zastavují a kecají spolu moravsky a brněnsky, u hospody a u nádraží sedí bezďák, co nemá chálku
 - český dabing postav, vypravěče a rádia (dá se vypnout v menu)
 - 9 druhů aut, tramvaj, vlak, chodci s názorem
+- dveře u aut se opravdu otvírají: v klidu je za sebou Tonda zabouchne, když spěchá, zůstanou dokořán, dokud se autem zase neodjede. Koho z auta vyhodíš, vyletí jimi ven
 - tři rádia v autě po šesti vlastních sprostých písničkách (18+), titulky a zprávami o tobě
 - 12 zlatých trpaslíků
 - na Silvestra a na Nový rok (podle data v mobilu) ohňostroj nad náměstím, o půlnoci salva a lidi, co slaví nebo mají kocovinu

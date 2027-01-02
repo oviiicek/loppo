@@ -84,6 +84,13 @@ def t(g):
         check(f"{name}: cheap", calls <= CALLS and verts <= VERTS, f'{calls} calls, {verts} vertices, {tris} triangles')
         check(f"{name}: nothing is missing", off == 0 and err == 0, [off, err])
 
+    # a car with a door open is drawn by itself: six kinds of them in one street, with both doors wide open
+    g.ev("""() => { T.go(236, 318, 23, null, 30); const G = kseft.game; G.vehicles = []; ['kuna', 'jezevec', 'policie', 'taxi', 'mravenec', 'bizon'].forEach((type, i) => { const v = G.spawnVehicle(type, 224 + (i % 3) * 12, 313 + Math.floor(i / 3) * 9, 0); for (const d of v.doors) d.stays = Infinity; }); T.tick(40); }""")
+    calls, verts, off, err, tris = g.ev("() => T.frame()")
+    wide = g.ev("() => kseft.game.vehicles.filter((v) => v.doors.every((d) => d.open > 0.9)).length")
+    check("six cars with their doors open: cheap", wide == 6 and calls <= CALLS and verts <= VERTS, f'{calls} calls, {verts} vertices, {tris} triangles')
+    check("six cars with their doors open: nothing is missing", off == 0 and err == 0, [off, err])
+
     # the other qualities draw through other buffers
     for clicks in (1, 2):
         g.ev("(n) => { for (let i = 0; i < n; i++) document.querySelector('[data-quality]').click(); }", clicks)

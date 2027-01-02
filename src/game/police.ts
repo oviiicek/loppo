@@ -412,8 +412,11 @@ export class Wanted {
   private letOut(v: Vehicle, ch: Chase): Ped | null {
     if (ch.deployed) return null;
     ch.deployed = true;
-    const cop = this.g.peds.make(v.x + Math.sin(v.a) * 1.8, v.z - Math.cos(v.a) * 1.8, true);
+    // (his mate stays behind the wheel)
+    const { doors, peds } = this.g, side = doors.clear(v, doors.beside(v, 1)) ? 1 : 0;
+    const cop = peds.make(...doors.beside(v, side), true);
     cop.state = 'walk';
+    doors.leave(cop, v, side);
     return cop;
   }
 

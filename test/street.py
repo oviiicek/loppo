@@ -1,4 +1,4 @@
-"""the street: one voice at a time, people stopping for a word, the man who needs a smoke, words that can be read, a car that can be seen on any phone"""
+"""the street: one voice at a time, people stopping for a word, the man who needs a smoke, words that can be read, car doors, a car that can be seen on any phone"""
 import json, pathlib, subprocess
 from h import run
 
@@ -280,6 +280,7 @@ THROWN = """() => {
   const wall = col.boxes.map((b) => ({ x: (b.x0 + b.x1) / 2, z: b.z1, wide: b.x1 - b.x0, deep: b.z1 - b.z0 })).find((b) => b.wide > 9 && b.deep > 9 && b.z > 100 && b.z < 700 && surf[Math.floor(b.z - 2) * 800 + Math.floor(b.x)] !== 5 && yard(b.x, b.z));
   const [fx, , fz] = G.city.fountains[0];
   window.O = {
+    at: wall,
     /** the car stands so many metres from the wall, its nose to the east (the wall on its left) or to the west */
     wall: (gap, a, type = 'policie', others = []) => O.out(type, wall.x, wall.z + gap + 0.93, a, others),
     fountain: (gap) => O.out('policie', fx, fz + 5.35 + gap + 0.93, 0),
@@ -288,6 +289,7 @@ THROWN = """() => {
       const v = G.spawnVehicle(type, x, z, a), turn = a ? -1 : 1; v.driver = type === 'policie' ? 'cop' : 'ai'; const rest = others.map(([dx, dz]) => G.spawnVehicle('kuna', x + dx * turn, z + dz, a));
       p.toggleCar(); const q = G.peds.list.at(-1); T.tick(type === 'policie' ? 70 : 60); O.q = q;
       const on = [-0.9, 0, 0.7, 1.35].map((l) => [q.x + Math.cos(q.a) * l, q.z + Math.sin(q.a) * l]).slice(0, q.state === 'down' ? 4 : 2).map(([x, z]) => (v.distanceTo(x, z) < 0.2 ? 'his car' : rest.some((o) => o.distanceTo(x, z) < 0.2) ? 'a car' : surf[Math.floor(z) * 800 + Math.floor(x)] === 5 ? 'water' : col.solid(x, z, 0.1) ? 'a wall' : ''));
+      O.open = v.doors.map((d) => d.open > 0.3); O.car = v;
       const dx = (q.x - x) * turn, dz = (q.z - z) * turn; return [q.state, Math.abs(dz) > Math.abs(dx) ? (dz < 0 ? 'left' : 'right') : dx < 0 ? 'back' : 'front', on.filter(Boolean).join()]; },
     /** how much of him lies under words */
     under() { k.renderer.render(G.frame()); for (let i = 0; i < 20; i++) k.hud.update(1 / 60); const said = S.boxes('.bubble'); return [said.length, [-0.9, 0, 0.7, 1.35].map((l) => k.renderer.toScreen(O.q.x + Math.cos(O.q.a) * l, 0.3, O.q.z + Math.sin(O.q.a) * l)).filter((e) => said.some((r) => e.x > r.l && e.x < r.r && e.y > r.t && e.y < r.b)).length]; },
@@ -308,8 +310,83 @@ def thrown(g):
     check("between two cars he flies over the boot, with a third one behind over the bonnet", r == [['down', 'back', ''], ['down', 'front', '']], r)
     r = g.ev("() => [O.wall(3.5, 0, 'kuna'), O.wall(0.3, 0, 'kuna'), O.wall(0.3, Math.PI, 'kuna')]")
     check("any other driver runs away from a wall as well", r == [['flee', 'left', ''], ['flee', 'right', ''], ['flee', 'left', '']], r)
+    r = g.ev("""() => { const near = [[0, -2.6], [0, 2.6]]; return [[3.5, 0], [0.4, 0], [0.4, Math.PI], [4, 0, 'policie', near], [3.5, 0, 'kuna'], [0.3, 0, 'kuna']].map((a) => { const side = O.wall(...a)[1], open = O.open, v = O.car; T.tick(120); const waits = v.doors.map((d) => d.open > 0.1);
+      const poll = k.input.poll; k.input.poll = () => { k.input.gas = 1; }; let t; for (t = 0; v.ajar && t < 200; t++) T.tick(1); k.input.poll = poll; return [side, open.indexOf(true), open.join() === waits.join(), t < 90]; }); }""".replace('k.input', 'kseft.input'))
+    check("he goes through an open door, the one on his side (over the boot it is the driver's), and it stays open until the car drives off",
+          r == [['left', 0, True, True], ['right', 1, True, True], ['left', 0, True, True], ['back', 0, True, True], ['left', 0, True, True], ['right', 1, True, True]], r)
     r = g.ev("() => [[3.5, 0], [0.4, 0], [3.5, Math.PI]].map(([gap, a]) => { O.wall(gap, a); return O.under(); })")
     check("and does not lie under his own words", r == [[1, 0]] * 3, r)
+
+
+DOORS = """() => {
+  const k = window.kseft, G = k.game, p = G.player, I = k.input, { col } = G.city, audio = G.audio, WIDE = 1.15;
+  const shape = { kuna: [0.87, 1.42, 0.89], jezevec: [1.02, 1.21, 0.93], policie: [1.02, 1.21, 0.93], taxi: [1.02, 1.21, 0.93] };
+  window.BANGS = 0; const door = audio.door.bind(audio); audio.door = (...a) => { BANGS++; return door(...a); };
+  /** what the thumbs do */
+  let thumbs = {};
+  I.poll = () => Object.assign(I, { moveX: 0, moveZ: 0, run: false, shoot: false, gas: 0, brake: 0, steer: 0, handbrake: false }, thumbs);
+  window.C = {
+    hold(what) { thumbs = what; },
+    /** he sits in such a car, alone in an empty street */
+    car(type = 'jezevec', x = 236, z = 246, a = 0) { S.empty(); Object.assign(G, { vehicles: [], over: null, dialog: null }); G.traffic.update = () => {}; G.wanted.clear(); G.wanted.spawn = () => {}; C.hold({}); p.vehicle = null; p.place(x, z, a); const v = G.spawnVehicle(type, x, z, a); G.enterNow(v); G.snapCamera(); T.tick(3); BANGS = 0; return (window.V = v); },
+    open: () => V.doors.map((d) => +d.open.toFixed(2)),
+    /** how far he is seen from where he is */
+    off: () => +Math.hypot(p.body.dx, p.body.dz, p.body.dy).toFixed(2),
+    /** seconds until both doors are shut, or null */
+    shut(seconds = 5) { for (let i = 0; i <= seconds * 60; i++) { if (!V.ajar) return +(i / 60).toFixed(2); T.tick(1); } return null; },
+    /** does a door stick into something? */
+    pokes() { const [front, long, outer] = shape[V.type], c = Math.cos(V.a), s = Math.sin(V.a); return V.doors.some((d, side) => d.open > 0 && [0.5, 0.75, 1].some((q) => { const a = d.open * WIDE, f = front - Math.cos(a) * long * q, r = (side ? 1 : -1) * (outer + Math.sin(a) * long * q), x = V.x + c * f - s * r, z = V.z + s * f + c * r; return col.solid(x, z, 0.01) || G.vehicles.some((o) => o !== V && o.distanceTo(x, z) <= 0); })); },
+  };
+}"""
+
+
+def doors(g):
+    """car doors: they open and shut, whoever is in a hurry leaves them open, and nobody ever waits for them"""
+    g.ev(SETUP)
+    g.ev(STAGE)
+    g.ev(THROWN)
+    g.pg.tap("#new")
+    g.step(2)
+    r = g.ev("() => { const all = kseft.game.vehicles; return [all.length > 10, all.filter((v) => v.ajar).length]; }")
+    check("cars that stand about or drive by have their doors shut", r == [True, 0], r)
+    g.ev(DOORS)
+
+    # ---- getting out ----
+    r = g.ev("""() => { const G = kseft.game, p = G.player; C.car(); p.exit(); const out = { on_foot: !p.vehicle, spot: [+(p.x - V.x).toFixed(1), +(p.z - V.z).toFixed(1)] }; T.tick(1); out.sits = [C.off(), +p.body.inside.toFixed(1)]; T.tick(17); out.at300 = C.open(); T.tick(10); out.stands = [C.off(), p.body.inside]; out.shut = +(28 / 60 + C.shut()).toFixed(2); out.bangs = BANGS; return out; }""")
+    check("in no hurry he climbs out by his own door and it bangs shut behind him, all in less than a second", r['on_foot'] and r['spot'][1] < -1.4 and r['sits'][0] > 1 and r['sits'][1] == 1 and r['at300'][0] > 0.95 and r['at300'][1] == 0 and r['stands'] == [0, 0] and 0.6 < r['shut'] < 1 and r['bangs'] == 1, r)
+    r = g.ev("""() => { const p = kseft.game.player; C.car(); C.hold({ moveX: 0, moveZ: -1 }); p.exit(); const z = p.z; T.tick(15); const went = +(z - p.z).toFixed(2); return { went, shut: +(0.25 + C.shut()).toFixed(2), bangs: BANGS, far: +(z - p.z).toFixed(1) }; }""")
+    check("the stick works at once, and the door shuts behind him by itself", r['went'] > 0.9 and r['shut'] < 1 and r['bangs'] == 1 and r['far'] > 3, r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = {}; const leaves = (name, before, after = () => {}) => { C.car(); before(); p.exit(); after(); T.tick(300); out[name] = [C.open()[0], BANGS]; G.wanted.clear(); };
+      leaves('police', () => G.wanted.setStars(1)); leaves('runs', () => C.hold({ moveZ: -1, run: true })); leaves('runs a moment later', () => {}, () => { T.tick(20); C.hold({ moveZ: -1, run: true }); }); leaves('rolls', () => { V.vx = 6; }); leaves('burns', () => { V.burn = 99; }); return out; }""")
+    check("with the police after him, running, out of a car that rolls or burns he leaves it wide open", all(v == [1, 0] for v in r.values()) and len(r) == 5, r)
+
+    # ---- and back again ----
+    r = g.ev("""() => { const G = kseft.game, p = G.player; C.car(); C.hold({ moveZ: -1, run: true }); p.exit(); T.tick(60); C.hold({}); T.tick(1200); const still = C.open(); p.place(V.x, V.z - 2, 0); p.toggleCar(); const at = !!p.vehicle; T.tick(1); const shown = G.doors.boarding.length; return [still, at, shown, C.shut(), BANGS]; }""")
+    check("when he comes back it is still open, and shuts after him", r[0] == [1, 0] and r[1] and r[2] == 1 and r[3] < 0.8 and r[4] == 1, r)
+    r = g.ev("""() => { const p = kseft.game.player, out = []; for (const [dx, dz] of [[-0.5, -1.6], [0, 1.6], [-3, 0.2], [3, -0.2]]) { C.car(); p.vehicle = null; V.driver = 'none'; p.place(V.x + dx, V.z + dz, 0); p.toggleCar(); T.tick(10); const open = C.open(); out.push([open[0] > 0.3, open[1] > 0.3, C.shut() < 0.9, BANGS]); } return out; }""")
+    check("he gets in by the nearer door", r == [[True, False, True, 1], [False, True, True, 1], [True, False, True, 1], [True, False, True, 1]], r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = []; for (const walks of [false, true]) { C.car(); if (walks) { p.vehicle = null; V.driver = 'none'; p.place(V.x - 1, V.z - 1.7, 0); p.toggleCar(); } C.hold({ gas: 1 }); const x = V.x; T.tick(45); out.push([+(V.x - x).toFixed(3), +V.speed.toFixed(3)]); } return [out, C.shut()]; }""")
+    check("a foot on the gas works from the first moment, as if there were no doors", r[0][0] == r[0][1] and r[0][0][0] > 2 and r[1] is not None, r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player; C.car(); C.hold({ moveZ: -1, run: true }); p.exit(); T.tick(60); C.hold({}); p.place(V.x, V.z + 2, 0); p.toggleCar(); T.tick(120); const waits = C.open(); C.hold({ gas: 1 }); const t = C.shut(); return [waits, t, +V.speed.toFixed(1)]; }""")
+    check("a door left open bangs shut as the car drives off", r[0] == [1, 0] and r[1] and r[1] < 1 and 2 < r[2] < 8, r)
+
+    # ---- where there is no room ----
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = [], at = O.at; for (const type of ['kuna', 'jezevec']) for (const gap of [0.1, 0.3, 0.6, 0.9, 1.3]) { C.car(type, at.x, at.z + gap + (type === 'kuna' ? 0.89 : 0.93)); G.doors.open(V, 0); let pokes = false, most = 0; for (let i = 0; i < 40; i++) { T.tick(1); pokes ||= C.pokes(); most = Math.max(most, V.doors[0].open); }
+        p.exit(); T.tick(40); out.push([gap, +most.toFixed(2), pokes || C.pokes(), p.z > V.z ? 'right' : 'left', G.city.col.solid(p.x, p.z, 0.3)]); } return out; }""")
+    check("by a wall a door only opens as far as it can, and with no room there he gets out on the other side", all(not poke and not stuck for _, _, poke, _, stuck in r) and [q[3] for q in r] == ['right', 'right', 'right', 'right', 'left'] * 2 and all(r[i][1] < r[i + 1][1] for i in (0, 1, 2, 3, 5, 6, 7, 8)), r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = []; for (const gap of [0.4, 0.8, 1.4]) { C.car('kuna'); G.spawnVehicle('kuna', 236, 246 - 1.78 - gap, 0); G.doors.open(V, 0); let pokes = false; for (let i = 0; i < 30; i++) { T.tick(1); pokes ||= C.pokes(); } out.push([C.open()[0] < 1, pokes]); } return out; }""")
+    check("nor does it go into the car beside", r == [[True, False]] * 3, r)
+
+    # ---- everybody else ----
+    r = g.ev("""() => { const G = kseft.game, p = G.player, out = {}; C.car('kuna'); p.exit(true); p.place(230, 240); V.driver = 'ai'; V.doors.forEach((d) => { d.open = d.stays = 0; }); G.bail(V); const q = G.peds.list.at(-1); T.tick(2); out.bails = [q.body.inside > 0.9, Math.hypot(q.body.dx, q.body.dz) > 0.8]; T.tick(90); out.driver = C.open();
+      C.car('policie'); p.exit(true); p.place(230, 240); V.driver = 'cop'; V.shut(); const cop = G.wanted.letOut(V, {}); T.tick(90); out.officer = [C.open(), cop.cop]; V.vx = 9; T.tick(30); out.drives = C.open(); return out; }""")
+    check("a driver who has had enough and an officer who jumps out leave theirs open, and the patrol car shuts it on the way", r == {'bails': [True, True], 'driver': [1, 0], 'officer': [[0, 1], True], 'drives': [0, 0]}, r)
+    r = g.ev("""() => { const G = kseft.game, ms = G.missions, out = {}; C.car('taxi'); ms.fare = null; ms.taxiWait = 0; T.tick(2); const q = ms.fare.ped; Object.assign(q, { x: V.x - 1, z: V.z + 4 }); G.peds.list = [q]; BANGS = 0; T.tick(1); out.gone = !G.peds.list.length; let most = [0, 0]; const look = (n) => { most = [0, 0]; for (let i = 0; i < n; i++) { T.tick(1); most = most.map((m, j) => Math.max(m, V.doors[j].open)); } }; look(90); out.in = [most, C.open()];
+      ms.fare.to = { ...ms.fare.to, x: V.x, z: V.z }; look(90); out.out = [most, C.open()]; out.same = G.peds.list.at(-1).look === q.look; return out; }""")
+    check("the customer of a taxi uses the other door, shuts it, and is the same one when he gets out", r == {'gone': True, 'in': [[0, 1], [0, 0]], 'out': [[0, 1], [0, 0]], 'same': True}, r)
+    r = g.ev("""() => { const G = kseft.game, p = G.player, at = G.city.places.lakovna; C.car('kuna', at.x, at.z); G.doors.open(V, 0); G.doors.open(V, 1); T.tick(20); const open = C.open(); p.money = 1000; V.health = 50; T.tick(2); return [open, C.open(), p.money]; }""")
+    check("the paint shop gives it back with its doors shut", r == [[1, 1], [0, 0], 700], r)
+    no_errors(g)
 
 
 SIDE = """() => {
@@ -437,6 +514,7 @@ def driving(g):
 
 run(t)
 run(repeats)
+run(doors)
 run(words)
 run(words, w=390, h=844)
 for w, h in (568, 320), (640, 360), (800, 360), (844, 390), (915, 412):
