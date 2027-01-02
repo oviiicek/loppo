@@ -1,4 +1,4 @@
-/** the models that move: cars, trams and trains, and a few small things. People are in people.ts. Forward = +x, up = +y, right = +z. */
+/** all moving models: cars, tram, train and people. Forward = +x, up = +y, right = +z. */
 import { MeshBuilder, Mat, type Look, type P3, type Vertices } from '../gfx/geometry.ts';
 import { L, signCell, signUv } from '../gfx/textures.ts';
 
@@ -301,6 +301,33 @@ export function buildVehicle(type: VehicleType): Vertices {
       for (const x of [-4.2, -2.8, 2.8, 4.2]) for (const z of [-0.95, 0.95]) wheel(m, x, z, 0.5, 0.2);
       break;
     }
+  }
+  return m.data();
+}
+
+/** people: parts are animated in the shader (see worldVS) */
+export function buildPerson(female = false): Vertices {
+  const m = new MeshBuilder();
+  const S = 1.22;
+  const skin = 0xf0bd98;
+  const box = (x: number, y: number, z: number, sx: number, sy: number, sz: number, part: number, col: number) =>
+    m.box(x * S, y * S, z * S, sx * S, sy * S, sz * S, 0, { col, layer: L.WHITE, part }, true);
+  box(0, 1.19, 0, 0.3, 0.6, 0.48, 0, 0xffffff);
+  box(0, 0.5, -0.13, 0.2, 0.82, 0.19, 1, 0xffffff);
+  box(0, 0.5, 0.13, 0.2, 0.82, 0.19, 2, 0xffffff);
+  box(0.05, 0.06, -0.13, 0.32, 0.12, 0.2, 1, 0x555555);
+  box(0.05, 0.06, 0.13, 0.32, 0.12, 0.2, 2, 0x555555);
+  box(0, 1.19, -0.32, 0.17, 0.56, 0.15, 3, 0xffffff);
+  box(0, 1.19, 0.32, 0.17, 0.56, 0.15, 4, 0xffffff);
+  box(0, 0.85, -0.32, 0.13, 0.14, 0.13, 9, skin);
+  box(0, 0.85, 0.32, 0.13, 0.14, 0.13, 10, skin);
+  m.ball(0, 1.68 * S, 0, 0.18 * S, 0.19 * S, 0.18 * S, { col: skin, layer: L.WHITE, part: 5 }, 8, 6);
+  m.ball(-0.035 * S, 1.75 * S, 0, 0.2 * S, 0.16 * S, 0.2 * S, { col: 0xffffff, layer: L.WHITE, part: 6 }, 8, 5);
+  if (female) {
+    // long hair down the back and a skirt in the colour of the top
+    box(-0.16, 1.55, 0, 0.12, 0.36, 0.34, 6, 0xffffff);
+    box(0, 0.82, 0, 0.36, 0.22, 0.54, 0, 0xffffff);
+    box(0, 0.68, 0, 0.42, 0.1, 0.6, 0, 0xffffff);
   }
   return m.data();
 }

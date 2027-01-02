@@ -3,11 +3,9 @@ import { angleDiff, clamp, dist } from '../core/math.ts';
 import { inVillage } from '../world/layout.ts';
 import { pick, rnd } from '../core/rng.ts';
 import type { Walk } from '../world/city.ts';
-import { bum, officer, passerby, type Outfit, type Prop } from '../entities/outfits.ts';
-import { Act, Body, Move } from './body.ts';
 import { ACTORS, actorOf, AIMED, ANGRY, BUM_AIMED, BUM_HURT, BUM_LAST, CARPED, CHAT as SMALL_TALK, COP_DOWN, COP_HIT, COP_SHOUTS, FOLK, GUNFIRE, HIT, HONKED, LASTWORDS, PAINTED, part, PUNCHED, regionOf, SCARED, share, SHOT, type Persona, type Reaction, type Region, type VoiceId } from './dialogue.ts';
 import type { Game } from './game.ts';
-import { ALARM, CHAT, mouth, REACT, sayTime, YOU } from './street.ts';
+import { ALARM, CHAT, mouth, REACT, YOU } from './street.ts';
 import type { Vehicle } from './vehicle.ts';
 
 export type Gender = 'm' | 'f';
@@ -30,15 +28,14 @@ export interface Ped {
   kz: number;
   phase: number;
   swing: number;
-  /** what he has on, what his bones do, and how he stands when there is nothing to do */
-  look: Outfit;
-  body: Body;
-  habit: Act;
-  /** until when he is saying something */
-  talks: number;
+  shirt: [number, number, number];
+  trousers: [number, number, number];
+  hair: [number, number, number];
   cop: boolean;
   /** an officer on an ordinary walk, not one sent after somebody */
   beat?: boolean;
+  /** while they have to look for somebody: where he goes, on what clue, for how long yet, and whether he runs */
+  look?: { x: number; z: number; clue: number; t: number; runs: boolean };
   grab: number;
   painted: number;
   gone: boolean;
@@ -68,6 +65,11 @@ export interface Ped {
   bum?: { home: { x: number; z: number }; next: number; waiting: boolean };
 }
 
+const c = (h: number): [number, number, number] => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+const SHIRTS = [0xd8362c, 0x2f6fd0, 0xf2f0e8, 0x2f9a5a, 0xf0a020, 0x7a2f6a, 0x1f8f95, 0x444a55, 0xe86a9a, 0x8a5a36, 0xf5d020, 0x6a7ac8].map(c);
+const TROUSERS = [0x2b3a55, 0x3a3a40, 0x5a4a38, 0x1d1d22, 0x6a7280, 0x35465f, 0x7a6a50].map(c);
+const HAIR = [0x2a1c12, 0x5a3a1e, 0xb08040, 0xd8d8d8, 0x151515, 0x8a3a1a, 0xe0c070, 0x777777].map(c);
+
 const NAMES: Record<Persona, string[]> = {
   strejc: ['Strejc Pepa', 'Stařeček Ferda', 'Strýc Metoděj', 'Jožin od Bláhů', 'Pan Vomáčka', 'Dědek Šourek', 'Soused Bedřich', 'Vašek od prasat'],
   brnak: ['Borec Jarda', 'Pepa z herny', 'Pan Ťukal', 'Honza Dlužník', 'Mirek Kuřák', 'Radek z paneláku', 'Kamil Trubka', 'Vašek Chlast'],
@@ -86,14 +88,9 @@ const BIOS: Record<Region, string[]> = {
     'ví o každým, kdo si prdne', 'mistr dědiny v hodu hnojem', 'sklep plný, hlava prázdná', 'byl jednou v Praze, nelíbilo se mu',
   ],
 };
+/** metres a second an officer runs, and how fast he walks when he looks round */
+const RUN = 4.9, STROLL = 2.4;
 const COPS = ['Strážmistr Bouček', 'Strážník Kulhánek', 'Nadstrážmistr Šebek', 'Strážmistr Vonásek'];
-/** how each of them likes to stand about */
-const HABITS: Record<Persona | 'cop', Act[]> = {
-  brnak: [Act.Pockets, Act.Pockets, Act.Crossed, Act.Rest], mlada: [Act.Rest, Act.Rest, Act.Akimbo, Act.Crossed],
-  strejc: [Act.Behind, Act.Behind, Act.Pockets, Act.Akimbo], tetka: [Act.Akimbo, Act.Akimbo, Act.Crossed, Act.Rest], cop: [Act.Akimbo, Act.Behind, Act.Crossed],
-};
-/** unless there is something in their hands */
-const HOLDS: Partial<Record<NonNullable<Prop>, Act>> = { cane: Act.Cane, phone: Act.Phone, bag: Act.Rest };
 
 const BUM_SAYS = new Map<Reaction | string[], string[]>([
   [HIT, BUM_HURT], [PUNCHED, BUM_HURT], [SHOT, BUM_HURT], [CARPED, BUM_HURT], [ANGRY, BUM_HURT], [PAINTED, BUM_HURT],
@@ -129,17 +126,19 @@ export class Peds {
   make(x: number, z: number, cop = false, gender: Gender = cop || Math.random() < 0.5 ? 'm' : 'f', persona?: Persona): Ped {
     // in the village they talk Moravian, everywhere else common Czech
     const voice = cop ? null : persona ?? FOLK[inVillage(x, z) ? 'village' : 'town'][gender === 'm' ? 0 : 1];
-    const age = voice ? Math.floor(rnd(...AGES[voice])) : 40, look = voice ? passerby(voice, age) : officer();
     const p: Ped = {
       x, z, a: Math.random() * 6.28, state: 'walk', walk: null, idx: 0, dir: 1, pace: rnd(1.1, 1.9), timer: 0,
       fx: x, fz: z, kx: 0, kz: 0, phase: Math.random() * 6.28, swing: 0, cop, grab: 0, painted: 0, gone: false,
-      look, body: new Body(clamp((age - 56) / 22, 0, 1)), habit: HOLDS[look.prop ?? 'umbrella'] ?? pick(HABITS[voice ?? 'cop']), talks: -1,
+      shirt: cop ? c(0x1c2c5e) : pick(SHIRTS), trousers: cop ? c(0x141a30) : pick(TROUSERS), hair: cop ? c(0x0f1a3c) : pick(HAIR),
       gender, name: voice ? this.freeName(voice) : pick(COPS),
-      bio: voice ? `${age} let · ${pick(BIOS[regionOf(voice)])}` : 'padla mu za deset minut',
+      bio: voice ? `${Math.floor(rnd(...AGES[voice]))} let · ${pick(BIOS[regionOf(voice)])}` : 'padla mu za deset minut',
       hp: cop ? 110 : 60, maxHp: cop ? 110 : 60, rate: cop ? 1 : rnd(0.95, 1.06), quiet: 0, aim: 0, cooldown: 0,
       persona: voice, actor: this.nextActor(voice ?? 'cop'), spoke: false, mate: null, chatted: -100,
     };
-    if (voice === 'strejc' || voice === 'tetka') p.pace = rnd(0.8, 1.3);
+    if (voice === 'strejc' || voice === 'tetka') {
+      p.hair = c(pick([0xd8d8d8, 0x9a9a9a, 0xb8b0a0, 0x777777]));
+      p.pace = rnd(0.8, 1.3);
+    }
     // the bios are written for men; a few words need bending
     if (gender === 'f') p.bio = p.bio.replace('nebyl', 'nebyla').replace('se ho bojí', 'se jí bojí').replace('byl jednou', 'byla jednou').replace('se mu', 'se jí');
     this.list.push(p);
@@ -159,9 +158,9 @@ export class Peds {
     p.bio = 'bydlí venku od privatizace · čeká na cígo';
     p.bum = { home: { x: spot.x, z: spot.z }, next: this.g.time + 4, waiting: false };
     p.state = 'beg';
-    p.look = bum();
-    p.body = new Body(0.35);
-    p.habit = Act.Rest;
+    p.shirt = [0.36, 0.27, 0.17];
+    p.trousers = [0.2, 0.19, 0.17];
+    p.hair = [0.55, 0.52, 0.48];
     p.rate = 1;
     p.pace = 1;
     p.hp = p.maxHp = 80;
@@ -315,9 +314,8 @@ export class Peds {
       p.kx = vx * 0.5;
       p.kz = vz * 0.5;
       p.a = Math.atan2(vz, vx);
-    } else {
-      if (p.state !== 'down') p.body.jolt(vx * 4, vz * 4);
-      if (!p.cop && p.state !== 'down') this.scare(p, this.g.player.x, this.g.player.z, 6);
+    } else if (!p.cop && p.state !== 'down') {
+      this.scare(p, this.g.player.x, this.g.player.z, 6);
     }
     const prio = how === 'fire' ? REACT : YOU;
     if (p.cop) this.speak(p, COP_HIT, prio);
@@ -396,70 +394,8 @@ export class Peds {
     const text = this.g.street.fresh(pool);
     if (this.g.bark(voiceOf(p), text, mouth(p), { rate: p.rate, prio }) !== false) {
       p.quiet = 2.4;
-      p.talks = this.g.time + sayTime(text);
       p.spoke = true;
     }
-  }
-
-  /** what his body makes of it all: the rest of the game only says where he is and what he is up to */
-  private embody(p: Ped, dt: number) {
-    const g = this.g, pl = g.player, b = p.body;
-    // (nobody sees the ones further off)
-    if (!g.visible(p.x, p.z, 12) && dist(p.x, p.z, g.camX, g.camZ) > 32) return b.follow(p.x, p.z, p.a);
-    const about = !g.attracting && !pl.vehicle, hero = Math.atan2(pl.z - p.z, pl.x - p.x);
-    let act: Act = p.habit === Act.Cane ? Act.Cane : Act.Rest;
-    b.aim = b.eyes = NaN;
-    b.down = 0;
-    switch (p.state) {
-      case 'down':
-        b.down = Math.max(dt, p.timer);
-        break;
-      case 'dead':
-        b.down = Infinity;
-        break;
-      case 'hands':
-        act = Act.HandsUp;
-        b.eyes = hero;
-        break;
-      case 'attack':
-        act = Act.Guard;
-        b.aim = p.a;
-        break;
-      case 'flee':
-        // (some wave their arms about, others save their breath)
-        if (b.seed < 0.6) act = Act.Panic;
-        break;
-      case 'beg':
-        act = Act.Sit;
-        if (about && dist(p.x, p.z, pl.x, pl.z) < 10) b.eyes = hero;
-        break;
-      case 'talk':
-        act = g.time < p.talks ? Act.Talk : p.habit;
-        b.eyes = hero;
-        break;
-      case 'chat':
-        act = g.time < p.talks ? Act.Talk : p.habit;
-        if (p.mate) b.eyes = Math.atan2(p.mate.z - p.z, p.mate.x - p.x);
-        break;
-      case 'idle':
-        // (whoever waits for a taxi lets it know)
-        act = p.busy && pl.vehicle && Math.sin(g.time * 0.9) > 0 ? Act.Hail : p.habit;
-        break;
-      default:
-        // (an old man walks with his hands behind his back, and some have them in their pockets)
-        if (p.habit === Act.Phone || (p.habit === Act.Behind && !p.cop) || (p.habit === Act.Pockets && b.seed > 0.6)) act = p.habit;
-    }
-    if (g.pours && p.look.prop === 'umbrella' && (p.state === 'walk' || p.state === 'idle' || p.state === 'chat' || p.state === 'talk')) act = Act.Umbrella;
-    if (p.state === 'attack' && p.aim > 0) b.strike(Move.Jab, clamp(1 - p.aim / 0.3, 0, 1));
-    else b.blow = -1;
-    if (p.cop && p.state === 'walk') {
-      if (p.aim > 0) {
-        act = Act.Pistol;
-        b.aim = p.a;
-      } else if (p.grab > 0.05) act = Act.Grab;
-    }
-    b.act = act;
-    b.step(dt, p.x, p.z, p.a);
   }
 
   update(dt: number) {
@@ -507,6 +443,7 @@ export class Peds {
         p.z += p.kz * dt;
         p.kx *= Math.exp(-5 * dt);
         p.kz *= Math.exp(-5 * dt);
+        p.swing = 0;
         // off they go: a little light with a halo
         if (before < 2 && p.timer >= 2) g.soul(p.x, p.z);
       } else if (p.state === 'down') {
@@ -515,6 +452,7 @@ export class Peds {
         p.z += p.kz * dt;
         p.kx *= Math.exp(-5 * dt);
         p.kz *= Math.exp(-5 * dt);
+        p.swing = 0;
         if (p.timer <= 0) {
           // (an officer is back on the job, and can be talked to again)
           p.state = p.cop ? 'walk' : 'flee';
@@ -523,7 +461,7 @@ export class Peds {
           p.timer = 5;
           if (!p.cop) this.speak(p, ANGRY, REACT);
         }
-      } else if (p.cop && !(p.beat && g.wanted.stars === 0)) {
+      } else if (p.cop && !(p.beat && !g.wanted.calls(p))) {
         this.chase(p, dt);
         continue;
       } else if (p.state === 'flee') {
@@ -625,21 +563,39 @@ export class Peds {
         p.x += mx * sp * dt;
         p.z += mz * sp * dt;
         if (p.state !== 'attack') p.a += angleDiff(p.a, Math.atan2(mz, mx)) * Math.min(1, 10 * dt);
+        p.phase += sp * dt * 3.4;
       }
+      p.swing += ((sp > 0 ? clamp(0.25 + sp * 0.12, 0, 0.95) : 0) - p.swing) * Math.min(1, 10 * dt);
       if (sp > 0 || p.state === 'down' || p.state === 'dead') {
         const r = g.city.col.resolve(p.x, p.z, 0.4, () => {});
         p.x = r.x;
         p.z = r.z;
       }
     }
-    for (const p of this.list) this.embody(p, dt);
+  }
+
+  /** he has lost him: to where he was last seen first, then he looks round wherever he can walk to from there */
+  private prowl(p: Ped, dt: number) {
+    const { ring, clue } = this.g.wanted, { col } = this.g.city, { x, z, r } = ring!;
+    const q = p.look;
+    if (!q || q.clue !== clue) return (p.look = { x, z, clue, t: 2 + dist(p.x, p.z, x, z) / RUN, runs: true });
+    if ((q.t -= dt) > 0 && dist(p.x, p.z, q.x, q.z) > 1) return q;
+    Object.assign(q, { x: p.x, z: p.z, t: 1, runs: false });
+    for (let i = 0; i < 8; i++) {
+      const a = Math.random() * 6.28, d = rnd(6, 18), qx = p.x + Math.cos(a) * d, qz = p.z + Math.sin(a) * d;
+      if (dist(qx, qz, x, z) > r || col.solid(qx, qz, 0.5) || !col.clear(p.x, p.z, qx, qz, 0.45)) continue;
+      Object.assign(q, { x: qx, z: qz, t: d / STROLL + 1 });
+      break;
+    }
+    return q;
   }
 
   private chase(p: Ped, dt: number) {
     const g = this.g;
     const pl = g.player;
-    const stars = g.wanted.stars;
-    const tx = pl.vehicle ? pl.vehicle.x : pl.x, tz = pl.vehicle ? pl.vehicle.z : pl.z;
+    const { stars, lost } = g.wanted;
+    const at = lost ? this.prowl(p, dt) : pl.vehicle ?? pl;
+    const tx = at.x, tz = at.z;
     const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1;
     let sp = 0;
     // whoever he is talking to stands and waits for an offer, the others do not
@@ -653,13 +609,13 @@ export class Peds {
       p.swing *= 0.9;
       return;
     }
-    if (p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
+    if (!lost && p.quiet < -3 && d < 20 && Math.random() < dt * 0.35) {
       p.quiet = 2;
       g.wanted.holler(g.wanted.shout(), () => (p.gone || p.state === 'dead' ? null : { x: p.x, y: 2.6, z: p.z }));
     }
-    const reach = pl.vehicle ? 2.4 : 1.15;
+    const reach = lost ? 0.5 : pl.vehicle ? 2.4 : 1.15;
     // from three stars up, or when you are waving a gun about, they shoot
-    const shooting = (stars >= 3 || (stars >= 1 && g.arms.threatening)) && d < 17 && d > 3.5 && !g.over && g.city.col.clear(p.x, p.z, tx, tz, 0.15);
+    const shooting = !lost && (stars >= 3 || (stars >= 1 && g.arms.threatening)) && d < 17 && d > 3.5 && !g.over && g.city.col.clear(p.x, p.z, tx, tz, 0.15);
     if (shooting) {
       p.aim = 0.5;
       if (p.cooldown <= 0) {
@@ -667,17 +623,17 @@ export class Peds {
         g.copShot(p.x, p.z, stars);
       }
     } else if (d > reach - 0.2) {
-      sp = 5.6;
+      sp = lost && !p.look!.runs ? STROLL : RUN;
       p.x += (dx / d) * sp * dt;
       p.z += (dz / d) * sp * dt;
     }
     p.a = Math.atan2(dz, dx);
     p.phase += sp * dt * 3.4;
-    p.swing += ((sp ? 0.8 : 0) - p.swing) * Math.min(1, 10 * dt);
+    p.swing += ((sp ? (sp < RUN ? 0.5 : 0.8) : 0) - p.swing) * Math.min(1, 10 * dt);
     const r = g.city.col.resolve(p.x, p.z, 0.4, () => {});
     p.x = r.x;
     p.z = r.z;
-    const canArrest = d < reach + 0.2 && (!pl.vehicle || pl.vehicle.speed < 2.5);
+    const canArrest = !lost && d < reach + 0.2 && (!pl.vehicle || pl.vehicle.speed < 2.5);
     p.grab = canArrest ? p.grab + dt : Math.max(0, p.grab - dt);
     if (p.grab > 0.8) g.wanted.bust();
   }
